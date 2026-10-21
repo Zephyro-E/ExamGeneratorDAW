@@ -1,0 +1,626 @@
+{
+  "subject": "ipe1",
+  "unit": 4,
+  "title": "Condiciones laborales I",
+  "intro": "Durante esta unidad se desarrollan los conceptos básicos del Derecho laboral, incidiendo en sus fuentes y características y en los efectos que genera en las relaciones laborales. El Estatuto de los Trabajadores considera como relación laboral ordinaria la que reúne cinco características: voluntaria, por cuenta ajena, remunerada, personalista y dependiente. También se aborda la normativa y estructura que caracteriza a los representantes legales de los trabajadores, identificando las diferentes formas de representación colectiva, los órganos con capacidad para negociar un convenio colectivo y las consecuencias que emanan de este proceso, entre las que destacan los conflictos laborales, dado el impacto que pueden causar en el entorno laboral, sea cual sea el nivel al que se produzcan.",
+  "objectives": [
+    "Comprenderemos la importancia del derecho laboral, sus fuentes y principios.",
+    "Analizaremos la relación laboral individual.",
+    "Conoceremos los derechos y deberes que se derivan de la relación laboral.",
+    "Analizaremos el concepto de contrato de trabajo, así como la capacidad para contratar.",
+    "Comprenderemos las funciones principales de la Inspección de Trabajo y la jurisdicción social.",
+    "Distinguiremos las formas de representación colectiva en la empresa."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "4.1. El Derecho del trabajo: fuentes y principios",
+      "short": "Fuentes y principios",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El Derecho del trabajo o laboral es una rama del Derecho que tiene como misión regular todo lo concerniente a las relaciones laborales, es decir, el modo en que se vinculan trabajadores y empleadores durante todo el proceso que conlleva el trabajo. Aunque el trabajo es inherente a las personas, el Derecho del trabajo no surgiría hasta el siglo XIX, derivado de las problemáticas provocadas por la Revolución Industrial: la industrialización masiva se cimentó sobre condiciones de trabajo abusivas y peligrosas, con jornadas de hasta 18 horas y salarios ínfimos que afectaron especialmente a mujeres y niños, lo que trajo consigo altas tasas de mortalidad y accidentalidad en las fábricas. Esta situación fue generando una conciencia obrera que dio origen al movimiento obrero, cuyas reclamaciones fueron perseguidas y criminalizadas en primera instancia (incluso la huelga llegó a considerarse un delito), hasta que, tras años de revueltas y protestas, el proletariado logró que se establecieran leyes de protección que dieron origen al derecho laboral."
+        },
+        {
+          "type": "text",
+          "content": "En España, este camino se inició con la huelga industrial de julio de 1855, la primera de este tipo convocada en el país. Su impacto obligó a Baldomero Espartero, presidente del Consejo de Ministros, a elevar a las Cortes un proyecto de ley que recogía algunas de las reclamaciones de los trabajadores; en el bienio 1854-1856 llegaron a permitirse las asociaciones de obreros, aunque el Gobierno de Narváez las volvería a prohibir después. Desde entonces, el Derecho laboral ha estado en continuo cambio y evolución; aunque siempre intenta velar por el crecimiento, la calidad y el bienestar en el ámbito laboral, depende en gran medida de los ciclos de la economía, las políticas de Estado y el contexto nacional e internacional."
+        },
+        {
+          "type": "text",
+          "content": "En la actualidad existen una serie de principios propios del Derecho laboral, que actúan como garantías o derechos fundamentales en cuestiones laborales. Son de gran utilidad porque cubren los vacíos que pueda dejar la legislación laboral y, al mismo tiempo, sirven para interpretar dicha legislación. El temario diferencia un total de siete principios básicos."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Principio protector", "content": "Obliga a dar un amparo mayor al trabajador, al encontrarse en una posición de inferioridad dentro de la relación laboral. De este principio derivan algunos de los siguientes." },
+            { "title": "Principio in dubio pro operario", "content": "Cuando haya confusión en la interpretación de una norma, se aplicará aquella que favorezca al trabajador." },
+            { "title": "Principio de irrenunciabilidad de derechos", "content": "Los trabajadores no pueden renunciar a los derechos que les otorgan las normas." },
+            { "title": "Principio de norma más favorable", "content": "Si en una situación es susceptible la aplicación de más de una norma, se aplicará aquella que más favorezca al trabajador. La norma siempre se aplicará en su totalidad, no se podrá obviar lo menos favorable." },
+            { "title": "Principio de condición más beneficiosa", "content": "En caso de que se apruebe una norma posterior con condiciones menos beneficiosas que las que se estén disfrutando en un contrato, prevalecerán las del contrato." },
+            { "title": "Principio de norma mínima", "content": "Son las normas superiores quienes establecen las condiciones mínimas que un trabajador debe disfrutar; una norma inferior no podrá empeorarlas, pero sí mejorarlas." },
+            { "title": "Principio de primacía de la realidad", "content": "En los supuestos en los que la práctica no coincida con lo reflejado a nivel contractual o documental, siempre se tendrán en cuenta los hechos reales acreditados." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En consonancia con estos principios se encuentran las fuentes de las que se nutre el Derecho del trabajo, que no son más que los medios empleados para componer, interpretar y ejecutar todas las normas que rigen en el ámbito laboral. Según su procedencia, se distinguen fuentes internas, si provienen de fuentes nacionales, y fuentes externas, si provienen de fuentes internacionales."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Constitución Española 1978", "detail": "Poder legislativo: norma de mayor rango del ordenamiento interno." },
+            { "year": "2", "label": "Ley orgánica" },
+            { "year": "3", "label": "Ley ordinaria" },
+            { "year": "4", "label": "Normas con rango de ley", "detail": "Poder ejecutivo: decretos legislativos y decretos-ley." },
+            { "year": "5", "label": "Reglamentos" },
+            { "year": "6", "label": "Convenios colectivos", "detail": "Representantes de los trabajadores y empresarios." },
+            { "year": "7", "label": "Contratos de trabajo", "detail": "Trabajador y empresario." },
+            { "year": "8", "label": "Usos y costumbres locales y profesionales" }
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Constitución española de 1978 (CE)", "content": "Es la norma de mayor rango; ninguna ley nacional puede contradecirla, por lo que todas deben ajustarse a sus disposiciones y principios." },
+            { "title": "Leyes orgánicas", "content": "Para aprobarse, modificarse o derogarse necesitan la mayoría absoluta del Congreso. Según el artículo 81 de la CE, se emplean para regular derechos y libertades públicas, aprobar estatutos de autonomía y regular el régimen electoral general; en derecho laboral, tocan el derecho de libertad sindical y el derecho a huelga." },
+            { "title": "Leyes ordinarias", "content": "No necesitan más que la mayoría simple para ser aprobadas. Se encargan de la regulación de las materias que no necesiten una ley orgánica." },
+            { "title": "Decretos legislativos", "content": "Los dicta el Gobierno por delegación expresa de las Cortes, que determinan la materia a tratar, que no será ninguna reservada a una ley orgánica." },
+            { "title": "Decretos-Ley", "content": "Los dicta el Gobierno sin necesidad de delegación previa de las Cortes, de forma extraordinaria o ante una necesidad urgente. Tienen carácter provisional y se someten a debate y votación en el Congreso en los 30 días posteriores a su publicación; no pueden afectar a materias de ley orgánica ni a las instituciones básicas del Estado." },
+            { "title": "Reglamentos de ejecución", "content": "Desarrollan una ley anterior y no pueden modificar las órdenes establecidas por la ley de la que derivan." },
+            { "title": "Reglamentos independientes o autónomos", "content": "Abordan cuestiones que no están reguladas por ley o cuya regulación no está reservada a esta; cuando provienen del Gobierno adquieren la forma de decretos u órdenes ministeriales." },
+            { "title": "Convenio colectivo", "content": "Acuerdo suscrito por los representantes de los trabajadores y los empresarios para fijar las condiciones de trabajo y productividad, con sujeción al Título III del Estatuto de los Trabajadores. Aunque es un acuerdo privado, tiene fuerza de ley y deben cumplirlo todos los afectados dentro de su ámbito de aplicación." },
+            { "title": "Contrato de trabajo", "content": "Acuerdo entre el empresario y el trabajador que consta en un documento firmado, en el que llegan a un compromiso mutuo y voluntario de intercambiar una prestación de servicios por una remuneración." },
+            { "title": "Usos y costumbres locales y profesionales", "content": "Normas que se crean e imponen de manera espontánea, derivadas de la actividad diaria de los trabajadores y empresarios de una localidad o rama de producción, profesión u oficio; solo se aplican en defecto de disposiciones legales o contractuales." }
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Derecho comunitario", "content": "Se sitúa en un nivel superior al derecho nacional. Se distingue entre derecho originario (tratados constitutivos y fundamentales de la UE, con sus modificaciones y anexos, base del ordenamiento comunitario) y derecho derivado (reglamentos, directivas, recomendaciones, decisiones y dictámenes que componen el grueso legislativo comunitario)." },
+            { "title": "Tratados internacionales", "content": "Los firmados y ratificados por el Congreso pasan a conformar el derecho español." },
+            { "title": "Normativa de la Organización Internacional del Trabajo (OIT)", "content": "Organismo internacional que depende de las Naciones Unidas y tiene como objetivo principal la mejora de las condiciones de trabajo y el nivel de vida de los trabajadores, mediante programas de asistencia y asesoramiento a las naciones que los requieren; su directiva está formada por representantes de los países miembros y de las asociaciones empresariales y sindicales." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Ante esta variedad de normas nacionales e internacionales del derecho laboral, es necesario establecer un criterio que indique cómo, cuándo y qué norma debemos aplicar en cada caso: el principio de jerarquía normativa, según el cual las normas de rango superior prevalecen sobre las de rango inferior. Una norma y una ley no son lo mismo: la norma es un precepto jurídico, mientras que la ley es un tipo de norma."
+        },
+        {
+          "type": "table",
+          "headers": ["Orden", "Fuente"],
+          "rows": [
+            ["1", "Derecho comunitario"],
+            ["2", "Constitución Española 1978"],
+            ["3", "Tratados internacionales"],
+            ["4", "Ley orgánica"],
+            ["5", "Ley ordinaria"],
+            ["6", "Normas con rango de ley"],
+            ["7", "Reglamentos"],
+            ["8", "Convenios colectivos"],
+            ["9", "Contratos de trabajo"],
+            ["10", "Usos y costumbres locales y profesionales"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "4.2. Análisis y requisitos de la relación laboral individual",
+      "short": "Relación laboral",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "No todos los vínculos profesionales tienen la consideración de relación laboral. Las relaciones laborales se dan entre un empleado y un empresario: el empleado se compromete de forma personal y voluntaria a prestar servicios profesionales al empresario, que será quien dirija su labor y se beneficie de los resultados obtenidos, a cambio de un salario."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Voluntaria", "content": "El trabajador actúa de manera libre y consentida." },
+            { "title": "Por cuenta ajena", "content": "Toda la producción del trabajador pertenece a un tercero, el empresario o la empresa." },
+            { "title": "Remunerada", "content": "Como compensación se recibe un salario." },
+            { "title": "Personalista", "content": "El trabajo debe realizarse de manera personal por el propio trabajador; nadie puede hacerlo en su nombre." },
+            { "title": "Dependiente", "content": "El empresario organiza y dirige la actividad laboral y el trabajador sigue sus órdenes, pudiendo ser penalizado en caso de desobediencia." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La relación laboral especial, además de cumplir las cinco características de las relaciones ordinarias, tiene ciertas peculiaridades. Está regulada por su propia norma específica y se le aplica el Estatuto de los Trabajadores en las cuestiones que esta no contempla; se encuentran enumeradas en el artículo 2 del ET."
+        },
+        {
+          "type": "chips",
+          "items": ["Servicio del hogar familiar", "Deportistas profesionales", "Artistas", "Penados en instituciones penitenciarias", "Abogados que prestan servicios en despachos", "Residentes para la formación en especialidades de la salud"]
+        },
+        {
+          "type": "text",
+          "content": "El Estatuto de los Trabajadores excluye ciertas actividades profesionales de la categoría de relaciones laborales, dando lugar a las relaciones no laborales o relaciones excluidas."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Funcionarios públicos", "content": "A pesar de que cumplen las características de una relación laboral, tienen una normativa reguladora propia (Estatuto Básico del Empleado Público), debido a las labores que desempeñan y a la información a la que tienen acceso." },
+            { "title": "Prestaciones personales obligatorias", "content": "No son voluntarias." },
+            { "title": "Consejeros o miembros del consejo de administración", "content": "Cuando sea la única actividad que desempeñen en la empresa." },
+            { "title": "Trabajos realizados a título de amistad, benevolencia o buena vecindad", "content": "Se trata de labores no remuneradas." },
+            { "title": "Trabajos familiares", "content": "Realizados por familiares que convivan con el empresario, hasta el segundo grado de consanguinidad o afinidad y por adopción; se consideran así salvo que demuestren la condición de asalariados." },
+            { "title": "Representantes de comercio", "content": "Intervienen en operaciones mercantiles por cuenta de uno o más empresarios y responden por su gestión y ante los riesgos asumidos, por lo que no cumplen con la característica de ajenidad." },
+            { "title": "Transportistas", "content": "Cuando prestan sus servicios con autorización administrativa propia mediante vehículos comerciales de servicio público de los que son propietarios, aunque se haga de manera continua para un mismo empresario." },
+            { "title": "Autónomos y TRADE", "content": "El trabajo por cuenta propia está regulado por la Ley 20/2007, de 11 de julio, del Estatuto del trabajo autónomo, que contempla tanto la figura del trabajador autónomo como la del autónomo económicamente dependiente (TRADE)." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Grado de parentesco", "Familiares"],
+          "rows": [
+            ["1º Grado", "Padres, suegros, hijos, yerno/nuera"],
+            ["2º Grado", "Abuelos, hermanos, cuñados, nietos"],
+            ["3º Grado", "Bisabuelos, tíos, sobrinos, bisnietos"],
+            ["4º Grado", "Primos"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Dentro de los grados de parentesco, el pariente consanguíneo es aquel ligado a la familia por vínculos de sangre; el pariente afín está vinculado por lazos matrimoniales, es decir, son los parientes políticos."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "4.3. Derechos y deberes derivados de la relación laboral",
+      "short": "Derechos y deberes",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los trabajadores cuentan con derechos procedentes de la Constitución y el Estatuto de los Trabajadores, así como con otros derechos derivados de la relación laboral."
+        },
+        {
+          "type": "chips",
+          "items": ["Derecho al trabajo y a elegir libremente una profesión u oficio", "Derecho a la libre sindicación y a fundar sindicatos", "Derecho a la huelga", "Derecho a la negociación colectiva", "Derecho a la adopción de medidas de conflicto colectivo", "Derecho de reunión", "Derecho a la participación en la empresa a través de sus representantes"]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Derecho a la ocupación efectiva", "content": "Asignación de unas tareas y funciones específicas y de los medios necesarios para el desarrollo de estas." },
+            { "title": "Derecho a promocionarse laboralmente y a la formación profesional", "content": "Incluye la formación dirigida a la adaptación a las tareas propias del puesto y aquella enfocada a promover la empleabilidad." },
+            { "title": "Derecho a la no discriminación en el acceso al puesto", "content": "Tampoco una vez se ocupe el puesto, ya sea por razones de sexo, estado civil, edad, origen racial o étnico, condición social, religión o ideologías políticas, orientación sexual, afiliación o no a sindicatos, etc." },
+            { "title": "Derecho a la integridad física y a una adecuada política de seguridad e higiene", "content": "El trabajador tiene derecho a que la empresa aplique una política adecuada de seguridad e higiene en el trabajo." },
+            { "title": "Derecho a la intimidad del trabajador y a la preservación de la dignidad", "content": "Prohíbe el acoso o cualquier tipo de ofensa, estando la empresa obligada a tomar medidas para el fin de esa situación." },
+            { "title": "Derecho a la percepción puntual de su salario", "content": "El trabajador tiene derecho a recibir su salario en los plazos establecidos." },
+            { "title": "Derecho a ejercer de forma individual las acciones derivadas del contrato de trabajo", "content": "Y a cualquier otro derecho que se especifique en dicho contrato." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Con respecto a los deberes laborales, el trabajador debe cumplir una serie de obligaciones."
+        },
+        {
+          "type": "chips",
+          "items": ["Ejecutar correctamente las tareas y actividades del puesto de trabajo", "Prestar atención a las medidas de seguridad e higiene", "No competir contra la empresa que le ha contratado", "Ejecutar correctamente las obligaciones del puesto de trabajo, con eficiencia y buena fe", "Cumplir las directrices y normas del empleador, siempre y cuando afecten a la actividad laboral, sean legales, no vayan en contra de la salud o la integridad física del trabajador y no violen su dignidad ni su prestigio profesional", "Contribuir a la optimización de la productividad"]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "4.4. La Inspección de Trabajo y la jurisdicción social",
+      "short": "Inspección y jurisdicción",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Tanto la Inspección de Trabajo como la jurisdicción social son dos elementos que aseguran el cumplimiento de las normas y la resolución de conflictos en el ámbito laboral."
+        },
+        {
+          "type": "text",
+          "content": "La Inspección de Trabajo y Seguridad Social (ITSS) es un organismo autónomo adscrito al Ministerio de Trabajo que trata de garantizar que las empresas y los trabajadores cumplan con la legislación laboral vigente."
+        },
+        {
+          "type": "chips",
+          "items": ["Vigilancia y exigencia del cumplimiento de las normas legales y el contenido de los acuerdos y convenios colectivos", "Asesoramiento por parte de los inspectores a empleadores y a empleados respecto a sus derechos y obligaciones laborales", "Conciliación, mediación y arbitraje en huelgas y otros conflictos laborales", "Investigación y sanción, si se sospecha que una empresa no cumple la normativa"]
+        },
+        {
+          "type": "text",
+          "content": "Los trabajadores pueden presentar denuncias ante la ITSS si consideran que sus derechos laborales están siendo vulnerados. Los inspectores realizan visitas programadas o por sorpresa a las empresas para verificar que se cumple la normativa y, tras ellas, elaboran informes en los que proponen las sanciones que correspondan en caso de infracción."
+        },
+        {
+          "type": "text",
+          "content": "La jurisdicción social es la rama del sistema judicial que garantiza que se cumplan los derechos y deberes de los trabajadores. Cuando un conflicto no ha podido ser resuelto por la ITSS, puede ser necesario acudir a los tribunales, momento en el que la jurisdicción social se encarga de resolverlo."
+        },
+        {
+          "type": "chips",
+          "items": ["Resolución de conflictos que no se han resuelto de forma amistosa o por la vía administrativa", "Interpretación y aplicación de las leyes laborales por parte de los jueces, para resolver cada caso", "Supervisión del cumplimiento de las decisiones judiciales"]
+        },
+        {
+          "type": "text",
+          "content": "Tanto la Inspección de Trabajo como la jurisdicción social son esenciales para mantener el orden y la justicia en el ámbito laboral: la ITSS trata de prevenir y corregir irregularidades, mientras que la jurisdicción social resuelve los conflictos que no pueden solucionarse de otra manera."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "4.5. Representación de los trabajadores: unitaria y sindical",
+      "short": "Representación laboral",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los trabajadores tienen derecho a la participación efectiva en la empresa, tal y como reconocen la Constitución y el Estatuto de los Trabajadores."
+        },
+        {
+          "type": "chips",
+          "items": ["El derecho a informar y ser informados", "La colaboración en la gestión empresarial", "La aceptación de la facultad de ius variandi del empresario en ciertos casos (capacidad para modificar algunas cuestiones no esenciales del contrato)"]
+        },
+        {
+          "type": "text",
+          "content": "El derecho de participación se ejerce mediante los representantes de los trabajadores, elegidos por estos a través de una de las dos fórmulas de representación previstas: la representación colectiva unitaria y la representación colectiva sindical."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Prioridad de permanencia con respecto a los demás empleados", "content": "Ya sea en la empresa o en un lugar de trabajo específico, en supuestos de movilidad geográfica y de suspensión o extinción de contratos por razones económicas o tecnológicas." },
+            { "title": "Prohibición de despido o sanción por el ejercicio de su mandato", "content": "Tampoco durante el año siguiente a la finalización del mandato, siempre que la razón sea la acción del trabajador en el ejercicio de su representación; se exceptúan los despidos disciplinarios en los que se acredite la motivación." },
+            { "title": "Apertura de un expediente contradictorio", "content": "Si son sancionados por faltas graves o muy graves, se tendrá que escuchar la versión de la persona y de los demás representantes." },
+            { "title": "Prohibición de discriminación", "content": "En su promoción económica o profesional." },
+            { "title": "Libertad de expresión", "content": "En los asuntos relacionados con su representación, pudiendo publicar y distribuir materiales de interés laboral o social, siempre que no perturbe el desarrollo habitual del trabajo." },
+            { "title": "Asignación de un crédito de horas para realizar sus funciones", "content": "Dispondrá de un número determinado de horas retribuidas al mes para su actividad de representación. Si quedase relevado del trabajo, percibiendo su remuneración de origen, se le llamaría liberado sindical." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "4.5.1. La representación colectiva unitaria",
+      "short": "Representación unitaria",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los trabajadores de una organización tienen derecho a la representación, independientemente de su afiliación o no a un sindicato. Para ello se contemplan las figuras de los delegados de personal y el comité de empresa; su existencia depende de la cantidad de trabajadores que tenga un centro de trabajo."
+        },
+        {
+          "type": "table",
+          "headers": ["Número de trabajadores", "Número de delegados de personal"],
+          "rows": [
+            ["De 6 a 10", "No es obligatorio; los trabajadores podrán tener uno si lo deciden por mayoría"],
+            ["De 11 a 30", "Es obligatorio que haya, al menos, un delegado de personal"],
+            ["De 31 a 49", "Habrá tres delegados de personal"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Los delegados de personal ejercerán la representación de los trabajadores ante el empresario de común acuerdo."
+        },
+        {
+          "type": "text",
+          "content": "Cuando una organización cuente con 50 trabajadores o más, la representación unitaria deberá ejercerse mediante un comité de empresa, que se conformará según la cantidad de trabajadores de la empresa o el lugar de trabajo."
+        },
+        {
+          "type": "table",
+          "headers": ["Número de trabajadores", "Número de miembros del comité de empresa"],
+          "rows": [
+            ["De 50 a 100", "5 miembros"],
+            ["De 101 a 250", "9 miembros"],
+            ["De 251 a 500", "13 miembros"],
+            ["De 501 a 750", "17 miembros"],
+            ["De 751 a 1000", "21 miembros"],
+            ["A partir de 1.001", "2 miembros por cada 1.000 trabajadores o fracción, con un máximo de 75"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Este órgano actuará de manera colegiada, tomará acuerdos por mayoría y ejercerá acciones administrativas y judiciales, pudiendo elaborar su propio reglamento de procedimiento. Se escogerá, de entre los miembros que lo componen, un secretario y un presidente, y se reunirán cada dos meses o cuando sea necesario, o lo soliciten un tercio de sus miembros o de los trabajadores."
+        },
+        {
+          "type": "text",
+          "content": "El Ministerio de Trabajo ofrece una guía laboral que expone que las competencias de los delegados de personal y los comités de empresa son las mismas a nivel de representación del personal. Es obligatorio informar y consultar al comité de empresa sobre las cuestiones que afecten directa o indirectamente a los trabajadores, incluyendo aquellas relativas a la situación de la empresa y la evolución del empleo."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Información trimestral", "content": "Sobre la situación económica del sector y de la empresa, con alusión a la evolución probable de la actividad o la contratación, entre otras estadísticas." },
+            { "title": "Información anual", "content": "Sobre la aplicación en la empresa del derecho de igualdad de trato y de oportunidades entre mujeres y hombres, así como los resultados de los planes de igualdad, si se hubieran establecido." },
+            { "title": "Con la periodicidad que proceda (documentación económica)", "content": "Conocimiento del balance, las cuentas de resultados, la memoria y demás documentación que se facilite a los socios." },
+            { "title": "Con la periodicidad que proceda (contratos)", "content": "Entrega de los modelos de contrato empleados y los documentos de terminación de la relación laboral, de las sanciones por faltas muy graves y de las copias básicas de los contratos y prórrogas y sus denuncias, en el plazo de 10 días." },
+            { "title": "Consulta previa", "content": "Cuando se tomen decisiones empresariales que puedan generar cambios importantes en la organización del trabajo y en los contratos, o antes de aplicar medidas preventivas, sobre todo si hay riesgo para el empleo." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El comité de empresa tendrá derecho a emitir un informe previo, en un plazo máximo de 15 días desde que hayan sido solicitadas y remitidas las informaciones correspondientes, en las siguientes cuestiones."
+        },
+        {
+          "type": "chips",
+          "items": ["Reestructuraciones de plantilla y ceses totales, definitivos, parciales o temporales de la actividad", "Reducciones de jornada", "Traslado total o parcial de las instalaciones", "Fusiones, absorciones o modificaciones del estatus jurídico de la empresa que afecten al volumen de empleo", "Planes de formación profesional", "Sistemas de organización y control del trabajo"]
+        },
+        {
+          "type": "chips",
+          "items": ["Vigilar el cumplimiento de la normativa laboral, en especial en materias como seguridad social y empleo, condiciones de seguridad y salud o aplicación del principio de igualdad de trato", "Participar en la gestión de obras sociales en beneficio de los trabajadores y sus familiares", "Cuando así lo contemple el convenio colectivo, cooperar con la dirección de la empresa en el incremento de la productividad y la implementación de medidas de conciliación", "Informar a sus representados de los asuntos que afecten a las relaciones laborales"]
+        },
+        {
+          "type": "text",
+          "content": "La elección de los delegados de personal se efectúa mediante un sufragio personal, directo, libre y secreto, aunque se permite el voto por correo. Del resultado del escrutinio se levanta acta, que se envía al empresario, los interventores de las candidaturas y los representantes electos, y el resultado se publica en los tablones de anuncios; en caso de empate, sale elegido el candidato de mayor antigüedad. El original del acta, junto con las papeletas de votos nulos o impugnados y el acta de constitución de la mesa electoral, se presenta en el plazo de tres días a la Oficina pública dependiente de la autoridad laboral."
+        },
+        {
+          "type": "text",
+          "content": "Para la elección de los miembros del comité de empresa, en las empresas de 50 trabajadores o más el censo de electores y elegibles se divide en dos colegios (técnicos y administrativos, y trabajadores especialistas y no cualificados), aunque el convenio puede establecer otro colegio si las peculiaridades del sector de actividad lo demandan. La votación se efectúa mediante sufragio personal, directo, libre y secreto, y se permite el voto por correo; las listas deben contener, al menos, tantos nombres como puestos a cubrir, y constar las siglas del sindicato o grupo de trabajadores que las presente. Es necesario alcanzar el 5 % de los votos para obtener representantes en el comité, y a cada lista se le atribuyen los puestos que le correspondan de manera proporcional (número de votos válidos entre puestos a cubrir). El procedimiento de acta, publicación y presentación ante la Oficina pública es el mismo que para los delegados de personal."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "4.5.2. La representación colectiva sindical",
+      "short": "Representación sindical",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los sindicatos son asociaciones de trabajadores que tienen como finalidad original la protección de los derechos laborales de los miembros que los componen, así como la mejora de sus condiciones de trabajo y su situación socioeconómica."
+        },
+        {
+          "type": "chips",
+          "items": ["Trabajadores por cuenta ajena", "Parados", "Trabajadores de la Administración pública", "Incapacitados", "Trabajadores por cuenta propia que no tengan empleados", "Jubilados"]
+        },
+        {
+          "type": "text",
+          "content": "La Constitución de 1978 establece la libertad sindical como un derecho fundamental, desarrollado por la Ley Orgánica 11/1985, de 2 de agosto, de Libertad Sindical, que reconoce el derecho a fundar sindicatos, afiliarse a ellos, elegir de forma libre la representación dentro del sindicato y ejercer la actividad sindical. Solo se priva de la libertad sindical a los miembros de las Fuerzas Armadas y de los Institutos Armados de carácter militar, y a los jueces, magistrados y fiscales, mientras se hallen en activo."
+        },
+        {
+          "type": "text",
+          "content": "Los sindicatos organizan a los trabajadores por actividades profesionales o ramas de producción; la agrupación de federaciones de un mismo sindicato recibe el nombre de confederación sindical."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Secciones sindicales", "content": "Se constituyen en el ámbito de la empresa o centro de trabajo. Se reconoce su derecho a la negociación colectiva, según lo previsto en la legislación vigente. Disponen de un tablón de anuncios y, en empresas o centros de trabajo con más de 250 trabajadores, de un local para desarrollar su actividad." },
+            { "title": "Delegados sindicales", "content": "Las secciones sindicales con representantes en el comité de centros de trabajo con más de 250 trabajadores están representadas por delegados sindicales elegidos por y entre sus afiliados: al menos un delegado sindical si el sindicato no ha alcanzado el 10 % de los votos de elección de miembros del comité, o de uno a cuatro delegados, en función del número de trabajadores, si supera ese 10 %." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Número de trabajadores", "Número de delegados sindicales"],
+          "rows": [
+            ["De 250 a 750", "1"],
+            ["De 751 a 2.000", "2"],
+            ["De 2.001 a 5.000", "3"],
+            ["A partir de 5.001", "4"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Si los delegados sindicales no forman parte del comité de empresa, tendrán las mismas garantías establecidas legalmente para los miembros de este, acceso a la misma información y documentación que la empresa ponga a su disposición, asistirán a las reuniones sobre seguridad e higiene y deberán ser oídos antes de que se adopten medidas colectivas que afecten a los trabajadores o a sus afiliados."
+        },
+        {
+          "type": "text",
+          "content": "La representatividad de los sindicatos tiene varios grados, en los que difiere su capacidad. Los sindicatos más representativos a nivel estatal acreditan el 10 % o más del total de delegados de personal y miembros de comité de empresa; a nivel autonómico, acreditan el 15 % o más, siempre que tengan un mínimo de 1.500 representantes y no estén afiliados a organizaciones sindicales de ámbito estatal. Los sindicatos con menor representatividad, en otro ámbito territorial o funcional, acreditan el 10 % o más del total de delegados de personal y miembros de comité de empresa."
+        },
+        {
+          "type": "chips",
+          "items": ["Ostentar representación institucional ante las Administraciones públicas u otras Entidades públicas", "Negociación colectiva", "Participar como interlocutores en la determinación de las condiciones de trabajo en las Administraciones públicas", "Participar en los sistemas no jurisdiccionales de solución de conflictos de trabajo", "Promover elecciones de representantes de los trabajadores", "Participar en la planificación, programación, organización y control de la gestión relacionada con la mejora de las condiciones de trabajo y la protección de la seguridad y salud de los trabajadores en el trabajo, con las Administraciones públicas competentes", "Obtener cesiones temporales del uso de inmuebles de patrimonio público"]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "4.6. El convenio colectivo",
+      "short": "Convenio colectivo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La negociación colectiva es el mecanismo clave del diálogo social: un proceso voluntario de interlocuciones entre los representantes de las empresas y los de los trabajadores, destinado a alcanzar acuerdos para regular sus relaciones laborales. Dichos acuerdos se recogen en los convenios colectivos."
+        },
+        {
+          "type": "text",
+          "content": "El convenio colectivo es una de las fuentes del Derecho laboral, que ocupa en la jerarquía normativa un rango superior al del contrato de trabajo, y es el reflejo de la participación efectiva de los trabajadores, dado que sus representantes legítimos son quienes lo negocian. En definitiva, es un pacto alcanzado libremente entre los representantes de los trabajadores y los empresarios para regular las condiciones de trabajo, el entorno laboral y otros aspectos relacionados, respetando siempre lo que establecen las normas de rango superior."
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Geográfico", "def": "Extensión territorial en la que produce sus efectos: nacional, autonómico, interprovincial, provincial o local." },
+            { "term": "Funcional", "def": "Rama, sector, actividad o empresa a la que afecta." },
+            { "term": "Personal", "def": "Trabajadores sobre los que resulta aplicable." },
+            { "term": "Temporal", "def": "Período de vigencia del convenio, establecido por las partes." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "4.6.1. Contenido del convenio",
+      "short": "Contenido del convenio",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El Ministerio de Trabajo establece un contenido mínimo que tiene que ser incluido en todos los convenios. A partir de ahí, las materias que podrá abordar son variadas."
+        },
+        {
+          "type": "chips",
+          "items": ["Económica: salarios y otro tipo de remuneraciones", "Laboral: duración de la jornada, descansos, clasificación profesional, características de los contratos o rendimiento exigible", "Sindical: actividad de los comités de empresa y los delegados de personal, canon de negociación, etc.", "Condiciones de empleo", "Constitución de los servicios de prevención mancomunados"]
+        },
+        {
+          "type": "text",
+          "content": "La vigencia del convenio será la que decidan las partes. Salvo pacto en sentido contrario, los convenios colectivos se prorrogan de año en año, a no ser que haya denuncia expresa de alguna de las partes. Si pasa un año desde la denuncia y no se ha pactado uno nuevo ni se ha dictado un laudo arbitral, el convenio pierde la vigencia y se aplica, en esa situación, el convenio colectivo de ámbito superior."
+        },
+        {
+          "type": "text",
+          "content": "Las partes legitimadas para negociar un convenio pueden adherirse a la totalidad de uno en vigor, siempre que no estuvieran ya afectadas por otro, comunicándolo a la autoridad laboral competente a efectos de registro. Por otro lado, el Ministerio de Trabajo o el órgano de las comunidades autónomas con competencia en la materia pueden extender las disposiciones de un convenio en vigor a una pluralidad de empresas y trabajadores."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "4.6.2. La negociación de los convenios colectivos",
+      "short": "Negociación convenios",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Es necesario diferenciar a los individuos o entidades que deben negociar un convenio colectivo en nombre de los trabajadores, según el ámbito del convenio."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Cuando afectan a más de una empresa", "content": "Los sindicatos más importantes y representativos a nivel nacional o autonómico negocian los convenios de ámbito territorial; los sindicatos menos representativos participan en el ámbito geográfico y funcional del convenio." },
+            { "title": "Ámbito empresarial o inferior", "content": "El comité de empresa, los delegados de personal o las secciones sindicales." },
+            { "title": "Convenios específicos", "content": "Las secciones sindicales que se designen de forma mayoritaria por los representantes mediante votación personal, libre, directa y secreta." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En lo relativo a la representación de la empresa en la negociación de los convenios colectivos, se hacen las siguientes distinciones."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "En los convenios colectivos sectoriales", "content": "Participan asociaciones empresariales que, en el ámbito geográfico y funcional, tengan un 10 % de los empresarios y den ocupación al 10 % de los trabajadores a los que afecte el convenio, o que den ocupación al 15 % de los trabajadores afectados." },
+            { "title": "En los convenios que afectan a más de una empresa", "content": "La representación de las empresas implicadas." },
+            { "title": "En el ámbito empresarial o inferior", "content": "El empresario." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "4.6.3. Los conflictos laborales",
+      "short": "Conflictos laborales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Es conveniente diferenciar los dos grados del conflicto laboral: el conflicto individual, que se produce entre un solo trabajador y la empresa, y el conflicto colectivo, manifestación de las discrepancias laborales entre los empresarios y un grupo más o menos amplio de trabajadores, que afecta a los intereses generales de estos últimos."
+        },
+        {
+          "type": "chips",
+          "items": ["Conflictos de interpretación y aplicación de una norma legal o convencional, de pactos o acuerdos de empresa o de una decisión o práctica del empresario, de carácter colectivo", "Conflictos de intereses, en los que se pretende la modificación o sustitución de una norma reguladora aplicable"]
+        },
+        {
+          "type": "text",
+          "content": "Las partes implicadas en un conflicto colectivo pueden adoptar medidas de presión, como la huelga por parte de los trabajadores y el cierre patronal por parte de los empresarios."
+        },
+        {
+          "type": "text",
+          "content": "La huelga es la cesación de la prestación de trabajo llevada a cabo de forma colectiva y concertada por los trabajadores. Su ejercicio está reconocido individualmente, aunque se ejerce de forma colectiva: cada trabajador decide de manera libre si quiere o no participar, sin poder renunciar a este derecho ni ser coaccionado para ejercerlo, pero un trabajador no puede declararse en huelga en solitario; la convocatoria, el desarrollo y la finalización de la huelga se deciden de manera colectiva, a través de los representantes de los trabajadores."
+        },
+        {
+          "type": "table",
+          "headers": ["Huelgas ilícitas", "Huelgas ilegales"],
+          "rows": [
+            ["Rotatorias", "Por motivos políticos"],
+            ["De celo o trabajo a reglamento", "De solidaridad o apoyo"],
+            ["En sectores estratégicos para interrumpir todo el proceso productivo", "Alterar lo pactado en un convenio colectivo"],
+            ["Cualquier forma de alteración colectiva del régimen de trabajo distinta a la huelga", ""]
+          ]
+        },
+        {
+          "type": "chips",
+          "items": ["No extingue la relación de trabajo, sino que el contrato se considera en suspenso (el trabajador no tiene derecho al salario y se suspende la obligación de cotización a la Seguridad Social por parte de la empresa y del trabajador)", "Los trabajadores en huelga pueden publicitarla de manera pacífica y recaudar fondos, sin coaccionar a quienes no participen ni amenazar su libertad de trabajo", "Los huelguistas no pueden ser reemplazados por trabajadores que no estuviesen en la empresa cuando se declaró la huelga", "Pueden estar obligados a trabajar los empleados con labores de seguridad o mantenimiento", "En empresas que presten servicios públicos o de reconocida e inaplazable necesidad, el gobierno correspondiente puede acordar unos servicios mínimos", "Los trabajadores no tienen derecho a la prestación económica por incapacidad temporal cuando esta se inicie durante la huelga y mientras se mantenga", "Los trabajadores no tienen derecho a la prestación por desempleo con la suspensión del contrato de trabajo"]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Declaración de huelga", "detail": "Tras acuerdo por mayoría entre los representantes de los trabajadores, adoptado en una reunión conjunta y reflejado en acta; también pueden acordarla los propios trabajadores afectados, por mayoría simple tras votación secreta, y las organizaciones sindicales con implantación en el ámbito laboral en el que se extienda." },
+            { "year": "2", "label": "Comunicación al empresario y a la autoridad laboral", "detail": "Por escrito y con una antelación de cinco días naturales a la fecha de inicio; en empresas de servicios públicos, el preaviso se eleva a diez días naturales." },
+            { "year": "3", "label": "Formación del comité de huelga", "detail": "Integrado, como máximo, por 12 trabajadores de los centros de trabajo afectados; interviene en las acciones sindicales, administrativas o judiciales para la resolución del conflicto y garantiza, durante la huelga, los servicios necesarios para la seguridad de las personas y de las cosas, el mantenimiento de locales, maquinaria e instalaciones y las demás atenciones imprescindibles para reanudar la actividad de la empresa." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El cierre patronal es la suspensión colectiva del trabajo y la clausura del centro laboral por decisión del empresario. Se puede llevar a cabo en caso de huelga o por otra irregularidad colectiva en el régimen de trabajo, cuando concurra alguna de ciertas circunstancias."
+        },
+        {
+          "type": "chips",
+          "items": ["Peligro evidente de violencia hacia las personas o de daños graves para las cosas", "Ocupación ilegal del centro de trabajo o peligro cierto de que se produzca", "Inasistencia o irregularidades en el trabajo de tal volumen que impidan gravemente el proceso normal de producción"]
+        },
+        {
+          "type": "text",
+          "content": "Este cierre durará el tiempo justo y necesario para que desaparezcan las causas que lo motivaron, y el empresario deberá comunicarlo en el plazo de 12 horas a la autoridad laboral. Los efectos del cierre patronal con respecto a los trabajadores son los mismos que para la huelga: los contratos de trabajo quedan suspendidos."
+        },
+        {
+          "type": "text",
+          "content": "El diálogo social, es decir, el fomento de espacios de interlocución entre sindicatos, empleadores e instituciones públicas, es la primera etapa para prevenir conflictos de forma colectiva. A partir de ahí, los conflictos colectivos del ámbito laboral pueden resolverse por la vía judicial o mediante métodos extrajudiciales, que brindan a los implicados la oportunidad de superar sus discrepancias mediante un acuerdo voluntario y evitan la lentitud y el coste añadido de los procedimientos judiciales."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Negociación", "content": "Solo se involucran las partes afectadas, que eligen las reglas del proceso y llegan o no a un acuerdo." },
+            { "title": "Mediación", "content": "Negociación asistida por un tercero; las partes buscan conjuntamente una solución al conflicto y el mediador solo interviene para facilitar la comunicación entre ellas." },
+            { "title": "Conciliación", "content": "Se involucra a un tercero que ayuda a las partes con una participación activa, proponiendo soluciones o facilitando el acercamiento de posturas y la comunicación." },
+            { "title": "Arbitraje", "content": "Las partes deciden contar con un tercero imparcial para que solucione el problema; lo que decida este árbitro será vinculante para los involucrados." }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Derecho del trabajo o laboral", "def": "Rama del Derecho que tiene como misión regular todo lo concerniente a las relaciones laborales, es decir, el modo en que se vinculan trabajadores y empleadores durante todo el proceso del trabajo." },
+    { "term": "Principio de jerarquía normativa", "def": "Criterio según el cual las normas de rango superior prevalecen sobre las de rango inferior, necesario ante la variedad de normas nacionales e internacionales del derecho laboral." },
+    { "term": "Relación laboral ordinaria", "def": "La que reúne las cinco características recogidas por el Estatuto de los Trabajadores: voluntaria, por cuenta ajena, remunerada, personalista y dependiente." },
+    { "term": "Relación laboral especial", "def": "Relación que, además de cumplir las cinco características de la relación ordinaria, presenta peculiaridades y está regulada por su propia norma específica." },
+    { "term": "Convenio colectivo", "def": "Acuerdo suscrito por los representantes de los trabajadores y los empresarios para fijar las condiciones de trabajo y productividad; aunque es un acuerdo privado, tiene fuerza de ley para todos los afectados dentro de su ámbito de aplicación." },
+    { "term": "Inspección de Trabajo y Seguridad Social (ITSS)", "def": "Organismo autónomo adscrito al Ministerio de Trabajo que vigila el cumplimiento de la legislación laboral vigente y puede investigar, recoger pruebas y proponer sanciones ante irregularidades." },
+    { "term": "Jurisdicción social", "def": "Rama del sistema judicial que garantiza el cumplimiento de los derechos y deberes de los trabajadores, resolviendo los conflictos que no se han solucionado por la vía administrativa." },
+    { "term": "Comité de empresa", "def": "Órgano de representación unitaria de los trabajadores que se constituye cuando una organización cuenta con 50 trabajadores o más." },
+    { "term": "Sección sindical", "def": "Representación de un sindicato constituida en el ámbito de la empresa o centro de trabajo, con derecho a la negociación colectiva." },
+    { "term": "TRADE (trabajador autónomo económicamente dependiente)", "def": "Figura del trabajo por cuenta propia regulada por la Ley 20/2007, de 11 de julio, del Estatuto del trabajo autónomo." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿en qué siglo surgió el Derecho del trabajo, derivado de las problemáticas provocadas por la Revolución Industrial?",
+      "options": ["Siglo XVIII", "Siglo XIX", "Siglo XX", "Siglo XVII"],
+      "correct": 1,
+      "explanation": "El temario indica que, aunque el trabajo es inherente a las personas, el Derecho del trabajo no surgiría hasta el siglo XIX, derivado de las problemáticas provocadas por la Revolución Industrial."
+    },
+    {
+      "question": "Según el Estatuto de los Trabajadores, ¿cuál de las siguientes NO es una de las cinco características de la relación laboral ordinaria?",
+      "options": ["Voluntaria", "Por cuenta ajena", "Indefinida", "Personalista"],
+      "correct": 2,
+      "explanation": "El temario recoge cinco características de la relación laboral ordinaria: voluntaria, por cuenta ajena, remunerada, personalista y dependiente; la indefinición del contrato no figura entre ellas."
+    },
+    {
+      "question": "¿Qué principio del Derecho laboral establece que, cuando haya confusión en la interpretación de una norma, se aplicará aquella que favorezca al trabajador?",
+      "options": ["Principio in dubio pro operario", "Principio de norma mínima", "Principio de condición más beneficiosa", "Principio de primacía de la realidad"],
+      "correct": 0,
+      "explanation": "El temario define el principio in dubio pro operario como aquel que indica que, ante confusión en la interpretación de una norma, se aplicará la que favorezca al trabajador."
+    },
+    {
+      "question": "Según el temario, ¿a partir de cuántos trabajadores es obligatorio que la representación unitaria se ejerza mediante un comité de empresa, en lugar de delegados de personal?",
+      "options": ["10 trabajadores", "30 trabajadores", "49 trabajadores", "50 trabajadores"],
+      "correct": 3,
+      "explanation": "El temario establece que, cuando una organización cuente con 50 trabajadores o más, la representación unitaria deberá ejercerse mediante un comité de empresa."
+    },
+    {
+      "question": "¿Qué ley desarrolla el derecho a la libertad sindical reconocido como derecho fundamental por la Constitución de 1978?",
+      "options": ["Ley Orgánica 1/1985, de 2 de agosto", "Ley Orgánica 11/1985, de 2 de agosto, de Libertad Sindical", "Ley 31/1995, de 8 de noviembre", "Real Decreto Legislativo 2/2015, de 23 de octubre"],
+      "correct": 1,
+      "explanation": "El temario indica que la Constitución de 1978 establece la libertad sindical como derecho fundamental, desarrollado por la Ley Orgánica 11/1985, de 2 de agosto, de Libertad Sindical."
+    },
+    {
+      "question": "Según el temario, ¿qué porcentaje mínimo de votos debe alcanzar una lista para obtener representantes en el comité de empresa?",
+      "options": ["5 %", "10 %", "15 %", "25 %"],
+      "correct": 0,
+      "explanation": "El temario señala que será necesario alcanzar el 5 % de los votos para obtener representantes en el comité de empresa."
+    },
+    {
+      "question": "Según el temario, ¿con cuántos días naturales de antelación hay que comunicar, con carácter general, una huelga al empresario y a la autoridad laboral?",
+      "options": ["Diez días naturales", "Treinta días naturales", "Tres días naturales", "Cinco días naturales"],
+      "correct": 3,
+      "explanation": "El temario indica que la comunicación al empresario y a la autoridad laboral se realiza por escrito y con una antelación de cinco días naturales a la fecha de inicio (diez días naturales en el caso de empresas de servicios públicos)."
+    },
+    {
+      "question": "¿Cuál de los siguientes métodos de solución de conflictos colectivos implica que la decisión de un tercero sea vinculante para las partes?",
+      "options": ["Negociación", "Mediación", "Arbitraje", "Conciliación"],
+      "correct": 2,
+      "explanation": "El temario explica que en el arbitraje las partes deciden contar con un tercero imparcial para que solucione el problema, y lo que este decida será vinculante para los involucrados."
+    },
+    {
+      "question": "Según el temario, ¿cuál es el número máximo de trabajadores que puede integrar el comité de huelga?",
+      "options": ["12 trabajadores", "5 trabajadores", "20 trabajadores", "50 trabajadores"],
+      "correct": 0,
+      "explanation": "El temario indica que el comité de huelga está integrado, como máximo, por 12 trabajadores de los centros de trabajo afectados."
+    }
+  ],
+  "_sources": {
+    "s1": "U4 Condiciones laborales I.pdf, pp. 4-8",
+    "s2": "U4 Condiciones laborales I.pdf, pp. 9-10",
+    "s3": "U4 Condiciones laborales I.pdf, pp. 11-12",
+    "s4": "U4 Condiciones laborales I.pdf, p. 13",
+    "s5": "U4 Condiciones laborales I.pdf, p. 14",
+    "s6": "U4 Condiciones laborales I.pdf, pp. 15-18",
+    "s7": "U4 Condiciones laborales I.pdf, pp. 19-20",
+    "s8": "U4 Condiciones laborales I.pdf, p. 21",
+    "s9": "U4 Condiciones laborales I.pdf, p. 22",
+    "s10": "U4 Condiciones laborales I.pdf, pp. 22-23",
+    "s11": "U4 Condiciones laborales I.pdf, pp. 23-26"
+  }
+}

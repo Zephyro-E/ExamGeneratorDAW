@@ -1,0 +1,216 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 10:34
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 10:35
+Tiempo empleado	23 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué clausula se usa únicamente en la herencia de los subtipos?: 
+Pregunta 1Respuesta
+
+A.
+La cláusula UNDER
+
+B.
+La cláusula NOT FINAL.
+
+C.
+La cláusula SELF.
+
+D.
+La cláusula NOT LIKE.
+Retroalimentación
+La respuesta correcta es: La cláusula UNDER
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué es una referencia en bases de datos?:
+Pregunta 2Respuesta
+
+A.
+Un puntero con un identificador (OID) que dirige a la información u otros objetos.
+
+B.
+Un elemento en el que la tabla guarda información de otras tablas.
+
+C.
+Un elemento donde se guardan únicamente datos de usuario.
+
+D.
+Ninguna es correcta.
+Retroalimentación
+La respuesta correcta es: Un puntero con un identificador (OID) que dirige a la información u otros objetos.
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El modelo relacional anidado:
+Pregunta 3Respuesta
+
+A.
+No existe.
+
+B.
+Indica que los valores de un campo son únicos a esa tabla.
+
+C.
+Comprende que los valores de un campo puedan compartirse con únicamente otra tabla más.
+
+D.
+Comprende que los valores de un campo se puedan compartir con varias tablas.
+Retroalimentación
+La respuesta correcta es: Comprende que los valores de un campo se puedan compartir con varias tablas.
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El paradigma de la programación orientada a objetos:
+Pregunta 4Respuesta
+
+A.
+Surge en los noventa.
+
+B.
+Simplifica las consultas SELECT
+
+C.
+Busca conseguir un código de mayor calidad.
+
+D.
+Todas son correctas.
+Retroalimentación
+La respuesta correcta es: Todas son correctas.
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Es una consecuencia de las bases de datos objeto-relacionales:
+Pregunta 5Respuesta
+
+A.
+Que no tengamos campos atómicos.
+
+B.
+Que las tablas no sean elementos bidimensionales.
+
+C.
+A y B son correctas.
+
+D.
+Todas son incorrectas
+Retroalimentación
+La respuesta correcta es: A y B son correctas.
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Indica que afirmación sobre la herencia es falsa:
+Pregunta 6Respuesta
+
+A.
+Se puede extrapolar a las bases de datos.
+
+B.
+Comprende a las clases base y extendida.
+
+C.
+No tiene sentido en las bases de datos.
+
+D.
+Puede ser múltiple.
+Retroalimentación
+La respuesta correcta es: No tiene sentido en las bases de datos.
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La POO sirve para:
+Pregunta 7Respuesta
+
+A.
+Que otros paradigmas se basen en esta.
+
+B.
+Desarrollar solo software privativo
+
+C.
+Fallos de software.
+
+D.
+Todas son incorrectas.
+Retroalimentación
+La respuesta correcta es: Que otros paradigmas se basen en esta.
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los tipos complejos:
+Pregunta 8Respuesta
+
+A.
+No se pueden crear.
+
+B.
+Son incompatibles con los arrays.
+
+C.
+Solo sirven para definir un campo en específico.
+
+D.
+Todas son incorrectas.
+Retroalimentación
+La respuesta correcta es: Todas son incorrectas.
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Se pueden usar para los subtipos y supertipos las cláusulas:
+Pregunta 9Respuesta
+
+A.
+NOT FINAL.
+
+B.
+FINAL.
+
+C.
+UNDER.
+
+D.
+Todas las anteriores son correctas.
+Retroalimentación
+La respuesta correcta es: Todas las anteriores son correctas.
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Un array es:
+Pregunta 10Respuesta
+
+A.
+Una colección de datos.
+
+B.
+Un tipo de dato obsoleto.
+
+C.
+Un elemento único de las bases de datos.
+
+D.
+Todas son incorrectas.
+Retroalimentación
+La respuesta correcta es: Una colección de datos.

@@ -1,0 +1,538 @@
+{
+  "subject": "ipe1",
+  "unit": 5,
+  "title": "Condiciones laborales II",
+  "intro": "Durante esta unidad se abordará el contrato de trabajo, resaltando aspectos como el concepto, la capacidad para contratar o la forma y validez del contrato. De igual modo, se determinarán las modalidades de contrato de trabajo y las medidas de fomento de la contratación, haciendo especial mención al fraude de ley en la contratación laboral. En este sentido, se determinarán la tipología de contratos indefinidos, temporales y formativos. Algunos de los aspectos relevantes que se pondrán en relación con este punto son el periodo de prueba, el tiempo de trabajo y otras particularidades de la contratación en el ámbito empresarial. Para finalizar, se definirán aquellas situaciones en las que el empresario puede llevar a cabo modificaciones sustanciales del contrato de trabajo, estudiando también las causas de suspensión del contrato, es decir, las causas por las que se puede interrumpir la relación laboral sin que se extinga el contrato. Por último, se expondrán los motivos por los que finaliza una relación laboral entre empresa y trabajador, otorgando un espacio diferenciado a cada uno de los tipos de despido.",
+  "objectives": [
+    "Analizaremos el concepto de contrato de trabajo, así como la capacidad para contratar.",
+    "Veremos la forma y validez del contrato.",
+    "Habremos estudiado las modalidades de contratación.",
+    "Interpretaremos las modificaciones sustanciales del contrato de trabajo y sus consecuencias.",
+    "Conoceremos las causas de suspensión del contrato.",
+    "Analizaremos las diferentes causas de extinción del contrato y las distintas acciones legales que puede emprender el trabajador al respecto."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "5.1. El contrato de trabajo: concepto, capacidad para contratar, forma y validez del contrato",
+      "short": "Contrato de trabajo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El contrato de trabajo es un acuerdo entre dos partes, el empresario y el trabajador. El trabajador se compromete, de forma voluntaria, a la realización de un servicio a cambio de una remuneración por parte del empresario. El contrato se firmará por el trabajador y por el empresario o, en su defecto, por el representante legal de la empresa."
+        },
+        {
+          "type": "text",
+          "content": "Las partes de un contrato de trabajo son el trabajador y el empresario, y ambas deben cumplir una serie de requisitos."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Requisitos del trabajador", "content": "Es necesario ser persona física y ser mayor de 18 años. Existen dos excepciones: con 16 o 17 años se puede firmar un contrato cuando se cuente con la autorización de los padres o se esté emancipado; y, de forma excepcional, se permitirá trabajar a los menores de 16 años en espectáculos públicos cuando tengan permiso de la autoridad local y no suponga un peligro para su salud física ni para su formación profesional y humana." },
+            { "title": "Requisitos del empresario", "content": "Puede ser una persona jurídica, una persona física (mayor de edad o emancipada) o una comunidad de bienes." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El contrato de trabajo abarca tres elementos esenciales."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Consentimiento", "content": "Se firma de forma libre y voluntaria por ambas partes." },
+            { "title": "Objeto", "content": "Hace referencia a la prestación de servicios, la actividad por la que es remunerado el trabajador. Este objeto tiene que ser lícito (acorde a la ley y a las buenas costumbres), posible (que se pueda prestar el servicio de manera efectiva) y determinable (perfectamente identificado e individualizado)." },
+            { "title": "Causa de la obligación que se establezca", "content": "La motivación radica en que el trabajador cede los frutos de su trabajo al empresario y este le otorga una retribución." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Forma del contrato. Actualmente, es necesario que la mayoría de los contratos laborales se establezcan por escrito. Solo podrán formalizarse de manera verbal el contrato indefinido ordinario y el contrato eventual por circunstancias de la producción, siempre que sea a tiempo completo y tenga una duración inferior a cuatro semanas. El trabajador puede pedir en cualquier momento que el empresario ponga por escrito el contrato."
+        },
+        {
+          "type": "text",
+          "content": "Contenido del contrato de trabajo. Se deberá identificar a trabajador y empresario, con la firma de ambos; indicar los elementos temporales (fecha de comienzo, duración del contrato, duración y distribución de la jornada ordinaria); el lugar de trabajo (domicilio fiscal de la empresa y ubicación del centro de trabajo); la categoría o grupo profesional del puesto; el salario inicial base, los complementos salariales y la periodicidad de su pago; la duración, atribución y distribución de las vacaciones; los plazos de preaviso para la finalización del contrato; y el convenio colectivo de aplicación."
+        },
+        {
+          "type": "text",
+          "content": "Validez del contrato. El trabajador deberá firmar el contrato para reflejar su conformidad; si hubiera alguna cláusula abusiva o en fraude de ley, la firma no le perjudicará, pues se entenderá como no aplicable."
+        },
+        {
+          "type": "chips",
+          "items": ["Dar una copia del contrato al trabajador", "Dar una copia a los representantes de los trabajadores", "Comunicar a los servicios públicos de empleo correspondientes la formalización del contrato, en un plazo de diez días tras su celebración"]
+        },
+        {
+          "type": "text",
+          "content": "En el contrato de trabajo se pueden incluir distintos pactos o cláusulas."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Confidencialidad", "content": "El trabajador se compromete a mantener en secreto y salvaguardar la información que obtenga de su trabajo en la empresa." },
+            { "title": "No competencia", "content": "El trabajador se compromete a no trabajar para empresas competidoras una vez finalizada la relación laboral. Esta cláusula, como máximo, tiene una duración de dos años y debe ser compensada económicamente." },
+            { "title": "Permanencia", "content": "El trabajador asume la obligación de trabajar para la empresa durante un periodo mínimo determinado, que en ningún caso podrá superar los dos años. Si el trabajador rescinde el contrato antes del plazo pactado, tendrá que indemnizar al empresario." },
+            { "title": "Dedicación plena", "content": "El trabajador se obliga a trabajar exclusivamente para un empresario durante la vigencia del acuerdo. Esta exclusividad debe ser compensada económicamente." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "5.2. Modalidades de contrato de trabajo y medidas de fomento de la contratación. El fraude de ley en la contratación laboral",
+      "short": "Modalidades contrato",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando hablamos de modalidades contractuales, hacemos referencia a las diversas clases de contrato de trabajo existentes. Los criterios de clasificación son variables, dado que la situación política y económica del país hace variar los criterios vigentes para el establecimiento de las modalidades contractuales."
+        },
+        {
+          "type": "text",
+          "content": "El 30 de diciembre de 2021 se publicó en el BOE el Real Decreto-ley 32/2021, de 28 de diciembre, de medidas urgentes para la reforma laboral, la garantía de la estabilidad en el empleo y la transformación del mercado de trabajo. Con esta reforma se pretendía simplificar los contratos de trabajo, generalizar el contrato indefinido, exigir la causalidad en la contratación temporal y regular adecuadamente el contrato de formación. El nuevo marco legislativo fue concebido con la idea de poner fin a la temporalidad del mercado de trabajo en España, de modo que el contrato de trabajo se presume concertado por tiempo indefinido y solo admite la duración determinada para algunas situaciones."
+        },
+        {
+          "type": "chips",
+          "items": ["Se haya llevado a cabo en fraude de ley", "No se haya formalizado por escrito cuando así sea exigido por ley", "La empresa incumple las obligaciones formativas o comete fraude en contratos formativos", "No se produzca el alta en la Seguridad Social", "Se sobrepase el plazo máximo del contrato de trabajo temporal y se sigan prestando servicios", "Se encadenen dos o más contratos por circunstancias de la producción y superen los 18 meses en un período de 24 meses, continuados o no, para el mismo o diferente puesto dentro de la misma empresa o grupo empresarial, incluidos los contratos de puesta a disposición realizados con ETT"]
+        },
+        {
+          "type": "text",
+          "content": "El temario resume las modalidades de contratación disponibles en la actualidad en el siguiente esquema."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Indefinido", "content": "Indefinido ordinario; fijo discontinuo." },
+            { "title": "De duración determinada", "content": "Por circunstancias de la producción; de sustitución." },
+            { "title": "Contratos formativos", "content": "Formación en alternancia; práctica profesional." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "5.2.1. Contratos indefinidos",
+      "short": "Contratos indefinidos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Es aquel que se concierta sin establecer límites de tiempo en la prestación de los servicios, en cuanto a la duración del contrato."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Contrato indefinido ordinario", "content": "Se podrá concertar de forma escrita o verbal y puede celebrarse tanto a tiempo completo como a tiempo parcial." },
+            { "title": "Contrato fijo discontinuo", "content": "Se trabaja en un periodo determinado a lo largo del año y el resto la relación laboral se mantiene suspendida. El trabajador va a realizar el trabajo en unas fechas que se repiten de manera incierta dentro de su actividad normal. Se puede celebrar para trabajos de naturaleza estacional y actividades productivas de temporada, o para prestaciones intermitentes en periodos ciertos, determinados o no." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El contrato fijo discontinuo se debe formalizar por escrito, indicando la duración estimada de la actividad, la jornada y su distribución horaria. Durante los períodos de inactividad, el trabajador puede desempeñar otra actividad o percibir la prestación por desempleo si tiene suficiente tiempo cotizado. La empresa tiene la obligación de trasladar a los representantes de los trabajadores, con la suficiente antelación (habitualmente al inicio de cada año natural), el calendario con las previsiones de llamamiento, y deben existir unos criterios objetivos de llamamiento, como la antigüedad."
+        },
+        {
+          "type": "text",
+          "content": "Formalización. De no observarse la formalización por escrito cuando sea exigible, el contrato se presumirá celebrado por tiempo indefinido y a jornada completa, salvo prueba en contrario que acredite su naturaleza temporal o el carácter a tiempo parcial de los servicios, tal y como establece el artículo 8.2 del Estatuto de los Trabajadores. Cualquiera de las partes podrá exigir que el contrato se formalice por escrito incluso durante el transcurso de la relación laboral. El contenido del contrato se comunicará al Servicio Público de Empleo Estatal en el plazo de los diez días siguientes a su concertación."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "5.2.2. Contratos temporales",
+      "short": "Contratos temporales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Es aquel que tiene por objeto el establecimiento de una relación laboral entre empresario y trabajador por un tiempo determinado. Para que se entienda que concurre causa justificada de temporalidad, será necesario que se especifiquen las circunstancias concretas que lo motivan y su conexión con la duración prevista. El contrato de trabajo temporal podrá celebrarse a jornada completa o parcial y se formalizará por escrito; solo podrán ser verbales aquellos celebrados por circunstancias de la producción a jornada completa, siempre que la duración sea inferior a cuatro semanas."
+        },
+        {
+          "type": "text",
+          "content": "Si un trabajador, dentro de un período de 24 meses, hubiera estado contratado durante un plazo superior a 18 meses para el mismo puesto o diferente puesto de trabajo con la misma empresa o grupo de empresas, mediante dos o más contratos por circunstancias de la producción o a través de una ETT, adquirirá la condición de trabajador fijo."
+        },
+        {
+          "type": "text",
+          "content": "Se pueden dar como situaciones de temporalidad las siguientes."
+        },
+        {
+          "type": "chips",
+          "items": ["La causada por el objeto de la contratación (circunstancias de la producción o sustitución de persona trabajadora)", "La incentivación del empleo: personas con discapacidad, trabajadores en situación de exclusión social, relevo, jubilación parcial, sustitución por anticipación de la edad de jubilación, víctimas de violencia de género o doméstica, víctimas del terrorismo, mayores de 52 años beneficiarios de subsidios por desempleo y situación de vinculación formativa", "Por su función específica: impulso a la actividad investigadora, trabajos subvencionados de interés social o fomento de empleo agrario", "Trabajadores penados en instituciones penitenciarias y jóvenes en centros de menores sometidos a medidas de internamiento"]
+        },
+        {
+          "type": "text",
+          "content": "Formalización. Los empresarios habrán de notificar a la representación legal de los trabajadores los contratos realizados por tiempo determinado cuando no exista obligación legal de entregar copia básica de los mismos. El contenido del contrato se comunicará al Servicio Público de Empleo Estatal en el plazo de los diez días siguientes a su concertación, así como sus prórrogas, deban o no formalizarse por escrito. Si el contrato se celebra a tiempo parcial, deberán figurar el número de horas ordinarias de trabajo y su distribución; de no observarse estas exigencias, el contrato se presumirá celebrado a jornada completa, salvo prueba en contrario."
+        },
+        {
+          "type": "table",
+          "headers": ["Aspecto", "Contrato eventual por circunstancias de la producción"],
+          "rows": [
+            ["Objetivo", "Por un incremento ocasional e imprevisible de la actividad normal de la empresa que genere un desajuste entre la plantilla habitual y las necesidades de la empresa; o para atender situaciones ocasionales, previsibles, pero de duración reducida"],
+            ["Forma", "Como norma general, se tiene que formalizar por escrito"],
+            ["Duración", "Máximo seis meses, ampliables a un año si así lo establece el convenio, en caso de incremento ocasional e imprevisible; máximo 90 días en el año natural (no continuados) en situaciones ocasionales previsibles y de duración reducida"],
+            ["Jornada", "Podrá establecerse tanto a tiempo completo como a tiempo parcial"]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Aspecto", "Contrato temporal de sustitución de persona trabajadora"],
+          "rows": [
+            ["Objeto", "Sustituir a trabajadores con derecho a la reserva de su puesto de trabajo, o cubrir temporalmente un puesto durante un proceso de selección o promoción para su cobertura definitiva"],
+            ["Forma", "Se tiene que formalizar por escrito, identificando al trabajador sustituido y la causa de la sustitución y, en su caso, el puesto que se cubrirá al finalizar el proceso de selección o promoción interna"],
+            ["Duración", "Se extingue habitualmente cuando se reincorpora el trabajador sustituido o cuando transcurre el plazo legal de reincorporación; en caso de proceso de selección o promoción definitiva, la duración será la del proceso, con un máximo de tres meses"],
+            ["Jornada", "Podrá establecerse a tiempo completo o parcial (cuando el trabajador sustituido estuviera a tiempo parcial o para completar la jornada reducida de algún trabajador)"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Sabías que... las empresas tienen que informar a sus trabajadores con contratos temporales si hubiera vacantes en algún trabajo indefinido, ya que esto garantiza las mismas oportunidades para todos los trabajadores."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "5.2.3 Los contratos formativos",
+      "short": "Contratos formativos",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Aspecto", "Contrato para la formación en alternancia"],
+          "rows": [
+            ["Objeto", "Compatibilizar la actividad laboral retribuida por cuenta ajena con la formación necesaria para adquirir la competencia profesional de un nivel de estudios"],
+            ["Requisitos", "Edad máxima de 30 años cuando se vincule a certificados de profesionalidad de nivel 1 y 2 (sin límite de edad para el resto de niveles); carencia de la cualificación profesional necesaria para realizar un contrato formativo para la obtención de la práctica profesional"],
+            ["Duración", "Mínima de tres meses y máxima de dos años; la que establezca el correspondiente plan o programa formativo"],
+            ["Formación", "La actividad laboral debe estar directamente relacionada con la formación que justifica la contratación; se coordina un programa de formación común entre la formación teórica (centro educativo o empresa) y la parte práctica (empresa)"],
+            ["Jornada", "No podrá exceder el 65 % el primer año y el 85 % el segundo año de la jornada máxima prevista en el convenio o, en su defecto, de la jornada máxima legal; no pueden realizar horas extra (salvo fuerza mayor) ni trabajar a turnos o en jornadas nocturnas, salvo que no puedan desarrollarse en otros períodos"],
+            ["Retribución", "La que establezca el convenio colectivo; en su defecto, no inferior al 60 % el primer año ni al 75 % el segundo, respecto a la que fija el convenio para el grupo profesional correspondiente; en ningún caso inferior al Salario Mínimo Interprofesional"],
+            ["Otras características", "No se pueden llevar a cabo cuando el puesto haya sido desempeñado con anterioridad por la persona trabajadora en la misma empresa, bajo cualquier modalidad, por más de seis meses; no puede establecerse periodo de prueba; el trabajador debe contar con un tutor designado por el centro de formación y otro por la empresa"]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Aspecto", "Contrato para la obtención de la práctica profesional"],
+          "rows": [
+            ["Objeto", "Adquisición de las habilidades y capacidades necesarias para desarrollar la actividad laboral correspondiente al título académico obtenido con carácter previo por la persona trabajadora"],
+            ["Requisitos", "Título universitario o de FP medio o superior, título oficial acreditado como equivalente o certificado de profesionalidad; no pueden haber pasado más de tres años desde la finalización de los estudios (cinco en caso de discapacidad)"],
+            ["Forma", "Se establece por escrito, adjuntando la titulación del trabajador, la duración del contrato y el empleo que desarrollará durante sus prácticas"],
+            ["Duración", "Mínima de seis meses y máxima de un año"],
+            ["Jornada", "Podrá establecerse a tiempo completo o parcial; no pueden realizar horas extra, salvo fuerza mayor"],
+            ["Retribución", "La que fije el convenio colectivo; en ningún caso inferior a la retribución mínima establecida para el contrato para la formación en alternancia ni al Salario Mínimo Interprofesional"],
+            ["Plan formativo individual y certificación de la práctica realizada", "La empresa elaborará un plan formativo individual con el contenido de la práctica profesional, asignará un tutor y establecerá el sistema de evaluación; al finalizar el contrato, el trabajador tendrá derecho a la certificación del contenido de la práctica realizada"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "5.2.4 Otras modalidades de contratación",
+      "short": "Otras modalidades",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Aspecto", "Contrato de relevo"],
+          "rows": [
+            ["Objeto", "Sustitución de un trabajador que accede a la jubilación parcial anticipada, facilitando la salida de los trabajadores de mayor edad y la incorporación de los más jóvenes; debe estar ligado a otro contrato de relevo"],
+            ["Requisitos del trabajador que quiere acceder a la jubilación", "Tener una edad menor a la exigida para jubilarse; ser trabajador a jornada completa; estar dado de alta y cotizar; tener al menos seis años de antigüedad en la empresa"],
+            ["Requisitos del nuevo trabajador", "Estar inscrito como demandante de empleo; su jornada laboral debe ser igual o superior a la reducción de jornada del trabajador al que sustituye; el contrato debe constar por escrito y seguir el modelo oficial"],
+            ["Jornada", "Podrá establecerse a tiempo completo o parcial; debe ser igual o superior a la disminución del tiempo realizado por el trabajador que se prejubila, y el horario cubrirá el del otro trabajador o se realizará de forma simultánea, pudiendo coincidir ambos"]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Aspecto", "Contrato a tiempo parcial"],
+          "rows": [
+            ["Objetivo", "Prestación de servicios durante un número determinado de horas al día, a la semana, al mes o al año, inferior a la jornada a tiempo completo comparable"],
+            ["Forma", "Se realizará por escrito, apareciendo el número de horas ordinarias de trabajo (diario, semanal, mensual o anual) y su repartición"],
+            ["Duración", "Se podrá realizar de manera temporal o indefinida"],
+            ["Jornada", "Se registrará a diario y se realizará el conteo mensual; se dará al trabajador una copia de sus horas realizadas junto con la nómina mensual"],
+            ["Horas extras y horas complementarias", "No están autorizados a realizar horas extras, salvo fuerza mayor. Podrían realizar horas complementarias si la jornada no es inferior a 10 horas a la semana en cómputo anual; estas no pueden superar el 30 % de las horas ordinarias (hasta un 60 % si lo permite el convenio), se abonan igual que las ordinarias y son voluntarias y se pactan por escrito"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "5.3.1. Modificación del contrato de trabajo",
+      "short": "Modificación contrato",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Existen tres supuestos por los que el empresario puede modificar el contrato de trabajo. Estos supuestos vienen recogidos en el Estatuto de los Trabajadores (Real Decreto Legislativo 2/2015, de 23 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto de los Trabajadores): movilidad funcional, movilidad geográfica y modificación sustancial de las condiciones de trabajo."
+        },
+        {
+          "type": "text",
+          "content": "La movilidad funcional se produce cuando el empresario cambia las funciones que venía desarrollando el trabajador de manera habitual y para las que fue contratado."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Modificación funcional horizontal", "content": "Consiste en asignar al trabajador otras funciones de su mismo grupo profesional. Se tendrán en cuenta las titulaciones académicas o profesionales necesarias y se respetará la dignidad del trabajo y la buena fe en la dirección empresarial. No es necesario que exista causa que lo justifique ni hay límite temporal para su aplicación." },
+            { "title": "Movilidad funcional descendente", "content": "Se asignan funciones de un grupo profesional inferior. Deben existir razones técnicas u organizativas que lo justifiquen y se llevará a cabo durante el tiempo imprescindible. Requiere la aceptación del trabajador y respetará siempre el salario de origen." },
+            { "title": "Movilidad funcional ascendente", "content": "Se asignan tareas de un grupo profesional superior. El trabajador tendrá derecho a la retribución que corresponda a dicha categoría y, si ocupa el puesto durante un período de seis meses dentro de un año o de ocho meses dentro de dos años, podrá reclamar su ascenso definitivo." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La movilidad geográfica debe estar justificada por razones técnicas, organizativas o de producción. Se distinguen dos situaciones."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Desplazamiento", "content": "Cuando la duración sea menor a doce meses en un período de tres años, se considera un desplazamiento temporal. El trabajador tiene derecho a cobrar gastos de viaje y dietas de alojamiento y manutención, y se le debe comunicar con una antelación de cinco días laborables. Si considera que el desplazamiento no está justificado o no se ha realizado el preaviso con la antelación suficiente, podrá recurrir la medida ante los tribunales de la jurisdicción social, aunque tendrá que desplazarse al nuevo centro de trabajo y esperar la sentencia." },
+            { "title": "Traslado", "content": "El trabajador es destinado a un centro de trabajo que le supone un cambio de residencia definitivo o acumula desplazamientos que se prolongan durante más de doce meses en un período de tres años. Debe ser informado por escrito con una antelación mínima de 30 días, y se le compensará por los gastos propios y de los familiares a su cargo." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Ante un traslado, el trabajador tiene las siguientes opciones."
+        },
+        {
+          "type": "chips",
+          "items": ["Aceptar el traslado, en las condiciones mencionadas", "Extinguir el contrato, finalizando así la relación laboral: le corresponderá una indemnización de 20 días por año trabajado y la prestación por desempleo si ha cotizado lo suficiente", "Impugnar el traslado en los Tribunales de lo Social, debiendo trasladarse al nuevo centro de trabajo y esperar a que la sentencia lo declare justificado o no"]
+        },
+        {
+          "type": "text",
+          "content": "Tal y como se establece en el artículo 41 del ET, las modificaciones sustanciales de las condiciones de trabajo se justifican por razones económicas, técnicas, organizativas o de producción debidamente probadas. Tendrán tal consideración las modificaciones que afecten a las siguientes materias."
+        },
+        {
+          "type": "chips",
+          "items": ["Jornada de trabajo", "Horario y distribución del tiempo de trabajo", "Régimen de trabajo a turnos", "Sistema de remuneración y cuantía salarial", "Sistema de trabajo y rendimiento", "Funciones, cuando excedan de los límites que para la movilidad funcional prevé el artículo 39 de esta ley"]
+        },
+        {
+          "type": "text",
+          "content": "Para que las modificaciones se produzcan de manera apropiada, deben cumplir las siguientes condiciones."
+        },
+        {
+          "type": "chips",
+          "items": ["La empresa debe notificarlas con una antelación de 15 días", "Deben ser sustanciales, es decir, tener una relevancia notable sobre las materias afectadas", "Se requiere que existan y se prueben razones de índole económico, técnico, de producción u organizativo", "Si el trabajador no las acepta, tendrá derecho a rescindir el contrato y percibir la indemnización correspondiente", "Se podrán impugnar ante el Juzgado de lo Social en un plazo de 20 días hábiles, a contar desde la notificación de la empresa"]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "5.3.2. Suspensión del contrato de trabajo",
+      "short": "Suspensión contrato",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El artículo 45 del ET indica que la suspensión de la relación laboral supone la exoneración temporal de las obligaciones de trabajar y remunerar el trabajo, pero manteniendo el vínculo jurídico existente entre empleador y empleado."
+        },
+        {
+          "type": "text",
+          "content": "Un contrato podrá suspenderse por las siguientes causas."
+        },
+        {
+          "type": "chips",
+          "items": ["Mutuo acuerdo de las partes", "Las consignadas válidamente en el contrato", "Incapacidad temporal de los trabajadores (duración máxima de doce meses, con posibilidad de prorrogarla seis más)", "Nacimiento, adopción y guarda con fines de adopción o acogimiento de menores de seis años (también mayores de seis años con discapacidad o especiales dificultades de inserción social y familiar); en el caso de nacimiento, la madre puede disfrutar de un periodo de suspensión de 16 semanas", "Riesgo durante el embarazo o durante la lactancia natural de un menor de nueve meses, cuando las medidas del artículo 26 de la Ley 31/1995 no fueran suficientes", "Ejercicio de cargo público representativo", "Privación de libertad del trabajador, mientras no exista sentencia condenatoria", "Suspensión de empleo y sueldo, por razones disciplinarias", "Fuerza mayor temporal", "Causas económicas, técnicas, organizativas o de producción", "Excedencia forzosa", "Ejercicio del derecho de huelga (implica no cobrar salario ni cotizar a la Seguridad Social)", "Cierre legal de la empresa", "Decisión de la trabajadora que se vea obligada a abandonar su puesto de trabajo como consecuencia de ser víctima de violencia de género, acreditando dicha situación con la orden de protección emitida a favor de la víctima"]
+        },
+        {
+          "type": "text",
+          "content": "A modo de resumen, la suspensión del contrato de trabajo se entiende como la exoneración temporal de las obligaciones derivadas del contrato de trabajo y cumple con las siguientes características."
+        },
+        {
+          "type": "chips",
+          "items": ["Sin obligación de trabajar", "Sin obligación de remunerar el trabajo", "Con pervivencia del vínculo jurídico"]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "5.3.3. Extinción del contrato de trabajo",
+      "short": "Extinción contrato",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La extinción del contrato de trabajo supone la finalización de la prestación laboral y también la desaparición de las obligaciones tanto del trabajador como del empresario. Las causas de extinción del contrato de trabajo se recogen en el ET, más concretamente, en el artículo 49."
+        },
+        {
+          "type": "table",
+          "headers": ["N.º", "Causa de extinción del contrato de trabajo"],
+          "rows": [
+            ["1", "Por mutuo acuerdo de las partes"],
+            ["2", "Por las causas consignadas válidamente en el contrato, salvo que constituyan abuso de derecho manifiesto por parte del empresario"],
+            ["3", "Por expiración del tiempo convenido"],
+            ["4", "Por dimisión del trabajador, debiendo mediar el preaviso que señalen los convenios colectivos o la costumbre del lugar"],
+            ["5", "Por muerte, gran invalidez o incapacidad permanente total o absoluta del trabajador"],
+            ["6", "Por jubilación del trabajador"],
+            ["7", "Por muerte, jubilación o incapacidad del empresario, o por extinción de la personalidad jurídica del contratante"],
+            ["8", "Por fuerza mayor que imposibilite definitivamente la prestación de trabajo"],
+            ["9", "Por despido colectivo fundado en causas económicas, técnicas, organizativas o de producción"],
+            ["10", "Por voluntad del trabajador, fundamentada en un incumplimiento contractual del empresario"],
+            ["11", "Por despido del trabajador"],
+            ["12", "Por causas objetivas legalmente procedentes"],
+            ["13", "Por decisión de la trabajadora que se vea obligada a abandonar definitivamente su puesto de trabajo como consecuencia de ser víctima de violencia de género"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En los tres primeros casos del apartado 7 (muerte, jubilación o incapacidad del empresario), el trabajador tendrá derecho al abono de una cantidad equivalente a un mes de salario, mientras que la extinción de la personalidad jurídica se regirá por el artículo 51."
+        },
+        {
+          "type": "text",
+          "content": "Extinción por acuerdo entre las partes. El contrato se extingue por mutuo acuerdo entre el trabajador y el empresario, decidido libremente, e incluye también las causas válidamente consignadas en el contrato de trabajo y la finalización del periodo de tiempo por el que se había contratado al trabajador."
+        },
+        {
+          "type": "text",
+          "content": "Extinción del contrato por voluntad del trabajador. El contrato también se puede extinguir, como determina el artículo 49 del ET, por voluntad del trabajador en cualquier momento de la relación laboral, siempre que se respete el plazo de preaviso. La extinción puede producirse porque exista justa causa o por la mera voluntad del trabajador. Cuando el contrato se extinga existiendo justa causa, el trabajador tendrá derecho a indemnización y a prestación por desempleo (siempre que haya cotizado lo suficiente)."
+        },
+        {
+          "type": "chips",
+          "items": ["Incumplimiento grave de las obligaciones del empresario, como impagos o retrasos continuados en el pago, acoso laboral o falta de medidas de seguridad e higiene", "Modificaciones sustanciales en las condiciones de trabajo", "Movilidad funcional o geográfica"]
+        },
+        {
+          "type": "text",
+          "content": "Si la extinción se produce por la libre voluntad del trabajador, no habrá lugar a ningún tipo de indemnización, aunque sí es necesario que el trabajador preavise con la antelación que indique el convenio colectivo correspondiente."
+        },
+        {
+          "type": "text",
+          "content": "Extinción del contrato por voluntad del empresario. Mientras que el trabajador puede extinguir su contrato sin más carga que la de preavisar, el empresario siempre debe acreditar la causa que motiva dicha decisión. Se diferencian cuatro posibles situaciones: despido disciplinario, despido objetivo, despido colectivo y despido por fuerza mayor."
+        },
+        {
+          "type": "text",
+          "content": "Despido disciplinario. El empresario decide extinguir el contrato de trabajo alegando un incumplimiento grave y culpable del trabajador. Las causas de despido disciplinario vienen definidas en el artículo 54.2 del ET y se consideran incumplimientos contractuales las siguientes."
+        },
+        {
+          "type": "chips",
+          "items": ["Las faltas repetidas e injustificadas de asistencia o puntualidad al trabajo", "La indisciplina o desobediencia en el trabajo", "Las ofensas verbales o físicas al empresario, a las personas que trabajan en la empresa o a los familiares que convivan con ellos", "La transgresión de la buena fe contractual, así como el abuso de confianza en el desempeño del trabajo", "La disminución continuada y voluntaria en el rendimiento de trabajo normal o pactado", "La embriaguez habitual o toxicomanía si repercuten negativamente en el trabajo", "El acoso por razón de origen racial o étnico, religión o convicciones, discapacidad, edad u orientación sexual y el acoso sexual o por razón de sexo al empresario o a las personas que trabajan en la empresa"]
+        },
+        {
+          "type": "text",
+          "content": "La forma mediante la que habrá que llevar a cabo el despido disciplinario es siempre por escrito, describiendo los hechos que lo motivan y la fecha en la que causará efecto. El trabajador no tendrá derecho a indemnización."
+        },
+        {
+          "type": "text",
+          "content": "Despido objetivo. La extinción se basa en causas objetivas, ajenas a la voluntad del trabajador, pero que perturban el normal funcionamiento de la empresa. Según el artículo 52 del ET, se consideran como tal las siguientes."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Ineptitud del trabajador", "content": "Conocida o sobrevenida con posterioridad: carencia de las aptitudes necesarias para desempeñar correctamente su trabajo." },
+            { "title": "Falta de adaptación del trabajador", "content": "A las modificaciones técnicas que se lleven a cabo en su puesto de trabajo, cuando dichos cambios sean razonables. El empresario tiene que ofrecer al trabajador un curso que le facilite la adquisición de las destrezas necesarias, y deben haber transcurrido, como mínimo, dos meses desde que se introdujo la modificación o finalizó la formación." },
+            { "title": "Amortización de puestos de trabajo", "content": "Por causas económicas, organizativas, técnicas o de producción que afecten a un número de empleados menor al necesario para llevar a cabo un despido colectivo." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El despido objetivo se hará por escrito, reflejando la causa que lo motiva y la fecha en la que tendrá efectos. Se exige un plazo de preaviso de 15 días, con el fin de posibilitar al trabajador la búsqueda de un nuevo empleo, pudiendo incluso disfrutar de seis horas semanales de su jornada habitual para tal fin, sin pérdida de retribución."
+        },
+        {
+          "type": "text",
+          "content": "Despido colectivo. El empresario extingue los contratos de gran parte de la plantilla porque concurren causas económicas, técnicas, organizativas o de producción que así lo justifican. Dicha extinción debe afectar, en un plazo de 90 días, al siguiente número de trabajadores."
+        },
+        {
+          "type": "table",
+          "headers": ["Tamaño de la empresa", "Trabajadores afectados en 90 días"],
+          "rows": [
+            ["Menos de 100 trabajadores", "10 trabajadores"],
+            ["Entre 100 y 300 trabajadores", "El 10 %"],
+            ["Más de 300 trabajadores", "30 trabajadores"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "A efectos del cómputo de la plantilla de la empresa, se incluirá la totalidad de los trabajadores que le presten servicios el día en que se inicie el procedimiento, cualquiera que sea su modalidad contractual. El despido colectivo debe ir precedido de un período inicial de consultas con los representantes de los trabajadores y una simultánea comunicación a la autoridad laboral."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Causas económicas", "content": "De los resultados de la empresa se desprende una situación económica negativa, pérdidas actuales o previstas o disminución persistente de su nivel de ingresos." },
+            { "title": "Causas técnicas", "content": "Cambios en los medios o instrumentos de producción." },
+            { "title": "Causas organizativas", "content": "Cambios en el ámbito de los sistemas y métodos de trabajo del personal o en el modo de organizar la producción." },
+            { "title": "Causas productivas", "content": "Cambios en la demanda de los productos o servicios que la empresa pretende colocar en el mercado." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "También se entenderá como despido colectivo la extinción de la totalidad de los contratos de trabajo de la plantilla de la empresa, siempre que sean más de cinco trabajadores, y debe producirse como consecuencia de un cese total de la actividad empresarial basado en las mismas causas anteriormente señaladas."
+        },
+        {
+          "type": "text",
+          "content": "Despido por fuerza mayor. Es necesario que suceda un acontecimiento extraordinario, imprevisible e inevitable que atente contra la actividad laboral hasta imposibilitarla de manera definitiva. Son supuestos de fuerza mayor los incendios, las inundaciones y otras catástrofes y calamidades. El empresario tendrá que solicitar este tipo de despido ante la autoridad laboral, con la documentación que acredite la fuerza mayor, e informar simultáneamente a los representantes legales de los trabajadores."
+        },
+        {
+          "type": "text",
+          "content": "El recibo de finiquito. Es el documento con el cual se pone fin de manera oficial a la relación laboral existente entre el empresario y el trabajador; una vez entregado, se entiende que ambos son libres del cumplimiento de las obligaciones que se establecieron en el contrato. Debe reflejar la propuesta de liquidación de las cantidades que se adeudan al trabajador por la extinción del contrato (nómina, salarios de los días trabajados del mes, pagas extraordinarias devengadas, días de vacaciones no disfrutados, indemnización según el tipo de despido y período de preaviso no cumplido). En el momento de la firma, tal y como establece el artículo 49.2 del ET, se podrá solicitar la presencia de un representante legal de los trabajadores; el trabajador es libre de ejercitar o no este derecho y el empresario no se lo puede negar."
+        },
+        {
+          "type": "text",
+          "content": "Disconformidad del empleado con el despido. Si el trabajador no está de acuerdo con las causas que motivan su despido, puede intentar llegar a un acuerdo extrajudicial con el empresario mediante el Servicio de Mediación, Arbitraje y Conciliación (SMAC), contando con 20 días hábiles desde el cese para interponer la papeleta de conciliación ante este organismo. Si en el acto de conciliación, de asistencia obligatoria para trabajador y empresa, no se consigue llegar a un acuerdo, el trabajador podrá presentar demanda ante el Juzgado de lo Social; previamente al juicio se intentará de nuevo una conciliación en sede judicial y, si no hubiese acuerdo, se dará paso al juicio oral. Por último, el juez dictará sentencia, declarando el despido procedente, improcedente o nulo."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Despido nulo", "content": "Atenta contra los derechos fundamentales y/o libertades públicas del trabajador, por lo que queda anulado y se obliga a su readmisión en la empresa y al pago de los salarios de tramitación dejados de percibir desde el despido hasta la comunicación de la sentencia." },
+            { "title": "Despido procedente", "content": "El juez considera que han quedado acreditados los motivos de despido alegados por el empresario. En el despido disciplinario procedente, el trabajador no tendrá derecho a indemnización y quedará en situación legal de desempleo. En el despido objetivo procedente, el trabajador recibe una indemnización de 20 días por año trabajado, con un máximo de 12 mensualidades." },
+            { "title": "Despido improcedente", "content": "Los motivos alegados por el empresario no han sido acreditados o no se han cumplido los requisitos de forma. El empresario tendrá que optar entre la readmisión del trabajador, abonando los salarios de tramitación, o el pago de una indemnización de 33 días por año trabajado, hasta un máximo de 24 mensualidades." }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Contrato de trabajo", "def": "Acuerdo entre el empresario y el trabajador por el que este se compromete, de forma voluntaria, a la realización de un servicio a cambio de una remuneración." },
+    { "term": "Contrato fijo discontinuo", "def": "Modalidad de contrato indefinido en la que el trabajador presta servicios en un periodo determinado a lo largo del año, repetido de manera incierta dentro de la actividad normal de la empresa, manteniéndose suspendida la relación laboral el resto del tiempo." },
+    { "term": "Movilidad funcional", "def": "Cambio de las funciones que venía desarrollando el trabajador de manera habitual y para las que fue contratado, que puede ser horizontal (mismo grupo profesional) o vertical (distinto grupo profesional, ascendente o descendente)." },
+    { "term": "Movilidad geográfica", "def": "Cambio del centro de trabajo justificado por razones técnicas, organizativas o de producción, que se distingue entre desplazamiento (temporal) y traslado (cambio de residencia definitivo)." },
+    { "term": "Modificación sustancial de las condiciones de trabajo", "def": "Cambio, regulado en el artículo 41 del ET, que afecta de forma relevante a materias como la jornada, el horario, el régimen de turnos, la remuneración, el sistema de trabajo y rendimiento o las funciones, justificado por razones económicas, técnicas, organizativas o de producción." },
+    { "term": "Suspensión del contrato de trabajo", "def": "Exoneración temporal de las obligaciones de trabajar y remunerar el trabajo, manteniendo el vínculo jurídico existente entre empleador y empleado, según el artículo 45 del ET." },
+    { "term": "Extinción del contrato de trabajo", "def": "Finalización de la prestación laboral y desaparición de las obligaciones tanto del trabajador como del empresario, cuyas causas se recogen en el artículo 49 del ET." },
+    { "term": "Despido colectivo", "def": "Extinción de los contratos de gran parte de la plantilla por causas económicas, técnicas, organizativas o de producción, que debe afectar a un número determinado de trabajadores en un plazo de 90 días." },
+    { "term": "Finiquito", "def": "Documento con el que se pone fin de manera oficial a la relación laboral, reflejando la propuesta de liquidación de las cantidades que se adeudan al trabajador por la extinción del contrato." },
+    { "term": "SMAC (Servicio de Mediación, Arbitraje y Conciliación)", "def": "Organismo público ante el que el trabajador disconforme con su despido puede interponer la papeleta de conciliación, en un plazo de 20 días hábiles desde el cese, para intentar llegar a un acuerdo extrajudicial con el empresario." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿qué edad mínima se exige con carácter general al trabajador para firmar un contrato de trabajo?",
+      "options": ["18 años", "16 años", "21 años", "No se exige una edad mínima"],
+      "correct": 0,
+      "explanation": "El temario indica que, por parte del trabajador, es necesario ser mayor de 18 años, salvo las excepciones previstas para menores de 16 o 17 años."
+    },
+    {
+      "question": "Según el temario, ¿cuál de las siguientes modalidades de contrato puede formalizarse de manera verbal?",
+      "options": ["El contrato de relevo", "El contrato indefinido ordinario", "El contrato para la formación en alternancia", "El despido colectivo"],
+      "correct": 1,
+      "explanation": "El temario señala que solo podrán formalizarse de manera verbal el contrato indefinido ordinario y el contrato eventual por circunstancias de la producción a tiempo completo con duración inferior a cuatro semanas."
+    },
+    {
+      "question": "Según el temario, ¿tras cuántos meses de contratación dentro de un período de 24 meses, mediante dos o más contratos por circunstancias de la producción, adquiere el trabajador la condición de fijo?",
+      "options": ["Seis meses", "Doce meses", "Dieciocho meses", "Veinticuatro meses"],
+      "correct": 2,
+      "explanation": "El temario indica que si un trabajador, dentro de un período de 24 meses, hubiera estado contratado durante un plazo superior a 18 meses mediante dos o más contratos por circunstancias de la producción, adquirirá la condición de trabajador fijo."
+    },
+    {
+      "question": "¿Cuál es la duración máxima del contrato para la formación en alternancia, según el temario?",
+      "options": ["Tres meses", "Un año", "Seis meses", "Dos años"],
+      "correct": 3,
+      "explanation": "El temario establece que la duración mínima del contrato para la formación en alternancia será de tres meses y la máxima de dos años."
+    },
+    {
+      "question": "Según el temario, ¿con cuántos días de antelación debe comunicarse por escrito al trabajador un traslado que suponga un cambio de residencia definitivo?",
+      "options": ["30 días", "15 días", "5 días laborables", "20 días hábiles"],
+      "correct": 0,
+      "explanation": "El temario indica que, en caso de traslado, el trabajador debe ser informado por escrito con una antelación mínima de 30 días."
+    },
+    {
+      "question": "¿Cuál de las siguientes opciones NO es una causa de extinción del contrato de trabajo recogida en el artículo 49 del Estatuto de los Trabajadores, según el temario?",
+      "options": ["Por mutuo acuerdo de las partes", "Por ampliación voluntaria de la jornada de trabajo", "Por dimisión del trabajador", "Por despido colectivo"],
+      "correct": 1,
+      "explanation": "El temario recoge trece causas de extinción del contrato en el artículo 49 del ET (mutuo acuerdo, dimisión, despido colectivo, etc.), pero no incluye la ampliación voluntaria de la jornada de trabajo."
+    },
+    {
+      "question": "Según el temario, ¿de cuántos días hábiles dispone el trabajador, desde el cese, para interponer la papeleta de conciliación ante el SMAC?",
+      "options": ["10 días hábiles", "15 días hábiles", "20 días hábiles", "30 días hábiles"],
+      "correct": 2,
+      "explanation": "El temario señala que el trabajador cuenta con 20 días hábiles desde el momento del cese para interponer la papeleta de conciliación ante el SMAC."
+    },
+    {
+      "question": "Si un despido es declarado improcedente y el empresario opta por no readmitir al trabajador, ¿qué indemnización le corresponde, según el temario?",
+      "options": ["20 días por año trabajado, con un máximo de 12 mensualidades", "45 días por año trabajado, sin límite de mensualidades", "No corresponde ninguna indemnización", "33 días por año trabajado, con un máximo de 24 mensualidades"],
+      "correct": 3,
+      "explanation": "El temario indica que, en el despido improcedente, el empresario tendrá que optar entre la readmisión del trabajador o el pago de una indemnización de 33 días por año trabajado, hasta un máximo de 24 mensualidades."
+    }
+  ],
+  "_sources": {
+    "s1": "U5 Condiciones laborales II.pdf, pp. 4-6",
+    "s2": "U5 Condiciones laborales II.pdf, p. 7",
+    "s3": "U5 Condiciones laborales II.pdf, p. 8",
+    "s4": "U5 Condiciones laborales II.pdf, pp. 9-10",
+    "s5": "U5 Condiciones laborales II.pdf, pp. 11-12",
+    "s6": "U5 Condiciones laborales II.pdf, p. 13",
+    "s7": "U5 Condiciones laborales II.pdf, pp. 14-15",
+    "s8": "U5 Condiciones laborales II.pdf, p. 16",
+    "s9": "U5 Condiciones laborales II.pdf, pp. 17-21"
+  }
+}

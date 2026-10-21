@@ -3,6 +3,7 @@
 const SUBJECT_BLOCKS = {
   si:   1,
   bd:   1,
+  ed:   1,
   ipe1: 1,
   ip:   2,
   ipe:  2,

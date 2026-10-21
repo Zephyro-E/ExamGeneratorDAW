@@ -1,0 +1,331 @@
+{
+  "subject": "ipe1",
+  "unit": 6,
+  "title": "Condiciones laborales III",
+  "intro": "Durante esta unidad se estudian en profundidad todos los aspectos relacionados con la jornada laboral, haciendo especial hincapié en los horarios aplicables en el trabajo y en los descansos y permisos retribuidos que corresponden a los trabajadores y que han de ser respetados por el empresario. Se abordan también el periodo de prueba, el tiempo de trabajo y otras particularidades de la contratación en el ámbito empresarial, con un enfoque centrado en las características que presentan hoy en día los entornos de trabajo de las empresas españolas. Por último, se describe brevemente el funcionamiento del Derecho procesal social, dada su relevancia en la resolución de conflictos relacionados con las condiciones de trabajo o las relaciones entre empresa y trabajador.",
+  "objectives": [
+    "Identificaremos las distintas clases de jornada laboral.",
+    "Conoceremos los horarios que son aplicables en el trabajo.",
+    "Analizaremos los tipos de descansos a los que tiene derecho el trabajador.",
+    "Sabremos qué permisos puede disfrutar un trabajador.",
+    "Diferenciaremos las características del periodo de prueba.",
+    "Comprenderemos cómo son los entornos laborales actuales."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "6.1. La jornada de trabajo",
+      "short": "Jornada de trabajo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Antes de hacer cualquier valoración acerca de la jornada de trabajo, es conveniente diferenciar dos conceptos que, en ocasiones, se tratan como iguales."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Jornada de trabajo", "content": "Total de horas diarias, semanales o anuales en las que el trabajador va a prestar sus servicios a la empresa que le contrata. En caso de que haya interrupciones, la jornada se denominará partida; si no las hay, se denominará jornada continua." },
+            { "title": "Horario de trabajo", "content": "Manera en la que se distribuye el tiempo de trabajo y el descanso durante la jornada laboral. Es rígido cuando las horas de entrada y salida del trabajo son fijas y flexible si hay cierta libertad." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Tanto la duración como el tiempo de trabajo se establecen en el convenio colectivo o en el contrato de trabajo, siempre bajo el amparo de la legislación laboral vigente. Así, la duración máxima de la jornada será de 40 horas semanales de promedio en cómputo anual. Un 10 % de la jornada anual puede dividirse de manera irregular, siempre que respete los periodos de descanso y haya un preaviso de 5 días."
+        },
+        {
+          "type": "text",
+          "content": "La jornada diaria no superará las 9 horas de trabajo, a no ser que se pacte otra distribución horaria que respete, en todo caso, el descanso entre jornadas. Aun así, los menores no podrán superar las 8 horas, incluido el tiempo dedicado a formación. Entre el final de una jornada y el comienzo de la siguiente debe haber un mínimo de 12 horas de descanso (salvo en ciertas actividades especiales). Es obligatorio para las empresas el registro diario e individual de la jornada de los trabajadores, al comienzo y al final de esta."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "6.1.1. Horas extraordinarias",
+      "short": "Horas extraordinarias",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Son las horas de trabajo que se completan fuera de la jornada establecida. Tienen carácter voluntario, a no ser que se pacten o concurra fuerza mayor. En este último supuesto, las horas resultan ineludibles por la necesaria reparación de siniestros u otros daños extraordinarios y urgentes o en casos de riesgo de pérdida de materias primas."
+        },
+        {
+          "type": "text",
+          "content": "En la negociación colectiva o individual se fijará si se cobran o se compensan con tiempo equivalente de descanso. También se negociará la cantidad que se pagará por hora, siempre superior a la de la hora ordinaria. Como máximo, se harán 80 horas extra al año, a no ser que se compensen con tiempo libre o sean por fuerza mayor."
+        },
+        {
+          "type": "text",
+          "content": "La realización de horas extra está prohibida, salvo que ocurran por fuerza mayor o por irregularidades en el relevo de los turnos de trabajo, para:"
+        },
+        {
+          "type": "chips",
+          "items": ["Menores de 18 años", "Trabajadores a tiempo parcial", "Trabajo nocturno", "Permiso parcial de maternidad o paternidad"]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "6.1.2. Organización especial del trabajo",
+      "short": "Organización especial",
+      "blocks": [
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "El trabajo nocturno", "content": "Para considerarlo trabajo nocturno, debe darse al menos durante 3 horas o 1/3 de la jornada en horario nocturno (entre las 22:00 y las 6:00). La jornada no podrá ser superior a 8 horas de promedio en un período de referencia de 15 días. Los trabajadores nocturnos no pueden llevar a cabo horas extra. Tendrá una retribución específica, salvo que sea nocturno por su propia naturaleza o se haya acordado la compensación de este trabajo con descansos." },
+            { "title": "El trabajo a turnos", "content": "Aquel en el que los trabajadores ocupan sucesivamente los mismos puestos de trabajo de forma rotativa, prestando servicios en horas diferentes en ciertos días o semanas. No se permite estar más de 15 días en turno de noche, salvo que el empleado lo elija voluntariamente." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "6.1.3. Descansos y festivos",
+      "short": "Descansos y festivos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Hay que tener en cuenta que, durante los descansos y los festivos, el trabajador no está a disposición de la empresa, pero debe ser retribuido igualmente."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Descanso semanal", "content": "Los trabajadores tendrán derecho a un día y medio ininterrumpido. Se podrá acumular en períodos de un máximo de 14 días. Los menores de edad deberán disfrutar de dos días de descanso semanal." },
+            { "title": "En jornadas continuadas", "content": "Se disfrutará de un descanso de un mínimo de 15 minutos si la jornada supera las 6 horas. Los menores tendrán 30 minutos si la jornada es superior a 4,5 horas." },
+            { "title": "Fiestas laborales", "content": "No excederán las 14 al año y dos serán locales. El Gobierno tendrá la potestad de trasladar las fiestas nacionales al lunes siguiente cuando caigan en domingo." },
+            { "title": "Calendario laboral", "content": "Se elabora cada año con la distribución de los días laborales, los festivos y los descansos. Ha de estar a disposición de todos los trabajadores." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Fecha", "Fiesta nacional"],
+          "rows": [
+            ["1 de enero", "Año Nuevo"],
+            ["1 de mayo", "Día del trabajador"],
+            ["12 de octubre", "Día de la Hispanidad"],
+            ["25 de diciembre", "Navidad"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "6.1.4. Vacaciones",
+      "short": "Vacaciones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las vacaciones son un derecho constitucional que permite la interrupción de la actividad laboral del trabajador para darle descanso. Serán retribuidas y no se podrán recuperar ni sustituir por una compensación económica."
+        },
+        {
+          "type": "text",
+          "content": "La duración estará establecida en el convenio colectivo o en el contrato del trabajador, aunque no podrá ser inferior a 30 días naturales al año (si no se trabaja el año completo se reducirá de manera proporcional). Se deberán disfrutar en el año natural al que corresponden, de manera fraccionada o continuada, previo acuerdo con la empresa. En cualquier caso, el trabajador debe conocer la fecha en la que va a disfrutar de sus vacaciones con, al menos, dos meses de antelación y esta fecha no podrá ser modificada unilateralmente por el empresario."
+        },
+        {
+          "type": "text",
+          "content": "No obstante, se podrán disfrutar en una fecha diferente a la establecida si coincidiesen con la baja por maternidad, paternidad o acogimiento."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "6.1.5. Permisos retribuidos y reducción de jornada",
+      "short": "Permisos y reducción",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El trabajador, previo aviso y con justificación posterior, podrá ausentarse de su puesto de trabajo en diversos supuestos, con independencia de su tipo de contrato o antigüedad en la empresa. Estos son los permisos retribuidos generales recogidos en el temario."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Por matrimonio", "content": "15 días naturales." },
+            { "title": "Por traslado del domicilio habitual", "content": "1 día." },
+            { "title": "Para cumplir con un deber inexcusable de carácter público y personal", "content": "Por ejemplo, asistir de testigo a un juicio: el tiempo indispensable. Cuando el cumplimiento de ese deber inexcusable suponga la imposibilidad de prestar su trabajo en más de un 20 % de las horas laborables en un período de tres meses, el empresario puede pasar al trabajador a la situación de excedencia." },
+            { "title": "Para realizar funciones sindicales o de representación", "content": "El tiempo que establezca la norma o convenio." },
+            { "title": "Por fallecimiento, accidente, enfermedad grave, hospitalización o intervenciones quirúrgicas", "content": "Sin hospitalización o que precisen de reposo domiciliario de parientes, hasta segundo grado: 2 días (4 días si requiere desplazamiento)." },
+            { "title": "Por nacimiento prematuro de hijos u hospitalización después del parto", "content": "Los padres podrán ausentarse del trabajo durante 1 hora. También podrán realizar una reducción de jornada de 2 horas como máximo, disminuyendo su salario proporcionalmente." },
+            { "title": "Por exámenes prenatales y cursos de técnicas para preparar el parto", "content": "El tiempo necesario." },
+            { "title": "Por lactancia de un hijo natural, adoptado o acogido, que sea menor de 9 meses", "content": "Podrán ausentarse al trabajo durante 1 hora, que podrá dividirse en dos periodos. También podrán reducir la jornada en media hora." },
+            { "title": "Por fenómenos meteorológicos adversos", "content": "Hasta 4 días. Permite ausentarse, previo aviso y justificación, por la imposibilidad de desplazarse al lugar de trabajo debido a recomendaciones, restricciones o prohibiciones impuestas por las autoridades o a situaciones de riesgo grave e inminente (catástrofes naturales y fenómenos meteorológicos). Se prorrogará más allá de los 4 días si se mantiene la circunstancia que lo motivó." },
+            { "title": "Por actos preparatorios para la donación de órganos o tejidos", "content": "El tiempo indispensable, siempre que se produzcan dentro de la jornada laboral." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Los trabajadores que tengan a su cuidado directo a menores de 12 años o a familiares con discapacidad o dependientes por edad, accidente o enfermedad (hasta segundo grado de consanguinidad o afinidad), podrán reducir su jornada de trabajo diaria entre un octavo y la mitad de esta, con la correspondiente disminución proporcional de su salario."
+        },
+        {
+          "type": "text",
+          "content": "Además, pueden reducir entre un 50 % y un 99 % de su jornada los que tengan a su cargo a menores de 18 años afectados de cáncer u otra enfermedad grave que requiera hospitalización de larga duración y un cuidado directo, continuo y permanente."
+        },
+        {
+          "type": "text",
+          "content": "El trabajador debe preavisar con 15 días de antelación de la fecha de inicio y fin de la reducción. La empresa solo puede denegarla si más de un trabajador la ha solicitado para el cuidado de la misma persona y afecta al normal funcionamiento de la actividad, supuesto en el que se buscará una reorganización de horarios que sea viable."
+        },
+        {
+          "type": "text",
+          "content": "Las trabajadoras víctimas de violencia de género y las víctimas del terrorismo tendrán derecho, para hacer efectiva su protección y/o asistencia social integral, a reducir su jornada de trabajo con disminución proporcional del salario o a reordenar el tiempo de trabajo (adaptación del horario, horario flexible u otras fórmulas)."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "6.2. El periodo de prueba",
+      "short": "Periodo de prueba",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El periodo de prueba señala por escrito un determinado plazo de tiempo en el que empresa y trabajador podrán comprobar si la relación laboral que les une es mutuamente beneficiosa. Una vez concluido, ambas partes deberán decidir si están de acuerdo en continuar la relación laboral. Dentro del plazo, las dos partes pueden romper la relación laboral en cualquier momento y sin ningún tipo de consecuencia o penalización. El establecer o no período de prueba es optativo y siempre computa a efectos de antigüedad."
+        },
+        {
+          "type": "text",
+          "content": "No obstante, el trabajador a prueba tiene los mismos derechos y deberes que los demás empleados de la empresa. Se considerará nulo el período de prueba que se establezca cuando el trabajador haya desempeñado con anterioridad las mismas funciones en la empresa."
+        },
+        {
+          "type": "text",
+          "content": "En cuanto a la duración de este periodo, vendrá determinada en el convenio colectivo. Si no está establecido en el convenio, nos remitiremos al Estatuto de los Trabajadores, que fija lo siguiente."
+        },
+        {
+          "type": "table",
+          "headers": ["Tipo de trabajador", "Duración máxima del periodo de prueba"],
+          "rows": [
+            ["Técnicos titulados", "Seis meses"],
+            ["Resto de los trabajadores", "Dos meses (tres meses en empresas de menos de 25 empleados)"],
+            ["Contratos temporales con una duración inferior a seis meses", "Un mes"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "6.3. Actuales entornos laborales",
+      "short": "Entornos laborales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La organización del trabajo se ha convertido en un pilar básico para la mejora de la eficiencia y la productividad en las empresas españolas. Este proceso implica planificar, estructurar y coordinar las actividades laborales, especialmente con la gestión adecuada de la jornada laboral. Las empresas han tenido que reconsiderar el tradicional enfoque de la jornada completa y explorar nuevos modelos de jornada laboral flexible, permitiendo a los empleados ajustar sus horarios según sus necesidades individuales."
+        },
+        {
+          "type": "text",
+          "content": "Además, adaptarse a los cambios en el entorno laboral ha supuesto conseguir un mayor equilibrio entre la vida laboral y personal, logrando satisfacción y motivación en los empleados a la vez que se aumenta su productividad y compromiso con la empresa. Por tanto, en un mundo laboral en constante cambio, adaptarse a las nuevas tendencias laborales y considerar métodos innovadores de organización del trabajo es esencial para crear un ambiente productivo y satisfactorio."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Teletrabajo y flexibilidad laboral", "content": "El teletrabajo no fue una respuesta a la crisis del COVID-19, sino una tendencia que ya estaba en plena expansión y que se ha consolidado en los últimos años. Permite a los empleados trabajar desde ubicaciones remotas, como sus hogares o espacios de coworking, conectándose a través de tecnologías de la información y la comunicación (TIC). Sus mayores ventajas son la reducción de los desplazamientos y la conciliación de la vida personal y profesional, pero puede presentar desafíos organizativos, de gestión de la desconexión y para la comunicación efectiva con los compañeros y superiores. La flexibilidad laboral va más allá del teletrabajo, puesto que permite a los empleados elegir cómo cumplir con sus tareas (autogestión y propia organización del tiempo), dentro de ciertos límites y criterios acordados con la empresa. Incluye horarios adaptados a las circunstancias cambiantes del trabajador, trabajo a tiempo parcial, empleos compartidos y otras modalidades individualizadas. Las empresas deben considerar cómo implementar estas prácticas de manera efectiva, garantizando que los empleados tengan acceso a herramientas tecnológicas adecuadas y que se establezcan límites claros para evitar la sobrecarga laboral." },
+            { "title": "Derechos laborales en el entorno digital", "content": "El derecho a la desconexión digital se ha convertido en un tema de discusión habitual en el ámbito del trabajo. Los empleados no deben estar disponibles las 24 horas del día, los 7 días de la semana, por lo que marcar límites claros entre el espacio laboral y el personal es imprescindible para prevenir la saturación y la sobrecarga que genera esta invasión del ámbito privado. Además, la privacidad y la protección de datos personales han de estar garantizadas por las empresas." },
+            { "title": "Salud mental", "content": "El cuidado de la salud mental es crucial para que los trabajadores den su mejor versión en el desempeño de su labor. El estrés, la ansiedad, el burnout o la fatiga pueden afectar el rendimiento laboral y derivar en patologías aún más graves, como la depresión, motivo por el que las empresas deben promover programas de bienestar físico y mental y ofrecer apoyo psicológico cuando sea necesario." },
+            { "title": "Equidad y diversidad", "content": "Garantizar la igualdad de oportunidades se ha convertido en un deber inexcusable para entidades públicas y privadas. Como consecuencia, las empresas deben eliminar las barreras que limitan el crecimiento profesional, en especial las que tienen que ver con el género, la etnia o la discapacidad. Además, la diversidad en el lugar de trabajo no solo es ética, sino también beneficiosa para la creatividad y la innovación, dado que los entornos laborales inclusivos y multiculturales son positivos para la empresa, siempre que su gestión sea apropiada." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "6.4. Derecho procesal social",
+      "short": "Derecho procesal social",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los conflictos individuales o colectivos que surjan en materia laboral y de seguridad social pueden acabar derivando en un procedimiento judicial que se dirimirá en las estancias correspondientes, es decir, los juzgados y tribunales de lo social."
+        },
+        {
+          "type": "table",
+          "headers": ["Órgano", "Ámbito de actuación", "Competencia"],
+          "rows": [
+            ["Tribunal Supremo (TS)", "Nacional (sede en Madrid)", "Vía de recurso contra las resoluciones de tribunales inferiores"],
+            ["Audiencia Nacional (AN)", "Nacional (sede en Madrid)", "Conocimiento de los conflictos colectivos de ámbito superior al de las CC. AA."],
+            ["Tribunales Superiores de Justicia (TSJ)", "Comunidad autónoma", "Conocimiento de los recursos de suplicación interpuestos contra sentencias de los Juzgados de lo Social y de los conflictos colectivos de ámbito superior al provincial, pero inferior al de la CC. AA."],
+            ["Juzgados de lo social", "Provincial", "Conocimiento de conflictos laborales individuales y colectivos de ámbito provincial o inferior"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Procedimiento de reclamación judicial. Cuando el trabajador no esté conforme con las decisiones del empresario o las resoluciones de la Seguridad Social, tendrá que seguir unos pasos para defender sus intereses."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Solicitud de mediación, conciliación o reclamación previa", "detail": "Se hará ante el Servicio de Mediación, Arbitraje y Conciliación (SMAC) de la comunidad autónoma." },
+            { "year": "2", "label": "Asistencia al acto de mediación y conciliación", "detail": "El empresario y el trabajador intentarán llegar a un acuerdo. Si lo hay, se abonarán las cantidades pactadas o se readmitirá al trabajador; si no lo hay, se interpondrá demanda." },
+            { "year": "3", "label": "Demanda ante el Juzgado de lo Social", "detail": "Si no hay errores por subsanar, el letrado de la administración de justicia deberá admitir la demanda y establecer fecha y hora para el acto de conciliación y el juicio." },
+            { "year": "4", "label": "Conciliación judicial", "detail": "El secretario intentará que haya acuerdo entre los involucrados antes de llegar a juicio." },
+            { "year": "5", "label": "Celebración del juicio oral", "detail": "Pueden comparecer las partes o enviar en su representación a un procurador, abogado, graduado social colegiado o persona con pleno ejercicio de sus derechos civiles. Los sindicatos podrán actuar en nombre e interés de los trabajadores afiliados que lo autoricen." },
+            { "year": "6", "label": "Sentencia", "detail": "Emitida por el juez y notificada a las partes. Indicará si es una decisión firme o admite recurso (especificando el plazo para recurrir y las tasas correspondientes)." }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Jornada de trabajo", "def": "Total de horas diarias, semanales o anuales en las que el trabajador va a prestar sus servicios a la empresa que le contrata. Puede ser partida, si hay interrupciones, o continua, si no las hay." },
+    { "term": "Horario de trabajo", "def": "Manera en la que se distribuye el tiempo de trabajo y el descanso durante la jornada laboral; es rígido cuando las horas de entrada y salida son fijas y flexible si hay cierta libertad." },
+    { "term": "Horas extraordinarias", "def": "Horas de trabajo que se completan fuera de la jornada establecida, de carácter voluntario salvo que se pacten o concurra fuerza mayor; como máximo se podrán realizar 80 horas extra al año, salvo compensación con tiempo libre o fuerza mayor." },
+    { "term": "Trabajo nocturno", "def": "El que se desarrolla al menos durante 3 horas o 1/3 de la jornada en horario nocturno (entre las 22:00 y las 6:00); la jornada no podrá superar las 8 horas de promedio en un período de referencia de 15 días." },
+    { "term": "Periodo de prueba", "def": "Plazo de tiempo señalado por escrito en el que empresa y trabajador comprueban si la relación laboral que les une es mutuamente beneficiosa, pudiendo romperla libremente dentro de dicho plazo y sin consecuencia alguna." },
+    { "term": "Teletrabajo", "def": "Modalidad que permite a los empleados trabajar desde ubicaciones remotas, como sus hogares o espacios de coworking, conectándose a través de tecnologías de la información y la comunicación (TIC)." },
+    { "term": "Desconexión digital", "def": "Derecho de los empleados a no estar disponibles las 24 horas del día, los 7 días de la semana, marcando límites claros entre el espacio laboral y el personal." },
+    { "term": "Derecho procesal social", "def": "Rama del sistema judicial, formada por los juzgados y tribunales de lo social, que resuelve los conflictos individuales o colectivos que surgen en materia laboral y de seguridad social." },
+    { "term": "SMAC (Servicio de Mediación, Arbitraje y Conciliación)", "def": "Organismo de la comunidad autónoma ante el que se solicita la mediación, conciliación o reclamación previa cuando el trabajador no está conforme con las decisiones del empresario o las resoluciones de la Seguridad Social." },
+    { "term": "Reducción de jornada", "def": "Disminución de la jornada de trabajo diaria, con la correspondiente disminución proporcional del salario, a la que tienen derecho determinados trabajadores por motivos de cuidado de menores o familiares, entre otros supuestos." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿cuál es la duración máxima de la jornada de trabajo semanal, de promedio en cómputo anual?",
+      "options": ["40 horas semanales", "35 horas semanales", "45 horas semanales", "48 horas semanales"],
+      "correct": 0,
+      "explanation": "El temario indica que la duración máxima de la jornada será de 40 horas semanales de promedio en cómputo anual."
+    },
+    {
+      "question": "¿Cuántas horas extraordinarias como máximo se podrán realizar al año, según el temario, salvo que se compensen con tiempo libre o sean por fuerza mayor?",
+      "options": ["60 horas", "80 horas", "100 horas", "120 horas"],
+      "correct": 1,
+      "explanation": "El temario señala que, como máximo, se harán 80 horas extra al año, a no ser que se compensen con tiempo libre o sean por fuerza mayor."
+    },
+    {
+      "question": "¿A cuál de los siguientes colectivos se le prohíbe realizar horas extraordinarias, según el temario, salvo fuerza mayor o irregularidades en el relevo de turnos?",
+      "options": ["Los técnicos titulados", "Los trabajadores con contrato indefinido", "Los trabajadores a tiempo parcial", "Los representantes sindicales"],
+      "correct": 2,
+      "explanation": "El temario indica que la realización de horas extra está prohibida para los menores de 18 años, los trabajadores a tiempo parcial, durante la nocturnidad y durante el permiso parcial de maternidad o paternidad."
+    },
+    {
+      "question": "Según el temario, ¿durante cuánto tiempo, o qué fracción de la jornada, debe desarrollarse el trabajo en horario nocturno para que se considere trabajo nocturno?",
+      "options": ["1 hora o 1/5 de la jornada", "2 horas o 1/4 de la jornada", "4 horas o 1/2 de la jornada", "3 horas o 1/3 de la jornada"],
+      "correct": 3,
+      "explanation": "El temario establece que, para considerarlo trabajo nocturno, debe darse al menos durante 3 horas o 1/3 de la jornada en horario nocturno (entre las 22:00 y las 6:00)."
+    },
+    {
+      "question": "¿Cuántos días de permiso retribuido corresponden, según el temario, por matrimonio?",
+      "options": ["15 días naturales", "1 día", "2 días", "4 días"],
+      "correct": 0,
+      "explanation": "El temario establece un permiso retribuido de 15 días naturales por matrimonio."
+    },
+    {
+      "question": "Según el temario, ¿con cuántos días de antelación debe preavisar el trabajador la fecha de inicio y fin de una reducción de jornada por cuidado de menores o familiares?",
+      "options": ["5 días", "15 días", "20 días", "30 días"],
+      "correct": 1,
+      "explanation": "El temario indica que el trabajador debe preavisar con 15 días de antelación de la fecha de inicio y fin de la reducción de jornada."
+    },
+    {
+      "question": "¿Cuál es, según el temario, la duración máxima del periodo de prueba para los técnicos titulados, si no se ha establecido otra cosa en el convenio colectivo?",
+      "options": ["Un mes", "Dos meses", "Seis meses", "Un año"],
+      "correct": 2,
+      "explanation": "El temario fija, en defecto de convenio colectivo, un máximo de seis meses para los técnicos titulados."
+    },
+    {
+      "question": "Según el temario, ¿qué órgano conoce, con ámbito de actuación provincial, los conflictos laborales individuales y colectivos de ámbito provincial o inferior?",
+      "options": ["El Tribunal Supremo", "La Audiencia Nacional", "Los Tribunales Superiores de Justicia", "Los Juzgados de lo Social"],
+      "correct": 3,
+      "explanation": "El temario señala que los Juzgados de lo Social tienen un ámbito de actuación provincial y conocen de los conflictos laborales individuales y colectivos de ámbito provincial o inferior."
+    }
+  ],
+  "_sources": {
+    "s1": "U6 Condiciones laborales III.pdf, p. 4",
+    "s2": "U6 Condiciones laborales III.pdf, p. 5",
+    "s3": "U6 Condiciones laborales III.pdf, p. 5",
+    "s4": "U6 Condiciones laborales III.pdf, p. 6",
+    "s5": "U6 Condiciones laborales III.pdf, p. 6",
+    "s6": "U6 Condiciones laborales III.pdf, pp. 7-8",
+    "s7": "U6 Condiciones laborales III.pdf, p. 9",
+    "s8": "U6 Condiciones laborales III.pdf, pp. 10-11",
+    "s9": "U6 Condiciones laborales III.pdf, p. 12"
+  }
+}

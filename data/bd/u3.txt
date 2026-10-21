@@ -1,0 +1,216 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 10:27
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 10:28
+Tiempo empleado	54 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+1FN busca introducir valores:
+Pregunta 1Respuesta
+
+A.
+Duplicados.
+
+B.
+Numéricos.
+
+C.
+Atómicos.
+
+D.
+Ninguna de las anteriores es correcta.
+Retroalimentación
+La respuesta correcta es: Atómicos.
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+DER son las siglas de:
+Pregunta 2Respuesta
+
+A.
+Diagrama de Entidad/Relación.
+
+B.
+Diacronía entidad/relación.
+
+C.
+Diseño entidad/Relación.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: Diagrama de Entidad/Relación.
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El valor NULL:
+Pregunta 3Respuesta
+
+A.
+Indica el valor 0.
+
+B.
+Indica un valor indeterminado.
+
+C.
+Indica el valor nulo.
+
+D.
+Todas las anteriores son incorrectas.
+Retroalimentación
+La respuesta correcta es: Indica el valor nulo.
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+En el modelo físico de datos los valores lógicos se marcan con el prefijo:
+Pregunta 4Respuesta
+
+A.
+V.
+
+B.
+v.
+
+C.
+L.
+
+D.
+l.
+Retroalimentación
+La respuesta correcta es: l.
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La integridad referencial se puede mantener empleando:
+Pregunta 5Respuesta
+
+A.
+Prohibiciones a ciertas operaciones.
+
+B.
+Transmisión en cascada.
+
+C.
+Valores por defecto.
+
+D.
+Todas las anteriores son correctas.
+Retroalimentación
+La respuesta correcta es: Todas las anteriores son correctas.
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La política de bloqueo que permite la consulta del valor del elemento bloqueado, pero prohibiendo su modificación.
+Pregunta 6Respuesta
+
+A.
+Exclusivas.
+
+B.
+Compartidos.
+
+C.
+Prohibitivos.
+
+D.
+Relacional.
+Retroalimentación
+La respuesta correcta es: Compartidos.
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Lo que en un modelo entidad/ relación es una entidad, en un modelo físico es llamado:
+Pregunta 7Respuesta
+
+A.
+Registro.
+
+B.
+Entidad.
+
+C.
+Tabla.
+
+D.
+Tipo
+Retroalimentación
+La respuesta correcta es: Tabla.
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los identificadores siempre emplean:
+Pregunta 8Respuesta
+
+A.
+El prefijo I.
+
+B.
+El prefijo ID.
+
+C.
+El sufijo I.
+
+D.
+El sufijo ID.
+Retroalimentación
+La respuesta correcta es: El sufijo ID.
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Podemos encontrar un total de:
+Pregunta 9Respuesta
+
+A.
+2 Formas Normales.
+
+B.
+3 Formas Normales.
+
+C.
+5 Formas Normales.
+
+D.
+6 Formas Normales.
+Retroalimentación
+La respuesta correcta es: 6 Formas Normales.
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+UNIQUE es:
+Pregunta 10Respuesta
+
+A.
+Una restricción en SQL se utiliza para garantizar que no se inserten valores duplicados en una columna.
+
+B.
+Una restricción en SQL se utiliza para garantizar los valores tipo NULL.
+
+C.
+Una restricción en SQL se utiliza para garantizar que no se inserten valores con un formato diferente al destinado.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: Una restricción en SQL se utiliza para garantizar que no se inserten valores duplicados en una columna.

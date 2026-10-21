@@ -1,0 +1,704 @@
+{
+  "subject": "bd",
+  "unit": 4,
+  "title": "El lenguaje SQL. DDL",
+  "intro": "En esta unidad conoceremos el lenguaje SQL, creado poco después de que E.F. Codd definiera el modelo relacional por dos trabajadores de IBM Research Center. Al principio se llamó SEQUEL (structured English query language), pero por un conflicto de Copyright con otro nombre pasó a llamarse SQL. Es un lenguaje de alto nivel, no procedimental, que toma sus bases del álgebra y el cálculo relacional y que sirve para comunicarse con un sistema gestor de bases de datos. Veremos que se divide en tres sublenguajes (DDL, DML y DCL), los tipos de datos del estándar SQL:1999, cómo instalar un SGBD (MySQL o MariaDB) y, sobre todo, el lenguaje de definición de datos (DDL): cómo crear, modificar y eliminar bases de datos, tablas, índices y tipos de datos definidos por el usuario.",
+  "objectives": [
+    "Conoceremos los condicionantes en que surgió el lenguaje SQL.",
+    "Habremos comprendido el ámbito y estructura del lenguaje SQL.",
+    "Estaremos familiarizados con los tipos de datos del SQL estándar.",
+    "Seremos capaces de crear, modificar y eliminar objetos de la base de datos mediante el DDL."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "4.1. SQL. Tipos de lenguajes",
+      "short": "SQL. Tipos de lenguajes",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las distintas funciones que se pueden realizar con SQL como lenguaje se pueden dividir en tres sublenguajes:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "Sublenguaje",
+              "title": "DDL (data definition language)",
+              "desc": "Lenguaje de definición de datos; nos facilita la creación de la estructura de la base de datos, tablas y la propia base de datos."
+            },
+            {
+              "kicker": "Sublenguaje",
+              "title": "DML (data manipulation language)",
+              "desc": "Lenguaje de manipulación de datos; es el lenguaje que nos permite trabajar sobre los datos que contiene la base de datos, como la modificación o consulta de los datos."
+            },
+            {
+              "kicker": "Sublenguaje",
+              "title": "DCL (data control language)",
+              "desc": "Lenguaje de control de datos; es el lenguaje que usaremos para administrar la seguridad de los datos mediante permisos y usuarios."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Como en el lenguaje SQL no hay una universalidad, debido a que se ha ido implementando de distintos modos a lo largo de los años, en esta unidad se sigue la sintaxis SQL estándar, que es la recogida en la versión SQL:1999."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "4.2. Tipos de datos en SQL",
+      "short": "Tipos de datos en SQL",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El estándar de SQL define los siguientes tipos de datos, agrupados por familias:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            {
+              "title": "Cadenas de caracteres",
+              "content": "CHAR (CHARACTER): cadena de caracteres de longitud fija que hay que especificar; si no se especifica nada, será de un solo carácter. Si el dato almacenado tiene una longitud menor que la definida, se rellena con espacio, por lo que el número indicado es en realidad un máximo de caracteres a escribir por el usuario. Ejemplo: un DNI en un campo 'cDNI' se definiría como CHAR(9).\n\nVARCHAR (CHARACTER VARYING): cadena de caracteres en la que la longitud puede variar, pero hay que definir una longitud máxima. A diferencia de CHAR, aunque se almacene un dato de una longitud menor a la definida, solo se almacena lo que se introduce y no se rellena de ningún modo. Ejemplo: el campo 'cNombre' de tipo VARCHAR(60), donde 'Juan' sería un nombre admitido sin problema.\n\nCLOB (CHARACTER LARGE OBJECT): cadena de caracteres de gran tamaño que se almacena en un archivo aparte al de la tabla. Algunos SGBD limitan el trabajo con este tipo de datos."
+            },
+            {
+              "title": "Números exactos",
+              "content": "Su uso debe ser para almacenar código o valores numéricos necesarios para realizar operaciones. El ejemplo más común es el de un número de teléfono, que, aunque sea exacto, debe almacenarse como una cadena de caracteres porque no se va a operar con él y no sirve de identificador.\n\nINT (INTEGER): números enteros que se pueden almacenar en 4 bytes, con un rango de -2 147 483 648 a 2 147 483 647.\n\nSMALLINT: números enteros almacenados en 2 bytes, con un rango de -32 768 a 32 767.\n\nNUMERIC o DEC (DECIMAL): número que tiene una parte decimal de tamaño fijo; hay que especificar el número de dígitos totales y el de dígitos decimales, separados por una coma. Ejemplo: el campo 'nNotaSelectividad' se podría definir como NUMERIC(4,2), dos dígitos enteros y dos decimales."
+            },
+            {
+              "title": "Números aproximados",
+              "content": "Dan la opción de que el rango donde movernos en valores decimales sea mayor que en los datos NUMERIC, pero también menos exactos.\n\nFLOAT o REAL: número real en coma flotante.\n\nDOUBLE: número real en coma flotante, pero con doble precisión."
+            },
+            {
+              "title": "Fechas, horas e intervalos",
+              "content": "DATE: almacena la fecha en formato año-mes-día.\n\nTIME: almacena la hora en formato hora-minuto-segundo.\n\nTIMESTAMP: almacena la fecha y la hora en la que se modifique el registro afectado, en formato año-mes-día-hora-minuto-segundo.\n\nINTERVAL: representa un intervalo a lo largo del tiempo; tenemos dos formatos, años-meses o días-horas-minutos-segundos.\n\nLos SGBD almacenan normalmente los datos de una fecha concreta como todos los segundos que han transcurrido desde el día 1 de enero de 1970. Este formato se llama Unix time y es común para otros tipos de software."
+            },
+            {
+              "title": "Valores lógicos",
+              "content": "BOOLEAN: incluye los valores 'true' y 'false' para dictaminar si algo es verdadero o falso; dependiendo de la implementación, también se podría almacenar el valor NULL (nulo)."
+            },
+            {
+              "title": "Objetos binarios",
+              "content": "BLOB (BINARY LARGE OBJECT): almacena imágenes, documentos u otros objetos de carácter binario que normalmente se almacenan en un archivo fuera de la tabla en la que estén referenciados.\n\nTipos definidos por el usuario: tipos propios que se tratan con detalle más adelante, en el apartado de definición de tipos de datos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "4.3. Instalación de un SGBD",
+      "short": "Instalación de un SGBD",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para poder trabajar con el lenguaje SQL es necesario tener instalado un sistema gestor de bases de datos. Existen numerosos SGBD, pero esta unidad se centra en MySQL Server y en MariaDB, software libre, gratuito y muy usado en el día a día."
+        },
+        {
+          "type": "text",
+          "content": "MySQL surgió en 1995 de la mano del programador Michael Widenius, para dar solución a un sistema de almacenamiento de sus archivos. En 2008 MySQL fue adquirido por Sun Microsystems, que en 2010 fue comprada por Oracle Corporation, convirtiendo a MySQL en una base de datos comercial. A raíz de este hecho, Michael Widenius decidió fundar la MariaDB Foundation y crear el SGBD MariaDB, un clon de MySQL, para garantizar que siguiera existiendo una base de datos de este tipo open source y gratuita, y evitar que Oracle comercializase por completo MySQL. Por eso se puede utilizar MySQL o MariaDB, ya que son prácticamente el mismo sistema. Sus páginas oficiales son https://mysql.com/ y https://mariadb.com/, donde se dispone de información de los servicios que ofrecen, descargas y manuales de apoyo, por ejemplo para su instalación."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "4.3.1. MySQL",
+      "short": "MySQL",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En Windows: para instalar MySQL hay que descargar el ejecutable desde la página web oficial, en el apartado de descargas, dentro de MySQL Community (GLP) Downloads, seleccionando la opción MySQL Installer for Windows. Existen dos instaladores: uno completo, que no necesita conexión a internet para descargar los ficheros de instalación, y otro más liviano, que luego descarga de internet los ficheros esenciales."
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "Paso 1",
+              "title": "Asistente de instalación",
+              "desc": "El asistente ofrece distintas opciones de instalación; se elige la opción custom, incluyendo el servidor y el terminal, ya que las demás funcionalidades no son necesarias."
+            },
+            {
+              "kicker": "Paso 2",
+              "title": "Configuración de la conectividad",
+              "desc": "Es posible indicar el puerto y otras opciones avanzadas de logging."
+            },
+            {
+              "kicker": "Paso 3",
+              "title": "Configuración de autenticación y usuarios",
+              "desc": "Hay que indicar la contraseña que tendrá el usuario principal de administración root."
+            },
+            {
+              "kicker": "Paso 4",
+              "title": "Configuración del servicio de Windows",
+              "desc": "Se indica el nombre del servicio del servidor y si se inicia automáticamente al arrancar el sistema operativo."
+            },
+            {
+              "kicker": "Paso 5",
+              "title": "Finalizar",
+              "desc": "Si todo ha ido bien se dispone del terminal de MySQL Command Line Client, que solicita la contraseña del usuario root configurada durante la instalación; una vez dentro se puede ejecutar cualquier sentencia SQL, por ejemplo select version() para ver la versión de la base de datos."
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "content": "mysql> select version();\n+-----------+\n| version() |\n+-----------+\n| 8.0.32    |\n+-----------+\n1 row in set (0.00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "En Linux (Debian): se abre el terminal del sistema y se ejecuta el comando su root para loguearse como superusuario. Si el sistema operativo no está actualizado, hay que añadir antes un repositorio con los paquetes y librerías esenciales, ya que no vienen por defecto con Debian. Después se actualizan los repositorios y los paquetes con apt update y apt upgrade, y se añade el repositorio con la lista de paquetes de MySQL descargándolo primero a local y añadiéndolo después con dpkg. A continuación se vuelve a actualizar la lista de paquetes y se instala mysql-server; durante la instalación se solicitará la contraseña del usuario root y su confirmación, y la forma de autenticación, dejando la que viene por defecto; al terminar habrá que reiniciar. Por último se verifica que el servicio se ha instalado correctamente y se conecta con la base de datos."
+        },
+        {
+          "type": "code",
+          "content": "su root\necho “deb http://ftp.debian.org/debian unstable main contrib” > /etc/apt/sources.list.d/debian.list\napt update\napt upgrade\nwget https://dev.mysql.com/get/mysql-apt-config_0.8.24-1_all.deb\nsudo dpkg -i mysql-apt-config_0.8.24-1_all.deb\nsudo apt-get update\nsudo apt-get install mysql-server\nsystemctl status mysql\nmysql -p"
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario (recuadro IMPORTANTE): es importante mencionar que la versión del paquete mysql-apt-config puede variar; es recomendable ir a la página oficial para consultar la última versión."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "4.3.2. MariaDB",
+      "short": "MariaDB",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En Windows: previamente hay que descargar el ejecutable desde la página web oficial, en el apartado de descargas, seleccionando la versión y el sistema operativo Windows."
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "Paso 1",
+              "title": "Asistente de instalación",
+              "desc": "Se eligen las funcionalidades que ofrece MariaDB; en este caso se dejan por defecto todas las opciones seleccionadas. La más interesante es HeidiSQL, un cliente gráfico que facilita conectarse al servidor y trabajar con él."
+            },
+            {
+              "kicker": "Paso 2",
+              "title": "Autenticación del root y ruta de datos",
+              "desc": "Se indica la contraseña que tendrá el usuario principal de administración root, la codificación de los caracteres y la ruta de los datos del servidor."
+            },
+            {
+              "kicker": "Paso 3",
+              "title": "Servicio de Windows y conectividad",
+              "desc": "Se indica el nombre del servicio del servidor, el puerto y el tamaño del buffer de la base de datos."
+            },
+            {
+              "kicker": "Paso 4",
+              "title": "Finalizar",
+              "desc": "Si todo ha ido bien se dispone del terminal de MySQL Client para MariaDB, que solicita la contraseña del usuario root configurada durante la instalación; una vez dentro se puede ejecutar cualquier sentencia SQL, por ejemplo select version()."
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "content": "MariaDB [(none)]> select version();\n+------------------+\n| version()        |\n+------------------+\n| 10.10.3-MariaDB  |\n+------------------+\n1 row in set (0.000 sec)"
+        },
+        {
+          "type": "text",
+          "content": "En Linux (Debian): es recomendable tener actualizados todos los paquetes y librerías del sistema antes de proceder con la instalación de MariaDB. Se abre el terminal y se ejecuta su root para loguearse como superusuario, se actualiza la lista del repositorio y se instala el servidor con mariadb-server (es posible que requiera algunos paquetes adicionales procedentes de la ISO o CD de instalación de Debian). Se verifica la instalación y la versión, y se configura la seguridad de acceso con mysql_secure_installation, un asistente de texto que pregunta la contraseña del usuario root y, entre otras cosas, si se cambia el acceso con el sistema de autenticación de unix, si se cambia la contraseña de root, si se borran los usuarios Anonymous, si se deshabilita el login remoto y si se borra la base de datos test. Por último se accede a la base de datos."
+        },
+        {
+          "type": "code",
+          "content": "su root\napt-get update\nsudo apt-get install mariadb-server\nmariadb --version\nsudo mysql_secure_installation\nmysql -u root -p"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "mysql_secure_installation",
+              "title": "¿Cambiar a autenticación unix_socket?",
+              "desc": "Se indica N."
+            },
+            {
+              "kicker": "mysql_secure_installation",
+              "title": "¿Cambiar la contraseña del root?",
+              "desc": "Se indica N."
+            },
+            {
+              "kicker": "mysql_secure_installation",
+              "title": "¿Borrar los usuarios Anonymous?",
+              "desc": "Se indica Y."
+            },
+            {
+              "kicker": "mysql_secure_installation",
+              "title": "¿Deshabilitar el login remoto?",
+              "desc": "Se indica Y."
+            },
+            {
+              "kicker": "mysql_secure_installation",
+              "title": "¿Borrar la base de datos test y su acceso?",
+              "desc": "Se indica N."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "4.4. Lenguaje de definición de datos (DDL)",
+      "short": "Definición de datos (DDL)",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La función del lenguaje DDL es la de crear, modificar y borrar objetos presentes en una base de datos, y también la propia base de datos."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "4.4.1. Definición de bases de datos",
+      "short": "Def. de bases de datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para crear una base de datos se usa la siguiente sentencia:"
+        },
+        {
+          "type": "code",
+          "content": "CREATE DATABASE nombre_bd;"
+        },
+        {
+          "type": "text",
+          "content": "En el siguiente ejemplo se crea una base de datos que se va a llamar bduniversae:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> create database bduniversae;\nQuery OK, 1 row affected (0.01 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Para comprobar que la base de datos se ha añadido al sistema se lanza el siguiente comando:"
+        },
+        {
+          "type": "code",
+          "content": "SHOW databases;"
+        },
+        {
+          "type": "text",
+          "content": "MySQL trae por defecto cuatro bases de datos para la gestión del propio SGBD (information_schema, mysql, performance_schema y sys); con la que acabamos de crear (bduniversae) pasan a ser cinco las bases de datos del sistema."
+        },
+        {
+          "type": "text",
+          "content": "Para borrar una base de datos se usa la siguiente sentencia:"
+        },
+        {
+          "type": "code",
+          "content": "DROP DATABASE nombre_bd;"
+        },
+        {
+          "type": "text",
+          "content": "Siguiendo el ejemplo, se borra la base de datos bduniversae creada anteriormente:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> drop database bduniversae;\nQuery OK, 0 rows affected (0.01 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Al lanzar de nuevo SHOW databases; para ver las bases de datos del SGBD, se comprueba que bduniversae ha desaparecido y vuelven a quedar solo las cuatro bases de datos del sistema."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "4.4.2. Definición de tablas",
+      "short": "Definición de tablas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para crear una tabla se usa la siguiente sintaxis:"
+        },
+        {
+          "type": "code",
+          "content": "CREATE TABLE nombre_tabla (\ncampo1 tipo[(longitud)] [NOT NULL] [UNIQUE] \n[PRIMARY KEY] [CHECK condición] [DEFAULT \nvalor][, [\n…\ncampoN … ]\n[, PRIMARY KEY (campos)]\n[, FOREIGN KEY (campos) REFERENCES tabla \n(campos)\n[{ON UPDATE [NO ACTION|SET DEFAULT|SET \nNULL|CASCADE]\n[ON DELETE [NO ACTION|SET DEFAULT|SET \nNULL|CASCADE]]\n}|\n{ON DELETE [NO ACTION|SET DEFAULT|SET \nNULL|CASCADE]\n[ON UPDATE [NO ACTION|SET DEFAULT|SET \nNULL|CASCADE]]\n}]]\n…\n);"
+        },
+        {
+          "type": "text",
+          "content": "Para poder crear una tabla, primero hay que solicitar el uso de una base de datos en concreto, con el comando:"
+        },
+        {
+          "type": "code",
+          "content": "use nombre_bd;"
+        },
+        {
+          "type": "code",
+          "content": "mysql> use bdempresa;\nDatabase changed"
+        },
+        {
+          "type": "text",
+          "content": "A continuación se crea una de las tablas que se vieron en ejemplos de la unidad anterior. Los campos 'cNombreProveedor' y 'nTelefono' no pueden estar nulos, y además el campo del teléfono también debe ser único, pues dos proveedores no pueden tener el mismo número de teléfono:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> create table TProveedor (\n    -> nCodProveedorID NUMERIC(5,0) NOT NULL UNIQUE PRIMARY KEY,\n    -> cNombreProveedor VARCHAR(50) NOT NULL,\n    -> cWeb VARCHAR(50),\n    -> nTelefono NUMERIC(9,0) NOT NULL UNIQUE,\n    -> cDireccion VARCHAR(50)\n    -> );\nQuery OK, 0 rows affected (0.07 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Ahora se crea una tabla adicional, 'TProvision', con una doble clave primaria, donde uno de los campos que la forman hace además referencia a la clave primaria de 'TProveedor'. Por último se añade 'ON UPDATE CASCADE ON DELETE CASCADE', que indica que, si se actualiza la clave principal o se elimina un registro, se actualizará dicha información también en la clave foránea:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> create table TProvision (\n    -> nCodProveedorID NUMERIC(5,0) NOT NULL UNIQUE,\n    -> nProductoID NUMERIC(7,0) NOT NULL UNIQUE,\n    -> CONSTRAINT PK_Provision PRIMARY KEY(nCodProveedorID,nProductoID),\n    -> FOREIGN KEY (nCodProveedorID) REFERENCES TProveedor (nCodProveedorID)\n    -> ON UPDATE CASCADE\n    -> ON DELETE CASCADE\n    -> );\nQuery OK, 0 rows affected (0.03 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Para realizar modificaciones en tablas se usa la sentencia ALTER TABLE, con la que se puede añadir, modificar o borrar un campo. Para añadir un campo:"
+        },
+        {
+          "type": "code",
+          "content": "ALTER TABLE nombre_tabla\nADD campo tipo[(longitud)] [NOT NULL] [UNIQUE] \n[PRIMARY KEY]\n[CHECK condición] [DEFAULT valor];"
+        },
+        {
+          "type": "text",
+          "content": "Se añade a la tabla 'TProveedor' un campo 'cCorreo' donde escribir la dirección de correo electrónico:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> ALTER TABLE TProveedor\n    -> ADD cCorreo VARCHAR(256);\nQuery OK, 0 rows affected (0.05 sec)\nRecords: 0 Duplicates: 0 Warnings: 0"
+        },
+        {
+          "type": "text",
+          "content": "Para modificar un campo:"
+        },
+        {
+          "type": "code",
+          "content": "ALTER TABLE nombre_tabla\nMODIFY COLUMN campo [tipo(longitud)] | [DROP \nDEFAULT];"
+        },
+        {
+          "type": "text",
+          "content": "Antes se había creado el campo 'nTelefono' como numérico, pero realmente, según la explicación de los tipos de datos, debería ser una cadena de caracteres, puesto que no se van a realizar operaciones con los números de teléfono:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> ALTER TABLE TProveedor\n    -> Modify Column nTelefono VARCHAR(9);\nQuery OK, 0 rows affected (0.07 sec)\nRecords: 0 Duplicates: 0 Warnings: 0"
+        },
+        {
+          "type": "text",
+          "content": "Para borrar un campo:"
+        },
+        {
+          "type": "code",
+          "content": "ALTER TABLE nombre_tabla\nDROP campo;"
+        },
+        {
+          "type": "text",
+          "content": "Se borra el campo 'cCorreo' creado anteriormente:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> ALTER TABLE TProveedor\n    -> DROP cCorreo;\nQuery OK, 0 rows affected (0.05 sec)\nRecords: 0 Duplicates: 0 Warnings: 0"
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario (recuadro IMPORTANTE): DROP DEFAULT se usa para borrar el dato que se haya puesto por defecto, si es que lo hay."
+        },
+        {
+          "type": "text",
+          "content": "Para eliminar una tabla:"
+        },
+        {
+          "type": "code",
+          "content": "DROP TABLE nombre_tabla;"
+        },
+        {
+          "type": "text",
+          "content": "Se elimina la última tabla creada, 'TProvision':"
+        },
+        {
+          "type": "code",
+          "content": "mysql> drop table TProvision\n    -> ;\nQuery OK, 0 rows affected (0.02 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Para comprobar el estado de una tabla y qué campos tiene, junto con sus características, se usa el comando:"
+        },
+        {
+          "type": "code",
+          "content": "DESC nombre_tabla;"
+        },
+        {
+          "type": "text",
+          "content": "Se describe a continuación la tabla que queda, que es 'TProveedor':"
+        },
+        {
+          "type": "table",
+          "headers": ["Field", "Type", "Null", "Key", "Default", "Extra"],
+          "rows": [
+            ["nCodProveedorID", "decimal(5,0)", "NO", "PRI", "NULL", ""],
+            ["cNombreProveedor", "varchar(50)", "NO", "", "NULL", ""],
+            ["cWeb", "varchar(50)", "YES", "", "NULL", ""],
+            ["nTelefono", "varchar(9)", "YES", "UNI", "NULL", ""],
+            ["cDireccion", "varchar(50)", "YES", "", "NULL", ""]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "4.4.3. Definición de índices",
+      "short": "Definición de índices",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los índices se usan para marcar ciertos campos con la intención de asignarles una importancia o relevancia para luego poder trabajar sobre ellos con mayor facilidad. A continuación se muestra una sintaxis algo genérica sobre cómo se trabaja con los índices. Para crear un índice:"
+        },
+        {
+          "type": "code",
+          "content": "CREATE [UNIQUE] INDEX nombre_indice\nON nombre_tabla\n(campo1 [ASC|DESC][, campo2 [ASC|DESC][, …, \ncampoN [ASC|DESC]]);"
+        },
+        {
+          "type": "text",
+          "content": "Si se especifica ASC o DESC en alguno de los campos se hace referencia a que el orden del índice será ascendente o descendente; por defecto será descendente. Se crea un índice para agrupar el nombre y el teléfono de un proveedor:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> CREATE INDEX iProveedor_Nombre_Telefono\n    -> ON TProveedor\n    -> (cNombreProveedor, nTelefono);\nQuery OK, 0 rows affected (0.06 sec)\nRecords: 0 Duplicates: 0 Warnings: 0"
+        },
+        {
+          "type": "text",
+          "content": "Para borrar un índice:"
+        },
+        {
+          "type": "code",
+          "content": "DROP INDEX nombre_indice\nON nombre_tabla;"
+        },
+        {
+          "type": "text",
+          "content": "Se borra el índice creado anteriormente:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> DROP INDEX iProveedor_Nombre_Telefono on TProveedor;\nQuery OK, 0 rows affected (0.02 sec)\nRecords: 0 Duplicates: 0 Warnings: 0"
+        },
+        {
+          "type": "text",
+          "content": "En MySQL también se puede usar la modificación de tablas para borrar índices, como en el siguiente ejemplo:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> alter table TProveedor\n    -> drop index iProveedor_Nombre_Telefono;\nQuery OK, 0 rows affected (0.02 sec)\nRecords: 0 Duplicates: 0 Warnings: 0"
+        },
+        {
+          "type": "text",
+          "content": "Por mucho que los índices aportan numerosas ventajas, también crean una redundancia sobre la base de datos y ralentizan ciertas acciones relacionadas con los datos, por lo que es importante no abusar de esta técnica."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "4.4.4. Definición de tipos de datos",
+      "short": "Def. tipos de datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En algunas bases de datos el usuario puede crear tipos como quiera, para reutilizarlos a la hora de crear o modificar campos de las tablas. Estos tipos nuevos son en realidad alias de otros tipos. La sentencia para crear tipos es:"
+        },
+        {
+          "type": "code",
+          "content": "CREATE TYPE nombre_tipo AS tipo[(longitud)];"
+        },
+        {
+          "type": "text",
+          "content": "En MySQL, por ejemplo, no funciona la creación de tipos."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "4.5. Resumen de comandos",
+      "short": "Resumen de comandos",
+      "blocks": [
+        {
+          "type": "table",
+          "headers": ["Comando", "Función"],
+          "rows": [
+            ["show databases;", "Visualiza las bases de datos actualmente activas"],
+            ["use database;", "Nos permite utilizar una base de datos"],
+            ["show tables;", "Muestra las tablas de la base de datos actual"],
+            ["desc table;", "Nos permite ver la estructura completa de una tabla"],
+            ["create database database;", "Crea una base de datos"],
+            ["drop database database;", "Borra la base de datos seleccionada"],
+            ["create table table;", "Crea una tabla"],
+            ["alter table table", "(ver subcomandos siguientes)"],
+            ["+ change campo;", "+ Modifica un campo"],
+            ["+ rename nombre;", "+ Cambia el nombre a la tabla"],
+            ["+ drop columna;", "+ Borra una columna"],
+            ["+ add columba;", "+ Añade una columna"],
+            ["+ type=innoDB;", "+ Se convierte la tabla a tipo innoDB"],
+            ["+ add index indice (campos);", "+ Crea índices"],
+            ["+ add unique index indice (campos);", "+ Crea un índice único"],
+            ["+ add primary key (campos);", "+ Se crean las claves primarias de la tabla"],
+            ["+ drop index indice;", "+ Se borra un índice"],
+            ["+ drop primary key;", "+ Borra la clave primaria"],
+            ["+ modify..", "+ Para cambiar el tipo de una columna sin renombrarla"],
+            ["drop table table;", "Borra una tabla"],
+            ["create index indice on table (campos);", "crea índices"],
+            ["drop index indice on table;", "Borra un índice"],
+            ["create index indice on table (campos);", "Crea índices"],
+            ["drop index indice on table;", "Borra un índice"],
+            ["select user();", "Muestra el usuario actual"],
+            ["select version();", "Muestra la versión actual de mysql"],
+            ["select now(); / select sysdate();", "Muestra la fecha y hora actual"],
+            ["select database();", "Muestra la base de datos actual"],
+            ["select curdate(); / select current_date;", "Muestra la fecha actual"],
+            ["truncate table table;", "Borra la tabla y la vuelve a crear vacía"],
+            ["create type nombre;", "Crea un tipo de dato según el tipo de base de dato"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: en la fila para añadir una columna, la tabla del temario escribe literalmente 'add columba;'. Por el contexto y por la descripción adjunta ('Añade una columna'), se trata de una errata de 'add columna;', pero se reproduce aquí tal cual aparece en el original. También aparecen repetidas dos veces, idénticas, las filas de 'create index … / drop index …', tal como figuran en la tabla original del temario."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "4.6. Caso práctico",
+      "short": "Caso práctico",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se solicita realizar una base de datos del mundo de Pokemons. Se pide crear la estructura de la base de datos según la siguiente descripción: es necesario registrar los entrenadores, identificando cada uno de ellos con un código numérico, y deben disponer de nombre, sexo, dinero, fecha en que empieza la aventura y el tiempo jugado (en minutos). Cada entrenador solo puede poseer una Pokédex, que registrará el número total de los Pokemons vistos y capturados; las Pokédex se identifican por un código numérico. Debe haber un registro de todos los Pokemons existentes, cada uno identificado por un código numérico, junto con su nombre (que debe ser único), sexo, peso, altura y si es legendario o no; un Pokémon debe poder conocer a qué Pokémon evoluciona, siempre que exista tal evolución. Una Pokédex debe registrar todos los Pokemons que un entrenador ha visto o capturado, conociendo la fecha en que se produce el evento, la experiencia y el nivel si el Pokémon es capturado (si solo se ha visto, no es necesario indicar experiencia y nivel). Además, se debe conocer los tipos a los que pertenece cada Pokémon, y cada tipo de Pokémon debe disponer de los tipos de ataque que puede hacer, cada uno con nombre único. En los mapas de juego existen regiones identificadas por un código numérico, nombre, coordenadaX, coordenadaY y extensión; una región puede tener varias ciudades y una ciudad solo puede estar en una región, y las regiones deben poder identificar el tipo de área que son (desierto, campo, bosque, tundra...). Los Pokemons pueden pertenecer a más de una región y una región puede contener diferentes Pokemons. Por último, se debe poder conocer la fecha en que un entrenador visita una región y el tiempo que ha estado. Además, se indica que se van a realizar muchas operaciones sobre los campos nombre de un entrenador y nombre de una región, por lo que hay que determinar el elemento de estructura necesario para optimizarlo y mostrar el comando correspondiente."
+        },
+        {
+          "type": "text",
+          "content": "A partir del diagrama entidad/relación diseñado para este enunciado, el temario propone el siguiente modelo físico de datos:"
+        },
+        {
+          "type": "code",
+          "content": "POKEDEXS (Código, NumCapturas, NumVistos)\nENTRENADORES (Código, Nombre, Sexo, Dinero, FechaAventura, TiempoJugado, CódigoPokedex)\n› {CódigoPokedex} es clave foránea de POKEDEXS\nPOKEMONS (Código, Nombre, Sexo, Peso, Altura, Legendario, Evolución)\n› {Nombre} es clave alternativa\n› {Evolución} es clave foránea de POKEMONS\nREGISTROS (CódigoPokedex, CódigoPokemon, FechaRegistro, Experiencia, Nivel, Captura)\n› {CódigoPokedex} es clave foránea de POKEDEXS\n› {CódigoPokemon} es clave foránea de POKEMONS\nTIPOSATAQUE (Código Nombre)\n› {Nombre} es clave alternativa\nTIPOSPOKEMON (Código, Nombre)"
+        },
+        {
+          "type": "code",
+          "content": "ATAQUESPORTIPO (CódigoTipo, CódigoTipoAtaque)\n› {CódigoTipo} es clave foránea de TIPOSPOKEMON\n› {CódigoTipoAtaque} es clave foránea de TIPOSATAQU\nTIPOS (CódigoPokemon, CódigoTipo)\n› {CódigoPokemon} es clave foránea de POKEMONS\n› {CódigoTipo} es clave foránea de TIPOSPOKEMON\nREGIONES (Código, Nombre, CoordenadaX, CoordenadaY, Extensión)\nCIUDADES (Código, Nombre, CódigoRegión)\n› {CódigoRegión} es clave foránea de REGIONES\nTIPOSAREA (Código, Nombre)\nVISITAS (CódigoRegión, CódigoEntrenador, Fecha, Tiempo)\n› {CódigoRegión} es clave foránea de REGIONES\n› {CódigoEntrenador} es clave foránea de ENTRENADORES\nAREASPORREGION (CódigoRegión, CódigoÁrea)\n› {CódigoRegión} es clave foránea de REGIONES\n› {CódigoÁrea} es clave foránea de TIPOSAREAS\nPOKEMONSPORREGION (CódigoRegión, CódigoPokemon)\n› {CódigoRegión} es clave foránea de REGIONES\n› {CódigoPokemon} es clave foránea de POKEMONS"
+        },
+        {
+          "type": "text",
+          "content": "Solución. Primero se crea la base de datos y se indica su uso:"
+        },
+        {
+          "type": "code",
+          "content": "CREATE DATABASE pokemonDB;\nUSE pokemonDB;"
+        },
+        {
+          "type": "text",
+          "content": "A continuación se crean las tablas. El orden es muy importante: primero las tablas con menor dependencia en las relaciones, ya que si se ponen antes las tablas con claves foráneas, dará un error porque no existe todavía la tabla a la que hacen referencia."
+        },
+        {
+          "type": "code",
+          "content": "CREATE OR REPLACE TABLE POKEDEXS (\ncodigo INT AUTO_INCREMENT, \ncapturas INT NOT NULL,\nvistos INT NOT NULL,\nCONSTRAINT PK_POKEDEXS PRIMARY KEY (codigo)\n);\nCREATE OR REPLACE TABLE ENTRENADORES (\ncodigo INT AUTO_INCREMENT, \nnombre VARCHAR(15) NOT NULL,\nsexo VARCHAR(10) NOT NULL,\ndinero FLOAT NOT NULL,\nfechaaventura DATE NOT NULL,\ntiempojugado INT NOT NULL,\ncodigoPokedex INT NOT NULL,\nCONSTRAINT PK_ENTRENADORES PRIMARY KEY (codigo),\nCONSTRAINT FK_POKEDEX FOREIGN KEY (codigoPokedex) \nREFERENCES POKEDEXS(codigo)\n);\nCREATE OR REPLACE TABLE POKEMONS (\ncodigo INT AUTO_INCREMENT, \nnombre VARCHAR(15) NOT NULL,\npeso FLOAT NOT NULL,\naltura FLOAT NOT NULL,\nlegendario BOOLEAN NOT NULL,\nevolucion INT,\nCONSTRAINT PK_POKEMONS PRIMARY KEY (codigo),\nCONSTRAINT U_NOMBRE UNIQUE (nombre),\nCONSTRAINT FK_EVOLUCION FOREIGN KEY (evolucion) \nREFERENCES POKEMONS(codigo)\n);"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el modelo físico descrito más arriba incluye 'Sexo' entre los atributos de POKEMONS, pero la sentencia CREATE TABLE POKEMONS del temario no declara ningún campo 'sexo'; es una diferencia real y comprobable entre el modelo descrito en prosa y el código SQL del caso práctico, que se reproduce aquí tal cual aparece."
+        },
+        {
+          "type": "code",
+          "content": "CREATE OR REPLACE TABLE REGISTROS (\ncodigoPokedex INT NOT NULL,\ncodigoPokemon INT NOT NULL,\nfechaRegistro DATETIME NOT NULL,\nexperiencia FLOAT,\nnivel INT,\ncaptura BOOLEAN NOT NULL,\nCONSTRAINT PK_REGISTROS PRIMARY KEY (codigoPokedex, codigoPokemon, fechaRegistro)\n);"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el modelo físico indica que {CódigoPokedex} es clave foránea de POKEDEXS y {CódigoPokemon} es clave foránea de POKEMONS para la tabla REGISTROS, pero la sentencia CREATE TABLE REGISTROS del temario no declara ninguna cláusula FOREIGN KEY; es, de nuevo, una diferencia real y comprobable entre el modelo descrito y el código SQL, reproducida tal cual aparece en el original."
+        },
+        {
+          "type": "code",
+          "content": "CREATE OR REPLACE TABLE TIPOS_ATAQUE (\ncodigo INT AUTO_INCREMENT,\nnombre VARCHAR(10) NOT NULL,\nCONSTRAINT PK_TIPOATAQUES PRIMARY KEY (codigo),\nCONSTRAINT U_TIPO UNIQUE (nombre)\n);\nCREATE OR REPLACE TABLE TIPOS_POKEMON (\ncodigo INT AUTO_INCREMENT,\nnombre VARCHAR(10) NOT NULL,\nCONSTRAINT PK_TIPOSPOKEMON PRIMARY KEY (codigo)\n);\nCREATE OR REPLACE TABLE ATAQUES_POR_TIPO (\ncodigoTipo INT NOT NULL,\ncodigoAtaque INT NOT NULL,\nCONSTRAINT PK_ATAQUESPORTIPO PRIMARY KEY \n(codigoTipo, codigoAtaque),\nCONSTRAINT FK_TIPOPOKEMON FOREIGN KEY \n(codigoTipo)\nREFERENCES TIPOS_POKEMON(codigo),\nCONSTRAINT FK_TIPOATAQUE FOREIGN KEY \n(codigoAtaque) \nREFERENCES TIPOS_ATAQUE(codigo)\n);\nCREATE OR REPLACE TABLE TIPOS (\ncodigoPokemon INT NOT NULL,\ncodigoTipo INT NOT NULL,\nCONSTRAINT PK_POKEMONTIPOS PRIMARY KEY \n(codigoPokemon, codigoTipo),\nCONSTRAINT FK_POKEMON FOREIGN KEY (codigoPokemon) \nREFERENCES POKEMONS(codigo),\nCONSTRAINT FK_TIPO FOREIGN KEY (codigoTipo)\nREFERENCES TIPOS_POKEMON(codigo)\n);"
+        },
+        {
+          "type": "code",
+          "content": "CREATE OR REPLACE TABLE REGIONES (\ncodigo INT AUTO_INCREMENT,\nnombre VARCHAR(15) NOT NULL,\ncoordenadaX FLOAT NOT NULL,\ncoordenadaY FLOAT NOT NULL,\nextension REAL NOT NULL,\nCONSTRAINT PK_REGIONES PRIMARY KEY (codigo)\n);\nCREATE OR REPLACE TABLE CIUDADES (\ncodigo INT AUTO_INCREMENT,\nnombre VARCHAR(15) NOT NULL,\ncodigoRegion INT NOT NULL,\nCONSTRAINT PK_CIUDADES PRIMARY KEY (codigo),\nCONSTRAINT FK_REGION FOREIGN KEY (codigoRegion)\nREFERENCES REGIONES(codigo)\n);\nCREATE OR REPLACE TABLE TIPOS_AREA (\ncodigo INT AUTO_INCREMENT,\nnombre VARCHAR(15) NOT NULL,\nCONSTRAINT PK_TIPO_AREAS PRIMARY KEY (codigo)\n);\nCREATE OR REPLACE TABLE VISITAS (\ncodigoRegion INT NOT NULL,\ncodigoEntrenador INT NOT NULL,\nfecha DATETIME NOT NULL,\ntiempo INT NOT NULL,\nCONSTRAINT PK_VISITAS PRIMARY KEY (codigoRegion, codigoEntrenador, fecha),\nCONSTRAINT FK_REGIONVISITA FOREIGN KEY \n(codigoRegion)\nREFERENCES REGIONES(codigo),\nCONSTRAINT FK_ENTRENADORVISITA FOREIGN KEY \n(codigoEntrenador) \nREFERENCES ENTRENADORES(codigo)\n);"
+        },
+        {
+          "type": "code",
+          "content": "CREATE OR REPLACE TABLE AREAS_POR_REGION (\ncodigoRegion INT NOT NULL,\ncodigoArea INT NOT NULL,\nCONSTRAINT PK_AREASPORREGION PRIMARY KEY \n(codigoRegion, codigoArea),\nCONSTRAINT FK_REGIONAREA FOREIGN KEY (codigoRegion) \nREFERENCES REGIONES(codigo),\nCONSTRAINT FK_AREASREGION FOREIGN KEY \n(codigoArea) \nREFERENCES TIPOS_AREA(codigo)\n);\nCREATE OR REPLACE TABLE POKEMONS_POR_REGION (\ncodigoRegion INT NOT NULL,\ncodigoPokemon INT NOT NULL,\nCONSTRAINT PK_POKEMONSPORREGION PRIMARY KEY \n(codigoRegion, codigoPokemon),\nCONSTRAINT FK_REGIONPORPOKEMON FOREIGN KEY \n(codigoRegion) \nREFERENCES REGIONES(codigo),\nCONSTRAINT FK_POKEMONPORREGION FOREIGN KEY \n(codigoPokemon) \nREFERENCES POKEMONS(codigo)\n);"
+        },
+        {
+          "type": "text",
+          "content": "Para finalizar, los campos nombre de la tabla entrenador y nombre de la tabla región van a recibir bastantes operaciones sobre sus datos; en esta situación es recomendable crear un índice para cada campo, con el fin de optimizar las operaciones de consulta."
+        },
+        {
+          "type": "code",
+          "content": "CREATE INDEX IDX_NOMBRE_ENTRENADORES \nON ENTRENADORES (nombre DESC);\nCREATE INDEX IDX_NOMBRE_REGIONES \nON REGIONES (nombre DESC);"
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "DDL", "def": "Data definition language; sublenguaje SQL que permite crear, modificar y eliminar la estructura de la base de datos, es decir, bases de datos, tablas e índices." },
+    { "term": "DML", "def": "Data manipulation language; sublenguaje SQL que permite trabajar sobre los datos que ya contiene la base de datos, como su modificación o consulta." },
+    { "term": "DCL", "def": "Data control language; sublenguaje SQL usado para administrar la seguridad de los datos mediante permisos y usuarios." },
+    { "term": "CHAR", "def": "Tipo de dato de cadena de caracteres de longitud fija; si el valor almacenado es más corto que la longitud definida, se rellena con espacios." },
+    { "term": "VARCHAR", "def": "Tipo de dato de cadena de caracteres de longitud variable con un máximo definido; solo almacena los caracteres introducidos, sin rellenar." },
+    { "term": "CLOB", "def": "Character large object; cadena de caracteres de gran tamaño que se almacena en un archivo aparte al de la tabla." },
+    { "term": "BLOB", "def": "Binary large object; objeto binario de gran tamaño (imágenes, documentos...) que normalmente se almacena fuera de la tabla en la que está referenciado." },
+    { "term": "SGBD", "def": "Sistema gestor de bases de datos; software necesario para trabajar con el lenguaje SQL, como MySQL o MariaDB." },
+    { "term": "Clave foránea", "def": "Campo de una tabla que referencia a la clave primaria de otra tabla; en SQL se define con FOREIGN KEY ... REFERENCES." },
+    { "term": "Índice", "def": "Fichero asociado a una tabla que ordena la información según ciertos campos, para poder acceder a ella con mayor rapidez." }
+  ],
+  "quiz": [
+    {
+      "question": "Antes de llamarse SQL, ¿qué nombre recibió el lenguaje creado por dos trabajadores de IBM Research Center?",
+      "options": ["QBE", "SEQUEL", "PL/SQL", "RDL"],
+      "correct": 1,
+      "explanation": "El primer nombre fue SEQUEL (structured English query language); por un conflicto de Copyright con otro nombre se decidió llamarlo SQL."
+    },
+    {
+      "question": "¿Cuál de los tres sublenguajes de SQL se encarga de crear, modificar y borrar la estructura de la base de datos?",
+      "options": ["DDL", "DML", "DCL", "DQL"],
+      "correct": 0,
+      "explanation": "El DDL (data definition language) facilita la creación de la estructura de la base de datos, las tablas y la propia base de datos."
+    },
+    {
+      "question": "¿Qué tipo de dato de cadena de caracteres rellena con espacios el valor almacenado hasta completar la longitud definida?",
+      "options": ["VARCHAR", "CLOB", "CHAR", "BLOB"],
+      "correct": 2,
+      "explanation": "CHAR es una cadena de longitud fija: si el dato almacenado es menor que la longitud definida, se rellena con espacio, a diferencia de VARCHAR, que solo almacena lo introducido."
+    },
+    {
+      "question": "¿Qué empresa adquirió MySQL en 2008, antes de que esta fuera comprada por Oracle Corporation en 2010?",
+      "options": ["IBM", "Red Hat", "Canonical", "Sun Microsystems"],
+      "correct": 3,
+      "explanation": "En 2008 MySQL fue adquirido por Sun Microsystems, que en 2010 fue comprada por Oracle Corporation, convirtiendo a MySQL en una base de datos comercial."
+    },
+    {
+      "question": "¿Qué comando de MySQL permite ver la estructura completa de una tabla (campos, tipo, nulos, claves...)?",
+      "options": ["DESC nombre_tabla;", "SHOW tables;", "USE nombre_tabla;", "CHECK nombre_tabla;"],
+      "correct": 0,
+      "explanation": "DESC nombre_tabla; permite ver la estructura completa de una tabla, como se muestra en el ejemplo de la tabla TProveedor."
+    },
+    {
+      "question": "En el ejemplo de creación de la tabla TProvision, ¿qué cláusula indica que, al actualizar la clave primaria referenciada de TProveedor, se debe actualizar también la clave foránea de TProvision?",
+      "options": ["ON DELETE CASCADE", "ON UPDATE CASCADE", "ON UPDATE SET NULL", "CHECK condición"],
+      "correct": 1,
+      "explanation": "ON UPDATE CASCADE indica que, si se actualiza la clave principal, se actualizará dicha información también en la clave foránea; de forma análoga, ON DELETE CASCADE lo hace al eliminar un registro."
+    },
+    {
+      "question": "Según el temario, ¿funciona en MySQL la sentencia CREATE TYPE para crear tipos de datos definidos por el usuario?",
+      "options": ["Solo en versiones anteriores a la 8.0", "No, en MySQL no funciona la creación de tipos", "Sí, siempre que se use InnoDB", "Sí, pero solo para tipos numéricos"],
+      "correct": 1,
+      "explanation": "El temario indica expresamente que en MySQL, por ejemplo, no funciona la creación de tipos con CREATE TYPE."
+    },
+    {
+      "question": "En el caso práctico de la base de datos de Pokemons, ¿qué se recomienda crear sobre los campos nombre de ENTRENADORES y de REGIONES, dado que van a recibir muchas operaciones de consulta?",
+      "options": ["Una vista", "Una clave candidata", "Una restricción CHECK", "Un índice"],
+      "correct": 3,
+      "explanation": "La solución del caso práctico crea un índice para cada uno de esos campos (CREATE INDEX IDX_NOMBRE_ENTRENADORES... y CREATE INDEX IDX_NOMBRE_REGIONES...) para optimizar las operaciones de consulta."
+    }
+  ],
+  "_sources": {
+    "s1": "U4 El lenguaje SQL. DDL.pdf, p.4",
+    "s2": "U4 El lenguaje SQL. DDL.pdf, p.5-6",
+    "s3": "U4 El lenguaje SQL. DDL.pdf, p.7",
+    "s4": "U4 El lenguaje SQL. DDL.pdf, p.8-13",
+    "s5": "U4 El lenguaje SQL. DDL.pdf, p.13-17",
+    "s6": "U4 El lenguaje SQL. DDL.pdf, p.18",
+    "s7": "U4 El lenguaje SQL. DDL.pdf, p.18-19",
+    "s8": "U4 El lenguaje SQL. DDL.pdf, p.19-22",
+    "s9": "U4 El lenguaje SQL. DDL.pdf, p.22-23",
+    "s10": "U4 El lenguaje SQL. DDL.pdf, p.23",
+    "s11": "U4 El lenguaje SQL. DDL.pdf, p.24",
+    "s12": "U4 El lenguaje SQL. DDL.pdf, p.25-31"
+  }
+}

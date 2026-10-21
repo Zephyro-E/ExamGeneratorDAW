@@ -1,0 +1,417 @@
+{
+  "subject": "ed",
+  "unit": 2,
+  "title": "Instalación y uso de entornos de desarrollo",
+  "intro": "La Unidad 2 presenta los entornos de desarrollo integrado (IDE) que utilizan los programadores para crear aplicaciones. Aunque es posible desarrollar un programa utilizando simplemente un editor y un compilador, en el mundo profesional se usa casi siempre un IDE, que incorpora un editor que colorea el texto en función de la sintaxis, un compilador o intérprete, un depurador y un constructor de interfaces gráficas. La unidad recorre los primeros entornos de desarrollo (Turbo Pascal, Visual Basic 6, Delphi y Visual C++), los entornos actuales (Xcode, NetBeans y Eclipse), los entornos de desarrollo online y una comparativa de IDE libres y propietarios para los lenguajes Java y JavaScript. A continuación explica cómo instalar un entorno integrado de desarrollo centrándose en el compilador de Java (JDK, JRE y JVM) y resuelve las dudas más frecuentes sobre su instalación, para terminar con los pasos para depurar un programa en NetBeans, el uso del Profiler para analizar el rendimiento de las aplicaciones, la generación automática de documentación con Javadoc y la gestión de módulos o plugins del entorno de desarrollo.",
+  "objectives": [
+    "Aprenderemos cómo instalar un IDE y cómo configurarlo para sacarle todo el rendimiento que este ofrece.",
+    "Conoceremos los IDE más exitosos de los últimos tiempos.",
+    "Sabremos depurar cualquier código.",
+    "Podremos generar documentación de forma automática.",
+    "Conoceremos cómo ampliar las capacidades del IDE mediante plugins."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "2.1.1. Turbo Pascal",
+      "short": "Turbo Pascal",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Turbo Pascal fue creado en el año 1983 por la empresa Borland y en su momento fue el IDE más potente. En sus inicios trabajaba en CP/M y CP/M 86, MS-DOS y Macintosh, pero más tarde lanzaron una versión para Windows que triunfó bastante. Salieron siete versiones, y el ratón podía utilizarse en las últimas. En un mismo editor se podían abrir diferentes archivos (diferentes ventanas) y se podía programar orientado a objetos. Además, contaba con Turbo Profile, una herramienta de optimización de código."
+        },
+        {
+          "type": "chips",
+          "items": ["CP/M", "CP/M 86", "MS-DOS", "Macintosh", "Windows"]
+        },
+        {
+          "type": "text",
+          "content": "Constituyó una revolución para su tiempo, ya que la velocidad a la que compila es incluso superior a la de los compiladores actuales. El éxito que obtuvo esta herramienta hizo que Borland se lanzara a la creación de otras herramientas (Delphi) que se basaban en el mismo lenguaje: Pascal."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "2.1.2. Visual Basic 6",
+      "short": "Visual Basic 6",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Uno de los IDE más utilizados en su momento, posiblemente el que más, fue Visual Basic 6. Junto con esta herramienta surgió un nuevo paradigma de desarrollo conocido como RAD (rapid application development), en español, desarrollo rápido de aplicaciones. En este paradigma, en primer lugar, se hacía rápidamente una interfaz, y posteriormente se testeaba con el usuario. Una vez que el usuario aprobaba dicha interfaz, se procedía a la creación de la base de datos y del código. Esto modificó la forma en que se programaba."
+        },
+        {
+          "type": "text",
+          "content": "Partiendo de ciertos componentes ofrecidos por la herramienta, los programadores desarrollaban interfaces. Incluso permitía el uso de componentes externos, por lo que facilitaba el desarrollo. Para acceder a las bases de datos se utilizaba ActiveX Data Objects, RDO o DAO, siendo el primero de todos el mejor."
+        },
+        {
+          "type": "text",
+          "content": "Actualmente, Visual Basic se sigue utilizando ya que las macros creadas con Office usan un dialecto suyo, el Visual Basic for applications (VBA). Las macros constituyen una herramienta de lo más útil y potente, ya que cuentan con propiedades de Office a la par que con el poder de desarrollo que tienen los lenguajes orientados a objetos."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "2.1.3. Delphi",
+      "short": "Delphi",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Turbo Pascal fue un grande en su momento, pero otro de los gigantes de la informática, Microsoft, creó Visual Basic, un IDE para Windows que consiguió que Borland retrasara su lanzamiento de Delphi, el cual fue como la continuación de Turbo Pascal, pero adaptándolo al sistema Windows, de la misma manera que Builder C++ fue la continuación de Turbo C."
+        },
+        {
+          "type": "text",
+          "content": "Aparte de Delphi, Borland creó JBuilder, que se trataba de otro IDE, pero esta vez de Java, cuya ventaja era que estaba también para Linux. El hermano que tuvo Delphi para Linux se llamó Kylix, pero este solo se mantuvo hasta la versión 3.0. La ventaja de esta herramienta era que se podía recompilar en Linux cualquier proyecto desarrollado en Windows y al revés, siempre que se hubieran utilizado controles estándar."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "2.1.4. Visual C++",
+      "short": "Visual C++",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Con este IDE se puede programar tanto en C++ como en C. Su punto fuerte es que contiene las bibliotecas propias de Windows, el framework .NET y las Microsoft Foundation Classes (MFC)."
+        },
+        {
+          "type": "text",
+          "content": "Este IDE es muy potente ya que se pueden incluso añadir otras bibliotecas externas como SDL, DirectX y wxWidgets. Y, además, .NET cuenta con el recolector de basura o garbage collector, como Java."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "2.2.1. Xcode",
+      "short": "Xcode",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Con Xcode se pueden desarrollar aplicaciones destinadas a dispositivos Apple. Esta herramienta permite llevar a cabo aplicaciones nativas de OS X y iOS."
+        },
+        {
+          "type": "text",
+          "content": "Siendo desarrollador de Apple es posible obtener las versiones antes de que sean lanzadas al mercado. En la actualidad, hacerse desarrollador de Apple es gratuito, únicamente hay que pagar una subscripción anual en caso de querer subir aplicaciones a la App Store."
+        },
+        {
+          "type": "text",
+          "content": "Las últimas versiones dejan programar con Swift, pero las versiones más antiguas solo dejan programar con Objective-C. Este último es un lenguaje similar a Java/C/C++, pero la sintaxis difiere ligeramente. Este lenguaje es bastante potente y también está orientado a objetos."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "2.2.2. NetBeans",
+      "short": "NetBeans",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "NetBeans está disponible para una gran variedad de sistemas operativos (Linux, Windows o Mac OS X), esto es debido a que está escrita en Java. Pero aparte de Java, también se puede desarrollar con otros lenguajes como C/C++, HTML5, PHP y Python. Una gran cantidad de programadores se decantan por NetBeans ya que es open source."
+        },
+        {
+          "type": "text",
+          "content": "Está basado en la modularidad, es decir, el programador puede añadir módulos que realizan una serie de operaciones en función de lo que se necesite. Es más, al descargarlo, este viene con todos los módulos propios de Java. Sun Java Studio Creator y Sun Studio son algunas de las herramientas que se basan en NetBeans."
+        },
+        {
+          "type": "text",
+          "content": "Para desarrollar interfaces de usuario, cuenta con una herramienta que posibilita la creación de aplicaciones mediante la librería Swing. Esta aplicación al principio se conocía como Matisse. Y, por último, se puede programar en Ajax, CSS y JavaScript utilizando el editor."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "2.2.3. Eclipse",
+      "short": "Eclipse",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Este IDE es de open source. Presenta una plataforma potente, con un compilador, depurador y editor respetables (el ECJ). El Java Development Toolkit (JDT) es uno de los más potentes del mercado y, además, cuenta con una gran comunidad que aporta continuamente mejoras al software."
+        },
+        {
+          "type": "text",
+          "content": "Este evolucionó de VisualAge, desarrollado por IBM, pero hoy en día Eclipse, sin ánimo de lucro y de forma independiente, es quien mantiene su desarrollo. Antes contaba con una licencia del tipo CPL (common public license), pero hoy en día esta licencia es EPL (Eclipse public license)."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "2.3. Entornos de desarrollo online",
+      "short": "Entornos online",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Este tipo de entornos cada vez se utilizan más, esto es debido a que, a pesar de la menor potencia, permiten trabajar de manera colaborativa, trabajar desde cualquier dispositivo, el uso de repositorios comunes, etc. Es por todo esto que empresas y desarrolladores eligen esta opción."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "2.4. Entornos de desarrollo libres y propietarios",
+      "short": "Libres y propietarios",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Tenemos a nuestra disposición numerosos IDE, y estos cuentan con más o menos opciones dependiendo de la cantidad de usuarios que tengan. La unidad recoge una comparativa de IDE para los lenguajes Java y JavaScript según su licencia y su disponibilidad en Windows, Linux y Mac OS X."
+        },
+        {
+          "type": "table",
+          "headers": ["Lenguaje", "IDE", "Licencia", "Windows", "Linux", "Mac OS X"],
+          "rows": [
+            ["Java", "Eclipse", "EPL", "Sí", "Sí", "Sí"],
+            ["Java", "NetBeans", "CDDL/GPL2", "Sí", "Sí", "Sí"],
+            ["Java", "Visual Studio", "Propietario", "Sí", "No", "No"],
+            ["Java", "JDeveloper", "Propietario", "Sí", "Sí", "Sí"],
+            ["JavaScript", "Eclipse", "EPL", "Sí", "Sí", "Sí"],
+            ["JavaScript", "NetBeans", "CDDL/GPL2", "Sí", "Sí", "Sí"],
+            ["JavaScript", "Geany", "GPL", "Sí", "Sí", "Sí"],
+            ["JavaScript", "KDevelop", "GPL", "No", "Sí", "No"],
+            ["JavaScript", "JBuilder", "Propietario", "Sí", "Sí", "Sí"],
+            ["JavaScript", "JCreator", "Propietario", "Sí", "No", "No"],
+            ["JavaScript", "JDeveloper", "Propietario", "Sí", "Sí", "Sí"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "2.5.1. El compilador de Java",
+      "short": "Compilador de Java",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Dentro del JDK (Java development kit) o equipo de desarrollo Java, encontramos el compilador de Java, conocido como javac. Este compilador es totalmente necesario para programar en Java, por lo que necesitaremos que en nuestra máquina esté instalado un JDK."
+        },
+        {
+          "type": "text",
+          "content": "El sistema deberá además contar con un JRE (Java runtime environment) o entorno de ejecución Java, en el que estará incluido un JVM (Java virtual machine) o máquina virtual Java."
+        },
+        {
+          "type": "text",
+          "content": "Gracias a que Java es multiplataforma, al compilar el programa en un sistema, este funcionará en los demás sistemas mientras que estos cuenten con la JVM correcta. Por ello, debemos de ser conscientes de que cada sistema tiene su propia JVM."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "2.5.2. Dudas frecuentes sobre el compilador de Java",
+      "short": "Dudas compilador Java",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cómo sé si ya está instalado el JVM. Podremos saberlo ejecutando este comando:"
+        },
+        {
+          "type": "code",
+          "content": "$ java -version\njava version “1.8.0_91”\nJava(TM) SE Runtime Environment (build 1.8.0_91-b15)\nJava HotSpot (TM) Client VM (build 25.91-b15, mixed mode)"
+        },
+        {
+          "type": "text",
+          "content": "Cómo sé si ya está instalado el JDK. Podremos saberlo con este comando:"
+        },
+        {
+          "type": "code",
+          "content": "$ javac -version\njavac 1.8.0_05"
+        },
+        {
+          "type": "text",
+          "content": "Qué hay que hacer para instalar el JRE y el JDK. Ubuntu cuenta con una versión de JDK y JRE; para instalarla hay que introducir el siguiente comando:"
+        },
+        {
+          "type": "code",
+          "content": "$ sudo apt-get update\n$ sudo apt-get upgrade\n$ sudo apt-get install default-jre\n$ sudo apt-get install dejault-jdk"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el comando del temario tiene una errata real y comprobable: \"sudo apt-get install dejault-jdk\" no instalaría el JDK, porque el paquete de Ubuntu se llama \"default-jdk\" y no \"dejault-jdk\"; tal y como está escrito, apt-get respondería que no encuentra ese paquete. Se reproduce tal cual, sin corregirlo."
+        },
+        {
+          "type": "text",
+          "content": "Primero se introducen dos comandos para que, en caso de no estar actualizados los paquetes y el sistema, estos se actualicen. Y después los dos últimos comandos son para instalar el JRE y el JDK respectivamente."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "2.6. Depurar un programa",
+      "short": "Depurar un programa",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los programas suelen tener fallos y evolucionan con el tiempo, por eso es necesario depurarlos para asegurar su correcto funcionamiento. A continuación, se muestran los pasos a seguir a la hora de depurar un programa hecho con NetBeans."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "Paso 1", "label": "Abrir y ejecutar el proyecto", "detail": "Abrimos NetBeans y ejecutamos el proyecto que vamos a depurar. En caso de no contar con un programa a depurar, podemos ir a Archivo y nuevo proyecto, y seleccionamos la opción de Aplicación Java. Hayamos creado un nuevo proyecto o hayamos abierto uno propio, podremos ver el código fuente en la ventana principal del editor." },
+            { "year": "Paso 2", "label": "Crear un punto de interrupción", "detail": "Se crea un punto de interrupción en alguna línea del código de manera aleatoria. Este punto de interrupción es un punto en concreto del programa donde se detendrá la ejecución del código hasta que el depurador realice su función. Si creemos que el código puede generar errores, lo correcto es poner el punto de interrupción donde creamos que hemos fallado. Para establecerlo, hacemos click en un número de línea del lado izquierdo del código y seleccionamos \"Punto de interrupción/alternar puntos de interrupción de líneas\"." },
+            { "year": "Paso 3", "label": "Iniciar la depuración", "detail": "Debemos teclear \"Ctrl + F5\" y comenzará el proyecto de depuración. El depurador ejecutará el programa y se parará en el punto de interrupción. Ahora colocamos el ratón sobre las variables y aparecerán junto a ellas unas ventanas de información que nos dirán de qué tipo es la variable y su contenido. En la ventana superior derecha de NetBeans podemos ver cuánta memoria es usada por el programa de manera actual." },
+            { "year": "Paso 4", "label": "Avanzar por el código", "detail": "Saltamos a la línea siguiente de nuestro código pulsando F7 o F8. Si pulsamos F7, el depurador se mete en el código, mostrando cómo funcionan las llamadas a funciones, algo útil si nos encontramos con multitud de llamadas sucesivas. Si pulsamos F8, pasamos a través del código, es decir, no hace caso a las llamadas a funciones y solo se fija en el valor que se devuelve." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "2.7. Profiler. Análisis de aplicaciones",
+      "short": "Profiler",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Hay ocasiones en las que, cuando una aplicación está finalmente desarrollada o todavía en periodo de pruebas, se tiene que ver cómo rinde en un entorno de producción. NetBeans ayuda a realizar esta prueba ya que trae una herramienta llamada Profiler que se encarga de monitorizar el rendimiento de la CPU, etc. De momento no se va a trabajar con ella, por lo que solo es necesario conocerla."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "2.8. Generación automática de documentación",
+      "short": "Generación de doc.",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para que se pueda mantener el código de manera correcta y poder implementar futuras necesidades, es necesario que haya una documentación de cada programa o aplicación."
+        },
+        {
+          "type": "text",
+          "content": "Un ejemplo es Java, donde la documentación se añade en el mismo código gracias a su lenguaje. Además, existe una herramienta que recibe el nombre de Javadoc que recoge los comentarios recogidos en el código y los transforma a HTML para su visionado en web. En este mismo módulo, pero más adelante, se verá esto en más profundidad."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "2.9. Gestión de módulos",
+      "short": "Gestión de módulos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los entornos de desarrollo aumentan su capacidad de trabajo gracias a que tienen unos ciertos módulos o plugins que ayudan a la hora de trabajar con otros lenguajes de programación, etc."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "2.9.1. Añadir un módulo nuevo",
+      "short": "Añadir un módulo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para añadir un módulo nuevo podemos o bien realizar todas las conexiones manualmente o, lo que resulta más sencillo, usar el esqueleto que genera NetBeans Platform."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "New → New Project", "detail": "En el menú de NetBeans, seleccionamos: New → New Project." },
+            { "year": "2", "label": "Netbeans Modules", "detail": "Dentro del árbol de proyectos seleccionamos la categoría Netbeans Modules, que se encuentra en la carpeta Java with Ant." },
+            { "year": "3", "label": "Seleccionar Module", "detail": "Seleccionamos la opción Module. Module Suite incluirá los módulos añadidos junto con otros extras que van de manera nativa en el entorno de desarrollo. Se podrán añadir más adelante más funciones sin problemas." },
+            { "year": "4", "label": "Pulsar Next", "detail": "Pulsamos Next y se pasa al siguiente paso del asistente de adición de módulos en NetBeans. En la izquierda se muestra un listado del proceso y en la parte inferior contamos con algunos elementos que ayudan a interactuar directamente con el asistente." },
+            { "year": "5", "label": "Rellenar el nombre", "detail": "Rellenamos el nombre y dejamos los valores predefinidos." },
+            { "year": "6", "label": "Alta automática del módulo", "detail": "Podemos comprobar que, cuando se haya creado el módulo, se añadirá de manera automática al listado de módulos que aparecen en Netbeans Platform Application." },
+            { "year": "7", "label": "Jerarquía del código", "detail": "En un primer campo contamos con tener que añadir la jerarquía del código." },
+            { "year": "8", "label": "Vinculación final", "detail": "Una vez que termina el asistente, el módulo también se añade al listado de los proyectos abiertos y se vinculará a la aplicación principal." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "2.9.2. Eliminar un módulo",
+      "short": "Eliminar un módulo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Si creemos que tenemos un módulo o plugin que ya no es necesario, tenerlo solo hará que haya un espacio ocupado en el disco reservado para el entorno. Cuando tenemos esta situación, muchas veces sería conveniente eliminarlo. Para eliminar un módulo en NetBeans tendremos que buscar el módulo dentro de la lista de los módulos instalados en el IDE y eliminarlo, para lo que hay dos opciones:"
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Desactivarlo", "def": "Seguirá instalado, pero no se puede usar; de hecho, no aparecerá." },
+            { "term": "Desinstalarlo", "def": "Se elimina el módulo de manera permanente y, si queremos usarlo, deberíamos volver a instalarlo; desaparece de manera física de memoria." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El gestor de complementos que instala NetBeans en Ubuntu avisa cuando queremos eliminar un módulo. Siempre vamos a tener la opción de desactivar o desinstalar, y en el ejemplo del temario se opta por la desactivación frente a la desinstalación."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "IDE (entorno integrado de desarrollo)", "def": "Conjunto de herramientas (editor, compilador o intérprete, depurador y constructor de interfaces gráficas) que utiliza el programador para crear aplicaciones." },
+    { "term": "RAD (rapid application development)", "def": "Paradigma de desarrollo surgido con Visual Basic 6 en el que primero se hace rápidamente una interfaz, se testea con el usuario y, una vez aprobada, se procede a la creación de la base de datos y del código." },
+    { "term": "JDK (Java development kit)", "def": "Equipo de desarrollo Java que incluye el compilador de Java, conocido como javac, totalmente necesario para programar en este lenguaje." },
+    { "term": "JRE (Java runtime environment)", "def": "Entorno de ejecución Java que el sistema debe tener instalado, en el que está incluido el JVM." },
+    { "term": "JVM (Java virtual machine)", "def": "Máquina virtual Java incluida en el JRE; cada sistema tiene su propia JVM, lo que permite que un programa compilado en un sistema funcione en los demás mientras cuenten con la JVM correcta." },
+    { "term": "Punto de interrupción (breakpoint)", "def": "Punto en concreto del programa donde se detendrá la ejecución del código y se detiene hasta que el depurador realice su función." },
+    { "term": "Profiler", "def": "Herramienta de NetBeans que se encarga de monitorizar el rendimiento de la CPU, entre otros aspectos, de una aplicación en un entorno de producción." },
+    { "term": "Javadoc", "def": "Herramienta que recoge los comentarios recogidos en el código de Java y los transforma a HTML para su visionado en web." },
+    { "term": "EPL (Eclipse public license)", "def": "Licencia con la que se distribuye actualmente Eclipse, que antes contaba con la licencia CPL (common public license)." },
+    { "term": "Módulo (plugin)", "def": "Elemento que amplía la capacidad de trabajo de un entorno de desarrollo, permitiendo por ejemplo trabajar con otros lenguajes de programación." }
+  ],
+  "quiz": [
+    {
+      "question": "Según la unidad, ¿en qué año y por qué empresa fue creado Turbo Pascal?",
+      "options": ["En 1983, por la empresa Borland", "En 1991, por la empresa Microsoft", "En 1983, por la empresa Microsoft", "En 1995, por la empresa IBM"],
+      "correct": 0,
+      "explanation": "El temario indica que Turbo Pascal fue creado en el año 1983 por la empresa Borland, y que en su momento fue el IDE más potente."
+    },
+    {
+      "question": "Según la unidad, ¿qué paradigma de desarrollo surgió junto con Visual Basic 6?",
+      "options": ["MVC (modelo-vista-controlador)", "RAD (desarrollo rápido de aplicaciones)", "TDD (desarrollo guiado por pruebas)", "Scrum"],
+      "correct": 1,
+      "explanation": "El temario explica que junto con Visual Basic 6 surgió el paradigma RAD (rapid application development), en el que primero se hacía la interfaz, se testeaba con el usuario y después se creaba la base de datos y el código."
+    },
+    {
+      "question": "¿Cómo se llamó la versión de Delphi para Linux que solo se mantuvo hasta la versión 3.0, según la unidad?",
+      "options": ["JBuilder", "Builder C++", "Kylix", "Lazarus"],
+      "correct": 2,
+      "explanation": "El temario indica que el hermano que tuvo Delphi para Linux se llamó Kylix, y que este solo se mantuvo hasta la versión 3.0."
+    },
+    {
+      "question": "Según la unidad, ¿con qué lenguaje permiten programar las últimas versiones de Xcode, además de Objective-C?",
+      "options": ["Kotlin", "Dart", "Java", "Swift"],
+      "correct": 3,
+      "explanation": "El temario señala que las últimas versiones de Xcode dejan programar con Swift, mientras que las versiones más antiguas solo dejaban programar con Objective-C."
+    },
+    {
+      "question": "¿Por qué está disponible NetBeans para Linux, Windows y Mac OS X, según la unidad?",
+      "options": ["Porque es un software propietario de Oracle", "Porque está escrito en Java", "Porque solo funciona con máquinas virtuales de terceros", "Porque usa el framework .NET"],
+      "correct": 1,
+      "explanation": "El temario indica que NetBeans está disponible para una gran variedad de sistemas operativos porque está escrita en Java."
+    },
+    {
+      "question": "Según la unidad, ¿qué licencia tenía Eclipse antes de pasar a la licencia EPL (Eclipse public license)?",
+      "options": ["GPL (general public license)", "MIT License", "CPL (common public license)", "Apache License 2.0"],
+      "correct": 2,
+      "explanation": "El temario señala que Eclipse antes contaba con una licencia del tipo CPL (common public license), y que hoy en día esta licencia es EPL."
+    },
+    {
+      "question": "Según el cuadro comparativo de IDE libres y propietarios de la unidad, ¿qué licencia tiene Visual Studio para el lenguaje Java?",
+      "options": ["EPL", "GPL", "CDDL/GPL2", "Propietario"],
+      "correct": 3,
+      "explanation": "El cuadro de la unidad indica que Visual Studio tiene licencia propietaria y que solo está disponible para Windows, no para Linux ni Mac OS X."
+    },
+    {
+      "question": "Según la unidad, ¿qué herramienta recoge los comentarios del código de Java y los transforma a HTML para su visionado en web?",
+      "options": ["Javadoc", "Profiler", "Javac", "JDT"],
+      "correct": 0,
+      "explanation": "El temario explica que Javadoc es la herramienta que recoge los comentarios recogidos en el código y los transforma a HTML para su visionado en web."
+    }
+  ],
+  "_sources": {
+    "s1": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 4",
+    "s2": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 4",
+    "s3": "U2 Instalación y uso de entornos de desarrollo.pdf, pp. 4-5",
+    "s4": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 5",
+    "s5": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 6",
+    "s6": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 6",
+    "s7": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 6",
+    "s8": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 7",
+    "s9": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 7",
+    "s10": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 8",
+    "s11": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 8",
+    "s12": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 9",
+    "s13": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 10",
+    "s14": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 10",
+    "s15": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 10",
+    "s16": "U2 Instalación y uso de entornos de desarrollo.pdf, pp. 10-11",
+    "s17": "U2 Instalación y uso de entornos de desarrollo.pdf, p. 11"
+  }
+}

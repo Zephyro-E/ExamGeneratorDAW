@@ -1,0 +1,296 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 11:54
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 11:55
+Tiempo empleado	48 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué son las condiciones de trabajo?:
+
+Pregunta 1Respuesta
+
+A.
+Las características generales de las instalaciones y equipos
+
+
+B.
+Los elementos integrados en los principios generales de la acción preventiva
+
+
+C.
+Cualquier particularidad laboral que pueda generar riesgos para la seguridad y la salud del trabajador
+
+
+D.
+Las responsabilidades que asume cada una de las partes implicadas en la actividad laboral
+
+Retroalimentación
+Respuesta correcta
+La respuesta correcta es:
+Cualquier particularidad laboral que pueda generar riesgos para la seguridad y la salud del trabajador
+
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Cuando hablamos de salud, hacemos referencia a:
+
+Pregunta 2Respuesta
+
+A.
+La salud real, percibida y asociada
+
+
+B.
+La salud física, social y psíquica
+
+
+C.
+La salud personal, laboral e interpersonal
+
+
+D.
+La salud interior, exterior y contextual
+
+Retroalimentación
+Respuesta correcta
+La respuesta correcta es:
+La salud física, social y psíquica
+
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Dentro de la organización del trabajo, la carga de trabajo incluye:
+
+Pregunta 3Respuesta
+
+A.
+Exigencias físicas y mentales
+
+
+B.
+Exigencias directas e indirectas
+
+
+C.
+Elementos tangibles, intangibles y neutrales del puesto
+
+
+D.
+Las responsabilidades asumidas con respecto a los medios y actividades
+
+Retroalimentación
+Respuesta correcta
+La respuesta correcta es:
+Exigencias físicas y mentales
+
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La enfermedad profesional:
+
+Pregunta 4Respuesta
+
+A.
+Debe estar recogida en el listado de la Directiva Marco
+
+
+B.
+Se define como toda lesión corporal que sufre el trabajador por cuenta ajena como consecuencia del trabajo
+
+
+C.
+Incluye las que sean por dolo o imprudencia temeraria del trabajador
+
+
+D.
+Ninguna es correcta
+
+Retroalimentación
+Respuesta correcta
+La respuesta correcta es:
+Ninguna es correcta
+
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las dimensiones del burnout son:
+
+Pregunta 5Respuesta
+
+A.
+El agotamiento emocional, la despersonalización y la baja realización personal.
+
+
+B.
+La manifestación general, la manifestación local y la intensidad
+
+
+C.
+El desinterés, la agresividad y el bajo rendimiento
+
+
+D.
+La baja atención, el aumento de los conflictos laborales y la irascibilidad
+
+Retroalimentación
+Respuesta correcta
+La respuesta correcta es:
+El agotamiento emocional, la despersonalización y la baja realización personal.
+
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Aquellos agentes que al entrar en contacto con tejidos vivos los pueden destruir se denominan:
+
+Pregunta 6Respuesta
+
+A.
+Irritantes
+
+
+B.
+Corrosivos
+
+
+C.
+Inflamables
+
+
+D.
+Tóxicos
+
+Retroalimentación
+Respuesta correcta
+La respuesta correcta es:
+Corrosivos
+
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Aquellos agentes que, por inhalación, ingestión o penetración cutánea, pueden provocar efectos agudos o crónicos e incluso la muerte se denominan:
+
+Pregunta 7Respuesta
+
+A.
+Irritantes
+
+
+B.
+Corrosivos
+
+
+C.
+Inflamables
+
+
+D.
+Tóxicos
+
+Retroalimentación
+Respuesta correcta
+La respuesta correcta es:
+Tóxicos
+
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Determina si el tono es agudo o grave y se mide en hercios (Hz):
+
+Pregunta 8Respuesta
+
+A.
+Frecuencia
+
+
+B.
+Duración
+
+
+C.
+Intensidad
+
+
+D.
+Volumen
+
+Retroalimentación
+Respuesta correcta
+La respuesta correcta es:
+Frecuencia
+
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El factor que permite que el ruido pueda ser continuo, discontinuo o de impacto, se denomina:
+
+Pregunta 9Respuesta
+
+A.
+Frecuencia
+
+
+B.
+Duración
+
+
+C.
+Intensidad
+
+
+D.
+Volumen
+
+Retroalimentación
+Respuesta correcta
+La respuesta correcta es:
+Duración
+
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El instrumento de medida utilizado para medir la cantidad de luz es el:
+
+Pregunta 10Respuesta
+
+A.
+Lumen
+
+
+B.
+Lux
+
+
+C.
+Luxómetro
+
+
+D.
+Lumenógeno
+
+Retroalimentación
+Respuesta correcta
+La respuesta correcta es:
+Luxómetro
+

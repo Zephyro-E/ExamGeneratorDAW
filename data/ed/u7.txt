@@ -1,0 +1,216 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 12:33
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 12:33
+Tiempo empleado	42 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La concurrencia ocurre en:
+Pregunta 1Respuesta
+
+A.
+Los diagramas de colaboración.
+
+B.
+Los diagramas de secuencia.
+
+C.
+Los diagramas de uso.
+
+D.
+Los diagramas de actividades.
+Retroalimentación
+La respuesta correcta es: Los diagramas de actividades.
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La línea de vida:
+Pregunta 2Respuesta
+
+A.
+Puede acompañarse de otras líneas de vida en posición paralela.
+
+B.
+Se encuentran en los diagramas de secuencia.
+
+C.
+Todas las anteriores son correctas.
+
+D.
+Es un modo de mostrar la escala temporal.
+Retroalimentación
+La respuesta correcta es: Todas las anteriores son correctas.
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La representación recursiva:
+Pregunta 3Respuesta
+
+A.
+Ninguna de las anteriores.
+
+B.
+Es el mensaje que un proceso se envía a sí mismo, él es tanto el emisor como el receptor.
+
+C.
+Es el empleo de mensajes de ida y vuelta.
+
+D.
+Es el empleo de mensajes que no requieren respuesta, pero que se envían de manera periódica.
+Retroalimentación
+La respuesta correcta es: Es el mensaje que un proceso se envía a sí mismo, él es tanto el emisor como el receptor.
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las relaciones de inclusión:
+Pregunta 4Respuesta
+
+A.
+Unen casos de uso cuando uno requiere de los otros para ejecutarse.
+
+B.
+Ninguna es correcta.
+
+C.
+Se encuentran en los diagramas de actividades
+
+D.
+Se marcan empleando una flecha con un rombo por cabeza.
+Retroalimentación
+La respuesta correcta es: Unen casos de uso cuando uno requiere de los otros para ejecutarse.
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los diagramas de colaboración:
+Pregunta 5Respuesta
+
+A.
+Poseen una gran semejanza con los diagramas de uso, pero centrándose en la temporización.
+
+B.
+Poseen una gran semejanza con los diagramas de actividades, pero centrándose en el estado.
+
+C.
+Poseen una gran semejanza con los diagramas de secuencia, pero centrándose en la temporalización.
+
+D.
+Ninguna de las anteriores es correcta.
+Retroalimentación
+La respuesta correcta es: Ninguna de las anteriores es correcta.
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los diagramas de estados poseen:
+Pregunta 6Respuesta
+
+A.
+Un marcado inicio y final.
+
+B.
+Semejanzas con los diagramas de clases por su uso de estados semejante a los atributos.
+
+C.
+Las dos anteriores son correctas.
+
+D.
+Ninguna de las anteriores es correcta.
+Retroalimentación
+La respuesta correcta es: Las dos anteriores son correctas.
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los diagramas de uso poseen:
+Pregunta 7Respuesta
+
+A.
+Tres elementos fundamentales
+
+B.
+No posee elementos fundamentales, ya que posee una amplia batería de elementos para elegir.
+
+C.
+Cuatro elementos fundamentales
+
+D.
+Dos elementos fundamentales.
+Retroalimentación
+La respuesta correcta es: Tres elementos fundamentales
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los objetos en los diagramas representan:
+Pregunta 8Respuesta
+
+A.
+Los estados de los POO.
+
+B.
+Ninguna de las anteriores.
+
+C.
+Cada uno de los programas orientados a objetos.
+
+D.
+Los usuarios reales.
+Retroalimentación
+La respuesta correcta es: Ninguna de las anteriores.
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los POO son:
+Pregunta 9Respuesta
+
+A.
+Programas de Objetos Orientados.
+
+B.
+Programas Orientados a Objetos.
+
+C.
+Programas de Orientación Orgánica.
+
+D.
+Programas con Objetos Ocultos.
+Retroalimentación
+La respuesta correcta es: Programas Orientados a Objetos.
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los subestados son:
+Pregunta 10Respuesta
+
+A.
+Estados derivados de la conclusión de un estado principal.
+
+B.
+Todas las anteriores son incorrectas.
+
+C.
+Conjunto de estados específicos que conforman un estado más complejo
+
+D.
+Estados que permiten la secuencia.
+Retroalimentación
+La respuesta correcta es: Conjunto de estados específicos que conforman un estado más complejo

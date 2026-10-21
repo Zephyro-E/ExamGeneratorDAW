@@ -1,0 +1,343 @@
+{
+  "subject": "bd",
+  "unit": 7,
+  "title": "Gestión de seguridad",
+  "intro": "La información es el elemento más importante con el que puede trabajar una empresa, y la base de datos es la encargada de almacenarla. En esta unidad veremos por qué es necesaria una gestión de la seguridad de los datos a partir de las cinco normas que agrupan las siglas CIDAN: confidencialidad, integridad, disponibilidad, autenticación y no repudio. Nos centraremos sobre todo en la disponibilidad de la información, distinguiendo los fallos físicos de los lógicos, viendo cómo recuperarnos de ellos, cómo realizar copias de seguridad y restaurarlas, y la problemática de transferir datos entre distintos sistemas gestores de bases de datos.",
+  "objectives": [
+    "Sabremos por qué es necesario contar con una gestión de seguridad.",
+    "Podremos diferenciar fallos físicos de lógicos.",
+    "Conoceremos cómo luchar contra los distintos tipos de fallos.",
+    "Seremos capaces de efectuar copias de seguridad.",
+    "Estaremos familiarizados con la problemática de la transferencia de datos entre sistemas gestores."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "7.1. Tipos de fallos",
+      "short": "Tipos de fallos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se pueden clasificar los fallos en las bases de datos de varios tipos, pero la principal clasificación distingue entre fallos físicos y fallos lógicos."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "7.1.1. Fallos físicos",
+      "short": "Fallos físicos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Estos son los fallos derivados de problemas de hardware físico, ya sea del propio equipo que almacena la base de datos o de las instalaciones en las que se encuentre alojada. Los más comunes son:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Averías en discos duros",
+            "Averías en servidores",
+            "Mal funcionamiento de la red",
+            "Problemas en suministros",
+            "Incendios, inundaciones, accidentes",
+            "Ataques físicos",
+            "Robos"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "7.1.2. Fallos lógicos",
+      "short": "Fallos lógicos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Son las que tienen que ver con las incidencias que funcionan sobre el software:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Errores de diseño de la base de datos",
+            "Falta de actualización de versiones del SGBD o del sistema operativo",
+            "Errores en las aplicaciones que acceden a la base de datos",
+            "Errores humanos de manipulación de la base de datos",
+            "Ataques lógicos",
+            "Virus",
+            "Mala gestión de la seguridad lógica"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Un fallo lógico muy común en las bases de datos es cuando se almacenan contraseñas de aplicaciones en estas. Estas contraseñas deben de ir cifradas siempre para que cualquier usuario no pueda ver su contenido real. En algunas bases de datos se ofrece un tipo de dato que las cifra en la misma base, pero si disponemos de esto, habrá que insertar el dato ya cifrado."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "7.2. Recuperación de fallos",
+      "short": "Recuperación de fallos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El principal rasgo de la seguridad es que nunca se puede garantizar una total seguridad. Aunque las precauciones que tomemos sean extremas, siempre habrá algún momento en el que estemos en peligro. Pero dentro de esta inseguridad, debemos de intentar protegernos lo mejor posible."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "7.2.1. Fallos físicos",
+      "short": "Recuperar fís.",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En la mayoría de los casos, un fallo físico se produce por la falta de prevención. Para poder hacer que los fallos se sucedan con grandes periodos de tiempo entre ellos, debemos de intentar incorporar estos elementos a nuestro sistema informático:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            {
+              "title": "Sistemas redundantes de discos",
+              "content": "En cualquier servidor de bases de datos que esté medianamente bien montado debe de contar con un sistema RAID de discos redundantes. Esto se usa para que, si hay un error en un disco, los demás discos sigan funcionando y no ocasione pérdida de información."
+            },
+            {
+              "title": "Elección acertada de servidores y contratos de mantenimiento",
+              "content": "Un servidor es por lo general el equipo más importante de toda una empresa, lo que implica que si se hace una inversión económica baja en estos y no se tiene una previsión en la necesidad de los recursos tendremos problemas bastantes serios en un futuro. La elección de los servidores es algo muy importante y complicado. Además, debemos siempre de intentar mantener un acuerdo firmado con los proveedores para el mantenimiento de estos porque es importante en caso de avería."
+            },
+            {
+              "title": "Gestión de información redundante",
+              "content": "Debe de existir un centro de contingencia de datos (CDC, contingency data center) que no debe de encontrarse muy lejos del CPD donde alojaremos los servidores de las bases de datos. En estos CDC debe estar el hardware más importante replicado, al igual que pasará con el software. Los datos de versiones de todos estos componentes físicos y lógicos deben de estar siempre actualizados para poder trabajar desde el CDC en caso de inoperatividad del CPD."
+            },
+            {
+              "title": "Gestión de backups",
+              "content": "Las copias de seguridad de las bases de datos deben de hacerse de manera frecuente e intentar almacenarlas de manera correcta. Estos deben estar siempre a disposición del administrador para poder asegurar la recuperación de los datos. Otra práctica que debe de seguirse con los backups es la de almacenarlos en soportes de almacenamiento secundario como pueden ser las cintas magnéticas. Estos deben de estar guardados en el CDC."
+            },
+            {
+              "title": "Mirroring",
+              "content": "Técnica que consiste en la replicación de los datos en dos servidores distintos. Estos funcionan de manera similar a un RAID mirror, asegurando que la información esté intacta en caso de fallo de alguno de los servidores. También conlleva algunos retardos de tiempo, como en el RAID."
+            },
+            {
+              "title": "Plan de contingencia",
+              "content": "En todos los negocios que cuenten con sistemas informáticos hay que definir un plan que indique qué pautas seguir en caso de problemas de fuerza mayor como puede ser un corte del suministro eléctrico inesperado. En este procedimiento debemos de tener en cuenta también las bases de datos alojadas en los servidores de la empresa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "7.2.2. Fallos lógicos",
+      "short": "Recuperar lóg.",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En informática, muchos fallos vienen dados de los problemas que puede haber a la hora de confeccionar el software y de establecer sus pautas. Esto tiene solución, pues se puede volver a implementar o retocar, pero el verdadero problema viene dado por los ataques que se pueden sufrir y que pueden traspasar nuestros perímetros de seguridad. Es recomendable abordar los siguientes aspectos de cara a los futuros problemas que puedan ocasionarse:"
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Acceso al servicio", "def": "El acceso a ciertas informaciones y recursos de las bases de datos solo debe de hacerse de personal imprescindible." },
+            { "term": "Acceso al servidor", "def": "Debemos de acceder a los servidores usando usuario y contraseña." },
+            { "term": "Autenticación en el SGBD", "def": "Cuando entremos al sistema gestor de la base de datos, también debe de haber un usuario dado de alta para su acceso y este lógicamente debe ir asociado a una contraseña cifrada." },
+            { "term": "Gestión de perfiles y usuarios", "def": "Es imprescindible una adecuada configuración de los perfiles de usuario concretos para cada acción. Estos deben de estar muy limitados y solo poder realizar las funciones de nuevo imprescindibles, pues, aunque no sea con malicia, un desconocimiento de alguna tarea puede ocasionar futuros problemas graves." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "7.3. Copias de seguridad",
+      "short": "Copias de seguridad",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las copias de seguridad o backups son herramientas que se usan en la informática para respaldar la información de modo que si ocurre un incidente que suponga la pérdida de información esta esté replicada en algún sitio y se pueda recuperar."
+        },
+        {
+          "type": "text",
+          "content": "Cuando se hace una restauración de una copia de seguridad esto implica que se recupera toda la información contenida en la copia."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "7.3.1. Tipos de copias de seguridad",
+      "short": "Tipos de copias",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Hay veces en las que no es posible realizar copias de seguridad completas de toda la información almacenada, ya sea por falta de recursos o porque no es lo deseado, y por eso tenemos tres tipos de copias de seguridad:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Copia de seguridad", "title": "Completas o totales", "desc": "Este tipo de copias almacenan en el backup toda la información que albergamos. Además, activan el atributo o flag de modificado para todos los archivos." },
+            { "kicker": "Copia de seguridad", "title": "Incrementales", "desc": "En este tipo de copias solo se copia lo que ha sido cambiado o modificado y desactivan el flag de modificar de los archivos que se copian." },
+            { "kicker": "Copia de seguridad", "title": "Diferenciales", "desc": "Solo se copian los archivos modificados." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Día", "Copia diferencial", "Copia incremental"],
+          "rows": [
+            ["Día 1", "Copia total de los datos", "Copia total de los datos"],
+            ["Día 2", "Modificación del día 2 → copia diferencial día 2", "Modificación del día 2 → copia incremental día 2"],
+            ["Día 3", "Modificación del día 2 + modificación del día 3 → copia diferencial día 3", "Modificación del día 3 → copia incremental día 3"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La diferencia real entre una copia de seguridad incremental y una diferencial es que en la segunda nunca se desactiva el flag de modificado."
+        },
+        {
+          "type": "text",
+          "content": "Es conveniente que las copias de seguridad no se espacien mucho en el tiempo, porque si por ejemplo realizamos una copia el lunes y los datos los perdemos el jueves, los del martes y miércoles no se podrán recuperar."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "7.3.2. Restauración de los backups",
+      "short": "Restaurar backups",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para restaurar una copia de seguridad solo tenemos que seguir los siguientes tres pasos:"
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "Paso 1", "label": "Restaurar la copia total", "detail": "Se restaura la última copia de seguridad total." },
+            { "year": "Paso 2", "label": "Restaurar las incrementales", "detail": "Si tenemos copias de seguridad incrementales, se restauran de la más antigua a la más moderna siempre que sean posteriores a la copia de seguridad total." },
+            { "year": "Paso 3", "label": "Restaurar la diferencial más reciente", "detail": "Si tenemos copias de seguridad diferenciales y no hay ninguna total o incremental posterior, se restaura la más moderna de estas." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "7.3.3. Consejos a la hora de realizar copias de seguridad",
+      "short": "Consejos backups",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A la hora de realizar copias de seguridad debemos de tener en cuenta los siguientes aspectos de manera fundamental:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Orden y claridad", "content": "El nombre que le pongamos a la copia debe de ofrecernos una buena descripción de qué contiene y de cuándo es la copia." },
+            { "title": "Comprobación de las copias", "content": "Debemos de comprobar habitualmente si las copias de seguridad se realizan y si se encuentran en buen estado." },
+            { "title": "Localización", "content": "Debemos de intentar que las copias se almacenen en un lugar distinto al de la realización, porque en caso de fallo físico perderíamos ambas informaciones." },
+            { "title": "Automatización", "content": "Es conveniente que esta tarea se automatice para ahorrar costes." },
+            { "title": "Calendario", "content": "Todos los backups deben de estar planificados además de su tipo." },
+            { "title": "Simulacros", "content": "Es conveniente que se realicen simulacros de pérdida de datos para poder comprobar que la restauración funcionaría." },
+            { "title": "Protección", "content": "Los backups deben de tener una protección igual a la del sistema cuando no superior, para evitar ataques y filtraciones." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "7.4. Transferencia de datos entre SGBD",
+      "short": "Transferencia SGBD",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando pasamos de un sistema gestor de bases de datos a otro, la tarea de traspaso no es nada fácil. Todos usan los mismos estándares, pero cada desarrollador ha establecido distintos criterios de cara a la gestión de ciertos tipos de datos. A continuación se muestran los cambios de datos entre las grandes compañías desarrolladoras de SGBD:"
+        },
+        {
+          "type": "table",
+          "headers": ["Categoría", "Oracle", "MySQL", "Microsoft SQL Server", "PostgreSQL"],
+          "rows": [
+            ["Cadenas de caracteres", "CHAR, VARCHAR2, CLOB, NCLOB, NVARCAHR2, NCHAR", "CHAR, BINARY, VARCHAR, VARBINARY, TEXT, TINYTEXT, MEDIUMTEXT, LONGTEXT", "CHAR, VARCHAR, TEXT, NCHAR, NVARCHAR, NTEXT", "CHAR, VARCHAR, TEXT"],
+            ["Números exactos", "NUMBER", "TINYINT, SMALLINT, MEDIUMINT, INT, BIGINT, DECIMAL", "TINYINT, SMALLINT, INT, BIGINT, NUMERIC, DECIMAL, SMALLMONEY, MONEY", "SMALLINT, INTEGER, BIGINT, DECIMAL, NUMERIC"],
+            ["Números aproximados", "BINARY_FLOAT, BINARY_DOUBLE", "FLOAT, DOUBLE", "FLOAT, REAL", "REAL, DOUBLE, PRECISION"],
+            ["Fechas, horas e intervalos", "DATE, TIMESTAMP, INTERVAL", "DATETIME, DATE, TIMESTAMP, YEAR", "DATE, DATETIMEOFFSET, DATETIME2, SMALLDATETIME, DATETIME, TIME, TIMESTAMP", "DATE, TIME, TIMESTAMP, INTERVAL"],
+            ["Valores lógicos", "No se aplica", "BIT, BOOLEAN = sinónimo de TINYINT", "BIT", "BOOLEAN"],
+            ["Objetos binarios", "BLOB, RAW, LONG RAW, BFILE", "TINYBLOB, BLOB, MEDIUMBLOB, LONGBLOB", "BINARY, VARBINARY, IOMAGE, FILESTREAM", "BYTEA"],
+            ["Otros", "SPATIAL, IMAGE, AUDIO, VIDEO, DICOM, XMLType", "ENUM, SET, tipos de datos GIS", "CURSOR, HIERARCHYID, UNIQUEIDENTIFIER, SQL_VARIANT, CML, TABLE", "ENUM, POINT, LINE, LSEG, BOX, PATH, PLYGON, CIRCLE, CIDR, INET, MACADDR, BIT, UUID, XML, JSON, arrays, composites, rangos, tipos definidos por el usuario"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el cuadro del temario contiene tres erratas comprobables en los nombres de tipos de dato: en la fila \"Cadenas de caracteres\", Oracle aparece como \"NVARCAHR2\" cuando el tipo real es NVARCHAR2 (la misma fila lista correctamente \"NVARCHAR\" en la columna de Microsoft SQL Server); en la fila \"Objetos binarios\", Microsoft SQL Server aparece como \"IOMAGE\" cuando el tipo real es IMAGE; y en la fila \"Otros\", PostgreSQL aparece como \"PLYGON\" cuando el tipo real es POLYGON. Se reproducen tal cual aparecen en el original, sin corregirlas."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "CIDAN", "def": "Siglas que agrupan las cinco normas que toda empresa debe seguir respecto a la información almacenada: Confidencialidad, Integridad, Disponibilidad, Autenticación y No repudio." },
+    { "term": "Fallo físico", "def": "Fallo derivado de problemas de hardware físico del equipo que almacena la base de datos o de las instalaciones donde está alojada, como averías en discos duros o servidores, problemas en suministros, incendios o robos." },
+    { "term": "Fallo lógico", "def": "Incidencia relacionada con el software, como errores de diseño de la base de datos, falta de actualización del SGBD, errores en las aplicaciones, errores humanos, ataques lógicos o virus." },
+    { "term": "RAID", "def": "Sistema redundante de discos que permite que, si hay un error en un disco, los demás discos sigan funcionando y no se produzca pérdida de información." },
+    { "term": "CDC (centro de contingencia de datos)", "def": "Centro que no debe encontrarse muy lejos del CPD donde se alojan los servidores de bases de datos, en el que debe estar replicado el hardware y el software más importante, con sus versiones siempre actualizadas." },
+    { "term": "Mirroring", "def": "Técnica que consiste en la replicación de los datos en dos servidores distintos, de forma similar a un RAID mirror, para que la información esté intacta si falla alguno de los servidores." },
+    { "term": "Copia de seguridad completa o total", "def": "Copia que almacena toda la información albergada y activa el flag de modificado para todos los archivos." },
+    { "term": "Copia de seguridad incremental", "def": "Copia que solo almacena lo que ha sido cambiado o modificado y desactiva el flag de modificado de los archivos que copia." },
+    { "term": "Copia de seguridad diferencial", "def": "Copia que solo copia los archivos modificados, sin desactivar nunca el flag de modificado." },
+    { "term": "Plan de contingencia", "def": "Plan que indica las pautas a seguir en caso de problemas de fuerza mayor, como un corte del suministro eléctrico, teniendo en cuenta las bases de datos alojadas en los servidores de la empresa." }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué norma de las siglas CIDAN hace referencia a que la información no debe de ser alterada?",
+      "options": ["Confidencialidad", "Integridad", "Disponibilidad", "Autenticación"],
+      "correct": 1,
+      "explanation": "El temario define la Integridad como la norma que exige que la información no debe de ser alterada."
+    },
+    {
+      "question": "Según la unidad, ¿cuál de los siguientes es un ejemplo de fallo físico?",
+      "options": ["Errores de diseño de la base de datos", "Falta de actualización de versiones del SGBD", "Incendios, inundaciones, accidentes", "Ataques lógicos"],
+      "correct": 2,
+      "explanation": "El temario incluye los incendios, inundaciones y accidentes entre los fallos físicos más comunes, frente a los errores de diseño, la falta de actualización o los ataques lógicos, que son fallos lógicos."
+    },
+    {
+      "question": "¿Qué técnica consiste en la replicación de los datos en dos servidores distintos, de forma similar a un RAID mirror?",
+      "options": ["Plan de contingencia", "Gestión de backups", "CDC", "Mirroring"],
+      "correct": 3,
+      "explanation": "El temario define el mirroring como la técnica que replica los datos en dos servidores distintos, de forma similar a un RAID mirror."
+    },
+    {
+      "question": "Según la unidad, ¿qué tipo de copia de seguridad desactiva el flag de modificado de los archivos que copia?",
+      "options": ["Incremental", "Diferencial", "Completa o total", "Ninguna de ellas lo desactiva"],
+      "correct": 0,
+      "explanation": "El temario indica que las copias incrementales solo copian lo que ha sido cambiado y desactivan el flag de modificar de los archivos que se copian, mientras que la diferencial nunca desactiva ese flag."
+    },
+    {
+      "question": "¿Cuál es el primer paso que indica la unidad para restaurar una copia de seguridad?",
+      "options": ["Restaurar la copia diferencial más moderna", "Restaurar las copias incrementales de la más antigua a la más moderna", "Restaurar la última copia de seguridad total", "Restaurar la copia incremental más antigua"],
+      "correct": 2,
+      "explanation": "El temario establece como paso 1 de la restauración de backups restaurar la última copia de seguridad total."
+    },
+    {
+      "question": "Según el Cuadro 1 de la unidad sobre transferencia de datos entre SGBD, ¿qué tipo de dato usa Oracle para los números exactos?",
+      "options": ["NUMBER", "DECIMAL", "INTEGER", "BIGINT"],
+      "correct": 0,
+      "explanation": "El Cuadro 1 del temario indica que Oracle emplea el tipo NUMBER para los números exactos, frente a otros SGBD que usan varios tipos como TINYINT, SMALLINT, INT, BIGINT o DECIMAL."
+    },
+    {
+      "question": "Según los consejos de la unidad para realizar copias de seguridad, ¿qué aspecto recomienda almacenar las copias en un lugar distinto al de su realización?",
+      "options": ["Automatización", "Localización", "Calendario", "Simulacros"],
+      "correct": 1,
+      "explanation": "El temario señala en el consejo de Localización que debemos intentar que las copias se almacenen en un lugar distinto al de la realización, porque en caso de fallo físico perderíamos ambas informaciones."
+    },
+    {
+      "question": "¿Cuál de los siguientes aspectos recomienda la unidad abordar frente a los fallos lógicos derivados de ataques?",
+      "options": ["Sistemas redundantes de discos", "Elección de servidores y contratos de mantenimiento", "Gestión de perfiles y usuarios", "Plan de contingencia"],
+      "correct": 2,
+      "explanation": "El temario incluye la gestión de perfiles y usuarios entre los aspectos recomendables para abordar los fallos lógicos, junto al acceso al servicio, al servidor y la autenticación en el SGBD."
+    }
+  ],
+  "_sources": {
+    "s1": "U7 Gestión de seguridad.pdf, p. 4",
+    "s2": "U7 Gestión de seguridad.pdf, p. 4",
+    "s3": "U7 Gestión de seguridad.pdf, p. 4",
+    "s4": "U7 Gestión de seguridad.pdf, p. 5",
+    "s5": "U7 Gestión de seguridad.pdf, pp. 5-6",
+    "s6": "U7 Gestión de seguridad.pdf, p. 6",
+    "s7": "U7 Gestión de seguridad.pdf, p. 7",
+    "s8": "U7 Gestión de seguridad.pdf, p. 7",
+    "s9": "U7 Gestión de seguridad.pdf, p. 8",
+    "s10": "U7 Gestión de seguridad.pdf, p. 8",
+    "s11": "U7 Gestión de seguridad.pdf, p. 9"
+  }
+}

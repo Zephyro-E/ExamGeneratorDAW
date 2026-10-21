@@ -1,0 +1,1795 @@
+{
+  "subject": "bd",
+  "unit": 3,
+  "title": "El modelo Relacional. Normalización",
+  "intro": "En esta unidad hablaremos de cómo E.F. Codd definió el modelo relacional, ya que los modelos de bases de datos que se habían planteado con anterioridad eran muy restrictivos. Además, se comenzará a conocer la normalización, que es una técnica para eliminar los duplicados y la redundancia en la información almacenada en las bases de datos. Cuando hayamos realizado el diagrama entidad/relación (unidad anterior), para poder implementarlo es necesario llevarlo al modelo físico de datos o grafo relacional con la intención de obtener el diseño final de la base de datos con la nomenclatura final. Además, veremos que el modelo relacional también tratará los índices, las vistas, las restricciones, la definición de usuarios y sus permisos, los criterios de integridad referencial, los accesos concurrentes y las políticas de bloqueo como solución a estos últimos.",
+  "objectives": [
+    "Conoceremos los elementos básicos del modelo relacional.",
+    "Normalizaremos cualquier relación hasta su tercera forma normal.",
+    "Convertiremos un diagrama entidad/relación en un modelo físico de datos.",
+    "Comprenderemos la utilidad y características de los índices en una base de datos relacional.",
+    "Nos familiarizaremos con el concepto de vista.",
+    "Nos plantearemos problemáticas de seguridad en nuestras bases de datos."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "3.1. El modelo relacional",
+      "short": "El modelo relacional",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El modelo relacional surgió de la necesidad de encontrar una solución a todos los problemas que se nos presentaban debido a la rigidez que imponían las bases de datos jerárquicas. Si hablamos en términos puramente matemáticos, que de ahí es de donde vienen, tenemos que su principal característica es la independencia de los datos para su tratamiento. En el modelo relacional tenemos un elemento básico que es la relación, una tabla o estructura en dos dimensiones donde representamos la información almacenada en las entidades e incluso ciertas relaciones establecidas en el modelo entidad/relación. Las filas de una relación son equivalentes a las ocurrencias de una entidad, ya que cuentan con una serie de atributos cada uno con un valor distinto. Un ejemplo:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "NIF",
+            "Nombre",
+            "Cargo",
+            "Teléfono",
+            "Horas trabajadas"
+          ],
+          "rows": [
+            [
+              "10111011A",
+              "Alba",
+              "Jefe",
+              "606 000 000",
+              "3,4"
+            ],
+            [
+              "20220022B",
+              "Bertín",
+              "Empleado",
+              "607 000 000",
+              "5"
+            ],
+            [
+              "33030330C",
+              "Carlos",
+              "Empleado",
+              "608 000 000",
+              "6,7"
+            ],
+            [
+              "40044404D",
+              "Diana",
+              "Jefe",
+              "609 000 000",
+              "8"
+            ],
+            [
+              "50555055F",
+              "Ernesto",
+              "Jefe",
+              "610 000 000",
+              "9,2"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En este ejemplo, un dato concreto como “Alba” es un valor; una columna completa, como Teléfono, es un atributo; y una fila completa, como la del empleado 40044404D (Diana), es una tupla."
+        },
+        {
+          "type": "text",
+          "content": "El dominio de un atributo es el conjunto de valores que puede tomar para una misma ocurrencia. Este dominio tiene dos vertientes: una en la que realmente solo puede hablar de los valores posibles a los que hace referencia el atributo (por ejemplo, el dominio del atributo 'nombre' en una relación sería el conjunto de los nombres de todos los elementos de la relación); y, de otro modo, de manera general el dominio se usa para referirnos al conjunto de combinaciones posibles que podría constituir un dominio, es decir, el tipo de datos. Dentro de las bases de datos tenemos los siguientes principales tipos de datos:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Números enteros",
+            "Números decimales",
+            "Cadenas de caracteres",
+            "Fechas y horas",
+            "Valores lógicos (verdadero o falso)",
+            "Objetos (ficheros binarios)"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Hay veces en las que se construirán conjuntos de valores a medida expresa. Para terminar, hay que tener en cuenta que existe un valor que tiene peso por sí mismo, el valor nulo o NULL, que nos habla de la ausencia de valor alguno, que no es lo mismo que un valor vacío o 0 en campos numéricos."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "3.2. Normalización",
+      "short": "Normalización",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando se creó el modelo relacional se crearon una serie de normas que nos ayudan a eliminar las duplicaciones de información o los datos redundantes, con el objetivo de simplificar al máximo las relaciones. La técnica de aplicación de dichas normas se llama normalización y se basa en la transformación de las relaciones a unos ciertos estados denominados formas normales. Formas normales hay varias, aunque de manera normal suele bastar con llegar hasta la tercera forma normal."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "3.2.1. Primera forma normal (1FN)",
+      "short": "1FN",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Una relación estará en primera forma normal si todos sus campos son atómicos, lo que hace referencia a que cada campo tiene un valor único, no un conjunto de valores. Por ejemplo, aquí tenemos un ejemplo donde vemos que el atributo “Nombre de jefe” no es atómico, porque para un mismo registro hay varios valores:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Código de empleado",
+            "Nombre",
+            "Apellidos",
+            "Nombre de jefe"
+          ],
+          "rows": [
+            [
+              "35353535A",
+              "Berto",
+              "Canales Díaz",
+              "Encarna, Felipe, Gregorio"
+            ],
+            [
+              "68686868H",
+              "Ignacio",
+              "Jeréz Martínez",
+              "Laura"
+            ],
+            [
+              "90909090N",
+              "Oscar",
+              "Pérez Quirón",
+              "Ramiro, Santiago"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Una solución en primera instancia consiste en atomizar el campo separándolo de modo que sean varias tuplas con la misma información a diferencia de este atributo. Si continuamos con el ejemplo anterior, vemos que queda del siguiente modo:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Código de empleado",
+            "Nombre",
+            "Apellidos",
+            "Nombre de jefe"
+          ],
+          "rows": [
+            [
+              "35353535A",
+              "Berto",
+              "Canales Díaz",
+              "Encarna"
+            ],
+            [
+              "35353535A",
+              "Berto",
+              "Canales Díaz",
+              "Felipe"
+            ],
+            [
+              "35353535A",
+              "Berto",
+              "Canales Díaz",
+              "Gregorio"
+            ],
+            [
+              "68686868H",
+              "Ignacio",
+              "Jeréz Martínez",
+              "Laura"
+            ],
+            [
+              "90909090N",
+              "Oscar",
+              "Pérez Quirón",
+              "Ramiro"
+            ],
+            [
+              "90909090N",
+              "Oscar",
+              "Pérez Quirón",
+              "Santiago"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Pero claro, esta solución va a hacer que haya una redundancia aún mayor, porque hará que todos los demás campos se repitan muchas veces y de manera totalmente directa invalidará la clave primaria. Para poder contrarrestar esto, lo que se sugiere es la siguiente solución: crear una segunda relación donde la clave primaria estará formada por el campo que queremos que sea atómico y la clave primaria de la original (solo tendrá estos dos campos), y dejar la relación inicial igual pero eliminando el campo que hemos establecido en la nueva relación. Estas relaciones se relacionarán mediante la clave primaria de la primera de ellas. Si seguimos de nuevo con el ejemplo anterior, separaríamos dos relaciones distintas, una donde los atributos serían “Código de empleado”, “Nombre” y “Apellidos”; y otra donde serían los atributos “Código de empleado” y “Nombre de jefe”:"
+        },
+        {
+          "type": "code",
+          "content": "EMPLEADOS (Código de empleado, Nombre, Apellidos)\nEMPLEADOS_JEFES (Código de empleado, Nombre de jefe)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Código de empleado",
+            "Nombre",
+            "Apellidos"
+          ],
+          "rows": [
+            [
+              "35353535A",
+              "Berto",
+              "Canales Díaz"
+            ],
+            [
+              "68686868H",
+              "Ignacio",
+              "Jeréz Martínez"
+            ],
+            [
+              "90909090N",
+              "Oscar",
+              "Pérez Quirón"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Código de empleado",
+            "Nombre de jefe"
+          ],
+          "rows": [
+            [
+              "35353535A",
+              "Encarna"
+            ],
+            [
+              "35353535A",
+              "Felipe"
+            ],
+            [
+              "35353535A",
+              "Gregorio"
+            ],
+            [
+              "68686868H",
+              "Laura"
+            ],
+            [
+              "90909090N",
+              "Ramiro"
+            ],
+            [
+              "90909090N",
+              "Santiago"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "NOTA del temario: la primera forma normal es de obligatorio cumplimiento para la formación del modelo relacional; si todos los campos no son atómicos, no se puede continuar con el diseño de la base de datos."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "3.2.2. Segunda forma normal (2FN)",
+      "short": "2FN",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para que se cumpla la segunda forma normal, 2FN, una relación debe cumplir con lo siguiente: estar en 1FN, y que todos y cada uno de los atributos que no sean clave primaria y no formen parte de esta deben depender completamente de la totalidad de la clave primaria. Un ejemplo sería el siguiente, donde la descripción del producto no depende del número de factura y del código del producto, sino simplemente del código del producto, porque para la factura es indiferente:"
+        },
+        {
+          "type": "code",
+          "content": "LINEAFACTURA (Número de factura, Código de Producto,\nCantidad, Descripción)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Número de Factura",
+            "Código de Producto",
+            "Cantidad",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "3",
+              "5",
+              "7",
+              "Trapo"
+            ],
+            [
+              "9",
+              "1",
+              "4",
+              "Uralita (Pieza)"
+            ],
+            [
+              "7",
+              "0",
+              "4",
+              "Vaso"
+            ],
+            [
+              "8",
+              "2",
+              "7",
+              "Yeso (Saco)"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Si vemos el mapa de dependencia de los campos podemos determinar que:"
+        },
+        {
+          "type": "code",
+          "content": "{Número de factura, Código de producto} → {Cantidad}\n{Código de Producto} → {Descripción}"
+        },
+        {
+          "type": "text",
+          "content": "Como se puede observar, hay un atributo que no depende de la totalidad de atributos de la clave, solo de una parte. Para dar una solución, tenemos que separar la relación en otras dos para que todos los campos dependan de su clave primaria. Ahora, en el ejemplo, lo que haremos será separar en dos relaciones: una donde están ambas claves primarias y el atributo “Cantidad”, que depende de ambas; y otra donde solo estará “Código de producto” y “Descripción”:"
+        },
+        {
+          "type": "code",
+          "content": "LINEAFACTURA (Número de factura, Código de Producto,\nCantidad)\nPRODUCTO (Código de Producto, Descripción)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Número de Factura",
+            "Código de Producto",
+            "Cantidad"
+          ],
+          "rows": [
+            [
+              "3",
+              "5",
+              "7"
+            ],
+            [
+              "9",
+              "1",
+              "4"
+            ],
+            [
+              "7",
+              "0",
+              "4"
+            ],
+            [
+              "8",
+              "2",
+              "7"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Código de Producto",
+            "Descripción"
+          ],
+          "rows": [
+            [
+              "5",
+              "Trapo"
+            ],
+            [
+              "1",
+              "Uralita (Pieza)"
+            ],
+            [
+              "0",
+              "Vaso"
+            ],
+            [
+              "2",
+              "Yeso (Saco)"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Como podemos ver, la segunda forma normal solo se incumplirá si la clave primaria es compuesta, porque siempre que tengamos una relación en 1FN con un solo atributo como clave primaria, esta automáticamente también estará en 2FN."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "3.2.3. Tercera forma normal (3FN)",
+      "short": "3FN",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para que una relación se encuentre en tercera forma normal debe cumplir lo siguiente: la relación se encuentra en 2FN, y los atributos que no formen parte de la clave primera no necesitan de ninguno de los otros para que su información esté completa, es decir, que no haya ninguna dependencia entre ellos. En el siguiente ejemplo, la relación está en 2FN, pero no en 3FN, porque, como podemos ver, el atributo “Provincia” depende del atributo “Código de provincia” y no de la clave primaria, que es “DNI”:"
+        },
+        {
+          "type": "code",
+          "content": "PERSONA (DNI, Nombre, Apellidos, Código de provincia,\nProvincia)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "DNI",
+            "Nombre",
+            "Apellidos",
+            "Código de provincia",
+            "Provincia"
+          ],
+          "rows": [
+            [
+              "28282828Z",
+              "Almudena",
+              "Benítez Cáceres",
+              "4",
+              "Gipuzkoa"
+            ],
+            [
+              "18181818H",
+              "Iñaki",
+              "López Marín",
+              "5",
+              "Sevilla"
+            ],
+            [
+              "31313131T",
+              "Uriel",
+              "Vázquez Yébenes",
+              "9",
+              "Ávila"
+            ],
+            [
+              "99999999B",
+              "Carolina",
+              "Díaz Fernández",
+              "1",
+              "Huelva"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Si vemos el mapa de dependencia de los campos podemos determinar que:"
+        },
+        {
+          "type": "code",
+          "content": "{DNI} → {Nombre}\n{DNI} → {Apellido}\n{DNI} → {Código de provincia}\n{DNI} → {Provincia}\n{Código de provincia} → {Provincia}"
+        },
+        {
+          "type": "text",
+          "content": "Para solucionar esto constituimos una relación nueva con el atributo que no depende de la clave primaria, donde la clave primaria será el atributo del que depende además del primero. Igual que las dos veces anteriores, separamos en dos relaciones distintas: la primera con todos los atributos menos el que no dependía directamente de la clave primaria, que era “Provincia”; y la segunda con “Código de provincia” y “Provincia”:"
+        },
+        {
+          "type": "code",
+          "content": "PERSONA (DNI, Nombre, Apellidos, Código de provincia)\nPROVINCIA (Código de provincia, Provincia)"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "DNI",
+            "Nombre",
+            "Apellidos",
+            "Código de provincia"
+          ],
+          "rows": [
+            [
+              "28282828Z",
+              "Almudena",
+              "Benítez Cáceres",
+              "4"
+            ],
+            [
+              "18181818H",
+              "Iñaki",
+              "López Marín",
+              "5"
+            ],
+            [
+              "31313131T",
+              "Uriel",
+              "Vázquez Yébenes",
+              "9"
+            ],
+            [
+              "99999999B",
+              "Carolina",
+              "Díaz Fernández",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Código de provincia",
+            "Provincia"
+          ],
+          "rows": [
+            [
+              "4",
+              "Gipuzkoa"
+            ],
+            [
+              "5",
+              "Sevilla"
+            ],
+            [
+              "9",
+              "Ávila"
+            ],
+            [
+              "1",
+              "Huelva"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "3.2.4. Otras formas normales",
+      "short": "Otras formas normales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En un primer momento solo se definieron las reglas para establecer las tres primeras formas normales, y por eso son las únicas realmente obligatorias, como hemos comentado antes. Pero con el paso de los tiempos surgieron nuevas formas más restrictivas para controlar ciertos aspectos que con las tres primeras formas normales no se podrían controlar. Nos encontramos con la forma normal Boyce-Codd (FNBC), cuarta forma normal (4FN), quinta forma normal (5FN) y sexta forma normal (6FN). Estas formas normales adicionales son tan restrictivas que a la hora de la verdad son opcionales para el diseño de las bases de datos y solo se utilizan en casos excepcionales."
+        },
+        {
+          "type": "text",
+          "content": "Vamos a explicar la forma normal Boyce-Codd (FNBC). Para que una relación se encuentre en esta forma debe cumplir lo siguiente: estar en 3FN, y que no existan dependencias funcionales no triviales de los atributos que no sean un conjunto de la clave. En el siguiente ejemplo tenemos una relación para ver un conjunto de trabajos sobre grabaciones: está en 3FN, pero presenta una redundancia, porque podemos identificar el trabajo por código de trabajo o por el nombre de trabajo:"
+        },
+        {
+          "type": "code",
+          "content": "GRABACIONES {Código de trabajo, Grabación, Nombre de\ntrabajo, Registro de trabajo}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Código de trabajo",
+            "Grabación",
+            "Nombre de trabajo",
+            "Registro de trabajo"
+          ],
+          "rows": [
+            [
+              "S5",
+              "Canon005",
+              "Sinfonía 5",
+              "52"
+            ],
+            [
+              "S9",
+              "Fujifilm134",
+              "Sinfonía 8",
+              "43"
+            ],
+            [
+              "S5",
+              "Naxos301",
+              "Sinfonía 5",
+              "55"
+            ],
+            [
+              "S5",
+              "Sony174",
+              "Sinfonía 5",
+              "51"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el temario titula esta tabla “Relación en 3FN, pero en FNBC”. Dado el propio desarrollo del ejemplo (la relación presenta redundancia y, justo después, se buscan soluciones para llegar a la FNBC), el sentido correcto es que la relación está en 3FN pero NO en FNBC; parece faltar la palabra “no” en el título original."
+        },
+        {
+          "type": "text",
+          "content": "Si vemos el mapa de dependencia de los campos podemos determinar que:"
+        },
+        {
+          "type": "code",
+          "content": "{Código de trabajo} → {Nombre de trabajo}\n{Nombre de trabajo} → {Código de trabajo}\n{Código de trabajo, Grabación} → {Nombre de trabajo,\nRegistro de trabajo}\n{Nombre de trabajo, Grabación} → {Código de trabajo,\nRegistro de trabajo}"
+        },
+        {
+          "type": "text",
+          "content": "Tenemos dos posibles soluciones. La primera consiste en eliminar la dependencia {Código de trabajo} → {Nombre de trabajo}:"
+        },
+        {
+          "type": "code",
+          "content": "TRABAJO {Código de trabajo, Nombre de trabajo}\nGRABACIONES {Código de trabajo, Grabación, Registro de trabajo}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Código de trabajo",
+            "Nombre de trabajo"
+          ],
+          "rows": [
+            [
+              "S5",
+              "Sinfonía 5"
+            ],
+            [
+              "S9",
+              "Sinfonía 8"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Código de trabajo",
+            "Grabación",
+            "Registro de trabajo"
+          ],
+          "rows": [
+            [
+              "S5",
+              "Canon005",
+              "52"
+            ],
+            [
+              "S9",
+              "Fujifilm134",
+              "43"
+            ],
+            [
+              "S5",
+              "Naxos301",
+              "55"
+            ],
+            [
+              "S5",
+              "Sony174",
+              "51"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La segunda solución consiste en eliminar la dependencia {Nombre de trabajo} → {Código de trabajo}:"
+        },
+        {
+          "type": "code",
+          "content": "TRABAJO {Código de trabajo, Nombre de trabajo}\nGRABACIONES {Grabación, Nombre de trabajo, Registro de\ntrabajo}"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Código de trabajo",
+            "Nombre de trabajo"
+          ],
+          "rows": [
+            [
+              "S5",
+              "Sinfonía 5"
+            ],
+            [
+              "S9",
+              "Sinfonía 8"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Grabación",
+            "Nombre de trabajo",
+            "Registro de trabajo"
+          ],
+          "rows": [
+            [
+              "Canon005",
+              "Sinfonía 5",
+              "52"
+            ],
+            [
+              "Fujifilm134",
+              "Sinfonía 8",
+              "43"
+            ],
+            [
+              "Naxos301",
+              "Sinfonía 5",
+              "55"
+            ],
+            [
+              "Sony174",
+              "Sinfonía 5",
+              "51"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "3.3. Paso del Diagrama E/R al modelo físico de datos",
+      "short": "E/R al modelo físico",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando hablamos del modelo entidad/relación y de la normalización, tenemos la necesidad de hacer lo más eficiente posible el diseño de nuestra futura base de datos. La implementación relacional propone que la información se almacene en tablas con diversos campos y registros, como sustitutos de entidad, tupla y atributo, que coincidían también con los elementos del modelo entidad/relación. El siguiente cuadro nos ayuda a establecer dicha comparativa:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Diagrama entidad-relación",
+            "Entidad o relación",
+            "Ocurrencia",
+            "Atributo"
+          ],
+          "rows": [
+            [
+              "Modelo relacional",
+              "Relación",
+              "Tupla",
+              "Atributo"
+            ],
+            [
+              "Modelo físico de datos",
+              "Tabla",
+              "Registro",
+              "Campo"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Aquí tenemos un ejemplo de la relación vista en el primer punto transformada en tabla (entidad SOCIOS):"
+        },
+        {
+          "type": "code",
+          "content": "SOCIOS (SocioID, Nombre, Tipo, Domicilio, Telefono)"
+        },
+        {
+          "type": "text",
+          "content": "Se puede apreciar que la clave primaria está al principio y se diferencia porque está subrayada. Los campos en negrita son obligatorios, y los que no están en negrita es que son opcionales."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "3.3.1. Nomenclatura",
+      "short": "Nomenclatura",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En el modelo físico hay una nomenclatura muy bien definida que se debe seguir sin excepción alguna. Esta nomenclatura, que se basa realmente en el código de la programación para estructurarse, es la siguiente: los nombres de tablas se utilizarán siempre en plural y en mayúsculas, y opcionalmente pueden llevar el prefijo “T” mayúscula para identificar que es una tabla. Los nombres de campo llevan la primera letra en mayúsculas y las posteriores en minúsculas (si son siglas se puede utilizar todo en mayúsculas); opcionalmente se puede usar una letra minúscula como prefijo que indique de qué tipo de datos es el campo, siguiendo estos tipos básicos:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Prefijo",
+            "Tipo de dato",
+            "Ejemplo"
+          ],
+          "rows": [
+            [
+              "n",
+              "Números (number)",
+              "nCoste"
+            ],
+            [
+              "c",
+              "Cadenas de caracteres (carácter)",
+              "cDireccion"
+            ],
+            [
+              "d",
+              "Fechas (date)",
+              "dInicio"
+            ],
+            [
+              "l",
+              "Valores lógicos (logical)",
+              "lSoltero"
+            ],
+            [
+              "o",
+              "Objetos (object)",
+              "oCancion"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En los nombres, de manera genérica, debemos evitar el uso de letras que pertenezcan a un alfabeto local; de hecho, solo se aceptan como válidos los siguientes caracteres: letras del alfabeto inglés en mayúscula y minúscula, números y el signo de guion bajo (“_”). El primer carácter de un nombre siempre debe ser una letra. Por último, los identificadores son los campos que se suelen crear para actuar como clave primaria y que suelen llamarse “ID” porque son únicos; por eso se le pondrá, además del prefijo que necesite, el sufijo “ID”, como puede ser un código de empleado que quedaría como “EmpleadoID”."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "3.3.2. Reglas de transformación",
+      "short": "Reglas transformación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para transformar los componentes del modelo entidad/relación al modelo físico de datos se realiza siguiendo las siguientes reglas: las entidades se transforman en tablas; los atributos pasan a ser campos, con lo que sigue igual la clave primaria y las claves candidatas; y, dependiendo de su cardinalidad y modalidad, las relaciones se transformarán en distintos aspectos con la intención de evitar la nulidad."
+        },
+        {
+          "type": "text",
+          "content": "Para representar las tablas usaremos el nombre descriptivo siguiendo su nomenclatura, seguido de un paréntesis para nombrar cada campo. Por ejemplo:"
+        },
+        {
+          "type": "code",
+          "content": "COCHES ( … )\nCLIENTE ( … )"
+        },
+        {
+          "type": "text",
+          "content": "Para representar los campos utilizaremos su nomenclatura, separados por comas. El conjunto de campos que participa en la tabla se incluye dentro del paréntesis. Dependiendo del tipo de restricción del campo diferenciaremos: la clave primaria, que se indicará con los campos que la forman al principio y subrayados; la clave candidata, cuyos campos se subrayan con línea discontinua y se indican además con la frase “{Nombre del campo} es clave alternativa”; los campos obligatorios, que irán en negrita; y los campos opcionales, que no tendrán ningún formato."
+        },
+        {
+          "type": "code",
+          "content": "VACUNAS (Codigo, Nombre, UnidadMedida, Descripción)\n› {Dirección} es clave alternativa"
+        },
+        {
+          "type": "text",
+          "content": "Para representar las relaciones dependerá del tipo de cardinalidad y modalidad. Relaciones 1:1: esta es la relación más compleja de todas, debido a que tenemos que intentar que no se quede nada sin valor; esta gestión va a necesitar de un estudio detallado por parte del analista para tomar la decisión final, pero se pueden establecer ciertas reglas. Si en ambos lados la modalidad es (0,1), entonces generaremos una tabla con ambas claves primarias componiendo la clave primaria de la tabla generada, como en el siguiente ejemplo, donde un capataz solo puede estar dirigiendo una obra o puede que ninguna, y una obra no tiene por qué estar dirigida por un capataz de manera obligatoria. Si observamos bien, vemos que la propagación de cualquiera de ambas claves primarias como clave foránea podría llevar a valores nulos en cualquier tabla, por eso se usa una tercera:"
+        },
+        {
+          "type": "code",
+          "content": "CAPATACES (DNI, Nombre, Apellidos)\nOBRAS (ObraID, NumTrabajadores, Ubicación)\nDIRIGE (DNI, ObraID)\n› {DNI} es clave foránea de CAPATACES\n› {ObraID} es clave foránea de OBRAS"
+        },
+        {
+          "type": "text",
+          "content": "Por otro lado, si una de las modalidades es (0,1) y la otra (1,1), pasaremos la clave primaria de la entidad con modalidad (1,1) hacia la otra entidad y se establece una relación del modelo físico de datos:"
+        },
+        {
+          "type": "code",
+          "content": "EMPLEADOS (EmpleadoID, Nombre, Apellidos)\nDEPARTAMENTOS (DepartamentoID, Nombre, EmpleadoID)\n› {EmpleadoID} es clave foránea de EMPLEADOS"
+        },
+        {
+          "type": "text",
+          "content": "Si tenemos que las dos modalidades son (1,1), entonces tendremos que ver cuál de las opciones es la mejor a la hora de implementar el modelo físico de datos. Opción 1, llevar la clave primaria de la entidad derecha a la izquierda:"
+        },
+        {
+          "type": "code",
+          "content": "ACTORES (ActorID, Nombre, PersonajeID)\n› {PersonajeID} es clave foránea de PERSONAJES\nPERSONAJES (PersonajeID, Nombre, Película)"
+        },
+        {
+          "type": "text",
+          "content": "Opción 2, llevar la clave primaria de la entidad izquierda a la derecha:"
+        },
+        {
+          "type": "code",
+          "content": "ACTORES (ActorID, Nombre)\nPERSONAJES (PersonajeID, Nombre, Película, ActorID)\n› {ActorID} es clave foránea de ACTORES"
+        },
+        {
+          "type": "text",
+          "content": "Opción 3, cruzada:"
+        },
+        {
+          "type": "code",
+          "content": "ACTORES (ActorID, Nombre, PersonajeID)\n› {PersonajeID} es clave foránea de PERSONAJES\nPERSONAJES (PersonajeID, Nombre, Película, ActorID)\n› {ActorID} es clave foránea de ACTORES"
+        },
+        {
+          "type": "text",
+          "content": "Si tenemos que las dos modalidades son (1,1) o (0,1), pero una de las entidades es débil, se lleva la misma clave primaria hacia la entidad débil, como en el siguiente ejemplo:"
+        },
+        {
+          "type": "code",
+          "content": "COCHES (Matricula, Marca, Modelo)\nMOTORES (Matricula, Bastidor, fechaFabricacion)\n› {Matricula es clave foránea de COCHES}"
+        },
+        {
+          "type": "text",
+          "content": "Relaciones 1:N: tenemos tres posibilidades. Si existen atributos de relación, se creará una tabla intermedia con las claves primarias de ambas entidades y los atributos de relación, como en el ejemplo siguiente:"
+        },
+        {
+          "type": "code",
+          "content": "EDITORIALES (EditorialID, Nombre)\nLIBROS (ISBN, Titulo)\nEDICION (EditorialID, ISBN, Fecha)\n› {EditorialID} es clave foránea de EDITORIALES\n› {ISBN} es clave foránea de LIBROS"
+        },
+        {
+          "type": "text",
+          "content": "Puede que se dé la situación en la que algún atributo de la relación deba pasar a ser parte también de la clave primaria, debido a que es necesario para identificar correctamente la tabla en cuestión. Esto pasa en el ejemplo anterior, ya que es posible que haya varias ediciones del mismo libro, con el mismo ISBN, y lógicamente la editorial es la misma, por lo que tendremos que indicar que la fecha de edición también es un valor necesario a la hora de identificar la tabla intermedia (en el diagrama del temario, en este segundo caso Fecha aparece subrayada, formando parte de la clave primaria de EDICION):"
+        },
+        {
+          "type": "code",
+          "content": "EDITORIALES (EditorialID, Nombre)\nLIBROS (ISBN, Titulo)\nEDICION (EditorialID, ISBN, Fecha)\n› {EditorialID} es clave foránea de EDITORIALES\n› {ISBN} es clave foránea de LIBROS"
+        },
+        {
+          "type": "text",
+          "content": "Cuando tengamos este tipo de problemática será conveniente que sea el analista de la base de datos quien tome la decisión, porque habrá muchas veces en las que no estará claro del todo debido a la dimensión temporal de la información que una base de datos aporta. De otro modo, si la modalidad de alguna de las dos entidades es (1,1) y además no existen atributos de relación, se borra la relación y se establecerá la línea que hemos dicho más arriba para las relaciones (1:1). Además, la clave primaria de la entidad que tiene la modalidad máxima 1 pasará como campo a la tabla que generará la entidad con modalidad máxima N, a modo de clave foránea:"
+        },
+        {
+          "type": "code",
+          "content": "COCHES (Matricula, Marca, Modelo, DNI)\n› {DNI} es clave foránea de CLIENTES\nCLIENTES (DNI, Nombre, Apellidos, Direccion)"
+        },
+        {
+          "type": "text",
+          "content": "Si tenemos que, en un lado de la cardinalidad, la modalidad es (0,1), se crea de nuevo una tabla con ambas claves primarias como la clave primaria de la tercera tabla. Como en el siguiente ejemplo, donde no podemos propagar DNI a Coche porque podría darse el caso en el que un coche no sea comprado por un cliente, lo que generaría valores nulos:"
+        },
+        {
+          "type": "code",
+          "content": "COCHES (Matricula, Marca, Modelo)\nCLIENTES (DNI, Nombre, Apellidos, Direccion)\nCOMPRA (DNI, Matricula)\n› {DNI} es clave foránea de CLIENTES\n› {Matricula} es clave foránea de COCHES"
+        },
+        {
+          "type": "text",
+          "content": "Relaciones M:N, ternarias y n-arias: la relación se convierte en una tabla nueva, y la clave primaria será la composición de las claves primarias de las dos entidades relacionadas, es decir, tendrá una clave compuesta, como en el siguiente ejemplo:"
+        },
+        {
+          "type": "code",
+          "content": "ALUMNOS (DNI, Nombre, Apellidos)\nCLASES (NúmeroClase, Nombre)\nALUMNOSCLASES (DNI, NúmeroClase)\n› {DNI} es clave foránea de ALUMNOS\n› {NúmeroClase} es clave foránea de CLASES"
+        },
+        {
+          "type": "text",
+          "content": "Cuando hacemos una conversión de los elementos correspondientes al diagrama entidad/relación extendida, podemos tener una pérdida de semántica directamente relacionada. Para que no suceda esto, se dispone de algunos mecanismos o herramientas que controlen la base de datos final; la unidad habla de cuatro reglas que abordan casos concretos como exclusividad, inclusividad, total o parcial."
+        },
+        {
+          "type": "text",
+          "content": "Para las jerarquías y generalizaciones hay varias estrategias de transformación. La primera consiste en crear una tabla para la superentidad y las que sean necesarias para cada subentidad, compartiendo la clave primaria de la tabla de la superentidad:"
+        },
+        {
+          "type": "code",
+          "content": "EMPLEADOS (EmpleadoID, Nombre, Dirección, Supervisor)\nFREELANCE (EmpleadoID, DiasTrabajado, PagoHoras)\n› {EmpleadoID} es clave foránea de EMPLEADOS\nASALARIADO (EmpleadoID, Sueldo, PagasExtras,\nDescuentos)\n› {EmpleadoID} es clave foránea de EMPLEADOS"
+        },
+        {
+          "type": "text",
+          "content": "La segunda estrategia consiste en crear solamente una tabla para cada subentidad, incluyendo los campos de la superentidad:"
+        },
+        {
+          "type": "code",
+          "content": "FREELANCE (EmpleadoID, Nombre, Dirección, Supervisor,\nDiasTrabajado, PagoHoras)\nASALARIADO (EmpleadoID, Nombre, Dirección, Supervisor,\nSueldo, PagasExtras, Descuentos)"
+        },
+        {
+          "type": "text",
+          "content": "La tercera estrategia consiste en crear una única tabla para la superentidad, incluyendo los atributos de las subentidades (admitiendo nulos) y un nuevo campo denominado “tipo” para indicar el tipo de subentidad:"
+        },
+        {
+          "type": "code",
+          "content": "EMPLEADOS (EmpleadoID, Nombre, Dirección, Supervisor,\nDiasTrabajado, PagoHoras, Sueldo, PagasExtras,\nDescuentos, Tipo)"
+        },
+        {
+          "type": "text",
+          "content": "La cuarta estrategia consiste en crear una única tabla para la superentidad, incluyendo los atributos de las subentidades (admitiendo nulos) y un campo por cada tipo de subentidad:"
+        },
+        {
+          "type": "code",
+          "content": "EMPLEADOS (EmpleadoID, Nombre, Dirección, Supervisor,\nDiasTrabajado, PagoHoras, Sueldo, PagasExtras,\nDescuentos, EsFreelance, EsAsalariado)"
+        },
+        {
+          "type": "text",
+          "content": "Es común confundir el diagrama E/R con el modelo físico, debido a que se puede representar de forma gráfica similar. El diagrama del modelo físico emplea los mismos elementos gráficos que el diagrama E/R, con la distinción de que incluye las nuevas tablas de transformación y omite las cardinalidades y modalidades escritas. Para expresar las modalidades se utilizan directamente las líneas que conectan las diferentes tablas como relaciones: la unidad recoge una notación gráfica propia para cada modalidad (0..1, 1..1, 1..N y 0..N), distinta de la escritura “(mín,máx)” usada en el diagrama E/R."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "3.3.3. Ejemplo de transformación de Diagrama E/R a modelo físico de datos",
+      "short": "Ejemplo transf. física",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Vamos a usar el diagrama entidad/relación que hemos diseñado en la unidad anterior como ejemplo. Si lo pasamos al modelo físico de datos, quedaría del siguiente modo:"
+        },
+        {
+          "type": "code",
+          "content": "CATEGORIAS (CategoriaID, Nombre, Descripción)\nPRODUCTOS (ProductoID, Nombre, Stock, Precio,\nCategoriaID)\n› {CategoriaID} es clave foránea de CATEGORIAS\nPROVEEDORES (ProveedorID, Nombre, Teléfono,\nDirección, Web)\nPROVISION (ProveedorID, ProductoID, Fecha, Cantidad)\n› {ProveedorID} es clave foránea de PROVEEDORES\n› {ProductoID} es clave foránea de PRODUCTOS\nCLIENTES (ClienteID, Nombre, Dirección, Teléfono)\nVENTAS (FacturaID, Descuento, Fecha, Importe,\nClienteID)\n› {ClienteID} es clave foránea de CLIENTES\nLINEA_VENTAS(ProductoID, FacturaID, CosteTotal,\nPrecioUnitario, Cantidad)\n› {ProductoID} es clave foránea de PRODUCTOS\n› {FacturaID} es clave foránea de VENTAS"
+        },
+        {
+          "type": "text",
+          "content": "Podemos ver con claridad que ha pasado lo siguiente. Lo primero, las transformaciones de entidades a tablas:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "Entidad → Tabla",
+              "title": "PROVEEDOR → PROVEEDORES",
+              "desc": "La entidad PROVEEDOR se ha transformado en la tabla PROVEEDORES."
+            },
+            {
+              "kicker": "Entidad → Tabla",
+              "title": "PRODUCTO → PRODUCTOS",
+              "desc": "La entidad PRODUCTO se ha transformado en la tabla PRODUCTOS."
+            },
+            {
+              "kicker": "Entidad → Tabla",
+              "title": "CATEGORIA → CATEGORIAS",
+              "desc": "La entidad CATEGORIA se ha transformado en la tabla CATEGORIAS."
+            },
+            {
+              "kicker": "Entidad → Tabla",
+              "title": "VENTA → VENTAS",
+              "desc": "La entidad VENTA se ha transformado en la tabla VENTAS."
+            },
+            {
+              "kicker": "Entidad → Tabla",
+              "title": "CLIENTE → CLIENTES",
+              "desc": "La entidad CLIENTE se ha transformado en la tabla CLIENTES."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Ahora, las relaciones se han transformado del siguiente modo (en su explicación, el temario llama LINEAVENTAS a la tabla que el código anterior nombra LINEA_VENTAS):"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Relación original",
+            "Cardinalidad",
+            "Transformación"
+          ],
+          "rows": [
+            [
+              "PROVEEDOR – PRODUCTO",
+              "M:N",
+              "Se ha creado una tabla intermedia, PROVISION, con ambas claves primarias y utilizando el atributo de relación fecha como parte de la clave, para indicar que solo en un día es posible adquirir productos de un determinado proveedor."
+            ],
+            [
+              "PRODUCTO – CATEGORIA",
+              "1:N con modalidad (1,N) y (1,1)",
+              "Se ha propagado la clave primaria de la tabla CATEGORIAS como clave ajena en la tabla PRODUCTOS."
+            ],
+            [
+              "PRODUCTO – VENTA",
+              "N:M con atributos de relación",
+              "Se ha creado una tabla intermedia, LINEAVENTAS, con ambas claves primarias, y los atributos de relación se han transformado en campos de esta tabla intermedia."
+            ],
+            [
+              "VENTA – CLIENTE",
+              "1:N con cardinalidad (1,N) y (1,1)",
+              "Se ha propagado la clave primaria de la tabla CLIENTES como clave ajena de la tabla VENTAS."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "3.4. Otras consideraciones sobre el modelo relacional",
+      "short": "Otras consideraciones",
+      "blocks": [
+        {
+          "type": "chips",
+          "items": [
+            "3.4.1. Índices",
+            "3.4.2. Vistas",
+            "3.4.3. Restricciones sobre campos",
+            "3.4.4. Integridad referencial",
+            "3.4.5. Usuarios y privilegios",
+            "3.4.6. Accesos concurrentes",
+            "3.4.7. Políticas de bloqueo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "3.4.1. Índices",
+      "short": "Índices",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las bases de datos distinguen el orden en el que se organiza la información del orden en el que se muestra en pantalla de manera general. Es por esto por lo que el modelo general nos presta ciertas herramientas para que los dos casos estén diferenciados. Como se vio en la unidad 1 con los ficheros indexados, las tablas de la base de datos relacional también tienen ficheros que indexan la información asociados a ellas. Esto se realiza fundamentalmente para que podamos acceder a ella ordenadamente. Siempre va a haber mínimamente un fichero que nos sirva de índice para relacionar cada uno de los registros con su clave primaria correspondiente. Es una vez que tenemos todos estos datos cuando el diseñador tendrá que definir los índices necesarios siguiendo unos mínimos conceptos:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "Criterio",
+              "title": "Campos de ordenación",
+              "desc": "Campos por los que se van a ordenar las consultas más habituales."
+            },
+            {
+              "kicker": "Criterio",
+              "title": "Campos de acceso frecuente",
+              "desc": "Campos accedidos con mucha frecuencia; la única función no es la de ordenar los registros en grupos, también ayuda a buscar ciertos valores con mucha más eficacia y rapidez."
+            },
+            {
+              "kicker": "Criterio",
+              "title": "Claves ajenas",
+              "desc": "Es bastante común que las consultas que se lancen sobre la base de datos relacionen varias tablas a la vez."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Por mucho que los índices nos aportan numerosas ventajas, también nos crean una redundancia sobre la base de datos y nos ralentizan en ciertas acciones relacionadas con los datos, por lo que es importante que no abusemos de esta técnica."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "3.4.2. Vistas",
+      "short": "Vistas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las vistas son consultas sobre una o varias tablas que tenemos almacenadas en la base de datos. Estas vistas se muestran como otra tabla más, pero a nosotros nos ayudan a tener un nivel mayor de seguridad a la hora de acceder a la información recogida en la base de datos. Además, como ya están definidas de manera previa en la base de datos, son bastante más eficientes que las consultas lanzadas a mano de manera puntual. Pero a la hora de la verdad hay multitud de usuarios que no las usan, sobre todo en el campo de la programación, debido a que estas vistas no aceptan parámetros como una consulta normal; esto quiere decir que no pueden ejecutar la acción para valores distintos dentro de campos de las tablas. Para no usar vistas, se suele implementar algún otro mecanismo de seguridad."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "3.4.3. Restricciones sobre campos",
+      "short": "Restricciones campos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Como veremos en la próxima unidad, una de las principales restricciones sobre los campos es elegir qué tipos de datos se tienen que implementar por campo, pero también tenemos las siguientes restricciones definidas:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "Restricción",
+              "title": "UNIQUE",
+              "desc": "No se pueden repetir valores en los campos. La clave primaria de manera estricta debe ser única, pero no todos los campos UNIQUE formarán la clave primaria; las claves candidatas serán las que tengan esta restricción."
+            },
+            {
+              "kicker": "Restricción",
+              "title": "NOT NULL",
+              "desc": "Prohíbe los valores nulos; la clave primaria también tiene que ser NOT NULL de manera obligatoria. Serán todos los campos que hemos establecido en color negrita en el modelo físico."
+            },
+            {
+              "kicker": "Restricción",
+              "title": "DEFAULT",
+              "desc": "Siempre que no se asigne un valor concreto a un campo, en vez de dejarlo en NULL se le asignará un valor que se haya predefinido."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "3.4.4. Integridad referencial",
+      "short": "Integridad referencial",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A la hora de trabajar con tablas que se relacionan mediante el uso de claves foráneas, como hemos visto previamente, se nos presenta el problema de la integridad de los datos almacenados en la tabla. A la hora del diseño de una base de datos debemos tomar ciertas decisiones con respecto a la integridad referencial de los datos. Tenemos cuatro maneras distintas de abordar este problema:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "Decisión",
+              "title": "Prohibir la operación",
+              "desc": "La más restrictiva de todas las decisiones. Se trata de que no se pueda borrar ni modificar los registros que tengan cierta coincidencia con claves ajenas. Hay varias maneras de implementarla, desde que dé un error hasta que no se ejecute y sea transparente para el usuario."
+            },
+            {
+              "kicker": "Decisión",
+              "title": "Transmisión en cascada",
+              "desc": "La más usada, porque tanto la modificación como el borrado de registros que se encuentren relacionados afecta a todos ellos."
+            },
+            {
+              "kicker": "Decisión",
+              "title": "Puesta a nulo",
+              "desc": "Para poder borrar o modificar contenido de las tablas, se pone en valor nulo o NULL todos los valores de la clave ajena a la que afecte. Lógicamente, no puede estar activa en dichas claves la restricción NOT NULL. No debemos usar esta herramienta porque nos aleja de uno de nuestros propósitos principales en una base de datos, que no haya valores nulos en la medida de lo posible."
+            },
+            {
+              "kicker": "Decisión",
+              "title": "Uso de valor por defecto",
+              "desc": "Se puede tanto borrar como modificar registros, pero las claves ajenas deben tener un valor por defecto asociado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "3.4.5. Usuarios y privilegios",
+      "short": "Usuarios y privilegios",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En los SGBD se pueden usar ciertas estructuras de seguridad basadas en los distintos permisos otorgados por el administrador a los usuarios. Para la gestión de estos permisos hay que tomar ciertas decisiones:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "Decisión",
+              "title": "Usuarios genéricos o individuales",
+              "desc": "Crear usuarios en la base de datos genéricos, como roles, para los usuarios físicos que accedan al SGBD, o crear un usuario por cada persona que acceda a este sistema."
+            },
+            {
+              "kicker": "Decisión",
+              "title": "Perfiles por rol",
+              "desc": "Si creamos un usuario para cada usuario físico, también podemos crear perfiles para cada rol que se desarrolle en la base de datos, de modo que se agrupen usuarios en cada perfil, por ejemplo el administrador, el analista, etc."
+            },
+            {
+              "kicker": "Decisión",
+              "title": "Objetos y acciones permitidas",
+              "desc": "Una vez tomadas las dos decisiones anteriores, hay que decidir a qué objetos de la base de datos van a poder acceder y qué acciones podrán realizar sobre dichos objetos; las bases de datos permiten incluso acceso a algunos campos y a otros no dentro de una misma tabla."
+            },
+            {
+              "kicker": "Decisión",
+              "title": "Usuarios de software",
+              "desc": "Puede que los usuarios que acceden a la base de datos no sean usuarios físicos, sino de software que derivan de aplicaciones con las que el usuario físico interactúa para el acceso a la base de datos."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "3.4.6. Accesos concurrentes",
+      "short": "Accesos concurrentes",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Una de las mayores problemáticas que presenta una base de datos es que puede darse el caso de un acceso simultáneo a los datos por distintos usuarios."
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "3.4.7. Políticas de bloqueo",
+      "short": "Políticas de bloqueo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para solucionar el problema de los accesos concurrentes, además de ciertos problemas adicionales, el DBA deberá implementar ciertas políticas de bloqueo, que consisten en el bloqueo de algunos elementos de la base cuando se realizan actualizaciones que les afecten directamente. Como con los permisos, se permite el bloqueo de distintos elementos, y esto prohíbe el acceso de los usuarios a dichos elementos, por lo que hay que llevar un cuidado especial a la hora de usar dichas políticas. Hay dos tipos principales de bloqueos:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "Tipo de bloqueo",
+              "title": "Compartidos",
+              "desc": "Se permite la consulta al valor del elemento bloqueado, pero se prohíbe su modificación."
+            },
+            {
+              "kicker": "Tipo de bloqueo",
+              "title": "Exclusivos",
+              "desc": "Se puede tanto leer como modificar el valor del elemento bloqueado."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "label": "3.5. Casos prácticos",
+      "short": "Casos prácticos",
+      "blocks": [
+        {
+          "type": "chips",
+          "items": [
+            "3.5.1. Formas normales",
+            "3.5.2. Transformación al modelo físico"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "label": "3.5.1. Formas normales",
+      "short": "Caso: formas normales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Disponemos de la siguiente tabla para registrar las líneas que contienen las facturas de los clientes. Se plantean tres preguntas: 1) ¿En qué forma normal se encuentra? 2) Indica las dependencias que existen en los campos. 3) Realiza los cambios oportunos para que se encuentre en forma normal Boyce-Codd (FNBC)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Nº Factura",
+            "CódigoCliente",
+            "NombreCliente",
+            "Dirección",
+            "CódigoProducto",
+            "NombreProducto",
+            "Fecha"
+          ],
+          "rows": [
+            [
+              "A2021/001",
+              "001",
+              "Frutales S.A",
+              "C/ Palomares, 25, Madrid",
+              "1010, 1026",
+              "Caja botellas cristal, Vasos de plástico",
+              "01/03/2021"
+            ],
+            [
+              "A2021/002",
+              "001",
+              "Frutales S.A",
+              "C/ Palomares, 25, Madrid",
+              "2288",
+              "Kit de limpieza",
+              "15/03/2021"
+            ],
+            [
+              "A2021/003",
+              "002",
+              "Hermanos Antolino S.L.",
+              "C/ Asza, 24ª, Zaragoza",
+              "908, 1010",
+              "Mantel color gris, Caja botellas cristal",
+              "16/03/2021"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Solución. 1) No se encuentra ni en la primera forma normal (1FN). Se puede apreciar que las columnas CódigoProducto y NombreProducto aparecen con más de un valor de datos por registro, con lo cual no se cumple la regla de atomicidad."
+        },
+        {
+          "type": "text",
+          "content": "2) Las dependencias de los campos son:"
+        },
+        {
+          "type": "code",
+          "content": "{Nº Factura, CódigoCliente} → {CódigoProducto}\n{Nº Factura, CódigoCliente} → {Fecha}\n{CódigoCliente} → {NombreCliente}\n{CódigoCliente} → {Dirección}\n{CódigoProducto} → {NombreProducto}\n{CódigoProducto} → {Nº Factura}"
+        },
+        {
+          "type": "text",
+          "content": "3) Primer paso: realizar los cambios oportunos para que esté en 1FN. Vamos a cumplir la regla de atomicidad, creando nuevos registros y dejando un solo valor por cada campo:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Nº Factura",
+            "CódigoCliente",
+            "NombreCliente",
+            "Dirección",
+            "CódigoProducto",
+            "NombreProducto",
+            "Fecha"
+          ],
+          "rows": [
+            [
+              "A2021/001",
+              "001",
+              "Frutales S.A",
+              "C/ Palomares, 25, Madrid",
+              "1010",
+              "Caja botellas cristal",
+              "01/03/2021"
+            ],
+            [
+              "A2021/001",
+              "001",
+              "Frutales S.A",
+              "C/ Palomares, 25, Madrid",
+              "1026",
+              "Vasos de plástico",
+              "01/03/2021"
+            ],
+            [
+              "A2021/002",
+              "001",
+              "Frutales S.A",
+              "C/ Palomares, 25, Madrid",
+              "2288",
+              "Kit de limpieza",
+              "15/03/2021"
+            ],
+            [
+              "A2021/003",
+              "002",
+              "Hermanos Antolino S.L.",
+              "C/ Asza, 24ª, Zaragoza",
+              "908",
+              "Mantel color gris",
+              "16/03/2021"
+            ],
+            [
+              "A2021/003",
+              "002",
+              "Hermanos Antolino S.L.",
+              "C/ Asza, 24ª, Zaragoza",
+              "1010",
+              "Caja botellas cristal",
+              "16/03/2021"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Al realizar este cambio surge un problema con los datos que hay en la clave primaria: como se puede apreciar, aparecen datos repetidos en Nº Factura y CódigoCliente, y esto no es posible. La solución pasa por modificar la composición de la clave primaria añadiendo el campo CódigoProducto."
+        },
+        {
+          "type": "text",
+          "content": "Segundo paso: realizar los cambios oportunos para que esté en 2FN. Existen dependencias de parte de la clave primaria y no de su totalidad de campos. Por ejemplo:"
+        },
+        {
+          "type": "code",
+          "content": "{CódigoProducto} → {NombreProducto}\n{CódigoCliente} → {NombreCliente}\n{CódigoCliente} → {Dirección}"
+        },
+        {
+          "type": "text",
+          "content": "Se procede a eliminar esas dependencias generando nuevas tablas:"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "CódigoCliente",
+            "NombreCliente",
+            "Dirección"
+          ],
+          "rows": [
+            [
+              "001",
+              "Frutales S.A",
+              "C/ Palomares, 25, Madrid"
+            ],
+            [
+              "002",
+              "Hermanos Antolino S.L.",
+              "C/ Asza, 24ª, Zaragoza"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "CódigoProducto",
+            "NombreProducto"
+          ],
+          "rows": [
+            [
+              "908",
+              "Mantel color gris"
+            ],
+            [
+              "1010",
+              "Caja botellas cristal"
+            ],
+            [
+              "1026",
+              "Vasos de plástico"
+            ],
+            [
+              "2288",
+              "Kit de limpieza"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Nº Factura",
+            "CódigoCliente",
+            "CódigoProducto",
+            "Fecha"
+          ],
+          "rows": [
+            [
+              "A2021/001",
+              "001",
+              "1010",
+              "01/03/2021"
+            ],
+            [
+              "A2021/001",
+              "001",
+              "1026",
+              "01/03/2021"
+            ],
+            [
+              "A2021/002",
+              "001",
+              "2288",
+              "15/03/2021"
+            ],
+            [
+              "A2021/003",
+              "002",
+              "908",
+              "16/03/2021"
+            ],
+            [
+              "A2021/003",
+              "002",
+              "1010",
+              "16/03/2021"
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Tercer paso: verificar si está en 3FN y FNBC. Volvemos a sacar las dependencias que existen de los campos:"
+        },
+        {
+          "type": "code",
+          "content": "{Nº Factura, CódigoCliente, CódigoProducto} → {Fecha}"
+        },
+        {
+          "type": "text",
+          "content": "Como se puede comprobar, no existen dependencias entre campos que no formen parte de la clave principal, con lo cual está en 3FN. Además, se puede afirmar que no existen dependencias funcionales no triviales: solo el conjunto de la clave primaria permite identificar la fecha, y la fecha no tiene ninguna dependencia, con lo cual está en FNBC."
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "label": "3.5.2. Transformación al modelo físico",
+      "short": "Caso: transf. física",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A partir de un diagrama entidad/relación de ejemplo (Imagen 23. Diagrama E/R Vehículos) hay que obtener el modelo físico correspondiente. El diagrama incluye las siguientes entidades, con sus atributos, clave primaria <P> y claves alternativas <U>:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "Entidad",
+              "title": "PROPIETARIO",
+              "desc": "Clave primaria: NIF (Cadena). Además: Nombre, Dirección y Teléfono (obligatorios) y Email [0..1] (opcional)."
+            },
+            {
+              "kicker": "Entidad",
+              "title": "CIUDAD",
+              "desc": "Clave primaria: Codigo (Número). Además: Nombre, Extensión y Habitantes."
+            },
+            {
+              "kicker": "Entidad",
+              "title": "VEHÍCULO",
+              "desc": "Clave primaria: Matrícula (Cadena). Además: Marca, Modelo, Potencia, Combustible (enumeración TipoCombustible) y EtiquetaAmbiental (enumeración TipoAmbiental)."
+            },
+            {
+              "kicker": "Entidad (subtipo de VEHÍCULO)",
+              "title": "COCHE",
+              "desc": "Atributo propio: TracciónTotal (Booleano)."
+            },
+            {
+              "kicker": "Entidad (subtipo de VEHÍCULO)",
+              "title": "MOTOCICLETA",
+              "desc": "Atributo propio: Tipo (Cadena)."
+            },
+            {
+              "kicker": "Entidad (subtipo de VEHÍCULO)",
+              "title": "CAMION",
+              "desc": "Atributo propio: Peso (Numero)."
+            },
+            {
+              "kicker": "Entidad",
+              "title": "FECHA",
+              "desc": "Clave primaria: Día (Fecha)."
+            },
+            {
+              "kicker": "Entidad",
+              "title": "PERIODO",
+              "desc": "Clave primaria compuesta: Mes y Año (Número)."
+            },
+            {
+              "kicker": "Entidad",
+              "title": "ITV",
+              "desc": "Clave primaria: Nombre (Número). Además: Dirección (clave alternativa <U1>), Teléfono y Email."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La jerarquía entre VEHÍCULO y sus subtipos COCHE, MOTOCICLETA y CAMION está marcada como {Disjunta, Completa}. Además, hay tres enumeraciones: TipoCombustible (Gasolina, Diésel, GNL, GLP, Hibrido), TipoAmbiental (Azul, Eco, C, B) y TipoRecorrido (Urbano, Autovía, Mixto)."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Relación",
+            "Entidades",
+            "Modalidad",
+            "Detalle"
+          ],
+          "rows": [
+            [
+              "Reside",
+              "PROPIETARIO – CIUDAD",
+              "(0,N) – (1,1)",
+              "Un propietario reside en una única ciudad; una ciudad puede tener ninguno o varios propietarios residentes."
+            ],
+            [
+              "Posee",
+              "PROPIETARIO – VEHÍCULO",
+              "(1,1) – (1,N)",
+              "Un propietario posee uno o varios vehículos; un vehículo tiene un único propietario."
+            ],
+            [
+              "Situada",
+              "CIUDAD – ITV",
+              "(1,1) – (0,N)",
+              "Una ITV está situada en una única ciudad; una ciudad puede tener ninguna o varias ITV."
+            ],
+            [
+              "Consume",
+              "PERIODO – VEHÍCULO",
+              "(0,N) – (0,N)",
+              "Relación M:N con atributos de relación, mediante la entidad CONSUME (Litros, Kilometros y Recorrido de tipo TipoRecorrido)."
+            ],
+            [
+              "(sin nombre en el diagrama)",
+              "FECHA – VEHÍCULO – ITV",
+              "(0,N) – (0,N) – (0,1)",
+              "Relación ternaria con atributo de relación, mediante la entidad REVISA (Kilometros); la solución la transforma en la tabla REVISIONES."
+            ]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La solución que da la unidad, transformando el diagrama al modelo físico de datos, es la siguiente:"
+        },
+        {
+          "type": "code",
+          "content": "CIUDADES (Código, Nombre, Extensión, Habitantes)\nPROPIETARIOS (NIF, Nombre, Dirección, Teléfono, Email,\nCódigoCiudad)\n› {CódigoCiudad} es clave foránea de CIUDADES\nVEHICULOS (Matrícula, Marca, Modelo, Potencia,\nCombustible, EtiquetaAmbiental, NIF)\n› {NIF} es clave foránea de PROPIETARIOS\nCOCHES (Matrícula, TracciónTotal)\n› {Matricula} es clave foránea de VEHICULOS\nMOTOCICLETAS (Matrícula, Tipo)\n› {Matricula} es clave foránea de VEHICULOS\nCAMIONES (Matrícula, Peso)\n› {Matricula} es clave foránea de VEHICULOS\nITVS (Nombre, CódigoCiudad, Dirección, Teléfono, Email)\n› {CódigoCiudad} es clave foránea de CIUDADES\n› {Dirección} es clave alternativa\nFECHAS (Dia)\nREVISIONES (Dia, Matricula, NombreITV, CódigoCiudad,\nKilometros)\n› {Dia} es clave foránea de FECHAS\n› {Matricula} es clave foránea de VEHICULOS\n› {NombreITV, CódigoCiudad} es clave foránea de CIUDADES\nPERIODOS (Mes, Año)\nCONSUMOS (Mes, Año, Matricula, Litros, Kilómetros, Recorrido)\n› {Mes, Año} es clave foránea de PERIODOS\n› {Matricula} es clave foránea de VEHICULOS"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: en la tercera nota de clave foránea de REVISIONES, el temario indica “{NombreITV, CódigoCiudad} es clave foránea de CIUDADES”. Sin embargo, {NombreITV, CódigoCiudad} es precisamente la clave primaria compuesta de la tabla ITVS (Nombre, CódigoCiudad, Dirección, Teléfono, Email), no de CIUDADES (cuya clave primaria es solo Código); parece un error del temario y debería decir “es clave foránea de ITVS”."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Relación",
+      "def": "Tabla o estructura en dos dimensiones donde se representa la información almacenada en una entidad; sus filas son tuplas (ocurrencias) y sus columnas son atributos."
+    },
+    {
+      "term": "Dominio de un atributo",
+      "def": "Conjunto de valores que puede tomar un atributo para una misma ocurrencia; en sentido general, se usa para referirse al tipo de datos."
+    },
+    {
+      "term": "Valor nulo (NULL)",
+      "def": "Valor que indica la ausencia de valor alguno; no es lo mismo que un valor vacío o un 0 en campos numéricos."
+    },
+    {
+      "term": "Normalización",
+      "def": "Técnica que transforma las relaciones a unos ciertos estados, llamados formas normales, con el objetivo de eliminar las duplicaciones de información y los datos redundantes."
+    },
+    {
+      "term": "Primera forma normal (1FN)",
+      "def": "Exige que todos los campos de una relación sean atómicos, es decir, que cada campo tenga un único valor y no un conjunto de valores."
+    },
+    {
+      "term": "Segunda forma normal (2FN)",
+      "def": "Exige estar en 1FN y que todos los atributos que no sean clave primaria dependan completamente de la totalidad de la clave primaria."
+    },
+    {
+      "term": "Tercera forma normal (3FN)",
+      "def": "Exige estar en 2FN y que los atributos que no formen parte de la clave primaria no dependan de ningún otro atributo que tampoco sea clave."
+    },
+    {
+      "term": "Forma normal Boyce-Codd (FNBC)",
+      "def": "Exige estar en 3FN y que no existan dependencias funcionales no triviales de atributos que no sean un conjunto de la clave."
+    },
+    {
+      "term": "Modelo físico de datos",
+      "def": "Representación de la base de datos mediante tablas, registros y campos, como sustitutos de entidad, tupla y atributo del modelo relacional."
+    },
+    {
+      "term": "Clave foránea",
+      "def": "Campo de una tabla que referencia a la clave primaria de otra tabla, resultado de propagar dicha clave al transformar una relación del diagrama E/R."
+    },
+    {
+      "term": "Vista",
+      "def": "Consulta sobre una o varias tablas almacenada en la base de datos, que se muestra como otra tabla más y aporta un nivel mayor de seguridad en el acceso a la información."
+    },
+    {
+      "term": "Índice",
+      "def": "Fichero asociado a una tabla que permite acceder ordenadamente a los registros según determinados campos, como los de ordenación habitual, acceso frecuente o claves ajenas."
+    },
+    {
+      "term": "Integridad referencial",
+      "def": "Conjunto de decisiones sobre qué ocurre al borrar o modificar registros relacionados mediante claves foráneas: prohibir la operación, transmisión en cascada, puesta a nulo o uso de valor por defecto."
+    },
+    {
+      "term": "Política de bloqueo",
+      "def": "Mecanismo que implementa el DBA para bloquear elementos de la base de datos durante actualizaciones, con el fin de evitar problemas de acceso concurrente; puede ser de bloqueo compartido o exclusivo."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Según la unidad, ¿qué condición debe cumplir un campo para que una relación esté en primera forma normal (1FN)?",
+      "options": [
+        "Que todos sus campos sean atómicos, es decir, que cada campo tenga un único valor y no un conjunto de valores",
+        "Que la clave primaria sea compuesta",
+        "Que no existan dependencias funcionales no triviales",
+        "Que todos los campos estén indexados"
+      ],
+      "correct": 0,
+      "explanation": "La unidad define la 1FN así: “Una relación estará en primera forma normal si todos sus campos son atómicos, que esto hace referencia a que cada campo tiene un valor único, no un conjunto de valores”."
+    },
+    {
+      "question": "En el ejemplo de LINEAFACTURA de la unidad, ¿por qué la relación no está en segunda forma normal (2FN)?",
+      "options": [
+        "Porque el campo Cantidad no es un valor atómico",
+        "Porque el atributo Descripción no depende de la totalidad de la clave primaria (Número de factura + Código de Producto), sino solo de Código de Producto",
+        "Porque la relación no tiene ninguna clave primaria definida",
+        "Porque Número de factura y Código de Producto son el mismo atributo"
+      ],
+      "correct": 1,
+      "explanation": "El mapa de dependencias del ejemplo muestra que {Código de Producto} → {Descripción}, es decir, Descripción solo depende de una parte de la clave compuesta, no de su totalidad, lo que incumple la 2FN."
+    },
+    {
+      "question": "¿Qué exige la tercera forma normal (3FN), además de estar en 2FN?",
+      "options": [
+        "Que la clave primaria sea siempre simple, nunca compuesta",
+        "Que no existan claves candidatas",
+        "Que los atributos que no formen parte de la clave primaria no dependan de ningún otro atributo no clave, es decir, que no haya dependencia entre ellos",
+        "Que todos los atributos sean opcionales"
+      ],
+      "correct": 2,
+      "explanation": "La unidad lo expresa así: “Los atributos que no formen parte de la clave primera no necesitan de ninguno de los otros para que su información esté completa. Es decir, que no haya ninguna dependencia entre ellos”."
+    },
+    {
+      "question": "Según la unidad, ¿qué formas normales son estrictamente obligatorias para el diseño del modelo relacional?",
+      "options": [
+        "Solo la primera forma normal (1FN)",
+        "Las tres primeras formas normales (1FN, 2FN y 3FN)",
+        "La forma normal Boyce-Codd (FNBC) y las formas normales 4FN, 5FN y 6FN",
+        "Todas las formas normales, incluida la sexta (6FN)"
+      ],
+      "correct": 1,
+      "explanation": "La unidad indica que “en un primer momento solo se definieron las reglas para establecer las tres primeras formas normales y por eso son las únicas realmente obligatorias”; las demás (FNBC, 4FN, 5FN, 6FN) son opcionales."
+    },
+    {
+      "question": "Según la nomenclatura del modelo físico de datos explicada en la unidad, ¿cómo deben escribirse los nombres de las tablas?",
+      "options": [
+        "En singular y con la primera letra en mayúscula",
+        "Con un prefijo obligatorio “T” en mayúscula",
+        "En minúsculas y separadas por guiones",
+        "En plural y en mayúsculas, opcionalmente con el prefijo “T” mayúscula"
+      ],
+      "correct": 3,
+      "explanation": "La unidad establece: “Nombres de tablas. Se utilizará siempre el nombre en plural y en mayúsculas y opcionalmente pueden llevar el prefijo 'T' mayúscula, para identificar que es una tabla”."
+    },
+    {
+      "question": "En el ejemplo de CAPATACES y OBRAS, con una relación 1:1 en la que ambas entidades tienen modalidad (0,1), ¿qué solución propone la unidad para evitar valores nulos?",
+      "options": [
+        "Crear una tercera tabla con ambas claves primarias, como DIRIGE(DNI, ObraID)",
+        "Propagar la clave primaria de OBRAS hacia CAPATACES sin más cambios",
+        "Eliminar la relación y dejarla implícita",
+        "Convertir ambas entidades en una única tabla fusionada"
+      ],
+      "correct": 0,
+      "explanation": "La unidad explica que, si ambos lados tienen modalidad (0,1), la propagación de cualquiera de las dos claves primarias podría generar valores nulos, por lo que “se usa una tercera” tabla: DIRIGE (DNI, ObraID)."
+    },
+    {
+      "question": "¿Cómo se transforma al modelo físico una relación M:N, ternaria o n-aria, según la unidad?",
+      "options": [
+        "Se elimina la relación y se propaga la clave primaria de la entidad con modalidad máxima 1",
+        "Se crea una vista para evitar la redundancia",
+        "La relación se convierte en una tabla nueva cuya clave primaria es la composición de las claves primarias de las entidades relacionadas",
+        "Se añade un índice único sobre cada entidad para enlazarlas"
+      ],
+      "correct": 2,
+      "explanation": "La unidad indica que, para relaciones M:N, ternarias y n-arias, “la relación se convierte en una tabla nueva y la clave primaria será la composición de las claves primarias de las dos entidades relacionadas”, como en el ejemplo ALUMNOSCLASES."
+    },
+    {
+      "question": "De las cuatro formas de abordar la integridad referencial que describe la unidad, ¿en qué consiste la “transmisión en cascada”?",
+      "options": [
+        "En impedir que se borre o modifique cualquier registro relacionado",
+        "En poner a NULL las claves ajenas afectadas",
+        "En asignar siempre un valor por defecto a la clave ajena",
+        "En que la modificación o el borrado de los registros relacionados afecte a todos ellos"
+      ],
+      "correct": 3,
+      "explanation": "La unidad describe la transmisión en cascada como “la más usada, porque lo que realiza es que tanto la modificación como el borrado de registros que se encuentren relacionados afecta a todos ellos”."
+    },
+    {
+      "question": "¿Qué diferencia existe entre un bloqueo compartido y uno exclusivo, según la unidad?",
+      "options": [
+        "El bloqueo exclusivo permite solo consultar el valor, nunca modificarlo",
+        "El bloqueo compartido permite consultar el valor pero prohíbe su modificación, mientras que el exclusivo permite leer y modificar",
+        "Ambos tipos de bloqueo son equivalentes y no afectan al acceso concurrente",
+        "El bloqueo compartido impide cualquier tipo de acceso al elemento bloqueado"
+      ],
+      "correct": 1,
+      "explanation": "La unidad define: “Compartidos: se permite la consulta al valor del elemento bloqueado, pero se prohíbe su modificación. Exclusivas: se puede tanto leer como modificar el valor del elemento bloqueado”."
+    }
+  ],
+  "_sources": {
+    "s1": "U3 El modelo relacional. Normalización.pdf p. 4",
+    "s2": "U3 El modelo relacional. Normalización.pdf p. 5",
+    "s3": "U3 El modelo relacional. Normalización.pdf pp. 5-6",
+    "s4": "U3 El modelo relacional. Normalización.pdf pp. 7-8",
+    "s5": "U3 El modelo relacional. Normalización.pdf pp. 8-9",
+    "s6": "U3 El modelo relacional. Normalización.pdf pp. 10-11",
+    "s7": "U3 El modelo relacional. Normalización.pdf p. 12",
+    "s8": "U3 El modelo relacional. Normalización.pdf p. 13",
+    "s9": "U3 El modelo relacional. Normalización.pdf pp. 14-20",
+    "s10": "U3 El modelo relacional. Normalización.pdf pp. 22-25",
+    "s11": "U3 El modelo relacional. Normalización.pdf p. 26",
+    "s12": "U3 El modelo relacional. Normalización.pdf p. 26",
+    "s13": "U3 El modelo relacional. Normalización.pdf p. 26",
+    "s14": "U3 El modelo relacional. Normalización.pdf p. 27",
+    "s15": "U3 El modelo relacional. Normalización.pdf p. 27",
+    "s16": "U3 El modelo relacional. Normalización.pdf p. 28",
+    "s17": "U3 El modelo relacional. Normalización.pdf p. 29",
+    "s18": "U3 El modelo relacional. Normalización.pdf p. 29",
+    "s19": "U3 El modelo relacional. Normalización.pdf p. 30",
+    "s20": "U3 El modelo relacional. Normalización.pdf pp. 30-32",
+    "s21": "U3 El modelo relacional. Normalización.pdf pp. 33-34"
+  }
+}

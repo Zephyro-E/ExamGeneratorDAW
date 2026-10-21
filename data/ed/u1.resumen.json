@@ -1,0 +1,428 @@
+{
+  "subject": "ed",
+  "unit": 1,
+  "title": "Desarrollo de Software",
+  "intro": "La Unidad 1 explica qué es el software y cómo se desarrolla. Según el estándar 729 de IEEE, el software es «el conjunto de los programas de cómputo, procedimientos, reglas, documentación y datos asociados que forman parte de las operaciones de un sistema de computación»; además, el software es lógico, es decir, intangible, lo desarrollan personas a las que llamamos desarrolladores de software, y puede crearse a medida o como software estándar o enlatado. A partir de ahí, la unidad distingue el concepto de programa informático del de aplicación informática, repasa los tipos de lenguajes de programación y las características de los más difundidos (Java, Python, C, C++, JavaScript, PHP y VB.NET), explica el proceso de traducción o compilación del código fuente y recorre las fases, la documentación y los roles o figuras que intervienen en el desarrollo de una aplicación.",
+  "objectives": [
+    "Comprender los principios básicos del desarrollo de software, como los lenguajes de programación y sus características, así como las fases del desarrollo de una aplicación.",
+    "Ser capaces de diferenciar entre compiladores, intérpretes y máquinas virtuales."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "1.1.1. Concepto de programa informático",
+      "short": "Concepto de programa",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Un programa informático es la serie de instrucciones que, ordenadas de manera concreta, llevarán a cabo una acción determinada."
+        },
+        {
+          "type": "code",
+          "content": "#include <stdio.h>\n\nint main (void)\n{\n    printf (\"Hello, World!\\n\");\n    return 0;\n}"
+        },
+        {
+          "type": "text",
+          "content": "El ejemplo anterior muestra un programa en C que mostrará las palabras Hello World por pantalla."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "1.1.2. Concepto de aplicación informática",
+      "short": "Concepto de aplicación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "De manera general, una aplicación informática está formada por varios programas con sus propias librerías que, funcionando al unísono y compenetrándose, realizan alguna tarea o finalidad concreta; una aplicación informática puede constar también de un solo programa informático. Hay ocasiones en las que un conjunto de programas se ejecuta de manera independiente unos de otros, aunque compartan características comunes; a ese conjunto se le suele llamar suite o paquete integrado, como es el caso de Microsoft Office, cuyos programas suelen estar interconectados mediante librerías, almacén o datos, y son compatibles entre ellos al 100%. Además, una aplicación informática no se comunica de manera directa con el hardware, sino que lo hace a través del sistema operativo."
+        },
+        {
+          "type": "chips",
+          "items": ["Programas de contabilidad", "Programas de diseño gráfico", "Programas de facturación", "Hojas de cálculo", "Herramientas de correo electrónico"]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "1.1.3. Software a medida y software estándar",
+      "short": "Software medida/estándar",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Nos referimos al software a medida cuando hablamos de un software específico que se ha desarrollado a petición de una empresa u organización y que cuenta con unas características acordes a las necesidades de la empresa, su organización y su manera de efectuar el trabajo. El otro tipo, el software estándar o enlatado, es un software genérico, es decir, un mismo programa o aplicación que usarán varias aplicaciones o clientes; grandes softwares, como por ejemplo SAP, se pueden parametrizar y configurar para que se ajusten a las necesidades de la empresa u organización. Es cuando no se consigue adaptar las necesidades con este software cuando habría que solicitar un software a medida."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            {
+              "title": "Software a medida",
+              "content": "Como cualquier tipo de software, necesita ser desarrollado, y esto lleva su tiempo.\nEn la gran mayoría de ocasiones no será transferible a otras empresas porque se rige por las necesidades específicas de la empresa; hay ocasiones en las que la empresa desarrolladora ya tiene modelos estructurales hechos y adapta el código a cada empresa.\nEs común que se encuentren errores durante su uso, ya que no abarca todas las posibilidades muchas veces; además, suele llevar un mantenimiento para revisar y mejorar el software.\nSuele ser más costoso que otros tipos de software porque necesita ser desarrollado para una sola organización, que asume los costes totalmente."
+            },
+            {
+              "title": "Software estándar o enlatado",
+              "content": "Este software se compra ya hecho; no es necesario que se desarrolle para un cliente.\nCuenta con menos errores que el software a medida porque se ha probado en muchos ámbitos y se han recorrido casi todas las posibilidades.\nAl compartir el gasto entre varios clientes, resulta por lo general más económico.\nEn la gran mayoría de ocasiones, la empresa no usará todas sus funciones, y necesitará otras que no se contemplen en este software; muchas veces esta carencia se subsana con alguna otra aplicación secundaria y no es necesario recurrir al software a medida."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "1.2. Lenguajes de programación",
+      "short": "Lenguajes de programación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En la actualidad, todos los programas informáticos se desarrollan con un lenguaje de programación, ya que es casi imposible programar directamente en código máquina debido a la dificultad extrema de entender su lenguaje. Los lenguajes de programación son lenguajes artificiales que se han creado con la intención de traducir a código máquina las instrucciones que se van dando al programa. Todos los lenguajes de programación siguen una normativa y una sintaxis para hacer que la traducción de las instrucciones sea lo más acertada posible."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "1.2.1. Tipos de lenguajes de programación",
+      "short": "Tipos de lenguajes",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El lenguaje de programación nació como algo muy complicado de entender, que solo podían manejar personas muy cualificadas, pero esto ha cambiado: con los años han ido surgiendo más lenguajes y se han adaptado los antiguos, haciendo que hoy en día sea un lenguaje user friendly, de fácil entendimiento para el usuario; esto no quiere decir que cualquier persona pueda programar, porque, aunque sean intuitivos, se necesitará una serie de conocimientos para hacer un programa eficiente. A veces, programar algo rápido y sencillo puede traducirse en algo poco eficiente y que ocupe más espacio, porque no se ha depurado bien. En la actualidad existen tres tipos de lenguajes de programación."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            {
+              "title": "Lenguaje máquina",
+              "content": "Sus instrucciones son composiciones de 1 y 0, lo que las hace ininteligibles.\nSe entiende directamente con la máquina, por lo que es el único lenguaje que no necesita ser traducido por otro.\nEs el lenguaje que nació primero, y se necesitaba un profundo dominio del hardware para poder emplearlo.\nDependiendo del tipo de procesador, tendrá unas instrucciones u otras.\nSalvando alguna excepción, se trata de un lenguaje que ya nadie usa."
+            },
+            {
+              "title": "Lenguaje de medio nivel o ensamblador",
+              "content": "Surge a raíz de la dificultad de programar en código máquina, ayudando en la labor de programación.\nAunque todavía se trata de un lenguaje cercano al hardware, su uso ya no se basa en unos y ceros, sino en mnemotécnicos, lo que lo hace más inteligible.\nNecesita de compilación y traducción a código máquina para que se pueda ejecutar.\nSu uso consiste en trabajar directamente con los registros y direcciones físicas del sistema.\nSigue siendo un lenguaje complicado todavía a la hora de leerlo y comprenderlo."
+            },
+            {
+              "title": "Lenguajes de alto nivel",
+              "content": "La gran mayoría de lenguajes de programación que se usan hoy en día se engloban en este grupo.\nEs mucho más sencillo e intuitivo programar en este tipo de lenguaje que en los dos anteriores.\nEs mucho más cercano al lenguaje humano, al incorporar expresiones propias de algunos idiomas, como por ejemplo FOR.\nSe desarrollan junto con el lenguaje una serie de funciones y librerías que solventan problemas que se presentan durante la programación.\nMuchas veces vienen dotados de frameworks para hacer más rápida y eficiente la programación.\nEn este término surge la programación orientada a objetos, que ayuda a la reutilización y encapsulamiento de componentes."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Además, los lenguajes de programación también se pueden clasificar dependiendo de cómo se ejecutan:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Según ejecución", "title": "Lenguajes compilados", "desc": "El compilador es un programa que traduce el código fuente a código máquina; se caracterizan por ejecutarse más rápido que los otros dos tipos. Adicional al compilador, se necesita un programa, el enlazador o linker, que une el código objeto del programa con el código objeto de las librerías." },
+            { "kicker": "Según ejecución", "title": "Lenguajes interpretados", "desc": "No se genera un código objeto: las instrucciones se traducen con un programa cargado en memoria, el intérprete, que las lee y ejecuta una a una a medida que se van ejecutando; si se para el programa, no se habrá traducido todo lo demás." },
+            { "kicker": "Según ejecución", "title": "Lenguajes virtuales", "desc": "Se trata de un lenguaje \"portable\": una vez compilado el código, se genera un bytecode que puede ser también interpretado por una máquina virtual instalada en cualquier equipo. Es un tipo de lenguaje algo más lento, pero se usa mucho debido a que es el más versátil." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "1.2.2. Características de los lenguajes más difundidos",
+      "short": "Lenguajes más difundidos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La unidad repasa las características principales de los lenguajes de programación más difundidos: Java, Python, C y C++, JavaScript, PHP y VB.NET."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            {
+              "title": "Java",
+              "content": "Surgió como una evolución de C++ y en su momento álgido fue considerado el lenguaje de la web.\nEs una simplificación de C++ porque no está permitida la sobrecarga de operadores ni la herencia múltiple.\nA la hora de manejar los strings o cadenas de caracteres, resulta mucho más sencillo y eficiente que en C o C++.\nEs un lenguaje orientado a objetos.\nUna de las funciones para las que se desarrolla es trabajar con las redes y sus distintos protocolos, como TCP/IP o FTP.\nEs un lenguaje interpretado al mismo tiempo que es un lenguaje virtual.\nSe puede ejecutar en cualquier plataforma, esto lo hace un lenguaje portable.\nEs uno de los lenguajes de programación más seguros; en las versiones modernas se está intentando conseguir la encriptación del código fuente.\nDa la posibilidad de ejecutar varios hilos en un mismo programa, es decir, ejecutar varias acciones al mismo tiempo."
+            },
+            {
+              "title": "Python",
+              "content": "Es un lenguaje de alto nivel, de los más portables existentes: exceptuando algunas librerías particulares de cada sistema, un programa en Python se puede ejecutar de manera eficiente y completa en cualquier sistema.\nTambién se trata de un lenguaje interpretado.\nComo casi todos los lenguajes de programación modernos, es un lenguaje orientado a objetos.\nTiene la peculiaridad de que se pueden escribir partes de código en C y combinarlas con las partes en Python, haciendo que el programa sea más rápido de ejecutar; también se puede hacer a la inversa.\nEs de los lenguajes más sencillos para aprender a programar."
+            },
+            {
+              "title": "C y C++",
+              "content": "Posiblemente los dos lenguajes más usados a lo largo de la historia de la informática, debido a su gran potencia y versatilidad; hoy en día se siguen usando en varios entornos de desarrollo.\nLa entrada y salida de información se realiza a través de funciones.\nMientras que C estuvo ligado a Unix, cuando surgió C++ se intentó desligar de este sistema.\nSe trata de un lenguaje muy ligado a funciones, así como estructurado.\nTanto C como C++ incluyen el elemento puntero, una variable que contiene la dirección física de memoria de otra variable; ayuda a desarrollar un programa más flexible, pero es una instrucción compleja de manejar.\nAunque casi todo es de alto nivel, se pueden dar trozos de código a bajo nivel.\nLos programas son muy rápidos y eficientes, y una vez compilados son pequeños.\nSon relativamente portables porque, con poquitos cambios que se realicen (a veces ninguno), se pueden recompilar en casi cualquier sistema."
+            },
+            {
+              "title": "JavaScript",
+              "content": "Se trata del lenguaje más usado en entornos web, pero no de manera directa: se usa sobre todo en los frameworks que se basan en JavaScript, como Angular o React.\nSe parece en muchas cosas a Java, C y C++, por lo que resulta cómodo de trabajar para usuarios expertos en estos lenguajes.\nEs un lenguaje que funciona a base de scripting.\nEs un lenguaje front end, es decir, del lado del cliente.\nEs muy seguro y fiable.\nAl interpretarse en el lado del cliente, cualquiera puede ver su código.\nExisten multitud de librerías basadas en JavaScript; las más conocidas son AngularJS, ReactJS, MeteorJS, JQuery, Foundation JS y BackBone.js."
+            },
+            {
+              "title": "PHP",
+              "content": "Es el lenguaje de la web moderna por excelencia; suele estar detrás de muchos CMS, como Joomla o WordPress.\nEs un lenguaje que se puede instalar en prácticamente cualquier sistema, los llamados multiplataforma.\nSiempre ha estado orientado a las webs dinámicas.\nTiene una integración casi total con el lenguaje SQL y aplicaciones como MySQL.\nTambién se permite la orientación a objetos.\nEs backend, es decir, se ejecuta en el lado del servidor.\nNo hace falta definir variables, es un lenguaje interpretado.\nHay multitud de frameworks que se han basado en PHP y que permiten trabajar con el patrón de diseño modelo-vista-controlador (MVC)."
+            },
+            {
+              "title": "VB.NET",
+              "content": "Visual Basic sufrió una actualización por parte de Microsoft tan grande que dio lugar a este nuevo lenguaje.\nEstá basado en Visual Basic, un referente en cuanto a los lenguajes de programación.\nSu predecesor, Visual Basic, sigue siendo el lenguaje que se usa para la programación de macros en los programas de Office.\nSi se implementa el framework .NET, se trata de un lenguaje orientado a objetos.\nSe suele programar el código fuente en la herramienta Microsoft Visual Studio.\nHay otros entornos de desarrollo en .NET que son libres, no propiedad de Microsoft, pero no son tan potentes."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Ejemplo de código en Java:"
+        },
+        {
+          "type": "code",
+          "content": "public class EntornosdeDesarrollo {\n    public static void main(String[] args) {\n    System.out.ptrinln(\"Entornos de Desarrollo\");\n    }\n}"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el código del temario tiene una errata real y comprobable: \"System.out.ptrinln(...)\" no es un método válido de Java; el método correcto para imprimir en pantalla es \"println\". Tal y como está escrito en el original, el programa no compilaría. Se reproduce tal cual, sin corregirlo."
+        },
+        {
+          "type": "text",
+          "content": "Ejemplo de código en Python:"
+        },
+        {
+          "type": "code",
+          "content": "# Entornos de Desarrollo en Python\nprint (\"Entornos de Desarrollo\")"
+        },
+        {
+          "type": "text",
+          "content": "Ejemplo de código en C++:"
+        },
+        {
+          "type": "code",
+          "content": "using namespace std;\nint main(int argc, char *argv[] {\n    std::cout <<\"Entornos de Desarrollo\" <<endl;\n    return 0;\n}"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el código del temario tiene dos erratas reales y comprobables: falta el \"#include <iostream>\" necesario para poder usar \"std::cout\", y a la declaración de \"main\" le falta el paréntesis de cierre antes de la llave (aparece \"char *argv[] {\" en vez de \"char *argv[]) {\"). Tal y como está escrito en el original, el programa no compilaría. Se reproduce tal cual, sin corregirlo."
+        },
+        {
+          "type": "text",
+          "content": "Ejemplo de código en JavaScript:"
+        },
+        {
+          "type": "code",
+          "content": "<script type=\"text/javascript\">\n    alert(\"Entornos de Desarrollo\");\n</script>"
+        },
+        {
+          "type": "text",
+          "content": "Ejemplo de código en PHP:"
+        },
+        {
+          "type": "code",
+          "content": "<?php echo '<p>Entornos de Desarrollo</p>'; ?>"
+        },
+        {
+          "type": "text",
+          "content": "Ejemplo de código en VB.NET:"
+        },
+        {
+          "type": "code",
+          "content": "Module VBModule\nSub Main()\nConsole.WirteLine(\"Entornos de Desarrollo\")\nEnd Sub\nEnd Module"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el código del temario tiene una errata real y comprobable: \"Console.WirteLine(...)\" no existe; el método correcto es \"Console.WriteLine\". Tal y como está escrito en el original, el programa no compilaría. Se reproduce tal cual, sin corregirlo."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "1.3. El proceso de traducción/compilación",
+      "short": "Traducción/compilación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Hay dos maneras de traducir los lenguajes de alto nivel a código máquina o ensamblador: interpretando o compilando. El intérprete traduce el código fuente línea a línea: traduce la primera línea, detiene la traducción y después ejecuta la orden correspondiente, y así de manera sucesiva hasta llegar al final del programa; como se ejecuta línea a línea, tanto el código fuente como el intérprete deben estar cargados en memoria durante toda la ejecución del programa. El compilador, en cambio, traduce de una vez todo el código fuente a código máquina; el proceso de compilación tiene la particularidad de que el código que se genera solo será válido para el mismo hardware y software donde se ha generado."
+        },
+        {
+          "type": "table",
+          "headers": ["Intérprete", "Compilador"],
+          "rows": [
+            ["Programa fuente", "Programa fuente"],
+            ["Intérprete", "Compilación"],
+            ["Traducción y ejecución", "Programa objeto"],
+            ["", "Link-programa exe"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El funcionamiento de un compilador se detalla en los siguientes pasos:"
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "Paso 1", "label": "Preprocesado", "detail": "Se realiza un preprocesado del código fuente en el que se van ejecutando y traduciendo todos los comandos de este proceso." },
+            { "year": "Paso 2", "label": "Compilación a código intermedio", "detail": "Los archivos del código fuente se compilan y se genera un código intermedio." },
+            { "year": "Paso 3", "label": "Traducción a ensamblador o código objeto", "detail": "Se vuelve a compilar el código intermedio y se traduce o bien a lenguaje ensamblador o bien a código objeto." },
+            { "year": "Paso 4", "label": "Enlace con el linker", "detail": "Se enlaza con el linker el código objeto a las librerías, con el fin de traducirlo a código máquina y tener un programa listo para ejecutar." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En resumen, el proceso de compilación se divide en dos subfases: en la primera se realiza un análisis léxico del programa, leyendo de manera secuencial el código para detectar todas las instrucciones reflejadas en él; en la segunda se realiza el análisis sintáctico y semántico, comprobando que todo está en la forma y estructura correcta."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Código", "title": "Código fuente", "desc": "Código escrito directamente en lenguaje de programación." },
+            { "kicker": "Código", "title": "Código objeto", "desc": "Resultado de la compilación del código fuente." },
+            { "kicker": "Código", "title": "Código ejecutable", "desc": "Código resultante después del proceso de compilado y enlazado." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "1.4.1. Fases del desarrollo de una aplicación",
+      "short": "Fases del desarrollo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para desarrollar una aplicación o programa informático hay que seguir una serie de fases. Cabe destacar que estas fases de desarrollo de una aplicación no son estructurales: se pueden solapar o cambiar de orden dependiendo de las necesidades de la aplicación, y es cuando están todas finalizadas (excepto explotación y mantenimiento) cuando se puede decir que se tiene una aplicación."
+        },
+        {
+          "type": "chips",
+          "items": ["Fase inicial", "Análisis", "Diseño", "Codificación", "Pruebas", "Explotación", "Mantenimiento"]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            {
+              "title": "Fase inicial",
+              "content": "Es el punto de partida del proyecto. Se definen las bases del desarrollo, para lo que se cuenta con personal cualificado; en un desarrollo informático es común que haya un jefe de proyecto para dirigirlo y organizarlo. Se detalla la planificación del proyecto: recursos humanos y económicos, consistencia de la aplicación, posibles errores y soluciones, y el código en el que se va a desarrollar. Se elabora una documentación de alto nivel para consensuarla con la dirección de la empresa o los jefes de proyecto, porque las decisiones tomadas ahora afectarán a todo el desarrollo."
+            },
+            {
+              "title": "Análisis",
+              "content": "Se analizan los requisitos específicos de la aplicación mediante distintas reuniones con el cliente, que se formalizan en un documento. Es recomendable firmar ese documento con el cliente para que el desarrollador se comprometa a cumplir con los requisitos, y el cliente a no modificar ninguno de ellos durante la primera fase de desarrollo ni añadir o quitar funciones conforme le plazca."
+            },
+            {
+              "title": "Diseño",
+              "content": "Se procede a detallar las funciones específicas y las distintas opciones de la aplicación, se definen los procesos que va a seguir cada una de las fases de ejecución y se comienza con la programación inicial. En esta fase se suelen crear dos documentos distintos, uno genérico y otro detallado, generados por los analistas con el apoyo del jefe de proyecto."
+            },
+            {
+              "title": "Codificación o implementación",
+              "content": "Es la fase más complicada y amplia: es el momento de programar, desarrollando el software solicitado en el lenguaje de programación elegido e implementando todo lo decidido durante la fase de diseño. Es común que durante el desarrollo se vayan añadiendo comentarios que expliquen las funciones realizadas, y en esta fase también se realiza una documentación muy detallada, con trozos de código cuando es necesario, para aclarar, por ejemplo, quién está desarrollando en ese momento o por qué se usa una solución y no otra."
+            },
+            {
+              "title": "Pruebas",
+              "content": "Se comprueba que el software ofrece todo lo necesario y que funciona de manera eficiente antes de pasarlo a entornos de producción. Hay dos tipos: las pruebas funcionales, de funcionamiento según los requisitos del cliente (que debe estar presente para certificarlas, y de las que se genera un documento con los fallos encontrados y las modificaciones solicitadas o realizadas), y las pruebas estructurales, comunes a todos los softwares (como qué pasa si se abren muchas ventanas o si hay poca red), que también se reflejan en un documento pero no necesitan la presencia del cliente."
+            },
+            {
+              "title": "Explotación",
+              "content": "Es el momento de pasar la aplicación a un entorno de producción, una vez terminadas todas las pruebas y subsanados los errores, para proceder con su uso de manera cotidiana; es el proceso más largo, porque puede durar años usando la misma aplicación. Durante su uso surgirán incidencias o errores (bugs) y demás necesidades que se irán implementando previo acuerdo con el cliente, y es recomendable detallar en un documento todos los cambios que se vayan realizando."
+            },
+            {
+              "title": "Mantenimiento",
+              "content": "Consiste en el cuidado de la aplicación durante el proceso de explotación: se aplicarán los correctivos o actualizaciones necesarias del código, se adaptarán contenidos o procesos y se eliminarán otros. Es muy importante haber elaborado previamente una documentación técnica válida, porque si no el mantenimiento sería muy complicado de llevar, y también hay que ir documentando todos los cambios de mantenimiento para facilitar el próximo trabajo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "1.4.2. La documentación",
+      "short": "La documentación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Aparte de la documentación que se ha ido describiendo en cada proceso anterior, hay una serie de documentación común que hay que generar en toda aplicación informática. Toda esta documentación debe estar adaptada para que el usuario final la pueda comprender, y los tres siguientes documentos son indispensables:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Documento", "title": "Manual de usuario", "desc": "Descripción del funcionamiento de la aplicación que se realiza para que el usuario final pueda usar el programa sin necesidad de consultar al desarrollador." },
+            { "kicker": "Documento", "title": "Manual técnico", "desc": "Igual que el manual de usuario, pero en este caso para el personal técnico cualificado que pueda entender el lenguaje de programación en el que se ha implementado." },
+            { "kicker": "Documento", "title": "Manual de instalación", "desc": "Detalla los requisitos y pasos necesarios para instalar la aplicación en un equipo, servidor o entorno." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "1.4.3. Roles o figuras que forman parte del proceso de desarrollo de software",
+      "short": "Roles del desarrollo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se trata de las personas de las que se compone un equipo de desarrollo de software. Estas personas adoptan roles para que se defina su papel en el desarrollo de la aplicación; hay que aclarar que esto no es estricto, es decir, puede que haya roles que existan y otros que no, igual que en un equipo puede haber un rol que aquí no se comente."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Rol", "title": "Arquitecto de Software", "desc": "Suele ser una persona con un conocimiento muy amplio en cuanto a las tecnologías de programación; su tarea es decidir cómo se realizará el proyecto y su cohesión, así como qué lenguaje se va a usar y con qué recursos se va a contar." },
+            { "kicker": "Rol", "title": "Jefe de proyecto", "desc": "Este rol puede ser ocupado por una persona que ocupe también otro, generalmente el arquitecto de software. Es el encargado de dirigir el proyecto y asegurarse de su correcto desarrollo, gestionando de manera principal la parte humana y los acuerdos con el cliente." },
+            { "kicker": "Rol", "title": "Analista de sistemas", "desc": "La persona que desarrolla este rol es la encargada de analizar todos los requisitos que se han solicitado mediante un estudio exhaustivo, y diseñará el sistema que después se pretenderá desarrollar; en este puesto la experiencia es fundamental." },
+            { "kicker": "Rol", "title": "Programador", "desc": "Es el encargado de codificar en lenguaje de programación todo lo que se solicita por el analista. Es muy común que el analista también sea el programador, y cuando esto sucede se le suele asignar el rol de analista-programador." }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Programa informático", "def": "Serie de instrucciones que, ordenadas de manera concreta, llevarán a cabo una acción determinada." },
+    { "term": "Aplicación informática", "def": "Conjunto de varios programas con sus propias librerías que, funcionando al unísono, realizan alguna tarea o finalidad concreta; puede constar también de un solo programa informático." },
+    { "term": "Software a medida", "def": "Software específico que se desarrolla a petición de una empresa u organización, con características acordes a sus necesidades, su organización y su manera de efectuar el trabajo." },
+    { "term": "Software estándar o enlatado", "def": "Software genérico que usarán varias aplicaciones o clientes y que se puede parametrizar y configurar para que se ajuste a las necesidades de cada empresa u organización." },
+    { "term": "Lenguaje máquina", "def": "Lenguaje cuyas instrucciones son composiciones de 1 y 0; es el único lenguaje que se entiende directamente con la máquina sin necesidad de ser traducido por otro." },
+    { "term": "Lenguaje de alto nivel", "def": "Lenguaje de programación mucho más cercano al lenguaje humano, sencillo e intuitivo de programar, en el que se engloba la gran mayoría de los lenguajes que se usan hoy en día." },
+    { "term": "Compilador", "def": "Programa que traduce de una vez todo el código fuente a código máquina; el código que genera solo es válido para el mismo hardware y software donde se ha generado." },
+    { "term": "Intérprete", "def": "Programa cargado en memoria que traduce y ejecuta el código fuente línea a línea, de manera sucesiva, hasta llegar al final del programa." },
+    { "term": "Enlazador o linker", "def": "Programa que une el código objeto del programa con el código objeto de las librerías, necesario junto al compilador en los lenguajes compilados." },
+    { "term": "Código objeto", "def": "Resultado de la compilación del código fuente." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el estándar 729 de IEEE recogido en la unidad, ¿qué es el software?",
+      "options": ["El conjunto de los programas de cómputo, procedimientos, reglas, documentación y datos asociados que forman parte de las operaciones de un sistema de computación", "El conjunto de elementos físicos de un sistema informático", "El lenguaje que traduce las órdenes del usuario directamente al hardware", "El conjunto de lenguajes de programación de alto nivel"],
+      "correct": 0,
+      "explanation": "El temario recoge literalmente esta definición del estándar 729 de IEEE para el término software."
+    },
+    {
+      "question": "Según la unidad, ¿qué diferencia a una aplicación informática de un programa informático?",
+      "options": ["Una aplicación informática nunca puede constar de un solo programa", "Una aplicación informática puede estar formada por varios programas con sus propias librerías que funcionan al unísono para una finalidad concreta", "Un programa informático se comunica siempre de manera directa con el hardware", "Una aplicación informática es siempre un software a medida"],
+      "correct": 1,
+      "explanation": "La unidad define la aplicación informática como un conjunto de varios programas con sus propias librerías que, funcionando al unísono, realizan una tarea o finalidad concreta, aunque también puede constar de un solo programa."
+    },
+    {
+      "question": "¿Cuál de las siguientes es una característica del software a medida, según la unidad?",
+      "options": ["Se compra ya hecho y no es necesario desarrollarlo para un cliente", "Comparte el gasto entre varios clientes, por lo que resulta más económico", "Suele ser más costoso porque se desarrolla para una sola organización, que asume los costes totalmente", "Cuenta con menos errores que el software estándar porque se ha probado en muchos ámbitos"],
+      "correct": 2,
+      "explanation": "El temario indica que el software a medida suele ser más costoso que otros tipos de software porque se desarrolla para una sola organización, que asume totalmente los costes."
+    },
+    {
+      "question": "¿Qué tipo de lenguaje de programación se entiende directamente con la máquina sin necesidad de ser traducido por otro?",
+      "options": ["Lenguaje de alto nivel", "Lenguaje ensamblador o de medio nivel", "Lenguaje virtual", "Lenguaje máquina"],
+      "correct": 3,
+      "explanation": "El temario explica que el lenguaje máquina se entiende directamente con la máquina, por lo que es el único lenguaje que no necesita ser traducido por otro."
+    },
+    {
+      "question": "Según la clasificación de los lenguajes de programación por cómo se ejecutan, ¿qué caracteriza a un lenguaje interpretado?",
+      "options": ["Genera un código objeto que se enlaza con las librerías mediante un linker", "No genera código objeto: un programa cargado en memoria traduce y ejecuta las instrucciones una a una", "Genera un bytecode que interpreta una máquina virtual instalada en el equipo", "Solo puede ejecutarse en el mismo hardware donde se ha generado el código"],
+      "correct": 1,
+      "explanation": "El temario indica que en los lenguajes interpretados no se genera código objeto, sino que un programa cargado en memoria (el intérprete) traduce y ejecuta las instrucciones una a una, a medida que se van ejecutando."
+    },
+    {
+      "question": "Según la unidad, ¿qué diferencia hay entre código objeto y código ejecutable?",
+      "options": ["El código objeto es el resultado de la compilación del código fuente, y el código ejecutable es el código resultante tras el proceso de compilado y enlazado", "El código objeto y el código ejecutable son exactamente el mismo concepto", "El código ejecutable se escribe directamente en lenguaje de programación", "El código objeto solo existe en los lenguajes interpretados"],
+      "correct": 0,
+      "explanation": "El temario distingue el código objeto, resultado de la compilación del código fuente, del código ejecutable, que es el código resultante después del proceso de compilado y enlazado."
+    },
+    {
+      "question": "¿Cuál de las siguientes fases del desarrollo de una aplicación consiste en analizar los requisitos específicos mediante reuniones con el cliente y formalizarlos en un documento?",
+      "options": ["Fase inicial", "Diseño", "Análisis", "Codificación o implementación"],
+      "correct": 2,
+      "explanation": "El temario describe la fase de Análisis como el momento en que se analizan los requisitos específicos de la aplicación mediante reuniones con el cliente, formalizándolos en un documento."
+    },
+    {
+      "question": "Según la unidad, ¿qué rol del proceso de desarrollo de software se encarga de decidir cómo se realizará el proyecto, su cohesión y qué lenguaje se va a usar?",
+      "options": ["Programador", "Analista de sistemas", "Jefe de proyecto", "Arquitecto de Software"],
+      "correct": 3,
+      "explanation": "El temario atribuye al Arquitecto de Software la tarea de decidir cómo se realizará el proyecto y su cohesión, así como qué lenguaje se va a usar y con qué recursos se va a contar."
+    }
+  ],
+  "_sources": {
+    "s1": "U1 Desarrollo de Software.pdf, p. 4",
+    "s2": "U1 Desarrollo de Software.pdf, p. 4",
+    "s3": "U1 Desarrollo de Software.pdf, p. 5",
+    "s4": "U1 Desarrollo de Software.pdf, p. 6",
+    "s5": "U1 Desarrollo de Software.pdf, pp. 6-7",
+    "s6": "U1 Desarrollo de Software.pdf, pp. 8-10",
+    "s7": "U1 Desarrollo de Software.pdf, pp. 11-12",
+    "s8": "U1 Desarrollo de Software.pdf, pp. 12-14",
+    "s9": "U1 Desarrollo de Software.pdf, pp. 14-15",
+    "s10": "U1 Desarrollo de Software.pdf, p. 15"
+  }
+}

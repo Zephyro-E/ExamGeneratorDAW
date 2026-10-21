@@ -1,0 +1,923 @@
+{
+  "subject": "bd",
+  "unit": 6,
+  "title": "Lenguaje de programación: construcción de guiones",
+  "intro": "En este tema veremos los conceptos de PL/SQL, con el fin de que podamos interactuar con las bases de datos de Oracle. Estudiaremos los bloques anónimos y las funciones que podemos realizar con ellos, desde la simple consulta de la base de datos hasta la modificación de esta al añadir, borrar o actualizar información. Veremos distintas funciones que podemos realizar junto con elementos que podemos emplear para mejorar el rendimiento, como la inclusión de bucles, invocaciones de procedimientos y llamadas, etc. Veremos sentencias de SQL que son empleables en PL/SQL y diversos elementos que nos serán de ayuda como cursores, disparadores y triggers.",
+  "objectives": [
+    "Conoceremos los lenguajes derivados de SQL, en especial nos centraremos en PL/SQL creado por ORACLE.",
+    "Habremos estudiado las distintas sentencias que podemos realizar con PL/SQL.",
+    "Sabremos llevar a cabo operaciones en las bases de datos con PL/SQL.",
+    "Habremos distinguido los diferentes tipos de estructuras de control y funcionales.",
+    "Habremos explicado cursores, disparadores y triggers."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "6.1. ¿Por qué PL/SQL?",
+      "short": "¿Por qué PL/SQL?",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "SQL es un lenguaje con una gran eficacia cuando se emplea con bases de datos, pero no es ni mucho menos perfecto. Ante las carencias de este a la hora de realizar ciertas consultas, ORACLE desarrolla un nuevo lenguaje, PL/SQL (Procedural Language/Structured Query Language), que en Oracle otorga mayores prestaciones que su antecesor. Como desventaja, este lenguaje no soporta ni DDL ni DCL, pero posee otras cualidades como:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Características de un lenguaje procedimental",
+            "Empleo de variables",
+            "Estructuras de control de flujo",
+            "Tomas de decisiones",
+            "Control de excepciones",
+            "Reutilización de código",
+            "Elección entre procedimientos o funciones",
+            "Scripts anónimos en SQL*Plus",
+            "Almacenar el código como objetos de la base de datos",
+            "Ejecución desde el servidor",
+            "Empleo de disparadores o triggers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "6.2. Otros lenguajes de programación",
+      "short": "Otros lenguajes",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La creación de PL/SQL ayudó a Oracle, pero no es compatible con todos los SGBD, los cuales tuvieron que desarrollar sus propios lenguajes procedimentales, como ocurrió con PostgreSQL, que creó PL/pgSQL. A pesar de esto, PL/SQL es compatible con algunos de ellos, como son DB2 y Times Ten in-memory."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "6.3. Bloques de Código Anónimos en PL/SQL",
+      "short": "Bloques anónimos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El empleo de bloques de código anónimos es imprescindible para PL/SQL, ya que son la base de este lenguaje. Son instrucciones escritas en la consola y ejecutadas con el carácter \"/\". El código no se guarda, por lo que se debe escribir tantas veces como se desee realizar."
+        },
+        {
+          "type": "code",
+          "content": "[DECLARE]\n--Variables, cursores, excepciones\n BEGIN\n     -- sentencia SQL deseadas\n     -- sentencias de control PL/SQL deseadas;\n[EXCEPTION]\n     -- Excepciones implementadas\nEND;\n/"
+        },
+        {
+          "type": "text",
+          "content": "Las claves BEGIN y END son las únicas obligatorias junto a la implementación \"/\". La estructura es la siguiente:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            {
+              "title": "DECLARE",
+              "content": "Contiene las variables, constantes, cursores y excepciones que el usuario defina."
+            },
+            {
+              "title": "BEGIN y END",
+              "content": "Acotan las sentencias que deseamos implementar. Tipos de sentencias:\n\nSecuencias: órdenes consecutivas separadas por un punto y coma, \";\".\n\nAlternativas: rompen la secuencia, de modo que se ejecutan en función del valor de la sentencia.\n\nIteración o bucle: repeticiones de una sentencia hasta que una condición se cumpla o deje de cumplirse."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "6.4. Tipos de datos en PL/SQL",
+      "short": "Tipos de datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Es importante que tanto las variables (datos que pueden cambiar durante la ejecución) como las constantes (datos invariables) sean compatibles con los datos que el lenguaje soporta, ya que esta elección condicionará otros elementos como el formato de almacenamiento, restricciones y rangos de valores. PL/SQL, además de los datos soportados por SQL, añade los suyos propios. Entre los datos más comunes encontramos:"
+        },
+        {
+          "type": "table",
+          "headers": ["Tipo", "Descripción"],
+          "rows": [
+            ["NUMBER (numérico)", "Aunque pueden añadirse restricciones por el usuario, este tipo de valor permite soportar números de cualquier longitud, tanto números enteros como de punto flotante."],
+            ["CHAR (carácter)", "Almacena caracteres en un rango entre 1 y 32 767."],
+            ["VARCHAR2 (carácter de longitud variable)", "Almacena los mínimos caracteres necesarios, reduciendo si es necesario su longitud original."],
+            ["BOOLEAN (lógico)", "Valores de TRUE o FALSE."],
+            ["DATE (fecha)", "Almacena fechas como datos numéricos, permitiendo las operaciones."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Los atributos de tipo permiten obtener información de un objeto de la base de datos:"
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "%TYPE", "def": "Reconoce tipos de variable, constante o campos empleados por la base de datos." },
+            { "term": "%ROWTYPE", "def": "Reconoce tipos de campos en una tabla, vista o cursor de la base de datos." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Además, se pueden crear con PL/SQL tipos personalizados."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "6.4.1. Declaración de variables",
+      "short": "Declarar variables",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Con el fin de incluir una variable es necesario incluirla en DECLARE, ya que esta acción permitirá generar el espacio de memoria necesario para que esta se cree dentro del bloque de código anónimo. Podemos inicializar, incluir un valor, a la variable. La sintaxis correcta es la siguiente:"
+        },
+        {
+          "type": "code",
+          "content": "Nombre [CONSTANT] tipo_de_dato [NOT NULL] [:= | DEFAULT | Expresión];"
+        },
+        {
+          "type": "text",
+          "content": "La asignación de valores debe tener en cuenta el espacio determinado para ello: CHAR(30) solo aceptará 30 caracteres, ya que solo reservará memoria para estos 30. La asignación se realiza empleando el operador \":=\". Podemos llevar a cabo la asignación de valores tanto de variables como de constantes directamente en el bloque de DECLARE mediante una inicialización. Podemos ver ejemplos de esta sintaxis a continuación:"
+        },
+        {
+          "type": "code",
+          "content": "Variable tipo fecha no inicializada.\n-- fechaIngreso DATE;\nVariable numérica inicializada.\n-- NEdad NUMBER(18) NOT NULL := 20;\nVariable de carácter inicializada.\n-- LocalUsuario VARCHAR2(20) := 'Murcia';\nConstante numérica.\n-- NHogar CONSTANT NUMBER := 82;"
+        },
+        {
+          "type": "text",
+          "content": "Las declaraciones más elaboradas se pueden realizar mediante %TYPE y %ROWTYPE, los cuales permiten declaraciones relacionales, asociando su tipo a otro, de modo que si uno cambia el otro también lo haga automáticamente."
+        },
+        {
+          "type": "code",
+          "content": "NUsuario Usuarios.Nombre%TYPE"
+        },
+        {
+          "type": "text",
+          "content": "También podemos asociarlo a una fila completa con ROWTYPE:"
+        },
+        {
+          "type": "code",
+          "content": "IngresosUsuarios Usuarios%ROWTYPE"
+        },
+        {
+          "type": "text",
+          "content": "Es posible tomar valores en PL/SQL desde una consulta empleando SELECT, INTO, FROM, WHERE."
+        },
+        {
+          "type": "code",
+          "content": "SELECT SUM(FechaAlquiler+Diaspagados) INTO FechaDevol FROM\nRegistro;"
+        },
+        {
+          "type": "text",
+          "content": "Si existen valores ROWTYPE podemos asignar valores a la consulta:"
+        },
+        {
+          "type": "code",
+          "content": "SELECT * INTO RegUsuario FROM Usuarios WHERE Edad=18"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "6.5. Operadores y expresiones",
+      "short": "Operadores",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Podemos realizar diversas operaciones con los valores, independientemente de que se realicen con constantes o variables. Estas operaciones se realizan mediante operadores:"
+        },
+        {
+          "type": "table",
+          "headers": ["Operador", "Acción"],
+          "rows": [
+            ["**", "Potencia"],
+            ["+- (unarios)", "Signo positivo o negativo"],
+            ["*", "Multiplicación"],
+            ["/", "División"],
+            ["+", "Suma"],
+            ["-", "Resta"],
+            ["||", "Concatenación"],
+            ["=, <, >, <=, >=, <>, !=", "Comparaciones: igual, menor, mayor, menor o igual, mayor o igual, distinto"],
+            ["IS NULL, LIKE", "Es nulo, como"],
+            ["BETWEEN, IN", "Entre, in"],
+            ["NOT", "Negación lógica (boolean)"],
+            ["AND", "Operador AND lógico entre datos boolean"],
+            ["OR", "Operador OR lógico entre datos boolean"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Valores posibles de la operación AND:"
+        },
+        {
+          "type": "table",
+          "headers": ["A", "B", "A AND B"],
+          "rows": [
+            ["FALSE", "FALSE", "FALSE"],
+            ["TRUE", "FALSE", "FALSE"],
+            ["FALSE", "TRUE", "FALSE"],
+            ["TRUE", "TRUE", "TRUE"],
+            ["TRUE", "NULL", "NULL"],
+            ["FALSE", "NULL", "FALSE"],
+            ["NULL", "TRUE", "NULL"],
+            ["NULL", "FALSE", "FALSE"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Valores posibles de la operación OR:"
+        },
+        {
+          "type": "table",
+          "headers": ["A", "B", "A AND B"],
+          "rows": [
+            ["FALSE", "FALSE", "FALSE"],
+            ["TRUE", "FALSE", "TRUE"],
+            ["FALSE", "TRUE", "TRUE"],
+            ["TRUE", "TRUE", "TRUE"],
+            ["TRUE", "NULL", "TRUE"],
+            ["FALSE", "NULL", "NULL"],
+            ["NULL", "TRUE", "TRUE"],
+            ["NULL", "FALSE", "NULL"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: en el temario, la cabecera de esta tabla de valores de la operación OR repite literalmente \"A AND B\" (la misma cabecera de la tabla de AND), cuando debería decir \"A OR B\". Los valores de la columna sí se corresponden con el resultado de OR y no con el de AND. Se reproduce tal cual aparece en el original, sin corregir la cabecera."
+        },
+        {
+          "type": "text",
+          "content": "Valores posibles de la operación NOT:"
+        },
+        {
+          "type": "table",
+          "headers": ["A", "NOT A"],
+          "rows": [
+            ["FALSE", "TRUE"],
+            ["TRUE", "FALSE"],
+            ["NULL", "NULL"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "6.6. Entrada y salida para la depuración",
+      "short": "Entrada y salida",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Dado que PL/SQL no está destinado a los usuarios, solo se puede trabajar mediante código, ya que no reconoce entradas y salidas de información que no sean elaboradas desde el código."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "6.6.1. La salida",
+      "short": "La salida",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Si trabajamos con ORACLE deberemos emplear la variante SERVEROUTPUT para poder llevar a cabo las operaciones necesarias; tan solo es necesario realizar esta operación una sola vez por sesión."
+        },
+        {
+          "type": "code",
+          "content": "SET SERVEROUTPUT ON"
+        },
+        {
+          "type": "text",
+          "content": "Una vez hecho esto, el servidor mostrará por pantalla información con la siguiente sintaxis:"
+        },
+        {
+          "type": "code",
+          "content": "dbms_output.put_line (Datos de salida);"
+        },
+        {
+          "type": "text",
+          "content": "Si se desea mostrar un texto se debe intercalar con comillas simples; si se desea mostrar un valor se debe introducir el nombre de la variable, y si se desean mostrar diversos valores se deben separar con dos barras \"||\". Los valores pueden ser caracteres, números, operaciones o variables."
+        },
+        {
+          "type": "code",
+          "content": "dbms_output.put_line('Importe' ||\nPrecioUnida*Cantidad || 'A fecha de' || sysdate)"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "6.6.2. La entrada",
+      "short": "La entrada",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Con el fin de llevar a cabo una entrada se debe realizar una asignación de la variable donde se producirá la entrada y, tras el operador \":=\", introducir \"&\" y aquello que se desea introducir. No se pueden incluir espacios, por lo que las separaciones se deben realizar con un guion bajo \"_\". Independientemente del lugar donde se introduzca, esta entrada afectará a todas las variables del documento que hayamos designado."
+        },
+        {
+          "type": "code",
+          "content": "BEGIN\nVentasDia:=&INTRUDUCE_VALOR_VENTA_DIARIA;\nEND;\n/"
+        },
+        {
+          "type": "text",
+          "content": "Una vez el usuario ha introducido el valor 1465.32:"
+        },
+        {
+          "type": "code",
+          "content": "BEGIN\nVentasDia:=&1465.32;\nEND;\n/"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "6.7. Estructuras de Control",
+      "short": "Estructuras control",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Con las variables y operadores que hemos aprendido podemos desarrollar operaciones ejecutadas automáticamente, a un nivel elemental, como calcular una factura mediante un precio por unidad y una cantidad comprada. Con el fin de seguir el teorema del programa estructurado debemos restringirnos a tres estructuras lógicas, llamadas estructuras de control:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Estructura de control", "title": "Secuencia", "desc": "Las instrucciones se ejecutan sucesivamente." },
+            { "kicker": "Estructura de control", "title": "Selección", "desc": "Según el valor de una variable se elige entre una acción u otra." },
+            { "kicker": "Estructura de control", "title": "Iteración", "desc": "Realización de una acción hasta que un valor, booleano, cambie." }
+          ]
+        },
+        {
+          "type": "code",
+          "content": "DECLARE\nPRE INT:=4;\nVAL INT:=2;\nBEGIN\nDBMS_OUTPUT.PUT_LINE(PRE ||' +'|| VAL ||' = '||A+B);\nDBMS_OUTPUT.PUT_LINE(PRE ||' - '|| VAL ||' = '||A-B);\nDBMS_OUTPUT.PUT_LINE(PRE ||' * '|| VAL ||' = '||A*B);\nDBMS_OUTPUT.PUT_LINE(PRE ||' / '||VAL ||' = '||A/B);\nEND;\n/"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: en este ejemplo del temario se declaran las variables PRE y VAL, pero las cuatro líneas DBMS_OUTPUT.PUT_LINE emplean A y B, que no se han declarado en ningún punto del bloque; tal y como está escrito, el código no compilaría por usar identificadores no declarados. Se reproduce tal cual aparece en el original, sin sustituir A y B por PRE y VAL."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "6.7.1. La Selección",
+      "short": "La Selección",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La sentencia IF. La selección se basa en el empleo de la sentencia IF, la cual nos permite incorporar condiciones a nuestro propio código."
+        },
+        {
+          "type": "code",
+          "content": "IF nota >=0 AND nota < 5 THEN\nDBMS_OUTPUT.PUT_LINE('SUSPENSO: INSUFICIENTE');\nELSIF nota >=5 AND nota < 6 THEN\nDBMS_OUTPUT.PUT_LINE('APROBADO: SUFICIENTE');\nELSIF nota >=6 AND nota < 7 THEN\nDBMS_OUTPUT.PUT_LINE('APROBADO: BIEN');\nELSIF nota >=7 AND nota < 9 THEN\nDBMS_OUTPUT.PUT_LINE('APROBADO: NOTABLE');\nELSIF nota >=9 AND nota <= 10 THEN\nDBMS_OUTPUT.PUT_LINE ('APROBADO: SOBRESALIENTE');\nELSE\nDBMS_OUTPUT.PUT_LINE('ERROR')\nEND IF;"
+        },
+        {
+          "type": "text",
+          "content": "ELSIF señala cada uno de los resultados individuales predefinidos y deseados, mientras que ELSE engloba el resto de los casos no recogidos por los ELSIF."
+        },
+        {
+          "type": "text",
+          "content": "La sentencia CASE. Este tipo de sentencia evalúa cada condición hasta encontrar una condición, de la misma manera que \"switch\" en lenguaje C."
+        },
+        {
+          "type": "code",
+          "content": "CASE\nWHEN nota >=0 AND nota < 5 THEN\nDBMS_OUTPUT.PUT_LINE('SUSPENSO: INSUFICIENTE');\nWHEN nota >=5 AND nota < 6 THEN\nDBMS_OUTPUT.PUT_LINE('APROBADO: SUFICIENTE');\nWHEN nota >=6 AND nota < 7 THEN\nDBMS_OUTPUT.PUT_LINE('APROBADO: BIEN');\nWHEN nota >=7 AND nota < 9 THEN\nDBMS_OUTPUT.PUT_LINE('APROBADO: NOTABLE');\nWHEN nota >=9 AND nota <= 10 THEN\nDBMS_OUTPUT.PUT_LINE ('APROBADO: SOBRESALIENTE');\nELSE\nDBMS_OUTPUT.PUT_LINE('ERROR')\nEND CASE;"
+        },
+        {
+          "type": "text",
+          "content": "Se buscan los resultados esperados en WHEN; si no se encuentran, pasa a funcionar ELSE como último recurso, generalmente con un mensaje de error."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "6.7.2. La Iteración",
+      "short": "La Iteración",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La iteración, o bucles, repiten una o varias sentencias hasta una conclusión. Podemos encontrar diversos tipos de iteraciones en PL/SQL:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Bucle", "title": "Bucle básico (LOOP)", "desc": "Acciones repetitivas sin condiciones en el bucle." },
+            { "kicker": "Bucle", "title": "Bucle FOR", "desc": "Acciones repetitivas con un contador y, por tanto, un número predefinido de repeticiones." },
+            { "kicker": "Bucle", "title": "Bucle WHILE", "desc": "Acciones repetitivas basadas en una condición." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Bucle básico LOOP. Si no se especifica una condición el bucle será eterno; podemos fijar este límite mediante IF o WHEN, de modo que, aunque extenso en el tiempo, sea una operación que posea un final predefinido."
+        },
+        {
+          "type": "code",
+          "content": "SET SERVEROUTPUT ON\nDECLARE\nNUM INT:=0;\nLOOP\n    NUM:=NUM+1;\n    EXIT WHEN NUM >=100;\nEND LOOP;"
+        },
+        {
+          "type": "code",
+          "content": "SET SERVEROUTPUT ON\nDECLARE\nNUM INT:=0;\nLOOP\n    NUM:=NUM+1;\n    IF NUM >=100 THEN\n        EXIT;\n    END IF;\nEND LOOP;\nEND;"
+        },
+        {
+          "type": "text",
+          "content": "Bucle con WHILE. El bucle se ejecuta de manera continua mientras que una condición específica no se cumpla. Esto implica que poseeremos una línea con un determinado valor, y hasta que este no cambie el bucle seguirá ejecutándose."
+        },
+        {
+          "type": "code",
+          "content": "SET SERVEROUTPUT ON\nDECLARE\nGIROS INT := 0;\nBEGIN\nWHILE GIROS <= 100 LOOP\nDBMS_OUTPUT.PUT_LINE(GIROS);\nGIROS := GIROS + 1;\nEND LOOP;\nEND;"
+        },
+        {
+          "type": "text",
+          "content": "Bucle FOR. Bucle preparado con un número de repeticiones predeterminadas. Se basa en la creación de un bucle que no termina al llegar a cierto punto, sino que se repite un determinado número de veces, contándose estas de manera automática sin necesidad de programarlo."
+        },
+        {
+          "type": "code",
+          "content": "Sintaxis: FOR Nombre IN valor inicial .. valor final LOOP\n\nSET SERVEROUTPUT ON\nBEGIN\nFOR NUM IN 0 .. 100 LOOP\nDBMS_OUTPUT.PUT_LINE(NUM);\nEND LOOP;\nEND;"
+        },
+        {
+          "type": "text",
+          "content": "Podemos hacer que el contador retroceda con REVERSE."
+        },
+        {
+          "type": "code",
+          "content": "FOR NUM IN REVERSE 0 .. 100 LOOP"
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "6.8. Estructuras funcionales: procedimientos y funciones",
+      "short": "Procs y funciones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La escritura en el código de los bloques no es la única forma de llevar a cabo acciones; con el fin de evitar un exceso de repetición de la escritura se implementaron las llamadas o invocaciones de procedimiento o función. Estas invocaciones nos permiten desarrollar una función tan solo con su nombre, evitándonos la tediosa tarea de escribirlo. Con el fin de modificar estos procedimientos podemos emplear diversos valores denominados parámetros. La creación de los procedimientos necesarios nos permite reutilizar código y por tanto ahorrar tiempo y evitar errores. También podemos crear procedimientos especiales llamados Triggers, que cuentan con la particularidad de invocarse a sí mismos cuando ocurre un evento específico a modo de respuesta. La incorporación de invocaciones y Triggers permite un código mucho más ligero y ordenado, evitando la repetición excesiva de un mismo código; como segunda ventaja, la reutilización implica un código más corto y, por tanto, menos errores y una codificación y depuración más sencilla."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "6.8.1. Procedimientos",
+      "short": "Procedimientos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El procedimiento permite que un bloque de código pueda ser llamado con una invocación; su sintaxis se caracteriza por el inicio con la siguiente frase."
+        },
+        {
+          "type": "code",
+          "content": "CREATE (OR REPLACE) PROCEDURE Nombre del proceso\nParámetros (con IN | OUT | IN OUT)\nIS | AS\nDeclaraciones\nBEGIN\n…"
+        },
+        {
+          "type": "text",
+          "content": "Esta sintaxis permite la creación del procedimiento; el inicio en CREATE PROCEDURE o CREATE OR REPLACE PROCEDURE es indispensable, ya que iniciará la creación o la creación y sustitución de un procedimiento. Tras esto se debe incluir el nombre de dicho procedimiento, sin ningún tipo de palabra clave o variable para que sea válido. Tras esto se añadirán los parámetros entre paréntesis y una de las siguientes palabras clave, AS o IS. Tras esta introducción se añadirá el bloque que se desea que se produzca normalmente."
+        },
+        {
+          "type": "code",
+          "content": "CREATE OR REPLACE PROCEDURE EJEMPLO AS\nBEGIN\nFOR NUM IN 0 .. 100 LOOP\nDBMS_OUTPUT.PUT_LINE(NUM)\nEND LOOP;\nEND;"
+        },
+        {
+          "type": "text",
+          "content": "Parámetros en procedimientos. Los parámetros nos permitirán modificar el procedimiento al llamarlo, lo cual nos dará versatilidad sin tener que escribir el código de nuevo. Todos los parámetros deben precederse, para su identificación, de IN, OUT o IN OUT. Tras estos también se deben incluir los tipos de datos empleados. Para poder entender las explicaciones de estos primero debemos conocer los conceptos de parámetros formales y actuales:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Parámetro formal", "content": "Parámetro definido por la función como una variable local de esta, pero se inicia con el valor actual que posea." },
+            { "title": "Parámetro actual", "content": "Valores de los parámetros al llamar la función. Se asignan a los parámetros formales en la invocación." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La diferencia entre IN, OUT, IN OUT es la siguiente:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Parámetro", "title": "IN", "desc": "Un parámetro de entrada; no modifica el resto de los parámetros, ni a sí mismo fuera del parámetro." },
+            { "kicker": "Parámetro", "title": "OUT", "desc": "Un parámetro de salida; el valor asignado afecta al parámetro, pero no emplea un procedimiento formal para introducir un valor." },
+            { "kicker": "Parámetro", "title": "IN OUT", "desc": "Un parámetro de entrada y salida, de modo que su valor inicial no es igual que su valor de salida, modificando este: al iniciar P1:=G1, al terminar el procedimiento G1:=P1." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Uno de los procedimientos comúnmente empleados es el de intercambio, que permite intercambiar dos valores entre sí. Con el fin de llevar a cabo este proceso podemos emplear variables no existentes como auxiliares, en este caso denominadas AX. INT designa el tipo de dato, en este caso número entero."
+        },
+        {
+          "type": "code",
+          "content": "CREATE OR REPLACE PROCEDURE INTERCAMBIO\n(VALORA IN OUT INT, VALORB IN OUT INT) AS\nAX INT;\nBEGIN\n    AX:=VALORA\n    VALORA:=VALORB\n    VALORB:=AX\n\nEND;\n/\n\nDECLARE\nNUM1 INT:= 1\nNUM2 INT:=0\nBEGIN\n    DBMS_OUTPUT.PUT_LINE('NUM1: ' || NUM1 || 'NUM2: ' ||NUM2);\n    INTERCAMBIO (NUM1,NUM2);\n    DBMS_OUTPUT.PUT_LINE('NUM1: ' || NUM1 || 'NUM2: ' ||NUM2);\nEND;\n/"
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "6.8.2. Funciones",
+      "short": "Funciones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A diferencia de los procedimientos, las funciones tienen como final devolver un resultado concreto tras su invocación. Es imprescindible indicar el tipo de dato de la devolución. Su sintaxis es la siguiente:"
+        },
+        {
+          "type": "code",
+          "content": "CREATE OR REPLACE FUNCTION Nombre\nRETURN Tipos de Dato\nIS || AS\nDeclaraciones\nBEGIN\n…\nEND;\n/"
+        },
+        {
+          "type": "text",
+          "content": "Las líneas de creación y RETURN son imprescindibles. Una función permite introducir parámetros y obtener los resultados deseados."
+        },
+        {
+          "type": "code",
+          "content": "CREATE OR REPLACE FUNCTION\nEJEMPLO (PRE IN NUMBER, DIV IN NUMBER)\nRETURN NUMBER AS\nAX NUMBER:=0;\nRES NUMBER:=0;\nBEGIN\nPRE/100:=AX;\nAX*DIV:=RES;\nRETURN(RES);\nEND;\n/"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: las dos asignaciones del cuerpo de la función están escritas al revés: \"PRE/100:=AX;\" y \"AX*DIV:=RES;\" colocan la expresión a la izquierda del operador \":=\" y la variable a la derecha, cuando la sintaxis de PL/SQL exige justo lo contrario (variable := expresión). El propio ejemplo numérico del texto (el 20 % de 50 da 10) solo cuadra si en realidad se calcula AX:=PRE/100 y RES:=AX*DIV, lo que confirma que el sentido de la asignación está invertido en el código. Se reproduce tal cual aparece en el original, sin invertir las asignaciones."
+        },
+        {
+          "type": "text",
+          "content": "En este ejemplo, al introducir los valores PRE (precio) y DIV (divisor) podremos obtener el cálculo de un porcentaje, obteniendo como resultado el porcentaje DIV de PRE; por ejemplo, el 20 % de 50 obtendríamos el resultado 10, lo cual obtendríamos al añadir los valores 50 y 20, en ese orden."
+        },
+        {
+          "type": "text",
+          "content": "Llamadas a funciones y procedimientos. Dentro de un bloque anónimo, tanto para un procedimiento como para una función, solo es necesario escribir el nombre de estos y sus parámetros. Fuera de un bloque podemos llamar a un procedimiento mediante CALL o EXEC, y a una función en una expresión CALL DBMS_OUTPUT.PUT_LINE. Ejemplos:"
+        },
+        {
+          "type": "code",
+          "content": "BEGIN\nEJEMPLO (100,20);\nEND;\n/\n\nCALL INTERCAMBIO (100,20);\nEXEC INTERCAMBIO (100,20);\n\nCALL DBMS_OUTPUT.PUT_LINE(EJEMPLO (100,20));"
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "6.9. Sentencias SQL en PL/SQL",
+      "short": "Sentencias SQL",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En PL/SQL podemos incluir sentencias de SQL, ya que PL/SQL desciende de SQL y comparte muchas de sus reglas. El empleo de ambos nos permitirá un resultado mucho mayor."
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "6.9.1. Recuperar datos de la BD con SELECT",
+      "short": "SELECT en PL/SQL",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Permite asignar como valores a las variables resultados de consultas con la sentencia SELECT. El resultado se debe realizar fila a fila. Su sintaxis es la siguiente:"
+        },
+        {
+          "type": "code",
+          "content": "SELECT Operación(lista de columnas)\nINTO Nombre de la variable\nFROM Tabla WHERE Condición;"
+        },
+        {
+          "type": "code",
+          "content": "DECLARE\nABONADO NUMBER;\nBEGIN\n    SELECT SUM(UNIDADES) INTO ABONADO\n    FROM ABONOS WHERE USUARIOCOD=321;\n    DBMS_OUTPUT.PUT_LINE('El abono recibido del cliente '\n    || USUARIOCOD || ' es un total de:' || ABONADO);\nEND;\n/"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: en este bloque solo se declara la variable ABONADO, pero la sentencia DBMS_OUTPUT.PUT_LINE también concatena USUARIOCOD, que no está declarada en ningún punto del bloque; tal y como está escrito, el código no compilaría por usar un identificador no declarado. Se reproduce tal cual aparece en el original."
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "6.9.2. Inserción de datos en PL/SQL",
+      "short": "INSERT en PL/SQL",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Podemos emplear INSERT de SQL para añadir registros a una tabla. Emplearemos esta sintaxis:"
+        },
+        {
+          "type": "code",
+          "content": "INSERT INTO Nombre de la tabla\n[(casilla 1[, casilla 2…])]\nValores\n(ValorA, ValorB, …);\n\nDECLARE\nPRESTAMOSPENDIENTES VARCHAR2:=NO;\nBEGIN\n    INSERT INTO USUARIOS VALORES\n    (US:52635, '27-sep-1996','-', PRESTAMOSPENDIENTES);\nEND;\n/"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el ejemplo usa la palabra \"VALORES\" en vez de la palabra clave SQL VALUES (\"INSERT INTO USUARIOS VALORES\"), que no es válida en esa posición de la sentencia. Además, el valor asignado al parámetro PRESTAMOSPENDIENTES es NO sin comillas, aunque se trata de un VARCHAR2 y los demás valores de cadena del mismo INSERT sí van entrecomillados ('27-sep-1996', '-'); sin comillas, PL/SQL lo interpretaría como un identificador no declarado. Se reproduce tal cual aparece en el original, sin corregir VALORES por VALUES ni añadir las comillas."
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "label": "6.9.3. Actualización de datos en PL/SQL",
+      "short": "UPDATE en PL/SQL",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Es posible sobrescribir datos con otros más recientes, ya sea borrando, escribiendo o modificando directamente los datos, en especial si estos son numéricos."
+        },
+        {
+          "type": "code",
+          "content": "CREATE OR REPLACE PROCEDURE\nMODIFICACION(CAMBIO IN INT,\nSELECCION IN PRODUCTOS.TIPO%TYPE)AS\nBEGIN\nUPDATE PRODUCTOS\nSET CANTIDAD=CANTIDAD+10\nFROM PRODUCTOS WHERE TIPE='LIBRETAS';\nEND;\n/"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: esta sentencia UPDATE incluye una cláusula FROM (\"...FROM PRODUCTOS WHERE TIPE='LIBRETAS';\") que no forma parte de la sintaxis de UPDATE vista en la unidad anterior (UPDATE tabla SET campo=valor [WHERE condición];) y que es redundante, ya que la tabla ya se indica en UPDATE PRODUCTOS. Además, la condición usa la columna TIPE, mientras que el parámetro de la función se declara como PRODUCTOS.TIPO%TYPE (con O), una inconsistencia de nombre dentro del mismo bloque. Se reproduce tal cual aparece en el original."
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "label": "6.10. Acceso a la Base de Datos. Cursores",
+      "short": "Cursores",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las áreas de memoria destinadas a guardar datos extraídos son denominadas cursores. Estos datos se pueden extraer mediante SELECT o con DML (actualización e inserción). Podemos encontrar dos tipos:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Cursor", "title": "Implícitos", "desc": "No requieren ser declarados y se generan con DML y SELECT en PL/SQL; solo devuelven una fila." },
+            { "kicker": "Cursor", "title": "Explícitos", "desc": "Se deben ingresar mediante el comando CURSOR Nombre IS Sentencia SELECT;" }
+          ]
+        },
+        {
+          "type": "code",
+          "content": "CURSOR Nombre IS Sentencia SELECT;"
+        },
+        {
+          "type": "code",
+          "content": "DECLARE\nENOMBRE USUARIOS.Nombre%TYPE;\nEAPELLIDO USUARIO.Apellido%TYPE;\nCURSOR CURSORUSUARIO IS SELECT Nombre, Apellido\nFROM USUARIOS WHERE CODREGISTRO >= 1000;\nBEGIN"
+        },
+        {
+          "type": "text",
+          "content": "En el caso de querer trabajar con el cursor dentro de un bloque será necesario realizar las siguientes operaciones: abrir el cursor (OPEN y el nombre del cursor), recuperar los datos (FETCH junto con el número de campos de las variables; los campos y variables deben coincidir) y cerrar el cursor (CLOSE y el nombre del cursor). Siempre debemos cerrar el cursor si no lo necesitamos, ya que solo podemos tener abiertos un número limitado de estos. Podemos comprobar los cursores en sus atributos al escribir el nombre del cursor, %, y el atributo deseado."
+        },
+        {
+          "type": "table",
+          "headers": ["Atributo", "Significado"],
+          "rows": [
+            ["%ISOPEN", "Valor booleano: TRUE si el cursor está abierto, FALSE si está cerrado."],
+            ["%NOTFOUND", "TRUE si no se ha encontrado ninguna fila."],
+            ["%FOUND", "TRUE si se ha recuperado una fila."],
+            ["%ROWCOUNT", "Número de filas recuperadas."]
+          ]
+        },
+        {
+          "type": "code",
+          "content": "DECLARE\nCURSOR EjemploCursor IS SELECT Nombre, Apellido, Ciudad\nFROM Usuarios;\nRegUsuario EjemploCursor%ROWTYPE;\nBEGIN\nOPEN EjemploCursor;\nFETCH EjemploCursor INTO RegUsuario;\nWHILE EjemploCursor%FOUND LOOP\nDBMS_OUTPUT.PUT_LINE(RegUsuario.Nombre||' '||\nRegUsuario.Apellido||' '||\nRegUsuario.Ciudad);\nFETCH EjemploCursor INTO RegUsuario;\nEND LOOP;\nCLOSE EjemploCursor;\nEND;\n/"
+        },
+        {
+          "type": "text",
+          "content": "Podemos realizar esta misma acción con FOR:"
+        },
+        {
+          "type": "code",
+          "content": "FOR Variable del Registro IN Nombre del Cursor LOOP\nInstrucción 1;\nInstrucción 2;\n\n…\nEND LOOP;\nEND;"
+        },
+        {
+          "type": "text",
+          "content": "Las ventajas de esta sintaxis son:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Se elimina la necesidad de abrir y cerrar cursores",
+            "La variable no requiere ser declarada previamente",
+            "Cada iteración del bucle realiza un FETCH sobre la variable",
+            "El bucle se cierra automáticamente al finalizar las casillas"
+          ]
+        },
+        {
+          "type": "code",
+          "content": "DECLARE\nCURSOR EjemploCursor IS SELECT Nombre, Apellido, Ciudad\nFROM Usuarios;\nBEGIN\nFOR RegUsuario IN EjemploCursor LOOP\nDBMS_OUTPUT.PUT_LINE(RegUsuario.Nombre||' '||\nRegUsuario.Apellido||' '||\nRegUsuario.Ciudad);\nEND LOOP;\nEND;\n/"
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "label": "6.11. Excepciones en PL/SQL",
+      "short": "Excepciones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Una excepción se puede crear por un error en la ejecución o ser creada intencionadamente por el desarrollador. Una excepción, si es capturada, no causará problemas, pero si no lo hace ORACLE mostrará un mensaje de error."
+        },
+        {
+          "type": "text",
+          "content": "Tratamiento de excepciones implícitas. Mediante EXCEPTION podemos controlar los errores previsibles, de modo que estos no interrumpan el desarrollo normal de la ejecución. La sintaxis de esta es muy sencilla:"
+        },
+        {
+          "type": "code",
+          "content": "[EXCEPTION\nWHEN Exception1 THEN …]\n[WHEN Exception2 [OR Exception3] THEN …]\n[WHEN OTHERS THEN …]"
+        },
+        {
+          "type": "text",
+          "content": "Podemos programar una respuesta para uno o varios errores con cada WHEN e integrar cualquier otro error en WHEN OTHERS. Al capturar las excepciones se nos mostrarán o desarrollarán las acciones correspondientes sin provocar la interrupción. ORACLE posee las funciones SQLCODE y SQLERRM, que permiten mostrar un código concreto en función del error; generalmente se emplean con OTHERS."
+        },
+        {
+          "type": "code",
+          "content": "EXCEPTION\nWHEN OTHERS TREN\nDBMS_OUTPUT.PUT_LINE('Código de error nº:'||SQLCODE);\nDBMS_OUTPUT.PUT_LINE(SQLERRM);\nEND;"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: en \"WHEN OTHERS TREN\" la palabra clave THEN aparece escrita como TREN, una errata que impide que el bloque EXCEPTION compile. Se reproduce tal cual aparece en el original, sin corregir TREN por THEN."
+        },
+        {
+          "type": "text",
+          "content": "Entre los valores de excepciones que podemos interceptar destacan:"
+        },
+        {
+          "type": "table",
+          "headers": ["Excepción", "Significado"],
+          "rows": [
+            ["CASE_NOT_FOUND", "En la estructura CASE ninguna sentencia WHEN se corresponde con el valor evaluado y no existe cláusula ELSE."],
+            ["CURSOR_ALREADY_OPEN", "Se intenta abrir un cursor ya abierto."],
+            ["INVALID_CURSOR", "La operación no es válida."],
+            ["INVALID_NUMBER o VALUE_ERROR", "El valor numérico no es válido."],
+            ["VALUE_ERROR", "Error en operaciones aritméticas."],
+            ["LOGIN_DENIED", "Usuario o password incorrectos."],
+            ["NOT_LOGGED_ON", "Necesita iniciar sesión."],
+            ["NO-DATA-FOUND", "SELECT INTO no devuelve registros."],
+            ["TOO-MANY-ROWS", "SELECT INTO devuelve más de un registro."],
+            ["TIMEOUT-ON-RESOURCE", "Tiempo de espera finalizado sin resultados."],
+            ["ZERO-DIVIDE", "División de un número entre cero."],
+            ["OTHERS", "Todos los errores no tenidos en cuenta."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Excepciones lanzadas por el programador. Usando RAISE podemos crear una excepción. Su sintaxis es la siguiente:"
+        },
+        {
+          "type": "code",
+          "content": "DECLARE\nBEGIN\n\nRAISE Nombre de la excepción\n\nEXCEPTION WHEN Nombre de la excepción THEN …;\nEND;\n/"
+        }
+      ]
+    },
+    {
+      "id": "s22",
+      "label": "6.12. Disparadores o Triggers",
+      "short": "Triggers",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Un trigger es un procedimiento o función automático, asociado a una tabla, que se activa ante una operación DML como INSERT, UPDATE o DELETE sobre la tabla a la que se asocia."
+        },
+        {
+          "type": "code",
+          "content": "CREATE (OR REPLACE) TRIGGER NomDisp\n(BEFORE|AFTER) (DELETE|INSERT|UPDATE (OF columnas))\n(OR (DELETE|INSERT|UPDATE (OF columnas))…)\nON tabla\n(FOR EACH ROW( WHEN Condición)\nDECLARE\nBEGIN\nEXCEPTION\nEND;\n/"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: en la plantilla de sintaxis del trigger, la línea \"(FOR EACH ROW( WHEN Condición)\" abre dos paréntesis pero solo cierra uno, un desequilibrio comprobable contando los símbolos de la línea. Se reproduce tal cual aparece en el original, sin corregir el paréntesis que falta."
+        },
+        {
+          "type": "text",
+          "content": "La temporalidad se marca con uno de estos elementos: BEFORE (el código se ejecuta antes que la operación DML) o AFTER (el código se ejecuta tras la operación DML). Las operaciones que deseamos realizar irán justo después; se puede seleccionar más de una o unirlas con OR. Después debemos especificar el tipo de disparador: con FOR EACH ROW el disparador se activa sobre cada fila de la tabla, pudiendo añadir restricciones con WHEN, mientras que sin él solo se implementa en las filas donde se llevan a cabo operaciones DML."
+        },
+        {
+          "type": "text",
+          "content": "Si existen varios disparadores podemos encontrar el responsable con IF junto a:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Condición de trigger", "title": "Inserting", "desc": "Si el disparador es INSERT, devuelve TRUE." },
+            { "kicker": "Condición de trigger", "title": "Deleting", "desc": "Si el disparador es DELETE, devuelve TRUE." },
+            { "kicker": "Condición de trigger", "title": "Updating", "desc": "Si el disparador es UPDATE, devuelve TRUE." },
+            { "kicker": "Condición de trigger", "title": "Updating (columna)", "desc": "Si el disparador es UPDATE y la columna se ha modificado, devuelve TRUE." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Podemos emplear los pseudo-registros :old y :new, para comprobar los cambios en una tabla."
+        },
+        {
+          "type": "table",
+          "headers": ["Orden", ":old", ":new"],
+          "rows": [
+            ["INSERT", "Valor NULL", "Valor insertado"],
+            ["UPDATE", "Valor original", "Nuevos valores introducidos"],
+            ["DELETE", "Valores originales", "Valor NULL"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "PL/SQL establece el orden en la ejecución de los triggers cuando se produce el disparador y existen varios de estos, siguiendo el siguiente orden: ejecuta, si existe, el trigger de tipo BEFORE; en cada fila a la que afecte dicha orden se ejecuta el disparador de tipo BEFORE, después la orden, y después el disparador de tipo AFTER; por último, el disparador de tipo AFTER."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "PL/SQL", "def": "Procedural Language/Structured Query Language; lenguaje desarrollado por ORACLE que otorga a SQL características procedimentales, como variables, estructuras de control, control de excepciones y reutilización de código, aunque no soporta ni DDL ni DCL." },
+    { "term": "Bloque anónimo", "def": "Instrucciones escritas en la consola y ejecutadas con el carácter \"/\"; el código no se guarda, por lo que se debe escribir tantas veces como se desee realizar. Sus claves obligatorias son BEGIN y END." },
+    { "term": "DECLARE", "def": "Sección del bloque de código en PL/SQL que contiene las variables, constantes, cursores y excepciones que el usuario defina." },
+    { "term": "%TYPE", "def": "Atributo de tipo que reconoce tipos de variable, constante o campos empleados por la base de datos." },
+    { "term": "%ROWTYPE", "def": "Atributo de tipo que reconoce tipos de campos en una tabla, vista o cursor de la base de datos." },
+    { "term": "Cursor", "def": "Área de memoria destinada a guardar datos extraídos, ya sea mediante SELECT o con DML (actualización e inserción). Puede ser implícito o explícito." },
+    { "term": "Cursor explícito", "def": "Cursor que se debe ingresar mediante el comando CURSOR Nombre IS Sentencia SELECT, y que requiere abrirse con OPEN, recuperarse con FETCH y cerrarse con CLOSE." },
+    { "term": "Parámetro formal", "def": "Parámetro definido por la función como una variable local de esta, que se inicia con el valor actual que posea." },
+    { "term": "Parámetro actual", "def": "Valores de los parámetros al llamar la función; se asignan a los parámetros formales en la invocación." },
+    { "term": "Trigger", "def": "Procedimiento o función automático, asociado a una tabla, que se activa ante una operación DML como INSERT, UPDATE o DELETE sobre la tabla a la que se asocia." }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué significan las siglas PL/SQL según la unidad?",
+      "options": [
+        "Procedural Language/Structured Query Language",
+        "Programming Language/Sequential Query Language",
+        "Procedure Language/Simple Query Logic",
+        "Personal Language/Structured Query List"
+      ],
+      "correct": 0,
+      "explanation": "El temario indica que PL/SQL (Procedural Language/Structured Query Language) fue desarrollado por ORACLE para otorgar a SQL mayores prestaciones que su antecesor."
+    },
+    {
+      "question": "¿Cuáles son las dos claves obligatorias en la estructura de un bloque anónimo en PL/SQL, junto con el carácter \"/\"?",
+      "options": [
+        "DECLARE y EXCEPTION",
+        "BEGIN y END",
+        "IF y END IF",
+        "CURSOR y FETCH"
+      ],
+      "correct": 1,
+      "explanation": "El temario señala que las claves \"BEGIN\" y \"END\" son las únicas obligatorias junto a la implementación \"/\" en un bloque anónimo."
+    },
+    {
+      "question": "Según la unidad, ¿qué dos sublenguajes de SQL no soporta PL/SQL?",
+      "options": [
+        "DML y DCL",
+        "DDL y DML",
+        "DDL y DCL",
+        "DML y SELECT"
+      ],
+      "correct": 2,
+      "explanation": "El temario indica que, como desventaja, PL/SQL no soporta ni DDL ni DCL."
+    },
+    {
+      "question": "¿Qué atributo de tipo permite declarar una variable asociándola al tipo completo de una fila de una tabla, vista o cursor?",
+      "options": [
+        "%TYPE",
+        "%ROWTYPE",
+        "%FOUND",
+        "%ISOPEN"
+      ],
+      "correct": 1,
+      "explanation": "El temario define %ROWTYPE como el atributo que reconoce tipos de campos en una tabla, vista o cursor de la base de datos, frente a %TYPE, que reconoce el tipo de una variable, constante o campo concreto."
+    },
+    {
+      "question": "Según la diferencia entre tipos de parámetros que explica la unidad, ¿qué caracteriza a un parámetro IN frente a uno OUT?",
+      "options": [
+        "IN es de entrada y no modifica el resto de los parámetros ni a sí mismo fuera del parámetro, mientras que OUT es de salida y su valor asignado sí afecta al parámetro",
+        "IN y OUT son equivalentes y pueden usarse indistintamente",
+        "OUT no puede emplearse dentro de funciones",
+        "IN solo admite tipos de dato numéricos"
+      ],
+      "correct": 0,
+      "explanation": "El temario explica que IN es un parámetro de entrada que no modifica el resto de los parámetros ni a sí mismo fuera del parámetro, mientras que OUT es de salida y su valor asignado sí afecta al parámetro."
+    },
+    {
+      "question": "Según el cuadro de valores de :old y :new de la unidad, ¿qué valor toma :old cuando la operación del trigger es INSERT?",
+      "options": [
+        "Valor original",
+        "Valor NULL",
+        "Valor insertado",
+        "Valores originales"
+      ],
+      "correct": 1,
+      "explanation": "El cuadro de la unidad indica que, en INSERT, :old toma el Valor NULL y :new toma el Valor insertado."
+    },
+    {
+      "question": "¿Qué cláusula se usa en la definición de un trigger para que el disparador se active sobre cada fila de la tabla afectada?",
+      "options": [
+        "FOR EACH ROW",
+        "WHEN",
+        "ON tabla",
+        "BEFORE"
+      ],
+      "correct": 0,
+      "explanation": "El temario indica que con FOR EACH ROW el disparador se activa sobre cada fila de la tabla, pudiendo añadir restricciones con WHEN."
+    },
+    {
+      "question": "Según la unidad, ¿qué tipo de cursor no requiere ser declarado y solo devuelve una fila?",
+      "options": [
+        "El cursor explícito",
+        "El cursor FOR",
+        "El cursor implícito",
+        "El cursor %ROWTYPE"
+      ],
+      "correct": 2,
+      "explanation": "El temario define el cursor implícito como aquel que no requiere ser declarado y se genera con DML y SELECT en PL/SQL, devolviendo solo una fila."
+    }
+  ],
+  "_sources": {
+    "s1": "U6 Construcción de Guiones.pdf, p. 4",
+    "s2": "U6 Construcción de Guiones.pdf, p. 4",
+    "s3": "U6 Construcción de Guiones.pdf, p. 5",
+    "s4": "U6 Construcción de Guiones.pdf, p. 6",
+    "s5": "U6 Construcción de Guiones.pdf, pp. 6-7",
+    "s6": "U6 Construcción de Guiones.pdf, pp. 8-9",
+    "s7": "U6 Construcción de Guiones.pdf, p. 10",
+    "s8": "U6 Construcción de Guiones.pdf, p. 10",
+    "s9": "U6 Construcción de Guiones.pdf, p. 10",
+    "s10": "U6 Construcción de Guiones.pdf, p. 11",
+    "s11": "U6 Construcción de Guiones.pdf, pp. 11-12",
+    "s12": "U6 Construcción de Guiones.pdf, pp. 12-13",
+    "s13": "U6 Construcción de Guiones.pdf, p. 13",
+    "s14": "U6 Construcción de Guiones.pdf, pp. 14-15",
+    "s15": "U6 Construcción de Guiones.pdf, pp. 15-16",
+    "s16": "U6 Construcción de Guiones.pdf, p. 16",
+    "s17": "U6 Construcción de Guiones.pdf, p. 16",
+    "s18": "U6 Construcción de Guiones.pdf, p. 17",
+    "s19": "U6 Construcción de Guiones.pdf, p. 17",
+    "s20": "U6 Construcción de Guiones.pdf, pp. 18-19",
+    "s21": "U6 Construcción de Guiones.pdf, pp. 20-21",
+    "s22": "U6 Construcción de Guiones.pdf, pp. 21-22"
+  }
+}

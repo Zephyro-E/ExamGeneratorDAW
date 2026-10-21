@@ -1,0 +1,216 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 12:22
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 12:23
+Tiempo empleado	47 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Cuando se elimina un módulo, se puede:
+Pregunta 1Respuesta
+
+A.
+Desactivar y Desinstalar
+
+B.
+Borrar
+
+C.
+Modificar
+
+D.
+Ninguna de las anteriores es correcta
+Retroalimentación
+La respuesta correcta es: Desactivar y Desinstalar
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El compilador de Java también se denomina:
+Pregunta 2Respuesta
+
+A.
+Javac.
+
+B.
+JDK.
+
+C.
+JVM.
+
+D.
+JRE.
+Retroalimentación
+La respuesta correcta es: Javac.
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El IDE que fue más potente entre los primeros entornos de desarrollo fue:
+Pregunta 3Respuesta
+
+A.
+Turbo Pascal.
+
+B.
+Visual Basic 6.
+
+C.
+Ninguno de los anteriores.
+
+D.
+Delphi.
+Retroalimentación
+La respuesta correcta es: Turbo Pascal.
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Entre los primeros entornos de desarrollo, encontramos:
+Pregunta 4Respuesta
+
+A.
+Eclipse.
+
+B.
+Xcode.
+
+C.
+Delphi.
+
+D.
+NetBeans.
+Retroalimentación
+La respuesta correcta es: Delphi.
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La acción de depurar un programa se debe a:
+Pregunta 5Respuesta
+
+A.
+Arreglar fallos de un programa.
+
+B.
+Eliminar un programa.
+
+C.
+Cambiar el programa.
+
+D.
+Combinar varios programas.
+Retroalimentación
+La respuesta correcta es: Arreglar fallos de un programa.
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La herramienta con la que se crean, por ejemplo, los campos de texto y las pestañas, es:
+Pregunta 6Respuesta
+
+A.
+Compilador.
+
+B.
+Depurador.
+
+C.
+Constructor de interfaces gráficos.
+
+D.
+Editor.
+Retroalimentación
+La respuesta correcta es: Constructor de interfaces gráficos.
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La herramienta de entornos de desarrollo que se utiliza para crear aplicaciones para Apple es:
+Pregunta 7Respuesta
+
+A.
+JCreator.
+
+B.
+Xcode.
+
+C.
+KDevelop.
+
+D.
+Visual Studio.
+Retroalimentación
+La respuesta correcta es: Xcode.
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Para comenzar el proyecto de depuración, hay que teclear:
+Pregunta 8Respuesta
+
+A.
+Ctrl-F4
+
+B.
+Ctrl-F3
+
+C.
+Ctrl-F6
+
+D.
+Ctrl-F5
+Retroalimentación
+La respuesta correcta es: Ctrl-F5
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+RAD, en español, hace referencia a:
+Pregunta 9Respuesta
+
+A.
+Desarrollo rápido de aplicaciones.
+
+B.
+Equipo de desarrollo de Java.
+
+C.
+Recolector de basura de aplicaciones.
+
+D.
+Entorno de ejecución de Java.
+Retroalimentación
+La respuesta correcta es: Desarrollo rápido de aplicaciones.
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Un punto de interrupción al depurar un programa consiste en:
+Pregunta 10Respuesta
+
+A.
+Un lugar en el programa donde se actualiza la ejecución y se espera a que el depurador proceda.
+
+B.
+Un lugar en el programa donde se eliminará la ejecución y se espera a que el depurador proceda.
+
+C.
+Un lugar en el programa donde se modifica la ejecución y se espera a que el depurador proceda.
+
+D.
+Un lugar en el programa donde se detendrá la ejecución y se espera a que el depurador proceda.
+Retroalimentación
+La respuesta correcta es: Un lugar en el programa donde se detendrá la ejecución y se espera a que el depurador proceda.

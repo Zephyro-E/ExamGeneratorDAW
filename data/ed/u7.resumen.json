@@ -1,0 +1,433 @@
+{
+  "subject": "ed",
+  "unit": 7,
+  "title": "Elaboración de diagramas de comportamiento",
+  "intro": "Los diagramas de clases estudiados en la unidad anterior ofrecen una visión general de los elementos y procesos que llevarán a cabo los POO, por lo que resultan muy útiles para conocer el funcionamiento básico del programa, pero esa visión no siempre es suficiente. Para cubrir las carencias de información que presentan los diagramas de clases surgen otros tipos de diagramas más especializados, con los que obtener el resto de la información en función de las necesidades de cada caso. Este conjunto de diagramas, del que estudiaremos solo algunos, permite mostrar información diferente según su enfoque: la duración de los procesos, la secuenciación, las relaciones que se producen entre los distintos elementos, etc. Combinando la inclusión de diferentes diagramas podremos obtener la visión de los POO que necesitemos.",
+  "objectives": [
+    "Conoceremos la función y la utilidad de los diferentes diagramas de comportamiento, como los de casos de uso, de estados, etc.",
+    "Estudiaremos los diferentes elementos que conforman cada uno de los diagramas.",
+    "Describiremos las relaciones entre elementos que pueden darse en función del tipo de diagrama.",
+    "Definiremos el uso que se puede hacer de cada uno de los diagramas."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "7.1. Notación de los diagramas de clases",
+      "short": "Notación casos uso",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Este tipo de diagrama se realiza en los programas orientados a objetos, POO, realizados con UML. El empleo de estos diagramas, uno de los diversos diagramas de comportamiento que UML emplea, permite a los analistas una visión clara de la interacción que se produce entre los usuarios de un sistema y el propio sistema en función del caso de uso que se hace de este."
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el título de este apartado en el índice del PDF es «7.1. Notación de los diagramas de clases», pero tanto este apartado como 7.1.1 y 7.1.2 describen en realidad la notación de los diagramas de casos de uso (sistema, caso de uso, actor, asociaciones, include, extends y generalización), no la de los diagramas de clases, ya tratada en la unidad 6. Se mantiene aquí el título literal del índice, tal como exige el criterio del proyecto, señalando la discrepancia."
+        },
+        {
+          "type": "text",
+          "content": "Estos tres elementos forman los diagramas de uso (diagrama 1):"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "El sistema", "desc": "Son los elementos que van a codificarse; en un diagrama de uso completo siempre aparecerán dentro del rectángulo formado por la figura «Sistema». Se suele incluir el nombre del sistema en la parte superior izquierda o derecha del rectángulo. Es posible que, en grandes proyectos, existan más de un sistema o subsistemas." },
+            { "title": "Caso de uso", "desc": "Son las funcionalidades del sistema que los actores realizan; generalmente aparecen con su nombre en su interior, haciendo referencia a su función." },
+            { "title": "El actor", "desc": "Es la persona, normalmente identificada por su nombre o rol, que hace uso del sistema mediante los casos de uso. Su nombre o rol se pone debajo, puede poseer más de uno, y se une con líneas a los casos de uso que desarrolla." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Un diagrama de uso debe contar, como mínimo, con uno de cada uno de estos tres elementos, aunque es posible y probable que se complique mucho más con la inclusión de una gran cantidad de elementos en los sistemas más complejos. Generalmente se busca la mayor sencillez en estos diagramas, llegando a descartar cualquier tipo de nota adjunta, ya que restaría claridad y sencillez al diagrama."
+        },
+        {
+          "type": "text",
+          "content": "Este tipo de documento se suele emplear en la etapa de análisis de un programa, antes de su realización o para su revisión, con la intención de mostrar una imagen clara de las funciones del sistema a los desarrolladores y posibles clientes, con el fin de asegurar la idoneidad de la idea y encontrar las mejores maneras de elaborar ese programa de la manera más eficiente."
+        },
+        {
+          "type": "text",
+          "content": "El temario ejemplifica estos elementos con un diagrama de caso de uso de una tienda (diagrama 2): el sistema «Tienda» agrupa los casos de uso «Asesorar», «Informar» y «Cobrar»; el actor «Cliente» se conecta al caso de uso «Comprar», el actor «Dependiente» se conecta a «Asesorar» e «Informar», y el actor «Cajero» se conecta a «Cobrar»."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "7.1.1. Asociaciones",
+      "short": "Asociaciones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La relación existente entre los diferentes actores y los casos de uso realizados se denomina asociación. Cada una de estas asociaciones implica puntos de contacto entre el mundo real, representado por el actor correspondiente, y el sistema, por lo que son muestras de la interactividad con el sistema."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "7.1.2. Relaciones",
+      "short": "Relaciones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Existen tres tipos de posibles relaciones dentro de este tipo de diagramas:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Include o inclusión", "content": "Se emplea cuando un caso de uso requiere de otro caso de uso para su realización, es decir, cuando un caso de uso engloba la funcionalidad de otros casos de uso más simples. Se marca con una línea intermitente y la etiqueta {inc}. El temario lo ejemplifica (diagrama 3) con el caso de uso «Mandar un e-mail», que incluye mediante {inc} los casos de uso «Seleccionar el destinatario», «Escribir el mensaje» y «Enviar»." },
+            { "title": "Extends o extensión", "content": "Se produce cuando dos casos de uso comparten funcionalidad, pero uno de ellos posee un matiz extra: «B» cumple la función de «A», pero además lo hace de una forma específica o incluye un elemento extra. Se marca con una línea discontinua y la etiqueta {extends}. El temario lo ejemplifica (diagrama 4) con el caso de uso «Compra online», que extiende mediante {extends} al caso de uso «Compra»." },
+            { "title": "Generalización", "content": "Busca elementos en común, tanto entre actores como entre casos de uso, y permite crear una jerarquía con un elemento general a la cabeza y los elementos especializados subordinados a él. Se marca con una flecha continua con un triángulo en blanco. El temario lo ejemplifica (diagrama 5) con el actor «Encargado», unido mediante flecha al actor «empleado», y con los casos de uso «Respuesta Tipo A» y «Respuesta Tipo B», unidos mediante flecha con triángulo en blanco al caso de uso general «Respuesta»." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "7.2. Diagramas de secuencia",
+      "short": "Diagramas secuencia",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Dentro de los distintos diagramas, los de secuencia se especializan en mostrar la temporalización de las acciones del sistema. Con ellos podemos conocer no solo la duración de los diferentes elementos del diagrama, sino también la secuencia en que dichas acciones se desarrollan, lo que permite una mejor visión general al analista o desarrollador."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "7.2.1. Elementos de un diagrama de secuencia",
+      "short": "Elementos secuencia",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Algunos de los elementos, como los actores, coinciden con los diagramas vistos con anterioridad, pero otros se modifican o se incluyen elementos nuevos para mostrar la temporalidad. Los elementos destacados son:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Objetos y actores", "content": "Son los elementos principales, ya que son los que realizan la acción propiamente dicha. El icono de actor sigue siendo el mismo, y el de objeto es un rectángulo vertical, que puede cambiar de tamaño para expresar su duración." },
+            { "title": "Mensaje a otro objeto", "content": "Marca mediante una flecha las interacciones que ocurren entre diferentes objetos. Al mensaje se le añade una etiqueta con el nombre del método que empleará el siguiente objeto. El periodo de ejecución se muestra sobre una línea discontinua con el tamaño del rectángulo." },
+            { "title": "Mensaje del mismo objeto", "content": "Es posible que el mensaje sea enviado y recibido por el mismo objeto, en cuyo caso se sigue marcando con una flecha." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Por formato, el nombre de los objetos debe subrayarse y comenzar con dos puntos «:» (diagrama 6, con el actor, el objeto «:Objeto» y un mensaje entre ambos)."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "7.2.2. Línea de vida de un objeto",
+      "short": "Línea de vida",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La línea de vida se marca con una línea discontinua vertical, que representa el tiempo, siempre en dirección descendente, por lo que lo que aparece en la parte superior ocurre antes y las acciones se van realizando siguiendo la línea discontinua, siempre de forma descendente."
+        },
+        {
+          "type": "text",
+          "content": "El tamaño ocupado por el rectángulo es proporcional a la duración de la acción, de modo que, usando diversas líneas en paralelo, es posible ver la duración y la secuenciación de varias acciones que suceden simultáneamente."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "7.2.3. Envío de mensajes",
+      "short": "Envío de mensajes",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Podemos encontrar tres tipos de mensajes en este tipo de diagramas:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Simples", "content": "Son los que pasan la acción a otro objeto, es decir, envían el mensaje y no vuelven a ejecutar la acción, permaneciendo así hasta la recepción de otro mensaje. Podemos comparar esta secuencia con una carrera de relevos." },
+            { "title": "Sincrónicos", "content": "El elemento que envía el mensaje debe esperar la respuesta para poder seguir realizando su función." },
+            { "title": "Asincrónico", "content": "El remitente no requiere ni espera respuesta para poder seguir realizando su función. El receptor ejecutará su función con la finalización de la comunicación." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Representación recursiva: la recursividad es el proceso que se produce cuando un objeto se envía un mensaje a sí mismo. Existen diversas formas de evitar este suceso, pero suelen ser más lentas en su procesamiento. Este tipo de suceso se marca con una flecha curva que señala un proceso superpuesto al actual (diagrama 7)."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "7.3. Diagramas de colaboración",
+      "short": "Diagr. colaboración",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Permiten una clara visualización de cómo interactúan los diferentes elementos de un diagrama dentro de un sistema. Poseen una apariencia similar al diagrama de secuencia, marcando la secuenciación pero no la temporalidad, por lo que muchos los consideran el mismo diagrama, pero en otro formato y con menos información."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "7.3.1. Objetos",
+      "short": "Objetos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los objetos siguen siendo iguales, salvo que ya no proporcionan su tamaño a su duración. Se siguen escribiendo con subrayado y dos puntos, aunque es posible encontrarlos sin estos últimos."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "7.3.2. Envío de mensajes",
+      "short": "Mensajes colaboración",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La secuenciación queda marcada por las líneas de los mensajes. Los mensajes propiamente dichos siguen el mismo esquema que en el diagrama anterior, empleando simplemente flechas."
+        },
+        {
+          "type": "text",
+          "content": "El temario lo ejemplifica (diagrama 8) con un diagrama de colaboración formado por un actor y los objetos «:pantalla», «:CPU», «:firmware» y «:GPU», relacionados mediante los mensajes «Botón», «Desbloqueo», «Iniciar servicio», «Ver escritorio», «Confirmación de activación», «Refresco» y «Orden confirmada». A partir del texto extraído de la imagen no es posible precisar con total seguridad el sentido exacto de cada flecha entre objetos, por lo que aquí se listan únicamente los mensajes que aparecen en el diagrama."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "7.4. Diagramas de estados",
+      "short": "Diagramas estados",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En ocasiones no es relevante conocer la duración de un proceso, sino el estado en el que queda un objeto tras una acción. Existen numerosos procesos que cambian el estado de los objetos, entre ellos:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Fin de un proceso que deja un objeto inactivo",
+            "Acción que activa o desactiva un objeto, sin que se solucione con el tiempo",
+            "Sucesos específicos que desencadenan otros que es necesario apagar o encender"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Los estados se representan con un rectángulo redondeado, mientras que el inicio y el final de esos estados se marcan con círculos: uno relleno, que marca el inicio, y otro relleno rodeado por un segundo círculo, que marca el final. El proceso se sigue marcando con flechas."
+        },
+        {
+          "type": "text",
+          "content": "El estado se marca mediante un rectángulo redondeado, que puede contener diversa información (diagrama 9):"
+        },
+        {
+          "type": "table",
+          "headers": ["Elemento", "Descripción"],
+          "rows": [
+            ["Nombre de estado", "Nombre de identificación del estado."],
+            ["Variables de estado", "Almacenan información sobre las posibilidades de estado; su función de almacenamiento de información es similar a los atributos de las clases."],
+            ["Sucesos y acciones de las actividades", "Generalmente se usan estos tres: entrada/entry, salida/exit y hacer/do."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "7.4.1. Sucesos y acciones del sistema",
+      "short": "Sucesos y acciones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los cambios de estado pueden ocurrir por reacción a acciones externas, pero también son comunes los sucesos en los que es el propio sistema el que provoca sus cambios de estado mediante procesos que él mismo ejecuta. El temario pone como ejemplo la conexión a la red de un móvil que, tras encontrar una red WIFI a la que tiene acceso, desconecta el consumo de datos propio para empezar a trabajar con los del WIFI (diagrama 10)."
+        },
+        {
+          "type": "table",
+          "headers": ["Estado", "Acción (do)"],
+          "rows": [
+            ["conectado", "establecer conexión"],
+            ["sincronizado", "sincronizar datos"],
+            ["desconectado", "desconectar red"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La transición de inicio hacia el estado «conectado» se etiqueta «conectar a WIFI», y la transición hacia «desconectado» se etiqueta «desconectar de la red»; el diagrama finaliza en el círculo de estado final."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "7.4.2. Estado en reposo, standby o modo seguro",
+      "short": "Standby / reposo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Algunos de los estados más conocidos son el modo reposo o standby: para disminuir el consumo de energía, muchos dispositivos, como los móviles, tras un periodo de inactividad pasan por un proceso de underclocking. Este proceso, en los móviles, generalmente continúa hasta la intervención de un usuario, normalmente presionando un botón o la pantalla táctil (diagrama 11)."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "encendido → iniciando", "desc": "Transición inicial; el estado «iniciando» ejecuta do/Inicio." },
+            { "title": "iniciando → ejecutando", "desc": "Tras completarse el inicio, se pasa al estado «ejecutando»." },
+            { "title": "ejecutando → standby", "desc": "Tras 1 minuto de inactividad, se pasa al estado «standby» (escrito en cursiva en el diagrama)." },
+            { "title": "standby → ejecutando", "desc": "Ante una interacción pertinente del usuario, se vuelve al estado «ejecutando»." },
+            { "title": "ejecutando → apagando → fin", "desc": "Con la acción «apagado» se pasa al estado «apagando» (do/apagar) y se llega al círculo de estado final." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "7.4.3. Subestados",
+      "short": "Subestados",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Es posible que un estado sea en realidad un conjunto de subestados, como ocurre en el proceso de estado de standby, donde podemos encontrar los siguientes subestados a la espera de ser realizados:"
+        },
+        {
+          "type": "table",
+          "headers": ["Subestado", "Descripción"],
+          "rows": [
+            ["Espera de orden", "Permanece el reposo hasta que un usuario realice una de las acciones designadas."],
+            ["Establecer orden", "Según la acción realizada se designará la realización de ciertas respuestas, desde un abandono del reposo al encendido de la cámara."],
+            ["Ejecutar orden", "Se llevará a cabo la acción establecida anteriormente y se volverá al periodo de standby si no existen más órdenes."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "7.5. Diagramas de actividades",
+      "short": "Diagramas actividades",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los diagramas de actividades funcionan de una manera semejante a los de flujo, permitiendo que sea visible a simple vista el funcionamiento de un proceso a través de su esquema. Se elimina toda la información superflua, como la duración de los procesos y sus características, y se centra solo en la secuenciación de los distintos procesos, así como en las relaciones de causa y efecto de cada acción."
+        },
+        {
+          "type": "text",
+          "content": "Al igual que en los diagramas de estado, se comienza con un círculo negro y se acaba con un doble círculo, manteniendo los elementos unidos mediante flechas, aunque posee elementos de unión específicos además de las flechas."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "7.5.1. Decisiones",
+      "short": "Decisiones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las decisiones son un tipo de unión que deriva en dos elementos diferentes en función de las circunstancias que rodean al proceso; es decir, una misma acción puede dar lugar a dos resultados totalmente diferentes, en función de las circunstancias del proceso inicial. Siempre se escoge una sola de las posibles soluciones."
+        },
+        {
+          "type": "text",
+          "content": "El temario lo ejemplifica (diagrama 12, lado izquierdo) con el proceso «Introducir contraseña» seguido de «Comprobar contraseña», que se bifurca en dos posibles resultados, «Dar acceso» o «Denegar acceso», antes de converger en el estado final."
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "7.5.2. Concurrencia",
+      "short": "Concurrencia",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Otro tipo de unión son las concurrencias, que ocurren cuando un proceso desencadena dos o más procesos simultáneamente. Este tipo de suceso se marca con una línea gruesa perpendicular a las flechas, con estas apuntándola o surgiendo de ella en el caso de que se trate de una concurrencia a la inversa, donde dos procesos se convierten en uno."
+        },
+        {
+          "type": "text",
+          "content": "El temario lo ejemplifica (diagrama 12, lado derecho) con el proceso «Introducir contraseña» seguido de «Comprobar contraseña», que mediante una barra de concurrencia da paso simultáneamente a «Dar acceso» y «Notificar acceso», uniéndose después en otra barra de concurrencia antes del estado final."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Diagrama de casos de uso (diagrama de uso)", "def": "Diagrama de comportamiento de UML que permite a los analistas una visión clara de la interacción entre los usuarios de un sistema y el propio sistema, en función del caso de uso que se hace de este; sus elementos son el sistema, el caso de uso y el actor." },
+    { "term": "Sistema (en un diagrama de uso)", "def": "Conjunto de elementos que van a codificarse; en un diagrama de uso completo siempre aparecen dentro del rectángulo formado por la figura «Sistema»." },
+    { "term": "Caso de uso", "def": "Funcionalidad del sistema que realizan los actores; generalmente aparece con su nombre en su interior, haciendo referencia a su función." },
+    { "term": "Actor", "def": "Persona, normalmente identificada por su nombre o rol, que hace uso del sistema mediante los casos de uso; se une con líneas a los casos de uso que desarrolla." },
+    { "term": "Asociación (diagramas de uso)", "def": "Relación existente entre los actores y los casos de uso, que supone un punto de contacto entre el mundo real, representado por el actor, y el sistema." },
+    { "term": "Include (inclusión)", "def": "Relación que se emplea cuando un caso de uso requiere de otro caso de uso para su realización; se marca con una línea intermitente y la etiqueta {inc}." },
+    { "term": "Extends (extensión)", "def": "Relación entre dos casos de uso que comparten funcionalidad, pero en la que uno de ellos posee un matiz extra; se marca con una línea discontinua y la etiqueta {extends}." },
+    { "term": "Generalización", "def": "Relación que busca elementos en común entre actores o entre casos de uso y permite crear una jerarquía con un elemento general y elementos especializados subordinados a él; se marca con una flecha continua con un triángulo en blanco." },
+    { "term": "Línea de vida", "def": "Línea discontinua vertical de un diagrama de secuencia que representa el tiempo, siempre en dirección descendente; el tamaño del rectángulo del objeto es proporcional a la duración de la acción." },
+    { "term": "Diagrama de colaboración", "def": "Diagrama que muestra la interacción entre los elementos de un sistema de forma similar a un diagrama de secuencia, marcando la secuenciación mediante mensajes pero no la temporalidad." },
+    { "term": "Estado (diagrama de estados)", "def": "Situación en la que queda un objeto tras una acción; se representa mediante un rectángulo redondeado que puede incluir su nombre, variables de estado y sucesos de entrada, salida y hacer." },
+    { "term": "Concurrencia", "def": "Unión de un diagrama de actividades que se produce cuando un proceso desencadena dos o más procesos simultáneamente; se marca con una línea gruesa perpendicular a las flechas." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿qué forma representa el elemento «sistema» en un diagrama de casos de uso?",
+      "options": ["Un rectángulo", "Un óvalo", "Un triángulo", "Un rombo"],
+      "correct": 0,
+      "explanation": "El temario indica que los elementos de un diagrama de uso completo siempre aparecen dentro del rectángulo formado por la figura «Sistema»."
+    },
+    {
+      "question": "Según el temario, ¿qué dos elementos, junto con el sistema, forman los diagramas de uso?",
+      "options": ["Las clases y los atributos", "El caso de uso y el actor", "Los objetos y los mensajes", "Los estados y las transiciones"],
+      "correct": 1,
+      "explanation": "El temario indica que el sistema, el caso de uso y el actor son los tres elementos que forman los diagramas de uso."
+    },
+    {
+      "question": "Según el temario, ¿con qué etiqueta y tipo de línea se marca la relación «include»?",
+      "options": ["Flecha continua con un triángulo en blanco", "Línea discontinua con la etiqueta {extends}", "Línea intermitente con la etiqueta {inc}", "Línea gruesa perpendicular a las flechas"],
+      "correct": 2,
+      "explanation": "El temario señala que la relación include se marca con una línea intermitente y la etiqueta {inc}."
+    },
+    {
+      "question": "Según el temario, ¿qué tipo de relación entre casos de uso se marca con una línea discontinua y la etiqueta {extends}?",
+      "options": ["Asociación", "Generalización", "Include o inclusión", "Extends o extensión"],
+      "correct": 3,
+      "explanation": "El temario indica que la relación de extensión (extends) se marca con una línea discontinua y la etiqueta {extends}."
+    },
+    {
+      "question": "Según el temario, ¿qué tipo de mensaje de un diagrama de secuencia obliga al emisor a esperar la respuesta antes de continuar su función?",
+      "options": ["Mensaje sincrónico", "Mensaje asincrónico", "Mensaje simple", "Mensaje recursivo"],
+      "correct": 0,
+      "explanation": "El temario define los mensajes sincrónicos como aquellos en los que el elemento que envía el mensaje debe esperar la respuesta para poder seguir realizando su función."
+    },
+    {
+      "question": "Según el temario, ¿en qué dirección se representa siempre el tiempo en la línea de vida de un objeto?",
+      "options": ["Ascendente", "Descendente", "Horizontal de izquierda a derecha", "No tiene una dirección fija"],
+      "correct": 1,
+      "explanation": "El temario indica que la línea de vida se marca con una línea discontinua vertical que representa el tiempo siempre en dirección descendente."
+    },
+    {
+      "question": "Según el temario, ¿cuál es la principal diferencia entre un diagrama de colaboración y uno de secuencia?",
+      "options": ["El de colaboración no admite objetos", "El de colaboración no permite el envío de mensajes", "El de colaboración marca la secuenciación, pero no la temporalidad", "El de colaboración solo representa subestados"],
+      "correct": 2,
+      "explanation": "El temario señala que el diagrama de colaboración posee una apariencia similar al de secuencia, marcando la secuenciación pero no la temporalidad."
+    },
+    {
+      "question": "Según el temario, ¿qué elemento de un diagrama de estados almacena información sobre las posibilidades de estado, de forma similar a los atributos de las clases?",
+      "options": ["El nombre de estado", "El suceso de entrada", "El suceso de salida", "Las variables de estado"],
+      "correct": 3,
+      "explanation": "El temario indica que las variables de estado almacenan información sobre las posibilidades de estado, con una función similar a los atributos de las clases."
+    },
+    {
+      "question": "Según el temario, ¿qué figura marca el inicio de los estados en un diagrama de estados?",
+      "options": ["Un rectángulo redondeado", "Un círculo relleno", "Un círculo relleno rodeado de otro círculo", "Un rombo"],
+      "correct": 1,
+      "explanation": "El temario indica que el inicio de los estados se marca con un círculo relleno, mientras que el final se marca con un círculo relleno rodeado por un segundo círculo."
+    },
+    {
+      "question": "Según el temario, ¿con qué elemento se marca una concurrencia en un diagrama de actividades?",
+      "options": ["Un rombo vacío", "Un triángulo en blanco", "Una línea gruesa perpendicular a las flechas", "Una línea discontinua con la etiqueta {or}"],
+      "correct": 2,
+      "explanation": "El temario señala que la concurrencia se marca con una línea gruesa, perpendicular a las flechas, con estas apuntándola o surgiendo de ella."
+    }
+  ],
+  "_sources": {
+    "s1": "U7 Elaboración de diagramas de comportamiento.pdf, p. 4",
+    "s2": "U7 Elaboración de diagramas de comportamiento.pdf, p. 5",
+    "s3": "U7 Elaboración de diagramas de comportamiento.pdf, pp. 5-6",
+    "s4": "U7 Elaboración de diagramas de comportamiento.pdf, p. 7",
+    "s5": "U7 Elaboración de diagramas de comportamiento.pdf, p. 7",
+    "s6": "U7 Elaboración de diagramas de comportamiento.pdf, p. 8",
+    "s7": "U7 Elaboración de diagramas de comportamiento.pdf, p. 8",
+    "s8": "U7 Elaboración de diagramas de comportamiento.pdf, p. 9",
+    "s9": "U7 Elaboración de diagramas de comportamiento.pdf, p. 9",
+    "s10": "U7 Elaboración de diagramas de comportamiento.pdf, p. 9",
+    "s11": "U7 Elaboración de diagramas de comportamiento.pdf, p. 10",
+    "s12": "U7 Elaboración de diagramas de comportamiento.pdf, p. 10",
+    "s13": "U7 Elaboración de diagramas de comportamiento.pdf, p. 11",
+    "s14": "U7 Elaboración de diagramas de comportamiento.pdf, p. 11",
+    "s15": "U7 Elaboración de diagramas de comportamiento.pdf, p. 12",
+    "s16": "U7 Elaboración de diagramas de comportamiento.pdf, p. 12",
+    "s17": "U7 Elaboración de diagramas de comportamiento.pdf, p. 12"
+  }
+}

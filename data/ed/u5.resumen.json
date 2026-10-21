@@ -1,0 +1,277 @@
+{
+  "subject": "ed",
+  "unit": 5,
+  "title": "Introducción al lenguaje unificado de modelado (UML, Unified Modeling Language)",
+  "intro": "La llegada de los elementos informáticos ha llevado a la necesidad de buscar nuevas soluciones a los problemas que estos nos han planteado. En muchos casos dichas soluciones requieren de la construcción de teorías y metodologías completas, como ocurrió con los OO, orientados a objetos. En la búsqueda de mejores sistemas se teorizaron los OO, los cuales pretendían trabajar a partir de los elementos del mundo real. Con el fin de lograr esto se desarrolló, tras mucho esfuerzo, el lenguaje UML, con el cual crear POO, programas orientados a objetos. En esta unidad veremos qué es este lenguaje UML y qué características posee para hacerlo tan relevante para este tipo de programación.",
+  "objectives": [
+    "Sabremos qué es UML y sus principales características.",
+    "Aprenderemos la evolución del UML.",
+    "Conoceremos los diferentes diagramas que se pueden representar.",
+    "Descubriremos las principales herramientas para UML."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "5.1. Características",
+      "short": "Características",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El UML es un lenguaje de modelado de sistemas; como tal, cuenta con todas las características propias de los lenguajes de programación y algunas particularidades, entre las que destacan las siguientes."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Documentación", "content": "El empleo de UML permite una documentación sencilla, ya que los diagramas que puede generar sirven como parte de esta documentación, permitiendo el empleo de un lenguaje técnico y preciso a la vez que el diagrama da una imagen clara que los no capacitados pueden seguir fácilmente." },
+            { "title": "Estandarización", "content": "El UML se considera el lenguaje estándar para los sistemas orientados a objetos." },
+            { "title": "Implantación en sistemas OO, orientados a objetos", "content": "El UML es un lenguaje creado y destinado a la creación de sistemas orientados a objetos, por lo que su radio de uso se reducirá a este tipo de sistemas. Esto indica que el lenguaje UML está preparado para representar objetos reales dentro del sistema, así como procesos empleando estos como piezas para ello." },
+            { "title": "Flexibilidad", "content": "El UML permite una gran flexibilidad a la hora de la representación y de la modificación de elementos dentro de programas completamente formados. La inclusión, eliminación o modificación de los elementos dentro de un POO son sencillos de hacer y en muchos casos no requieren de grandes cambios para su adaptación." },
+            { "title": "Capacidad de diagramación", "content": "Es la mayor característica de los elementos conformados con UML: su capacidad para una rápida y sencilla transformación en diagramas. Estos diagramas no son de un solo tipo y estructura, sino que, adaptándose a las necesidades, el UML permite el empleo de múltiples tipos de diagramas con los que representar un mismo objeto, dando distintas visualizaciones de un mismo programa en función de los requisitos de la información que necesitemos, ya sea una simple visualización de los elementos o una explicación de los procesos con su temporalización y secuencia." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "5.2. Versiones",
+      "short": "Versiones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En la década de los ochenta, un creciente número de empresas comenzó a utilizar la POO para crear sus aplicaciones, lo cual generó la necesidad de un proceso estándar de análisis y diseño orientado a objetos. Muchos metodologistas, incluyendo a Booch, Rumbaugh y Jacobson, produjeron y promocionaron por su cuenta procesos separados para satisfacer esta necesidad; cada uno de estos procesos tenía su propia notación, o «lenguaje» (en forma de diagramas gráficos), para transmitir los resultados del análisis y el diseño."
+        },
+        {
+          "type": "text",
+          "content": "A principios de la década de los noventa, diversas compañías, e incluso diferentes divisiones dentro de la misma compañía, utilizaban sus propios procesos y notaciones únicos. Al mismo tiempo, estas compañías querían utilizar herramientas de software que tuvieran soporte para sus procesos particulares. Con tantos procesos, se les dificultó a los distribuidores de software proporcionar dichas herramientas, por lo que era necesario contar con una notación y un proceso estándar."
+        },
+        {
+          "type": "text",
+          "content": "En 1994, James Rumbaugh se unió con Grady Booch en Rational Software Corporation (ahora una división de IBM), y comenzaron a trabajar para unificar sus populares procesos; pronto se unió a ellos Ivar Jacobson. En 1996, el grupo liberó las primeras versiones de UML para la comunidad de ingeniería de software, solicitando retroalimentación. Casi al mismo tiempo, una organización conocida como Object Management Group (OMG), sin fines de lucro y que promueve la estandarización de las tecnologías orientadas a objetos emitiendo lineamientos y especificaciones como UML, hizo una invitación para participar en la creación de un lenguaje común de modelado. Varias empresas, entre ellas HP, IBM, Microsoft, Oracle y Rational Software, formaron el consorcio UML Partners en respuesta a la solicitud de proposiciones del OMG, y desarrollaron la versión 1.1 de UML, que enviaron al OMG. La propuesta fue aceptada y, en 1997, el OMG asumió la responsabilidad del mantenimiento y revisión de UML en forma continua."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1.1 a 1.5 (hasta 2005)", "label": "Primeras versiones de UML", "detail": "Se emplearon hasta 2005; en ellas se eliminó la mayoría de los errores que se pudieron encontrar y se incluyó una gran cantidad de información de otras metodologías orientadas a objetos (MOO), con el fin de que estas fueran compatibles con UML." },
+            { "year": "2005 / 2007", "label": "UML 2.1", "detail": "En 2005 se lanza la versión 2.1, en su versión 2.1.1, y la 2.1.2 en 2007; el 2.1 fue empleado como avance y modelo para las siguientes versiones, pero no como un modelo real." },
+            { "year": "2009", "label": "UML 2.2", "detail": "Se lanza la versión 2.2." },
+            { "year": "2010", "label": "UML 2.3", "detail": "Se lanza la versión 2.3." },
+            { "year": "2011", "label": "UML 2.4.1", "detail": "Se lanza la versión 2.4.1." },
+            { "year": "2015 / 2017", "label": "UML 2.5.1", "detail": "Se lanza la versión 2.5.1 en 2015, aunque no se lanzó oficialmente hasta 2017; es actualmente la última versión disponible." },
+            { "year": "En desarrollo", "label": "UML 3.1", "detail": "Ya se está trabajando en las terceras versiones, la 3.1." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Debido a las complejidades y extensión del UML, es muy difícil conocerlo completamente, por lo que se suele dividir en función de las necesidades y trabajarse mediante el empleo de programas de creación de diagramas. Esto implica que generalmente no se trabaja directamente con el lenguaje, sino que se hace uso de este a través de terceros, como es el programa, por lo que las versiones usadas serán las de dichos programas, aunque siempre que sea posible es preferible elegir un programa con una versión actualizada."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "5.3. Diagramas UML",
+      "short": "Diagramas UML",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El UML permite la creación de múltiples diagramas para los POO, los cuales nos darán una visión clara y con distintos matices del código, a la vez que facilitan su estructuración. Los diagramas son proyecciones gráficas de un sistema destinadas a su clara visualización."
+        },
+        {
+          "type": "text",
+          "content": "Existen un total de 14 tipos de diagramas que pueden ser desarrollados por UML, divididos en dos grandes categorías: estructura y comportamiento; dentro de comportamiento encontramos también los diagramas de interacción."
+        },
+        {
+          "type": "table",
+          "headers": ["Categoría", "Tipo de diagrama", "Aplicación"],
+          "rows": [
+            ["Estructura", "Diagrama de clases", "Visualización de las clases del programa"],
+            ["Estructura", "Diagrama de objetos", "Es un diagrama de clase en una estancia específica en lugar de una visión general"],
+            ["Estructura", "Diagrama de componentes", "Visualización de los componentes del sistema y de sus relaciones"],
+            ["Estructura", "Diagrama de estructura compositiva", "Clasifica las clases y especifica las relaciones entre ellas."],
+            ["Estructura", "Diagrama de paquete", "Agrupa clases en paquetes y los jerarquiza"],
+            ["Estructura", "Diagrama de distribución", "Distribución física de los elementos en nodos informáticos"],
+            ["Estructura", "Gráfica de perfil", "Visualiza elementos del metamodelo mediante estereotipos, condiciones, etc."],
+            ["Comportamiento", "Diagrama de casos de uso", "Representa varias aplicaciones de un sistema y los elementos que lo llevan a cabo"],
+            ["Comportamiento", "Diagrama de actividades", "Muestra el proceso y secuenciación de este, con hincapié en las desviaciones paralelas"],
+            ["Comportamiento", "Diagrama de estados", "Visualización de los cambios de estado sufridos por un objeto"],
+            ["Comportamiento: interacción", "Diagrama secuencial", "Secuenciación temporal del programa con las interacciones entre objetos"],
+            ["Comportamiento: interacción", "Diagrama de colaboración", "Distribución de los roles y la interacción entre ellos"],
+            ["Comportamiento: interacción", "Diagrama de tiempos", "Visualización temporal de los procesos en relación con los cambios de estado"],
+            ["Comportamiento: interacción", "Diagrama de interacción", "Visualización de sistemas complejos mediante elementos interactivos"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Los elementos necesarios para la fabricación de diagramas, así como el estudio en profundidad de algunos de ellos, seleccionados por su uso e importancia, se verán en las unidades siguientes."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "5.4. Utilización en metodologías de desarrollo orientadas a objetos",
+      "short": "Metodologías OO",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "UML es un lenguaje gráfico que permite visualizar, especificar, construir y documentar todos los objetos/elementos de un sistema. UML nos proporciona un lenguaje estándar para construir el mapa/plano de un sistema, cubriendo cosas conceptuales, como los procesos de los negocios y las funciones del sistema, así como cosas concretas, como clases escritas en lenguaje específico de programación, esquemas de base de datos y componentes de software reutilizable."
+        },
+        {
+          "type": "text",
+          "content": "El UML es una técnica de modelado de objetos y, como tal, supone una abstracción de un sistema para llegar a construirlo en términos concretos. El modelado no es más que la construcción de un modelo a partir de una especificación. Un modelo es una abstracción de algo que se elabora para comprender ese algo antes de construirlo; el modelo omite detalles que no resultan esenciales para la comprensión del original y, por lo tanto, facilita dicha comprensión."
+        },
+        {
+          "type": "text",
+          "content": "Los modelos, además, al no ser una representación que incluya todos los detalles de los originales, permiten probar más fácilmente los sistemas que modelan y determinar los errores. Los modelos permiten una mejor comunicación con el cliente por distintas razones:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Es posible enseñar al cliente una posible aproximación de lo que será el producto final",
+            "Proporcionan una primera aproximación al problema que permite visualizar cómo quedará el resultado",
+            "Reducen la complejidad del original en subconjuntos que son fácilmente tratables por separado"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El uso de UML facilita ampliamente el entendimiento de las relaciones que hay entre los objetos a programar y saber cómo interactúan."
+        },
+        {
+          "type": "text",
+          "content": "UML no define un proceso concreto que determine las fases de desarrollo de un sistema: las empresas pueden utilizar UML como el lenguaje para definir sus propios procesos, y lo único que tendrán en común con otras organizaciones que utilicen UML serán los tipos de diagramas. UML es un método independiente del proceso: los procesos de desarrollo deben ser definidos dentro del contexto donde se van a implementar los sistemas."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "5.5. Herramientas CASE con soporte UML",
+      "short": "Herramientas CASE",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se puede definir a las herramientas CASE como un conjunto de programas y ayudas que dan asistencia a los analistas, ingenieros de software y desarrolladores durante todos los pasos del ciclo de vida de desarrollo de un software."
+        },
+        {
+          "type": "text",
+          "content": "La razón para la creación de estas herramientas fue el incremento en la velocidad de desarrollo de los sistemas; gracias a ellas, las compañías pudieron desarrollar sistemas sin encarar el problema de tener cambios en las necesidades del negocio antes de finalizar el proceso de desarrollo. La tecnología CASE supone la automatización del desarrollo del software, contribuyendo a mejorar la calidad y la productividad en el desarrollo de sistemas de información, y se plantean los siguientes objetivos:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Permitir la aplicación práctica de metodologías estructuradas, las cuales al ser realizadas con una herramienta se consigue agilizar el trabajo",
+            "Facilitar la realización de prototipos y el desarrollo conjunto de aplicaciones",
+            "Simplificar el mantenimiento de los programas",
+            "Mejorar y estandarizar la documentación",
+            "Aumentar la portabilidad de las aplicaciones",
+            "Facilitar la reutilización de componentes software",
+            "Permitir un desarrollo y un refinamiento visual de las aplicaciones, mediante la utilización de gráficos"
+          ]
+        },
+        { "type": "text", "content": "Automatizar:" },
+        {
+          "type": "chips",
+          "items": ["El desarrollo del software", "La documentación", "La generación del código", "El chequeo de errores", "La gestión del proyecto"]
+        },
+        { "type": "text", "content": "Permitir:" },
+        {
+          "type": "chips",
+          "items": ["La reutilización del software", "La portabilidad del software", "La estandarización de la documentación"]
+        },
+        {
+          "type": "text",
+          "content": "De una forma esquemática podemos decir que una herramienta CASE se compone de los siguientes elementos:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Repositorio (diccionario)", "content": "Donde se almacenan los elementos definidos o creados por la herramienta, y cuya gestión se realiza mediante el apoyo de un Sistema de Gestión de Base de Datos (SGBD) o de un sistema de gestión de ficheros." },
+            { "title": "Metamodelo (no siempre visible)", "content": "Constituye el marco para la definición de las técnicas y metodologías soportadas por la herramienta." },
+            { "title": "Carga o descarga de datos", "content": "Facilidades que permiten cargar el repertorio de la herramienta CASE con datos provenientes de otros sistemas, o bien generar a partir de la propia herramienta esquemas de base de datos, programas, etc., que pueden, a su vez, alimentar otros sistemas. Este elemento proporciona así un medio de comunicación con otras herramientas." },
+            { "title": "Comprobación de errores", "content": "Facilidades que permiten llevar a cabo un análisis de la exactitud, integridad y consistencia de los esquemas generados por la herramienta." },
+            { "title": "Interfaz de usuario", "content": "Constará de editores de texto y herramientas de diseño gráfico que permitan, mediante la utilización de un sistema de ventanas, iconos y menús, con la ayuda del ratón, definir los diagramas, matrices, etc., que incluyen las distintas metodologías." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Algunos ejemplos de las principales herramientas para el diseño de UML:"
+        },
+        {
+          "type": "chips",
+          "items": ["Microsoft Visio", "yUML", "DIA", "Poseidon", "MagicDraw", "Papyrus UML", "Modelio", "StarUML", "WhiteStarUML"]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "UML (Unified Modeling Language)", "def": "Lenguaje de modelado de sistemas orientados a objetos que se considera el lenguaje estándar para este tipo de sistemas y que permite visualizar, especificar, construir y documentar todos los objetos/elementos de un sistema." },
+    { "term": "OMG (Object Management Group)", "def": "Organización sin fines de lucro que promueve la estandarización de las tecnologías orientadas a objetos, emitiendo lineamientos y especificaciones como UML." },
+    { "term": "UML Partners", "def": "Consorcio formado por varias empresas, entre ellas HP, IBM, Microsoft, Oracle y Rational Software, que desarrolló la versión 1.1 de UML y la envió al OMG en respuesta a su solicitud de proposiciones." },
+    { "term": "Modelo", "def": "Abstracción de algo que se elabora para comprender ese algo antes de construirlo; omite los detalles que no resultan esenciales para la comprensión del original y, por lo tanto, facilita dicha comprensión." },
+    { "term": "Herramienta CASE", "def": "Conjunto de programas y ayudas que dan asistencia a los analistas, ingenieros de software y desarrolladores durante todos los pasos del ciclo de vida de desarrollo de un software." },
+    { "term": "Repositorio (diccionario)", "def": "Elemento de una herramienta CASE donde se almacenan los elementos definidos o creados por la herramienta, y cuya gestión se realiza mediante el apoyo de un SGBD o de un sistema de gestión de ficheros." },
+    { "term": "Metamodelo", "def": "Elemento, no siempre visible, de una herramienta CASE que constituye el marco para la definición de las técnicas y metodologías soportadas por la herramienta." },
+    { "term": "Diagrama de casos de uso", "def": "Tipo de diagrama de comportamiento de UML que representa varias aplicaciones de un sistema y los elementos que lo llevan a cabo." },
+    { "term": "Diagrama secuencial", "def": "Tipo de diagrama de comportamiento (de interacción) de UML que muestra la secuenciación temporal del programa con las interacciones entre objetos." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿qué característica del UML indica que su radio de uso se reduce a los sistemas orientados a objetos?",
+      "options": ["Implantación en sistemas OO, orientados a objetos", "Portabilidad del software", "Automatización de errores", "Gestión del proyecto"],
+      "correct": 0,
+      "explanation": "El temario indica que el UML es un lenguaje creado y destinado a la creación de sistemas orientados a objetos, por lo que su radio de uso se reducirá a este tipo de sistemas."
+    },
+    {
+      "question": "Según el temario, ¿en qué año asumió el OMG la responsabilidad del mantenimiento y revisión continua de UML?",
+      "options": ["1994", "1997", "1996", "2005"],
+      "correct": 1,
+      "explanation": "El temario señala que la propuesta del consorcio UML Partners fue aceptada y, en 1997, el OMG asumió la responsabilidad del mantenimiento y revisión de UML en forma continua."
+    },
+    {
+      "question": "Según el temario, ¿cuál es actualmente la última versión de UML, aunque ya se trabaja en las terceras versiones?",
+      "options": ["2.4.1", "2.3", "2.5.1", "3.1"],
+      "correct": 2,
+      "explanation": "El temario indica que la 2.5.1 es actualmente la última versión, aunque ya se está trabajando en las terceras versiones, la 3.1."
+    },
+    {
+      "question": "Según el temario, ¿cuántos tipos de diagramas pueden ser desarrollados por UML?",
+      "options": ["10", "12", "16", "14"],
+      "correct": 3,
+      "explanation": "El temario indica que existen un total de 14 tipos de diagramas que pueden ser desarrollados por UML, divididos en las categorías de estructura y comportamiento."
+    },
+    {
+      "question": "Según la tabla del temario, ¿qué aplicación tiene el diagrama de estructura compositiva?",
+      "options": ["Distribución física de los elementos en nodos informáticos", "Clasifica las clases y especifica las relaciones entre ellas", "Visualización de los componentes del sistema y de sus relaciones", "Agrupa clases en paquetes y los jerarquiza"],
+      "correct": 1,
+      "explanation": "La tabla de tipos de diagramas del temario indica que la aplicación del diagrama de estructura compositiva es clasificar las clases y especificar las relaciones entre ellas."
+    },
+    {
+      "question": "Según el temario, ¿qué es un modelo?",
+      "options": ["Una abstracción de algo, que se elabora para comprender ese algo antes de construirlo", "Un lenguaje de programación orientado a objetos", "Un diagrama de distribución física de los elementos", "Una herramienta CASE"],
+      "correct": 0,
+      "explanation": "El temario define un modelo como una abstracción de algo, que se elabora para comprender ese algo antes de construirlo, y que omite los detalles no esenciales para la comprensión del original."
+    },
+    {
+      "question": "Según el temario, ¿cómo se describe a UML respecto al proceso de desarrollo de un sistema?",
+      "options": ["Un método que define un proceso concreto de desarrollo", "Una herramienta CASE", "Un sistema de gestión de bases de datos", "Un método independiente del proceso"],
+      "correct": 3,
+      "explanation": "El temario señala que UML no define un proceso concreto que determine las fases de desarrollo de un sistema, y que UML es un método independiente del proceso."
+    },
+    {
+      "question": "Según el temario, ¿mediante el apoyo de qué se gestiona el repositorio (diccionario) de una herramienta CASE?",
+      "options": ["Un diagrama de clases", "El metamodelo visible", "Un Sistema de Gestión de Base de Datos (SGBD) o un sistema de gestión de ficheros", "Un lenguaje de programación orientado a objetos"],
+      "correct": 2,
+      "explanation": "El temario indica que el repositorio (diccionario) es donde se almacenan los elementos definidos o creados por la herramienta, y cuya gestión se realiza mediante el apoyo de un SGBD o de un sistema de gestión de ficheros."
+    },
+    {
+      "question": "¿Cuál de las siguientes herramientas NO aparece en el temario como ejemplo de herramienta para el diseño de UML?",
+      "options": ["StarUML", "Eclipse", "yUML", "MagicDraw"],
+      "correct": 1,
+      "explanation": "El temario cita como ejemplos de herramientas para el diseño de UML Microsoft Visio, yUML, DIA, Poseidon, MagicDraw, Papyrus UML, Modelio, StarUML y WhiteStarUML; Eclipse no figura en esa lista."
+    }
+  ],
+  "_sources": {
+    "s1": "U5 Introducción al Lenguaje unificado de modelado (UML, Unified Modeling Language).pdf, p. 4",
+    "s2": "U5 Introducción al Lenguaje unificado de modelado (UML, Unified Modeling Language).pdf, p. 5",
+    "s3": "U5 Introducción al Lenguaje unificado de modelado (UML, Unified Modeling Language).pdf, p. 6",
+    "s4": "U5 Introducción al Lenguaje unificado de modelado (UML, Unified Modeling Language).pdf, p. 7",
+    "s5": "U5 Introducción al Lenguaje unificado de modelado (UML, Unified Modeling Language).pdf, pp. 8-9"
+  }
+}

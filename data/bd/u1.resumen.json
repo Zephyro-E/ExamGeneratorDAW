@@ -1,0 +1,323 @@
+{
+  "subject": "bd",
+  "unit": 1,
+  "title": "Almacenamiento de la información",
+  "intro": "La Unidad 1 explica cómo se almacenaba la información antes de que existieran las bases de datos y por qué surgieron estas últimas. Según la RAE, la informática es el conjunto de conocimientos científicos y técnicos que hacen posible el tratamiento automático de la información por medio de ordenadores, y la Universidad de Cambridge la define como la ciencia y actividad encargada de usar ordenadores y otras herramientas electrónicas para almacenar y enviar información. A partir de ahí, un sistema de información es el conjunto de procesos y funciones que procesan la información de distintas formas dentro de una misma organización. Antes de las bases de datos, esa información se gestionaba mediante ficheros específicos para cada sistema, lo que generaba redundancia de datos, mal aprovechamiento del almacenamiento, tiempos de proceso más largos, inconsistencia de los datos y dificultad para transmitir la información entre sistemas. La unidad recorre los tipos de fichero y de soporte de almacenamiento, el concepto de base de datos y sus distintos modelos, y los sistemas gestores de bases de datos (SGBD): sus componentes, sus funciones y un repaso de los SGBD comerciales y libres más usados.",
+  "objectives": [
+    "Conocer los inconvenientes que presenta el almacenamiento de la información cuando no está bien organizado.",
+    "Conocer la historia de cómo se han desarrollado los sistemas de información.",
+    "Conocer las características de los distintos tipos de fichero.",
+    "Saber a qué se refiere el concepto de índice en un fichero.",
+    "Describir los diferentes modelos de bases de datos.",
+    "Comprender las funciones de los sistemas gestores de bases de datos."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "1.1. Ficheros",
+      "short": "Ficheros",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En la década de los setenta, los procesos de una empresa se centraban en el tratamiento de la información de su actividad, sobre todo en la facturación, y requerían relativamente pocos archivos de papel. Con el tiempo, el volumen de operaciones fue creciendo y obligó a manejar mucha más documentación. El origen de los ficheros está en la primera informatización, que permitió un acceso más rápido a los datos al transferir la información del papel al formato digital para su posterior recuperación, consulta y procesamiento."
+        },
+        {
+          "type": "text",
+          "content": "Un fichero o archivo es una herramienta para el almacenamiento permanente de datos en dispositivos de memoria masiva; su información se trata como un todo y está organizada de manera estructurada. Los ficheros están formados por registros lógicos, que contienen los datos de un solo elemento y se dividen en campos con información individual; los datos pueden agregarse, eliminarse, actualizarse o consultarse en cualquier momento."
+        },
+        {
+          "type": "text",
+          "content": "Como los ficheros suelen ser demasiado grandes para caber en la memoria principal, solo se transfiere una parte en cada operación. La cantidad de información transferida entre el soporte de almacenamiento y la memoria principal en una sola operación de lectura/escritura se conoce como registro físico o bloque, y el número de registros lógicos que se transfieren en cada bloque se llama factor de bloqueo o bloqueo de registros."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "1.1.1. Tipos de fichero según su estructura de almacenamiento",
+      "short": "Tipos de fichero",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Según su contenido, hay dos tipos básicos de fichero: de texto plano, con cadenas de caracteres legibles por el ser humano y codificadas normalmente en UTF-8 o UTF-16 (por ejemplo, un .txt), y binarios, que procesan las aplicaciones porque su información está codificada en binario y no puede leerse con un editor de texto (por ejemplo, un .exe o una imagen .jpg). El temario señala que, aunque un fichero binario como un PDF se pueda abrir en binario, su texto no se puede procesar de esa forma."
+        },
+        {
+          "type": "chips",
+          "items": ["Secuenciales", "Acceso directo o aleatorio", "Secuenciales encadenados", "Secuenciales indexados", "Secuenciales indexado-encadenados", "Acceso calculado o Hash"]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            {
+              "title": "Ficheros secuenciales",
+              "content": "Los datos se organizan en el orden en que fueron grabados; para leer el último hay que leer antes todos los anteriores.\nVentajas: son rápidos para obtener registros contiguos y no dejan huecos en el fichero.\nDesventajas: las consultas son lentas porque hay que leer todos los datos anteriores al que se busca, y reordenar los datos obliga muchas veces a recrear el fichero."
+            },
+            {
+              "title": "Ficheros de acceso directo o aleatorio",
+              "content": "Se puede leer una posición concreta del fichero si se sabe exactamente dónde está, normalmente en bytes.\nVentajas: el acceso es rápido porque no hace falta leer los datos anteriores, y resulta útil cuando la organización ya sigue una estructuración numérica que también usa el fichero.\nDesventajas: si se consultan muchos registros a la vez, resulta más lento que en los ficheros secuenciales."
+            },
+            {
+              "title": "Ficheros secuenciales encadenados",
+              "content": "Se gestionan mediante punteros, que indican la dirección de cada registro. Cada registro tiene un puntero hacia el siguiente, lo que permite recorrer el fichero en un orden distinto al físico; los registros nuevos se añaden al final y solo se reordenan los punteros.\nVentajas: mantienen el orden de inserción además de un segundo orden por puntero, y reorganizar el fichero solo exige modificar los punteros.\nDesventajas: añadir registros o modificar claves obliga a reorganizar los punteros."
+            },
+            {
+              "title": "Ficheros secuenciales indexados",
+              "content": "Usan dos ficheros: uno con los registros ordenados secuencialmente y otro, llamado índice, que relaciona los punteros con las claves de los registros. Para que funcione, el fichero de datos debe estar siempre ordenado. Existe además un tercer fichero, el área de desbordamiento, donde se añaden temporalmente y de forma desordenada los registros nuevos hasta que se reorganiza el fichero principal.\nVentajas: el archivo está siempre ordenado según sus claves y la búsqueda es casi inmediata.\nDesventajas: reorganizar el fichero al añadir un registro, y también sus índices, resulta costoso."
+            },
+            {
+              "title": "Ficheros secuenciales indexado-encadenados",
+              "content": "Son exactamente igual que los secuenciales indexados, con la diferencia de que los registros del área de desbordamiento se añaden de forma secuencial, lo que facilita el trabajo.\nVentajas: las mismas que los indexados, pero más rápidos al reorganizar porque solo cambian los punteros.\nDesventajas: los datos deben compactarse cada cierto tiempo para reorganizar los índices y vaciar el fichero de overflow."
+            },
+            {
+              "title": "Ficheros de acceso calculado o Hash",
+              "content": "También llamados de transformación de claves, dispersión o hashing: la posición del registro se obtiene aplicando una función matemática o transformación aritmética sobre la clave, hasta obtener un número entre 1 y n (siendo n el número de direcciones del fichero). Si dos registros diferentes obtienen el mismo valor se produce una colisión; si dos valores diferentes de la función apuntan al mismo registro, se llama sinónimo.\nVentajas: aumenta la velocidad de búsqueda sin necesidad de tener los datos ordenados, el tiempo de búsqueda es independiente del número de registros y puede haber posiciones vacías en el espacio de direccionamiento.\nDesventajas: depende mucho de tener una buena función hash, necesita más procesamiento por los cálculos, y el acceso ordenado a los registros consume mucho tiempo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "1.1.2. Tipos de soporte de almacenamiento",
+      "short": "Soportes almacenamiento",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Soporte", "title": "Secuenciales", "desc": "Para llegar a un dato concreto hay que recorrer todos y cada uno de los datos anteriores contenidos en el medio físico. Un ejemplo es la cinta magnética." },
+            { "kicker": "Soporte", "title": "Direccionables", "desc": "Se accede al dato directamente, sin necesidad de pasar antes por los datos anteriores. Un ejemplo es el disco duro." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "1.2. Bases de datos",
+      "short": "Bases de datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El uso de ficheros traía consigo muchas pegas e inconvenientes, lo que hizo necesario plantear un nuevo método de acceso a la información estandarizado, para que un mismo diseño físico fuera aplicable a todas las aplicaciones de una organización, con independencia del tipo de información. Así nace el concepto de base de datos, que se centra en los datos y no en el proceso, lo que elimina la redundancia y favorece el traspaso de información entre unas aplicaciones y otras."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "1.2.1. Definición",
+      "short": "Definición",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La RAE define el término base de datos como: Memoria informática en la que pueden integrarse datos dispuestos de modo que sean accesibles individualmente por medios electrónicos o de otra forma."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "1.2.2. Tipos de bases de datos",
+      "short": "Tipos de bases de datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El modelo de base de datos hace referencia a la arquitectura con la que se almacena la información, gestionándola e interrelacionándola entre sí. Las bases de datos se pueden clasificar en los siguientes modelos:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Modelo", "title": "Jerárquico", "desc": "El primero y más antiguo; reestructura la idea usada en los ficheros indexados creando una jerarquía entre datos de distintos ficheros, lo que limita la semántica. Se usó sobre todo en grandes máquinas; un ejemplo conocido es IMS de IBM." },
+            { "kicker": "Modelo", "title": "En red", "desc": "Surge para mejorar el modelo jerárquico aportando más flexibilidad en los datos, aunque con un nivel de complejidad mayor. Ejemplos: IDMS (Integrated Database Management System) y DMS 1100 de Univac." },
+            { "kicker": "Modelo", "title": "Relacional", "desc": "El más usado en las bases de datos actuales y el más eficiente hasta el momento. La información se almacena en entidades que se relacionan entre sí formando cadenas de relaciones con lógica y sentido de conjunto. Ejemplos: MySQL, MariaDB y Microsoft SQL Server." },
+            { "kicker": "Modelo", "title": "Orientado a objetos", "desc": "Incorpora la orientación a objetos en las bases de datos, lo que permite almacenar datos complejos (imágenes, vídeos) junto con sus relaciones lógicas. Es útil para manejar objetos completos y sus interrelaciones. Ejemplo: ObjectDB." },
+            { "kicker": "Modelo", "title": "Objeto-relacional", "desc": "Fusión entre el modelo relacional y la orientación a objetos; surge de aplicar la programación orientada a objetos a las bases de datos relacionales y es el modelo más eficiente actualmente. Ejemplos: Oracle y PostgreSQL, consideradas de las más potentes del mundo." },
+            { "kicker": "Modelo", "title": "Documental", "desc": "Diseñado para la gestión de documentos completos, a menudo grandes y complejos, que pueden contener información no estructurada (texto, imágenes, otros contenidos multimedia). Ejemplos: Alfresco y OpenText." },
+            { "kicker": "Modelo", "title": "NoSQL", "desc": "Agrupa bases de datos que no siguen el modelo relacional tradicional y están pensadas para manejar grandes volúmenes de datos distribuidos, no estructurados o semiestructurados; son muy escalables y flexibles, ideales para procesamiento en tiempo real y cargas distribuidas." },
+            { "kicker": "Modelo", "title": "Multidimensional", "desc": "Se usa sobre todo en inteligencia de negocios (BI) y almacenes de datos para análisis OLAP (procesamiento analítico en línea); organiza los datos en cubos multidimensionales para hacer consultas analíticas rápidas sobre grandes volúmenes de datos. Ejemplo: SAP HANA." },
+            { "kicker": "Modelo", "title": "En la nube", "desc": "Con el crecimiento del cloud computing, muchas bases de datos se han migrado o diseñado específicamente para la nube, ofreciendo escalabilidad automática, alta disponibilidad y administración simplificada. Ejemplos: Google BigQuery, Amazon Aurora y Azure Cosmos DB." }
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Orientado al documento (subtipo NoSQL)", "content": "Diseñado para la gestión de documentos no estructurados o semiestructurados, como JSON, XML o BSON; es especialmente útil en entornos donde los datos no tienen un esquema fijo. Ejemplo: MongoDB." },
+            { "title": "Clave-valor (subtipo NoSQL)", "content": "Almacena los datos como pares clave-valor, donde cada clave es única. Ejemplos: Redis y Amazon DynamoDB." },
+            { "title": "Basado en grafos (subtipo NoSQL)", "content": "Se utiliza para modelar redes complejas de relaciones, como las redes sociales o los sistemas de recomendación. Ejemplos: Neo4j y Amazon Neptune." },
+            { "title": "Columnares (subtipo NoSQL)", "content": "Los datos se almacenan por columnas en lugar de por filas, lo que mejora el rendimiento de las consultas analíticas. Ejemplo: HBase." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Según dónde se almacena físicamente la información, las bases de datos también se clasifican en centralizadas, que residen en una única máquina (normalmente el servidor de base de datos), y distribuidas, que reparten la información en múltiples servidores que no tienen por qué estar cerca físicamente y que se replican y sincronizan entre sí, mejorando la disponibilidad y la tolerancia a fallos; CockroachDB y Apache Cassandra son ejemplos de bases de datos distribuidas. Actualmente existen bases de datos que combinan características de varios modelos, como las NewSQL, que unen la escalabilidad de las NoSQL con las garantías de consistencia y transacciones propias del modelo relacional."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "1.3. Sistemas gestores de bases de datos",
+      "short": "SGBD",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando hay múltiples bases de datos activas, como en una gran organización, se usa un software específico que ayuda con su administración y gestión. La RAE define el sistema gestor de bases de datos como: Conjunto de programas, lenguajes, etc., que permiten la definición, manipulación y administración de la información contenida en una base de datos y asegurar el mantenimiento de la integridad, la confidencialidad y la seguridad de dichos datos. Existen muchas opciones de SGBD en el mercado, todas ellas siguiendo el modelo de base de datos subyacente."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "1.3.1. Componentes de un sistema gestor de base de datos",
+      "short": "Componentes del SGBD",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Componente", "title": "Datos", "desc": "Es la estructura de la información; se almacena en los archivos del sistema operativo de forma eficiente." },
+            { "kicker": "Componente", "title": "Herramientas de acceso a los datos", "desc": "Suelen basarse en un lenguaje de programación con el que los usuarios con conocimientos técnicos gestionan la información según los permisos otorgados y la estructura. El lenguaje más usado es SQL." },
+            { "kicker": "Componente", "title": "Utilidades", "desc": "Herramientas adicionales, como las de copia de seguridad (backup) o migración." },
+            { "kicker": "Componente", "title": "Entornos gráficos", "desc": "Interfaces gráficas, como Adminer, que ayudan a gestionar la base de datos a quienes no están familiarizados con su lenguaje." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "1.3.2. Funciones de un sistema gestor de base de datos",
+      "short": "Funciones del SGBD",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Función", "title": "Visualización y modificación", "desc": "La información almacenada en los ficheros de la base de datos se puede visualizar y modificar sin mucha complicación." },
+            { "kicker": "Función", "title": "Integridad de los datos", "desc": "Se garantiza la integridad de los datos almacenados." },
+            { "kicker": "Función", "title": "Lenguaje de tratamiento de datos", "desc": "Se ofrece un lenguaje de programación que hace posible el tratamiento de los datos." },
+            { "kicker": "Función", "title": "Diccionario de datos", "desc": "Se provee el diccionario de datos del sistema." },
+            { "kicker": "Función", "title": "Acceso concurrente", "desc": "Se solucionan los conflictos que nacen del acceso concurrente a la información." },
+            { "kicker": "Función", "title": "Gestión de transacciones", "desc": "Se gestionan las transacciones de manera que se garanticen las unidades de múltiples instrucciones relacionadas entre sí." },
+            { "kicker": "Función", "title": "Copia de seguridad", "desc": "Se incluyen utilidades para la copia de seguridad." },
+            { "kicker": "Función", "title": "Seguridad y privilegios", "desc": "Se proporcionan los mecanismos de seguridad necesarios para controlar el acceso y los privilegios al sistema." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "1.3.3. Sistemas gestores de base de datos comerciales o libres",
+      "short": "SGBD comerciales/libres",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Que un SGBD sea comercial o libre no indica si es gratuito o no; simplemente indica quién está detrás, ya sea una compañía, una comunidad o un grupo abierto a quien quiera usarlo. Según los datos recogidos en la unidad a fecha de febrero de 2023, el reparto entre SGBD libres y comerciales era del 51% frente al 49%. La elección de un SGBD depende de más factores, como el sistema operativo en el que funciona, el coste, el volumen de datos o el tipo de soporte."
+        },
+        {
+          "type": "table",
+          "headers": ["SGBD", "Tipo", "Características"],
+          "rows": [
+            ["Oracle", "Objeto-relacional", "De pago, aunque existe una versión gratuita Express Edition con limitaciones; multiplataforma; alto rendimiento; gestión de la seguridad."],
+            ["Microsoft SQL Server", "Objeto-relacional", "De pago, pero con versiones gratuitas con prestaciones limitadas; empezó siendo solo para Windows y después se extendió a Linux y Docker; potente entorno gráfico; escalabilidad, estabilidad y seguridad."],
+            ["Access", "Relacional", "Se incluye dentro del paquete de Office; solo para sistemas operativos Windows; fácil de administrar y usar; es, relativamente, la opción más asequible económicamente."]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["SGBD", "Tipo", "Características"],
+          "rows": [
+            ["MySQL", "Relacional", "Comercial / libre; gratuito, aunque tras ser adquirido por Oracle también tiene licencias comerciales de pago; multiplataforma; gran rendimiento; se integra sobre cualquier arquitectura."],
+            ["PostgreSQL", "Objeto-relacional", "Gratuito; multiplataforma; robusto, eficiente y estable; flexible con los lenguajes de programación."],
+            ["MongoDB", "Orientado al documento", "Comercial / libre; licencia libre y gratuita, con opción a licencias comerciales de distintos precios; multiplataforma; muy escalable."],
+            ["Sqlite", "Relacional", "Gratuito; ocupa muy poco espacio; gran portabilidad y rendimiento; no es adecuada para bases de datos muy grandes."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La página web DB-Engines (db-engines.com) ofrece información estadística sobre el uso y la popularidad de los SGBD, permitiendo consultar cuáles son los más usados, distinguirlos por tipo de base de datos y separarlos entre comerciales y libres."
+        },
+        {
+          "type": "table",
+          "headers": ["Puesto feb. 2023", "SGBD", "Modelo de base de datos", "Score feb. 2023"],
+          "rows": [
+            ["1", "Oracle", "Relational, Multi-model", "1247.52"],
+            ["2", "MySQL", "Relational, Multi-model", "1195.45"],
+            ["3", "Microsoft SQL Server", "Relational, Multi-model", "929.09"],
+            ["4", "PostgreSQL", "Relational, Multi-model", "616.50"],
+            ["5", "MongoDB", "Document, Multi-model", "452.77"],
+            ["6", "Redis", "Key-value, Multi-model", "173.83"],
+            ["7", "IBM Db2", "Relational, Multi-model", "142.97"],
+            ["8", "Elasticsearch", "Search engine, Multi-model", "138.60"],
+            ["9", "SQLite", "Relational", "132.67"],
+            ["10", "Microsoft Access", "Relational", "131.03"]
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Fichero o archivo", "def": "Herramienta para el almacenamiento permanente de datos en dispositivos de memoria masiva; su información se trata como un todo y está organizada de manera estructurada." },
+    { "term": "Registro físico (bloque)", "def": "Cantidad de información que se transfiere entre el soporte de almacenamiento y la memoria principal del ordenador en una sola operación de lectura/escritura." },
+    { "term": "Factor de bloqueo", "def": "Número de registros lógicos que se transfieren en cada bloque; también llamado bloqueo de registros." },
+    { "term": "Índice (fichero)", "def": "En un fichero secuencial indexado, es el segundo fichero, que relaciona los punteros con las claves de los registros del fichero de datos." },
+    { "term": "Área de desbordamiento", "def": "Tercer fichero de un sistema secuencial indexado donde se añaden, de forma temporal y desordenada, los registros nuevos antes de pasar a formar parte del fichero de datos." },
+    { "term": "Colisión", "def": "Situación en la que dos registros diferentes obtienen el mismo valor al aplicar la función hash sobre su clave." },
+    { "term": "Base de datos", "def": "Según la RAE, memoria informática en la que pueden integrarse datos dispuestos de modo que sean accesibles individualmente por medios electrónicos o de otra forma." },
+    { "term": "SGBD", "def": "Sistema gestor de bases de datos: conjunto de programas, lenguajes, etc., que permiten la definición, manipulación y administración de la información de una base de datos, asegurando su integridad, confidencialidad y seguridad." },
+    { "term": "NewSQL", "def": "Modelo de base de datos que combina la escalabilidad propia de las bases de datos NoSQL con las garantías de consistencia y transacciones del modelo relacional." }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué nombre recibe la cantidad de información que se transfiere entre el soporte de almacenamiento y la memoria principal en una sola operación de lectura/escritura?",
+      "options": ["Registro físico o bloque", "Registro lógico", "Factor de bloqueo", "Área de desbordamiento"],
+      "correct": 0,
+      "explanation": "El registro físico o bloque es la cantidad de información que se transfiere entre el soporte de almacenamiento y la memoria principal del ordenador en una sola operación de lectura/escritura."
+    },
+    {
+      "question": "En un fichero secuencial, ¿qué hay que hacer para leer el último dato almacenado?",
+      "options": ["Acceder directamente por su dirección en bytes", "Leer todos los datos anteriores", "Aplicar la función hash sobre su clave", "Consultar el fichero de índice"],
+      "correct": 1,
+      "explanation": "En los ficheros secuenciales, los datos se organizan en el orden en que se grabaron, así que para leer el último hay que leer antes todos los anteriores."
+    },
+    {
+      "question": "¿Qué ventaja tienen los ficheros de acceso directo o aleatorio frente a los secuenciales?",
+      "options": ["Nunca producen colisiones", "Ocupan menos espacio en disco", "No es necesario leer los datos anteriores para acceder a una posición concreta", "No necesitan conocer la dirección del dato"],
+      "correct": 2,
+      "explanation": "Si se conoce exactamente la posición, normalmente en bytes, donde está un dato, se puede acceder a él directamente sin tener que leer antes los datos anteriores."
+    },
+    {
+      "question": "En los ficheros secuenciales indexados, ¿qué es el área de desbordamiento?",
+      "options": ["El fichero principal ya ordenado", "El fichero donde se guarda la tabla de índices", "El soporte físico donde reside el fichero", "El archivo donde se añaden temporalmente, y de forma desordenada, los registros nuevos hasta la siguiente reorganización"],
+      "correct": 3,
+      "explanation": "El área de desbordamiento es un tercer fichero donde se añaden los registros nuevos antes de pasar a formar parte del fichero de datos; solo se consulta si el registro no se encuentra en el fichero principal."
+    },
+    {
+      "question": "Según la definición de la RAE recogida en la unidad, ¿qué es una base de datos?",
+      "options": ["Una memoria informática en la que pueden integrarse datos dispuestos de modo que sean accesibles individualmente por medios electrónicos o de otra forma", "Un conjunto de programas que gestionan ficheros binarios", "Un tipo concreto de fichero secuencial indexado", "Un lenguaje de programación para tratar datos"],
+      "correct": 0,
+      "explanation": "Esa es, literalmente, la definición de base de datos que da la RAE y que recoge la unidad."
+    },
+    {
+      "question": "¿Cuál de los siguientes es un ejemplo de SGBD del modelo relacional, según la unidad?",
+      "options": ["ObjectDB", "MySQL", "Neo4j", "MongoDB"],
+      "correct": 1,
+      "explanation": "La unidad cita MySQL, MariaDB y Microsoft SQL Server como ejemplos del modelo relacional. MongoDB es orientado al documento, Neo4j está basado en grafos y ObjectDB es orientado a objetos."
+    },
+    {
+      "question": "¿Qué diferencia a una base de datos distribuida de una centralizada?",
+      "options": ["La centralizada no permite copias de seguridad", "No existe diferencia real entre ambas", "La distribuida reparte la información entre varios servidores que se replican y sincronizan entre sí", "La distribuida reside siempre en una única máquina"],
+      "correct": 2,
+      "explanation": "En las bases de datos distribuidas la información se reparte entre varios servidores, no necesariamente cercanos entre sí, que se replican y sincronizan, mejorando la disponibilidad y la tolerancia a fallos; en las centralizadas, en cambio, la base de datos reside en una única máquina."
+    },
+    {
+      "question": "Entre las funciones que debe cumplir un SGBD según la unidad, ¿cuál de estas aparece?",
+      "options": ["Eliminar la necesidad de un lenguaje de programación", "Prohibir cualquier copia de seguridad de los datos", "Evitar siempre el uso de índices", "Solucionar los conflictos derivados del acceso concurrente a la información"],
+      "correct": 3,
+      "explanation": "Una de las funciones comunes a todos los SGBD es solucionar los conflictos que surgen del acceso concurrente a la información."
+    }
+  ],
+  "_sources": {
+    "s1": "U1 Almacenamiento de la información.pdf p. 4",
+    "s2": "U1 Almacenamiento de la información.pdf pp. 5-10",
+    "s3": "U1 Almacenamiento de la información.pdf p. 10",
+    "s4": "U1 Almacenamiento de la información.pdf p. 11",
+    "s5": "U1 Almacenamiento de la información.pdf p. 11",
+    "s6": "U1 Almacenamiento de la información.pdf pp. 11-13",
+    "s7": "U1 Almacenamiento de la información.pdf p. 14",
+    "s8": "U1 Almacenamiento de la información.pdf p. 14",
+    "s9": "U1 Almacenamiento de la información.pdf p. 15",
+    "s10": "U1 Almacenamiento de la información.pdf pp. 16-17"
+  }
+}

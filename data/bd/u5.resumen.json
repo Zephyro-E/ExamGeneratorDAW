@@ -1,0 +1,920 @@
+{
+  "subject": "bd",
+  "unit": 5,
+  "title": "El lenguaje SQL. DML y DCL",
+  "intro": "En la unidad anterior vimos el primero de los lenguajes que usa SQL y como era su estructura. En esta unidad veremos como terminar de interpretar estos sublenguajes y sus múltiples funciones. En la primera instancia de la unidad veremos cómo se usa el DML o lenguaje de manipulación de datos que nos dará la opción de consultar los registros de una tabla, insertar registros sobre una tabla, modificarlos y eliminarlos. Más tarde veremos lo que son las vistas, del Lenguaje DDL y como estas funcionan en base a las consultas aprendidas con SELECT. Por último, se usará el lenguaje DCL para establecer un control sobre los datos con el uso de permisos y privilegios.",
+  "objectives": [
+    "Dominaremos la sentencia SELECT.",
+    "Sabremos utilizar adecuadamente las funciones de agregación.",
+    "Seremos capaces de realizar composiciones internas y externas.",
+    "Conoceremos las combinaciones de consultas y subconsultas.",
+    "Tendremos destreza en el uso de funciones integradas y alias.",
+    "Sabremos manejar la sintaxis del DML para inserciones, actualizaciones y borrados.",
+    "Entenderemos como especifica el DCL la asignación de permisos de usuarios.",
+    "Estaremos familiarizados con el concepto de transacción."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "5.1. Lenguaje de manipulación de datos (DML)",
+      "short": "Lenguaje DML",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Dentro de los sublenguajes que usa SQL teníamos el lenguaje de manipulación de datos, data manipulation language, o DML. Este lenguaje nos permite que se pueda acceder a la información que se almacena en una base de datos y modificarla. Así como puede visualizar y modificar la información, también puede añadir de esta, porque si no, no habría información que visualizar. Pero generalmente en mayor uso para este lenguaje es el de la consulta de información, también lo es para SQL, y esta tarea se suele ejecutar con la sentencia SELECT."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "5.1.1. La sentencia SELECT",
+      "short": "Sentencia SELECT",
+      "blocks": [
+        {
+          "type": "code",
+          "content": "SELECT [DISTINCT] campos\n FROM tablas\n [WHERE condición]\n [GROUP BY campos\n [HAVING condición_agrupación]]\n [ORDER BY campos];"
+        },
+        {
+          "type": "text",
+          "content": "Cuando nos referimos a las tablas seleccionadas, estas pueden ser una o varias, pero primero vamos a ir viendo esto sobre simplemente una tabla."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "5.1.2. Consulta de registros sobre una tabla",
+      "short": "Consulta sobre tabla",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para poder realizar consultas sobre tablas en una cierta base de datos, hemos creado una de ejemplo de Pokémon, de la cual podemos ver su estructura a continuación:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> show databases;\n+---------------------+\n| Database            |\n+---------------------+\n| information_schema  |\n| mysql               |\n| performance_schema  |\n| pokemondb           |\n| sys                 |\n+---------------------+\n5 rows in set (0,00 sec)\n\nmysql> use pokemondb;\nDatabase changed\nmysql> show tables;\n+----------------------+\n| Tables_in_pokemondb  |\n+----------------------+\n| pokemon              |\n| pokemon_tipo         |\n| tipo                 |\n| tipo_ataque          |\n+----------------------+"
+        },
+        {
+          "type": "code",
+          "content": "mysql> desc pokemon;\n+-----------------+-------------+------+-----+---------+----------------+\n| Field           | Type        | Null | Key | Default | Extra          |\n+-----------------+-------------+------+-----+---------+----------------+\n| numero_pokedex  | int         | NO   | PRI | NULL    | auto_increment |\n| nombre          | varchar(15) | NO   |     | NULL    |                |\n| peso            | double      | NO   |     | NULL    |                |\n| altura          | double      | NO   |     | NULL    |                |\n+-----------------+-------------+------+-----+---------+----------------+\n4 rows in set (0,01 sec)\n\nmysql> desc pokemon_tipo;\n+-----------------+------+------+-----+---------+-------+\n| Field           | Type | Null | Key | Default | Extra |\n+-----------------+------+------+-----+---------+-------+\n| numero_pokedex  | int  | NO   | PRI | NULL    |       |\n| id_tipo         | int  | NO   | PRI | NULL    |       |\n+-----------------+------+------+-----+---------+-------+\n2 rows in set (0,01 sec)"
+        },
+        {
+          "type": "code",
+          "content": "mysql> desc tipo;\n+----------------+-------------+------+-----+---------+----------------+\n| Field          | Type        | Null | Key | Default | Extra          |\n+----------------+-------------+------+-----+---------+----------------+\n| id_tipo        | int         | NO   | PRI | NULL    | auto_increment |\n| nombre         | varchar(10) | NO   |     | NULL    |                |\n| id_tipo_ataque | int         | NO   | MUL | NULL    |                |\n+----------------+-------------+------+-----+---------+----------------+\n3 rows in set (0,00 sec)\n\nmysql> desc tipo_ataque;\n+----------------+------------+------+-----+---------+----------------+\n| Field          | Type       | Null | Key | Default | Extra          |\n+----------------+------------+------+-----+---------+----------------+\n| id_tipo_ataque | int        | NO   | PRI | NULL    | auto_increment |\n| tipo           | varchar(8) | NO   |     | NULL    |                |\n+----------------+------------+------+-----+---------+----------------+\n2 rows in set (0,00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "En la definición de la sentencia SELECT que vimos anteriormente, campos hace referencia a los campos de la tabla que queremos que aparezcan en la selección, estos se separan por una coma en caso de querer poner varios, y aparecerán en el orden que hemos seleccionado. Si usamos el símbolo *, se seleccionarán todos los campos de la tabla. Por otro lado, la opción DISTINCT elimina valores repetidos."
+        },
+        {
+          "type": "text",
+          "content": "En la estructura de WHERE, condición es la condición simple o compuesta de varias que vamos a usar para filtrar en primera instancia los resultados que queremos obtener. Estas condiciones pueden ser comparaciones de expresiones, valores, variables, etc. Los operadores disponibles en esta sentencia son:"
+        },
+        {
+          "type": "text",
+          "content": "De comparación. Se comparan dos valores, pueden ser con valores fijos o expresiones o con valores de otro campo."
+        },
+        {
+          "type": "chips",
+          "items": ["<", "<=", ">", ">=", "<>", "=", "!="]
+        },
+        {
+          "type": "text",
+          "content": "En el siguiente ejemplo vamos a seleccionar el número de pokedex y los nombres de los Pokémon que pesen 20 kg."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT numero_pokedex, nombre\n    -> FROM pokemon\n    -> WHERE peso = 20;\n+----------------+-----------+\n| numero_pokedex | nombre    |\n+----------------+-----------+\n|             30 | Nidorina  |\n|             61 | Poliwhirl |\n|             74 | Geodude   |\n+----------------+-----------+\n3 rows in set (0,04 sec)"
+        },
+        {
+          "type": "text",
+          "content": "El operador usado para la distinción también se puede simbolizar con != (no igual)."
+        },
+        {
+          "type": "text",
+          "content": "BETWEEN _ AND _. Este tipo de comparación ejerce una comparativa en un intervalo cerrado, donde los valores límite también están incluidos. En el siguiente ejemplo, vamos a seleccionar la altura y el nombre de los Pokémon que midan entre 10 y 30 metros."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT altura, nombre\n    -> FROM pokemon\n    -> WHERE altura BETWEEN 10 AND 30;\nEmpty set (0,00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Podemos ver que no salen resultados, pero esto no es un fallo, sino que simplemente no hay una concordancia para la condición solicitada."
+        },
+        {
+          "type": "text",
+          "content": "Lógicos: AND (Y), OR (O), NOT (NO). Estos son los operadores lógicos basados en el álgebra de Boole, que nos ayudan a hacer concatenaciones de condiciones, y que conllevan los siguientes usos:"
+        },
+        {
+          "type": "text",
+          "content": "Dos expresiones lógicas que se unen por medio del operador AND serán ciertas (true) si ambas son ciertas. Es decir, se tienen que cumplir ambas exigencias."
+        },
+        {
+          "type": "table",
+          "headers": ["AND", "Cierto", "Falso"],
+          "rows": [
+            ["Cierto", "Cierto", "Falso"],
+            ["Falso", "Falso", "Falso"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Si dos expresiones lógicas se usen por el operador OR, la expresión será cierta si una de las dos es cierta."
+        },
+        {
+          "type": "table",
+          "headers": ["OR", "Cierto", "Falso"],
+          "rows": [
+            ["Cierto", "Cierto", "Cierto"],
+            ["Falso", "Cierto", "Falso"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Cuando se usa una expresión precedida del operador NOT, este invierte su significado, por lo que será cierta si la expresión es falsa."
+        },
+        {
+          "type": "table",
+          "headers": ["NOT", "Cierto", "Falso"],
+          "rows": [
+            ["", "Falso", "Cierto"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En el siguiente ejemplo vamos a seleccionar el identificador del tipo de los Pokémon con identificador uno y número de pokedex también uno."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT id_tipo\n    -> FROM pokemon_tipo\n    -> WHERE numero_pokedex = 1\n    -> AND id_tipo = 1;\nEmpty set (0,00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Si combinamos los operadores AND y OR, el primero prevalece sobre el segundo, con esto nos referimos a que se evalúa primero la expresión con dicho operador."
+        },
+        {
+          "type": "text",
+          "content": "De concatenación. Usamos el operador || para separar cadenas de caracteres y concatenarlas y que estas aparezcan especificadas en la selección solicitada. Hay ocasiones en las que el SGBD no admite dicho operador, y se debe de usar el operador +."
+        },
+        {
+          "type": "text",
+          "content": "IS NULL. Esta comparación simplemente prueba si el valor es nulo, lo opuesto, comprobar que no es nulo, sería con el operador IS NOT NULL. En el ejemplo siguiente seleccionamos todos los tipos que no tienen el nombre nulo."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT *\n    -> FROM tipo\n    -> WHERE nombre IS NOT NULL;\n+---------+-----------+----------------+\n| id_tipo | nombre    | id_tipo_ataque |\n+---------+-----------+----------------+\n|       1 | Agua      |              2 |\n|       2 | Bicho     |              1 |\n|       3 | Dragón    |              2 |\n|       4 | Eléctrico |              2 |\n|       5 | Fantasma  |              1 |\n|       6 | Fuego     |              2 |\n|       7 | Hielo     |              2 |\n|       8 | Lucha     |              1 |\n|       9 | Normal    |              1 |\n|      10 | Planta    |              2 |\n|      11 | Psíquico  |              2 |\n|      12 | Roca      |              1 |\n|      13 | Tierra    |              1 |\n|      14 | Veneno    |              1 |\n|      15 | Volador   |              1 |\n+---------+-----------+----------------+"
+        },
+        {
+          "type": "text",
+          "content": "Aquí hay que recordar que un valor nulo, es cuando no hay valor, pero un valor a 0 si es un valor, es decir, hay un valor, que es 0."
+        },
+        {
+          "type": "text",
+          "content": "LIKE: se utiliza para comparar cadenas de caracteres utilizando un patrón que puede ser aproximado, lo que significa que no necesariamente coincide exactamente con el contenido completo. Este operador se apoya en el uso de comodines, como '%' y '_', que representan cadenas de caracteres y caracteres individuales, respectivamente. A continuación, se detallan las reglas para utilizar estos comodines: el comodín '%' representa cero, uno o varios caracteres en el lugar donde se encuentra, y el comodín '_' representa exactamente un carácter en el lugar donde se encuentra."
+        },
+        {
+          "type": "table",
+          "headers": ["Uso básico del operador LIKE", ""],
+          "rows": [
+            ["Texto que empiece por una cadena", "campo LIKE \"cadena%\""],
+            ["Texto que acabe por una cadena", "campo LIKE \"%cadena\"."],
+            ["Texto que contenga una cadena", "campo LIKE \"%cadena%\"."],
+            ["Texto de 6 caracteres que acabe en adena", "campo LIKE \"_adena\"."],
+            ["Texto de 6 caracteres que empiece en caden", "campo LIKE \"caden_\"."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En el siguiente ejemplo vamos a seleccionar todos los datos sobre los Pokémon cuyo nombre empieza por la letra B."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT *\n    -> FROM pokemon\n    -> WHERE nombre LIKE \"B%\";\n+----------------+------------+------+--------+\n| numero_pokedex | nombre     | peso | altura |\n+----------------+------------+------+--------+\n|              1 | Bulbasaur  |  6.9 |    0.7 |\n|              9 | Blastoise  | 85.5 |    1.6 |\n|             12 | Butterfree |   32 |    1.1 |\n|             15 | Beedrill   | 29.5 |      1 |\n|             69 | Bellsprout |    4 |    0.7 |\n+----------------+------------+------+--------+\n5 rows in set (0.00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Hay veces en las que los comodines usados no son '%' y '_', sino que se usan '*' y '?', respectivamente."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "5.1.3. Funciones de agregación",
+      "short": "Funciones agregación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En la sentencia SELECT seleccionábamos ciertos campos, donde también se pueden mostrar expresiones de agregación resultado de usar funciones específicas. Esto quiere decir, cálculos de los registros de la tabla a los que afecta la consulta. Las funciones que tenemos son las siguientes:"
+        },
+        {
+          "type": "text",
+          "content": "COUNT(*|campo). Esta función nos muestra el número de registros que cumplen con la función, si en vez de usar el comodín *, usamos el nombre de un campo en concreto, no se tendrán en cuenta los valores que sean nulos en dicho campo. En el siguiente ejemplo seleccionamos el número de registros que tienen número de pokedex 5 o 10."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT COUNT(*)\n    -> FROM pokemon\n    -> WHERE numero_pokedex = 5 OR numero_pokedex = 10;\n+----------+\n| COUNT(*) |\n+----------+\n|        2 |\n+----------+\n1 row in set (0.00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "AVG(campo). Realiza la media aritmética de un campo numérico o un intervalo. SUM(campo). Realiza la suma de valores de un campo numérico o un intervalo. MAX(campo). Nos muestra el valor máximo de un campo. MIN(campo). Nos muestra el valor mínimo de un campo."
+        },
+        {
+          "type": "text",
+          "content": "Si lo que queremos es que el resultado de estas funciones se nos muestre divido por los resultados de cada registro dependiendo de otros campos, es decir, que el resultado de cada función es para un valor de un campo en particular, debemos de usar la cláusula GROUP BY, que tiene la siguiente forma:"
+        },
+        {
+          "type": "code",
+          "content": "SELECT campos, función\nFROM tabla\nGROUP BY campos;"
+        },
+        {
+          "type": "text",
+          "content": "Si añadimos campos en SELECT, estos por obligación deben de aparecer en GROUP BY. En el siguiente ejemplo seleccionamos cuantos registros tenemos para cada uno de los tipos de ataque."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT id_tipo_ataque, COUNT(*)\n    -> FROM tipo\n    -> GROUP BY id_tipo_ataque\n    -> HAVING COUNT(*) = 8;\n+----------------+----------+\n| id_tipo_ataque | COUNT(*) |\n+----------------+----------+\n|              1 |        8 |\n+----------------+----------+\n1 rows in set (0,00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Dentro de estas agrupaciones y ordenaciones, se puede usar además la cláusula HAVING para dar una condición sobre el resultado de la agrupación, esto sería un funcionamiento parecido a WHERE, pero sobre GROUP BY. En el siguiente ejemplo seleccionamos lo mismo que antes, pero queremos que el número de registros que se nos muestre sea el que es igual a 8."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT id_tipo_ataque, COUNT(*)\n    -> FROM tipo\n    -> GROUP BY id_tipo_ataque\n    -> HAVING COUNT(*) = 8;\n+----------------+----------+\n| id_tipo_ataque | COUNT(*) |\n+----------------+----------+\n|              1 |        8 |\n+----------------+----------+\n1 rows in set (0,00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "También podemos usar la cláusula WHERE antes de GROUP BY y HAVING para filtrar la consulta antes de realizar las agrupaciones. En la imagen siguiente vemos como seleccionamos el peso y la altura de los Pokémon, pero solo de los que su altura es menor que 10. Posteriormente agrupamos por ambos campos y seleccionamos que el conteo de nombres (registros totales que nos interesan), sea menor que 30. La consulta devuelve muchos valores."
+        },
+        {
+          "type": "code",
+          "content": "mysql> select peso, altura, COUNT(nombre)\n    -> FROM pokemon\n    -> WHERE altura < 10\n    -> GROUP BY peso, altura\n    -> HAVING COUNT(nombre) < 30;\n+-------+--------+---------------+\n| peso  | altura | COUNT(nombre) |\n+-------+--------+---------------+\n|   6.9 |    0.7 |             1 |\n|    13 |      1 |             1 |\n|   100 |      2 |             1 |\n|   8.5 |    0.6 |             1 |\n|    19 |    1.1 |             1 |\n|  90.5 |    1.7 |             1 |\n|     9 |    0.5 |             2 |\n|  22.5 |      1 |             1 |\n|  85.5 |    1.6 |             1 |\n|   2.9 |    0.3 |             1 |\n|   9.9 |    0.7 |             1 |\n|    32 |    1.1 |             1 |\n|   3.2 |    0.3 |             1 |\n|    10 |    0.6 |             1 |\n|  29.5 |      1 |             3 |\n|   1.8 |    0.3 |             1 |\n|    30 |    1.1 |             2 |\n|  39.5 |    1.5 |             1 |\n|   3.5 |    0.3 |             1 |\n|  18.5 |    0.7 |             1 |\n+-------+--------+---------------+"
+        },
+        {
+          "type": "text",
+          "content": "Sin contar con las agrupaciones, se puede usar también la cláusula ORDER BY para ordenar los resultados por campos. Generalmente la ordenación se realiza de manera ascendente y por campos consecutivamente (si especificamos más de uno). Si queremos que el orden sea descendente usaremos DESC al final de esta. Para que la consulta sea eficiente y no altere el rendimiento de la base de datos, un correcto uso de ORDER BY es que los campos que se usen para ordenar también se encuentren ordenados con respecto al índice de la tabla."
+        },
+        {
+          "type": "text",
+          "content": "En el siguiente ejemplo queremos todos los tipos que tenemos ordenados por el identificar del tipo de ataque en primera instancia y por el nombre en segunda."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT *\n    -> FROM tipo\n    -> ORDER BY id_tipo_ataque, nombre;\n+---------+-----------+----------------+\n| id_tipo | nombre    | id_tipo_ataque |\n+---------+-----------+----------------+\n|       2 | Bicho     |              1 |\n|       5 | Fantasma  |              1 |\n|       8 | Lucha     |              1 |\n|       9 | Normal    |              1 |\n|      12 | Roca      |              1 |\n|      13 | Tierra    |              1 |\n|      14 | Veneno    |              1 |\n|      15 | Volador   |              1 |\n|       1 | Agua      |              2 |\n|       3 | Dragón    |              2 |\n|       4 | Eléctrico |              2 |\n|       6 | Fuego     |              2 |\n|       7 | Hielo     |              2 |\n|      10 | Planta    |              2 |\n|      11 | Psíquico  |              2 |\n+---------+-----------+----------------+"
+        },
+        {
+          "type": "text",
+          "content": "Se puede observar que primero ha ordenado por orden numérico y después ha ordenado por orden alfabético."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "5.1.4. Consulta de registros sobre varias tablas. Composiciones",
+      "short": "Composiciones (JOIN)",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las consultas en SQL nos permiten que se puedan realizar sobre varias tablas al mismo tiempo para así obtener un resultado más preciso o concreto. Esta operación se llama composición o JOIN y sigue la siguiente estructura:"
+        },
+        {
+          "type": "code",
+          "content": "SELECT [DISTINCT] campos\nFROM tabla1, tabla2, …, tablaN\nWHERE condición_relación"
+        },
+        {
+          "type": "text",
+          "content": "En el siguiente ejemplo, seleccionamos el nombre de los Pokémon y el identificador del tipo, que se encuentran en dos tablas distintas:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT nombre, id_tipo\n    -> FROM pokemon, pokemon_tipo\n    -> WHERE pokemon.numero_pokedex = pokemon_tipo.numero_pokedex;\n+------------+---------+\n| nombre     | id_tipo |\n+------------+---------+\n| Bulbasaur  |      10 |\n| Bulbasaur  |      14 |\n| Ivysaur    |      10 |\n| Ivysaur    |      14 |\n| Venasaur   |      10 |\n| Venasaur   |      14 |\n| Charmander |       6 |\n| Charmeleon |       6 |\n| Charizard  |       6 |\n| Charizard  |      15 |\n| Squirtle   |       1 |\n| Wartortle  |       1 |\n| Blastoise  |       1 |\n| Caperpie   |       2 |\n| Metapod    |       2 |\n| Butterfree |       2 |\n| Butterfree |      15 |\n| Weedle     |       2 |\n| Weedle     |      14 |\n| Kakuna     |       2 |"
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario (recuadro IMPORTANTE): es importante deducir, como se debe de presuponer, que para poder realizar correctamente estas comparativas es necesario conocer el diagrama de la base de datos, pues solo así podremos saber que campos establecen las relaciones."
+        },
+        {
+          "type": "text",
+          "content": "Si nos fijamos, vemos que hemos usado la siguiente estructura en algunos campos: tabla.campo. Esto se realiza para distinguir campos con el mismo nombre en distintas tablas."
+        },
+        {
+          "type": "text",
+          "content": "Podemos realizar el mismo ejemplo, pero con tres tablas, de modo que ahora solo nos muestre los nombres de los Pokémon y el nombre del tipo."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT pokemon.nombre, tipo.nombre\n    -> FROM pokemon, pokemon_tipo, tipo\n    -> WHERE pokemon.numero_pokedex = pokemon_tipo.numero_pokedex\n    -> AND pokemon_tipo.id_tipo = tipo.id_tipo;\n+------------+--------+\n| nombre     | nombre |\n+------------+--------+\n| Squirtle   | Agua   |\n| Wartortle  | Agua   |\n| Blastoise  | Agua   |\n| Psyduck    | Agua   |\n| Golduck    | Agua   |\n| Poliwag    | Agua   |\n| Poliwhirl  | Agua   |\n| Poliwrath  | Agua   |\n| Tentacool  | Agua   |\n| Tentacruel | Agua   |\n| Slowpoke   | Agua   |\n| Slowbro    | Agua   |\n| Seel       | Agua   |\n| Dewgong    | Agua   |\n| Shellder   | Agua   |\n| Cloyster   | Agua   |\n| Krabby     | Agua   |\n| Kingler    | Agua   |"
+        },
+        {
+          "type": "text",
+          "content": "Como podemos ver, se presentan muchas duplicidades porque los Pokémon en este caso pueden tener hasta dos tipos, y se nos muestran a muchos de ellos repetidos en la selección y desordenados. Para que esto no ocurra, ordenamos como hemos visto anteriormente por el nombre de los Pokémon."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT pokemon.nombre, tipo.nombre\n    -> FROM pokemon, pokemon_tipo, tipo\n    -> WHERE pokemon.numero_pokedex = pokemon_tipo.numero_pokedex\n    -> AND pokemon_tipo.id_tipo = tipo.id_tipo\n    -> ORDER BY pokemon.nombre;\n+------------+-----------+\n| nombre     | nombre    |\n+------------+-----------+\n| Abra       | Psíquico  |\n| Aerodactyl | Volador   |\n| Aerodactyl | Roca      |\n| Alakazam   | Tierra    |\n| Arbok      | Veneno    |\n| Arcanine   | Fuego     |\n| Articuno   | Volador   |\n| Articuno   | Hielo     |\n| Beedrill   | Bicho     |\n| Beedrill   | Veneno    |\n| Bellsprout | Planta    |\n| Bellsprout | Veneno    |\n| Blastoise  | Agua      |\n| Bulbasaur  | Veneno    |\n| Bulbasaur  | Planta    |\n| Butterfree | Volador   |\n| Butterfree | Bicho     |"
+        },
+        {
+          "type": "text",
+          "content": "Más adelante en SQL, con el estándar SQL-92 se incluyeron nuevas clausulas para realizar JOIN. Esta sigue la estructura INNER JOIN con la siguiente sintaxis:"
+        },
+        {
+          "type": "code",
+          "content": "SELECT <columnas>\nFROM TablaA A \nINNER JOIN TablaB B ON A.Clave = B.Clave"
+        },
+        {
+          "type": "text",
+          "content": "Vamos a ver el ejemplo anterior de dos tablas con dicha estructura:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT pokemon.nombre, tipo.nombre\n    -> FROM pokemon\n    -> INNER JOIN pokemon_tipo\n    -> ON pokemon.numero_pokedex = pokemon_tipo.numero_pokedex\n    -> INNER JOIN tipo\n    -> ON pokemon_tipo.id_tipo = tipo.id_tipo;\n+------------+--------+\n| nombre     | nombre |\n+------------+--------+\n| Squirtle   | Agua   |\n| Wartortle  | Agua   |\n| Blastoise  | Agua   |\n| Psyduck    | Agua   |\n| Golduck    | Agua   |\n| Poliwag    | Agua   |\n| Poliwhirl  | Agua   |\n| Poliwrath  | Agua   |\n| Tentacool  | Agua   |\n| Tentacruel | Agua   |\n| Slowpoke   | Agua   |\n| Slowbro    | Agua   |\n| Seel       | Agua   |\n| Dewgong    | Agua   |\n| Shellder   | Agua   |\n| Cloyster   | Agua   |\n| Krabby     | Agua   |\n| Kingler    | Agua   |\n| Horsea     | Agua   |\n| Seadra     | Agua   |"
+        },
+        {
+          "type": "text",
+          "content": "Con esta implementación, se resolvió también un problema que se presentaba anteriormente, que era que los registros que no tuvieran relación quedaban excluidos."
+        },
+        {
+          "type": "text",
+          "content": "Para estas nuevas cláusulas también existe OUTER JOIN que nos permitirá la inclusión de los registros que se quedan fuera de la comparación. Existen tres subtipos:"
+        },
+        {
+          "type": "text",
+          "content": "LEFT (OUTER) JOIN. En el resultado se incluirán los registros de la comparación entre las tablas y los valores de la tabla de la izquierda que no tengan relación con registros de la tabla de la derecha."
+        },
+        {
+          "type": "code",
+          "content": "SELECT <columnas>\nFROM TablaA A \nLEFT JOIN TablaB B ON A.Clave = B.Clave"
+        },
+        {
+          "type": "text",
+          "content": "Para limitar los resultados y obtener solo aquellos registros que solo aparecen en la tabla de la izquierda que no tengan relación con los registros de la tabla derecha:"
+        },
+        {
+          "type": "code",
+          "content": "SELECT <columnas>\nFROM TablaA A \nLEFT JOIN TablaB B ON A.Clave = B.Clave\nWHERE B.Clave IS NULL"
+        },
+        {
+          "type": "text",
+          "content": "RIGHT (OUTER) JOIN. Se mostrarán por pantalla los registros resultados de la comparación y también los registros de la tabla de la derecha que no tengan relación con los de la otra tabla."
+        },
+        {
+          "type": "code",
+          "content": "SELECT <columnas>\nFROM TablaA A \nRIGHT JOIN TablaB B ON A.Clave = B.Clave"
+        },
+        {
+          "type": "text",
+          "content": "Para limitar los resultados y obtener solo aquellos registros que solo aparecen en la tabla de la derecha que no tengan relación con los registros de la tabla derecha:"
+        },
+        {
+          "type": "code",
+          "content": "SELECT <columnas>\nFROM TablaA A \nRIGHT JOIN TablaB B ON A.Clave = B.Clave\nWHERE A.Clave IS NULL"
+        },
+        {
+          "type": "text",
+          "content": "FULL (OUTER) JOIN. Se incluyen todos los registros de ambas tablas, tengan o no relación entre sí."
+        },
+        {
+          "type": "code",
+          "content": "SELECT <columnas>\nFROM TablaA A \nFULL OUTER JOIN TablaB B ON A.Clave = B.Clave"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "5.1.5. Consulta de registros sobre varias tablas. Combinación de consultas",
+      "short": "Combinación consultas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Podemos combinan el resultado de distintas consultas de SQL independiente una de la otra usando los siguientes operadores:"
+        },
+        {
+          "type": "text",
+          "content": "UNION [ALL]. Se unen todos los resultados de ambas consultas y se muestran seguidos. Los resultados que sean repetidos se eliminarán por defecto a no ser que se use la opción ALL. En el siguiente ejemplo vamos a listar los nombres de los Pokémon y los identificadores de los tipos."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT nombre\n    -> FROM pokemon\n    -> UNION\n    -> SELECT id_tipo\n    -> FROM pokemon_tipo;\n+------------+\n| nombre     |\n+------------+\n| Bulbasaur  |\n| Ivysaur    |\n| Venasaur   |\n| Charmander |\n| Charmeleon |\n| Charizard  |\n| Squirtle   |\n| Wartortle  |\n| Blastoise  |\n| Caperpie   |\n| Metapod    |\n| Butterfree |\n| Weedle     |\n| Kakuna     |\n| Beedrill   |\n| Pidgey     |"
+        },
+        {
+          "type": "code",
+          "content": "| Articuno   |\n| Zapdos     |\n| Moltres    |\n| Dratini    |\n| Dragonair  |\n| Dragonite  |\n| Mewtwo     |\n| Mew        |\n| 1          |\n| 2          |\n| 3          |\n| 4          |\n| 5          |\n| 6          |\n| 7          |\n| 8          |\n| 9          |\n| 10         |\n| 11         |\n| 12         |\n| 13         |\n| 14         |\n| 15         |\n+------------+\n166 rows in set (0,01 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Podemos comprobar que solo aparece la opción nombre, ya que esto es ideal para campos que usen el mismo nombre en distintas tablas o distintas bases de datos."
+        },
+        {
+          "type": "text",
+          "content": "Es importante tener en cuenta que los campos seleccionados de las consultas deben de ser el mismo número, no se puede seleccionar un campo en la primera consulta y 3 en la segunda, por ejemplo."
+        },
+        {
+          "type": "text",
+          "content": "MINUS. Se muestran todos los datos que muestra la primera consulta, pero quitando los que coincidan con la segunda."
+        },
+        {
+          "type": "text",
+          "content": "INTERSECT. Se muestran todos los datos que serían resultado a ambas consultas, es decir, coincidentes."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "5.1.6. Subconsultas",
+      "short": "Subconsultas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "También podemos usar en SQL las subconsultas, que se trata de realizar una consulta con comparación, pero el dato usado para la comparación viene devuelto por otra consulta."
+        },
+        {
+          "type": "text",
+          "content": "No existe un número limitado de consultas que ir anidando, estas son infinitas, pero claro, cuantas más consultas, mayor es la complejidad. Se puede realizar esta operación usando los siguientes operadores:"
+        },
+        {
+          "type": "text",
+          "content": "Operadores de comparación. La subconsulta devuelve un único valor, o si no, nos dará error. En el siguiente ejemplo, queremos el nombre del tipo del Pokémon Squirtle."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT nombre\n    -> FROM tipo\n    -> WHERE id_tipo = (SELECT id_tipo\n    -> FROM pokemon_tipo, pokemon\n    -> WHERE pokemon_tipo.numero_pokedex = pokemon.numero_pokedex\n    -> AND nombre = \"Squirtle\");\n+--------+\n| nombre |\n+--------+\n| Agua   |\n+--------+\n1 row in set (0,00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Podemos ver que se ha invertido el orden de las consultas a conforme lo estábamos realizando a lo largo de la unidad, pero es que esto es una cosa que se puede hacer sin ningún problema. Además, si nos fijamos, también hemos usado JOIN en la subconsulta, esto tampoco es un mayor problema, pues una subconsulta es a efectos una consulta normal y corriente."
+        },
+        {
+          "type": "text",
+          "content": "IN. Se comprueba que el valor se encuentre en unos cuantos valores obtenidos en la subconsulta y entonces se devuelve el resultado. En el ejemplo de a continuación, podemos ver que lo que solicitamos es el nombre de todos los Pokémon de tipo agua."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT nombre\n    -> FROM pokemon\n    -> WHERE numero_pokedex in (SELECT numero_pokedex\n    -> FROM pokemon_tipo, tipo\n    -> WHERE pokemon_tipo.id_tipo = tipo.id_tipo\n    -> AND nombre = \"AGUA\");\n+------------+\n| nombre     |\n+------------+\n| Squirtle   |\n| Wartortle  |\n| Blastoise  |\n| Psyduck    |\n| Golduck    |\n| Poliwag    |\n| Poliwhirl  |\n| Poliwrath  |\n| Tentacool  |\n| Tentacruel |\n| Slowpoke   |\n| Slowbro    |\n| Seel       |\n| Dewgong    |\n| Shellder   |\n| Cloyster   |\n| Krabby     |\n| Kingler    |"
+        },
+        {
+          "type": "text",
+          "content": "Si nos fijamos, vemos que el operador IN sí que permite que haya varios resultados de la consulta, pues el número de pokédex de los Pokémon de tipo agua, es superior a uno. Aquí también se podrían descartar problemas con los valores nulos."
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario (recuadro IMPORTANTE): el uso de operadores de comparación o del operador IN lo decidirá el usuario que ejecute la consulta dependiendo siempre del número de resultados que desea que esta proporcione."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "5.1.7. Alias",
+      "short": "Alias",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se pueden asignar alias a los campos para que los resultados se expresen de otro modo. Para realizar esta acción usamos el operador AS después del campo y seguido del nombre que queremos ponerle entrecomillado."
+        },
+        {
+          "type": "text",
+          "content": "Por ejemplo, si queremos mostrar todos lo Pokémon pero que el campo nombre use el término Pokémon."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT nombre AS \"Pokémon\"\n    -> FROM pokemon;\n+------------+\n| Pokémon    |\n+------------+\n| Bulbasaur  |\n| Ivysaur    |\n| Venasaur   |\n| Charmander |\n| Charmeleon |\n| Charizard  |\n| Squirtle   |\n| Wartortle  |\n| Blastoise  |\n| Caperpie   |\n| Metapod    |\n| Butterfree |\n| Weedle     |\n| Kakuna     |"
+        },
+        {
+          "type": "text",
+          "content": "Como podemos ver, no han cambiado los resultados de la consulta, simplemente el nombre del campo, pero solo para la visualización."
+        },
+        {
+          "type": "text",
+          "content": "Se pueden usar concatenaciones también para diferentes campos situados en diferentes tablas y con usos de JOIN. Por ejemplo, el mismo de antes, pero añadiendo el tipo:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT pokemon.nombre AS \"Pokémon\" , tipo.nombre AS \"Tipo\"\n    -> FROM pokemon, pokemon_tipo, tipo\n    -> WHERE pokemon.numero_pokedex = pokemon_tipo.numero_pokedex\n    -> AND pokemon_tipo.id_tipo = tipo.id_tipo\n    -> ORDER BY pokemon.nombre;\n+------------+----------+\n| Pokémon    | Tipo     |\n+------------+----------+\n| Abra       | Psíquico |\n| Aerodactyl | Volador  |\n| Aerodactyl | Roca     |\n| Alakazam   | Tierra   |\n| Arbok      | Veneno   |\n| Arcanine   | Fuego    |\n| Articuno   | Volador  |\n| Articuno   | Hielo    |\n| Beedrill   | Bicho    |\n| Beedrill   | Veneno   |\n| Bellsprout | Planta   |\n| Bellsprout | Veneno   |\n| Blastoise  | Agua     |"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "5.1.8. Funciones integradas",
+      "short": "Funciones integradas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "No solo podemos usar expresiones aritméticas o de concatenación en los SGBD, sino que también tenemos una serie de funciones integradas (complementarios a las de agregación), que nos facilitan el uso de los datos obtenidos de la consulta. Las siguientes funciones son las más usadas."
+        },
+        {
+          "type": "table",
+          "headers": ["Función", "Parámetros", "Valor devuelto"],
+          "rows": [
+            ["ABS", "Número", "Valor absoluto del número."],
+            ["MOD", "Número 1, Número 2", "Módulo o resto de la división del primero número entre el segundo."],
+            ["POSITION", "Cadena de caracteres 1, Cadena de caracteres 2", "Posición de la primera cadena dentro de la segunda."],
+            ["CHAR_LENGTH", "Cadena de caracteres", "Tamaño de la cadena."],
+            ["SUBSTRING", "Cadena de caracteres, Posición de inicio, Número de caracteres", "Cadena de caracteres dentro de la cadena recibida como parámetro. El segundo de los parámetros define la posición de la cadena original a partir de la que se extraerá de la cadena que será devuelta. El tercer parámetro será el número de caracteres de la cadena resultante."],
+            ["UPPER", "Cadena de caracteres", "Cadena de caracteres original en mayúsculas."],
+            ["LOWER", "Cadena de caracteres", "Cadena de caracteres original en minúsculas."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En el siguiente ejemplo se muestran los nombres de los Pokémon y la longitud de su nombre."
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT nombre, CHAR_LENGTH(nombre)\n    -> FROM pokemon;\n+------------+----------------------+\n| nombre     | CHAR_LENGTH(nombre)  |\n+------------+----------------------+\n| Bulbasaur  |                    9 |\n| Ivysaur    |                    7 |\n| Venasaur   |                    8 |\n| Charmander |                   10 |\n| Charmeleon |                   10 |\n| Charizard  |                    9 |\n| Squirtle   |                    8 |\n| Wartortle  |                    9 |\n| Blastoise  |                    9 |\n| Caperpie   |                    8 |\n| Metapod    |                    7 |"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "5.1.9. Inserción de registros",
+      "short": "Inserción de registros",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Campo a campo. Solo se va a insertar un único registro."
+        },
+        {
+          "type": "code",
+          "content": "INSERT INTO tabla [ (campo1[, campo2, …, campoN])]\n VALUES (valor1[, valor2, …, valorN]);"
+        },
+        {
+          "type": "text",
+          "content": "En el siguiente ejemplo, vamos a añadir un nuevo Pokémon a nuestra tabla."
+        },
+        {
+          "type": "code",
+          "content": "mysql> INSERT INTO pokemon\n    -> (numero_pokedex, nombre, peso, altura)\n    -> VALUES\n    -> (\"152\", \"Chikorita\", \"6\", \"1\");\nQuery OK, 1 row affected (0,04 sec)\n\nmysql> SELECT *\n    -> FROM pokemon\n    -> WHERE numero_pokedex = 152;\n+----------------+-----------+------+--------+\n| numero_pokedex | nombre    | peso | altura |\n+----------------+-----------+------+--------+\n|            152 | Chikorita |    6 |      1 |\n+----------------+-----------+------+--------+\n1 row in set (0,00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "La lista de campos es opcional, y si no se pone, hace referencia a los campos de toda la tabla, pero nunca está demás y es recomendable especificarlos."
+        },
+        {
+          "type": "text",
+          "content": "También podemos ver que hemos entrecomillado los valores, pero realmente eso solo es necesario en las cadenas de caracteres y no en valores definido que tienen un formato, como los integer. El siguiente ejemplo añade otro registro más pero ahora sin entrecomillar los números que no son necesarios."
+        },
+        {
+          "type": "code",
+          "content": "mysql> INSERT INTO pokemon\n    -> (numero_pokedex, nombre, peso, altura)\n    -> VALUES\n    -> (153, \"Bayleef\", 16, 1);\nQuery OK, 1 row affected (0,01 sec)\n\nmysql> SELECT *\n    -> FROM pokemon\n    -> WHERE numero_pokedex = 153;\n+----------------+---------+------+--------+\n| numero_pokedex | nombre  | peso | altura |\n+----------------+---------+------+--------+\n|            153 | Bayleef |   16 |      1 |\n+----------------+---------+------+--------+\n1 row in set (0,01 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Partiendo de una consulta. Se pueden insertar valores que se hayan obtenido directamente de una consulta."
+        },
+        {
+          "type": "code",
+          "content": "INSERT INTO tabla [(campo1[, campo2, …, campoN])]\n consulta;"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "5.1.10. Modificación de registros",
+      "short": "Modificación registros",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para poder modificar un registro contamos con la sentencia UPDATE que permite que se actualicen los campos concretos de registros que cumplan con cierta condición. La condición es como en cualquier clausula WHERE, y si no se especifica, se actualizan todos los valores del campo."
+        },
+        {
+          "type": "text",
+          "content": "Su estructura es la siguiente:"
+        },
+        {
+          "type": "code",
+          "content": "UPDATE tabla\nSET campo1 = valor1[.\ncampo2 = campo2,\n…\ncampoN = valorN]\n[WHERE condición];"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: la plantilla de sintaxis de UPDATE del temario tiene dos erratas comprobables: en 'SET campo1 = valor1[.' aparece un punto donde, por coherencia con el resto de la unidad (donde los elementos opcionales se separan con coma dentro de los corchetes, como en INSERT INTO tabla [(campo1[, campo2, …, campoN])]), correspondería una coma; y en la siguiente línea, 'campo2 = campo2' asigna el campo a sí mismo en lugar de a un valor, rompiendo el patrón 'campoN = valorN' que se usa en la línea siguiente. Se reproduce aquí tal cual aparece en el original, sin corregirla."
+        },
+        {
+          "type": "text",
+          "content": "En el siguiente ejemplo se modifica el campo identificador de uno de los registros que añadimos anteriormente:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> UPDATE pokemon\n    -> SET numero_pokedex = 154\n    -> WHERE numero_pokedex = 153;\nQuery OK, 1 row affected (0,04 sec)\nRows matched: 1  Changed: 1  Warnings: 0"
+        },
+        {
+          "type": "text",
+          "content": "Si hacemos las correspondientes comprobaciones….​"
+        },
+        {
+          "type": "code",
+          "content": "mysql> SELECT *\n    -> FROM pokemon\n    -> WHERE numero_pokedex = 153;\nEmpty set (0,00 sec)\n\nmysql> SELECT *\n    -> FROM pokemon\n    -> WHERE numero_pokedex = 154;\n+----------------+---------+------+--------+\n| numero_pokedex | nombre  | peso | altura |\n+----------------+---------+------+--------+\n|            154 | Bayleef |   16 |      1 |\n+----------------+---------+------+--------+\n1 row in set (0,00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Si se usa un criterio menos restrictivo, puede que afecte a varios registros. Y, además, se pueden incluir varias condiciones, como podemos ver en el siguiente ejemplo donde modificamos la altura en un rango concreto:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> UPDATE pokemon\n    -> SET numero_pokedex = 153,\n    -> altura = 1.2\n    -> WHERE nombre = \"Bayleef\";\nQuery OK, 1 row affected (0,02 sec)\nRows matched: 1  Changed: 1  Warnings: 0\n\nmysql> SELECT *\n    -> FROM pokemon\n    -> WHERE nombre = \"Bayleef\";\n+----------------+---------+------+--------+\n| numero_pokedex | nombre  | peso | altura |\n+----------------+---------+------+--------+\n|            153 | Bayleef |   16 |    1.2 |\n+----------------+---------+------+--------+\n1 row in set (0,00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Por otro lado, se pueden actualizar varios campos a la vez como podemos ver en este ejemplo en el que se modifica el identificador y la altura de Bayleef."
+        },
+        {
+          "type": "code",
+          "content": "mysql> UPDATE pokemon\n    -> SET altura = 1\n    -> WHERE altura BETWEEN 0.8 AND 1.2;\nQuery OK, 32 rows affected (0,04 sec)\nRows matched: 54  Changed: 32  Warnings: 0\n\nmysql> SELECT *\n    -> FROM pokemon\n    -> WHERE altura = 1;\n+----------------+------------+------+--------+\n| numero_pokedex | nombre     | peso | altura |\n+----------------+------------+------+--------+\n|              2 | Ivysaur    |   13 |      1 |\n|              5 | Charmeleon |   19 |      1 |\n|              8 | Wartortle  | 22.5 |      1 |\n|             12 | Butterfree |   32 |      1 |\n|             15 | Beedrill   | 29.5 |      1 |\n|             17 | Pidgeotto  |   30 |      1 |\n|             22 | Fearow     |   38 |      1 |\n|             26 | Raichu     |   30 |      1 |\n|             28 | Sandslash  | 29.5 |      1 |\n|             30 | Nidorina   |   20 |      1 |\n|             33 | Nidorino   | 19.5 |      1 |\n|             38 | Ninetales  | 19.9 |      1 |\n|             40 | Wigglytuff |   12 |      1 |\n|             41 | Zubat      |  7.5 |      1 |\n|             44 | Gloom      |  8.6 |      1 |\n|             45 | Vileplume  | 18.6 |      1 |"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: las descripciones de estos dos ejemplos están intercambiadas respecto al código, un error real y comprobable. El texto que precede al primer ejemplo anuncia que se va a modificar 'la altura en un rango concreto', pero esa consulta usa WHERE nombre = \"Bayleef\" sobre un único registro, sin ningún rango. Es el segundo ejemplo el que sí usa un rango (WHERE altura BETWEEN 0.8 AND 1.2), pero su texto dice que 'se modifica el identificador y la altura de Bayleef', cuando esa consulta solo actualiza el campo altura mediante BETWEEN y no menciona a Bayleef ni modifica ningún identificador. Se reproduce tal cual aparece en el temario, sin corregir ni el texto ni el código."
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario (recuadro IMPORTANTE): debemos de tener en cuenta que, si modificamos los registros de una tabla, también debemos de modificar los de las tablas con las que se relaciona o si no, la base de datos no sería eficiente. Lo mismo es válido para la inserción y la eliminación de registros."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "5.1.11. Eliminación de registros",
+      "short": "Eliminación registros",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La sentencia DELETE tiene una estructura parecida a UPDATE, pero en este caso su sintaxis es la siguiente:"
+        },
+        {
+          "type": "code",
+          "content": "DELETE FROM tabla\n [WHERE condición];"
+        },
+        {
+          "type": "text",
+          "content": "Si no se especifica una condición, se borrarán todos los registros de la tabla."
+        },
+        {
+          "type": "code",
+          "content": "mysql> DELETE FROM pokemon\n    -> WHERE numero_pokedex = 153;\nQuery OK, 1 row affected (0,05 sec)\n\nmysql> SELECT *\n    -> FROM pokemon\n    -> WHERE numero_pokedex > 152;\nEmpty set (0,00 sec)"
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario (recuadro IMPORTANTE): se pueden usar en todas las sentencias las subconsultas a la hora de actualizar o borrar registros. Hay que llevar especial cuidado y atención en el borrado de claves primarias y foráneas, así como en su actualización. Cabe destacar, por último, que el borrado se hace de todo el registro y no de solo un campo de este."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "5.2. DDL. Definición de Vistas",
+      "short": "Definición de vistas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se pueden usar las consultas SELECT simplificadas o con nombres distintos, usando las vistas, que funcionan de forma similar a los alias."
+        },
+        {
+          "type": "text",
+          "content": "Creación de una vista:"
+        },
+        {
+          "type": "code",
+          "content": "CREATE VIEW vista (campos)\n AS consulta;"
+        },
+        {
+          "type": "text",
+          "content": "Este uso de vistas hace que cuando ejecutemos una consulta sobre la vista, se ejecute realmente sobre los datos obtenidos en esa consulta contenida en la vista y se visualice con los nombres solicitados en la creación de la vista. Aquí tenemos un ejemplo básico de creación de vistas:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> CREATE VIEW vPokemons (Pokedex, Pokemon, Peso, Altura)\n    -> AS\n    -> SELECT *\n    -> FROM pokemon;\nQuery OK, 0 rows affected (0,05 sec)\n\nmysql> SELECT *\n    -> FROM vPokemons;\n+---------+------------+-------+--------+\n| Pokedex | Pokemon    | Peso  | Altura |\n+---------+------------+-------+--------+\n|       1 | Bulbasaur  |   6.9 |    0.7 |\n|       2 | Ivysaur    |    13 |      1 |\n|       3 | Venasaur   |   100 |      2 |\n|       4 | Charmander |   8.5 |    0.6 |\n|       5 | Charmeleon |    19 |      1 |\n|       6 | Charizard  |  90.5 |    1.7 |\n|       7 | Squirtle   |     9 |    0.5 |\n|       8 | Wartortle  |  22.5 |      1 |\n|       9 | Blastoise  |  85.5 |    1.6 |\n|      10 | Caperpie   |   2.9 |    0.3 |\n|      11 | Metapod    |   9.9 |    0.7 |\n|      12 | Butterfree |    32 |      1 |\n|      13 | Weedle     |   3.2 |    0.3 |\n|      14 | Kakuna     |    10 |    0.6 |"
+        },
+        {
+          "type": "text",
+          "content": "Borrado de una vista:"
+        },
+        {
+          "type": "code",
+          "content": "DROP VIEW vista;"
+        },
+        {
+          "type": "text",
+          "content": "En el siguiente ejemplo borramos la anterior vista y comprobamos como ya no funciona:"
+        },
+        {
+          "type": "code",
+          "content": "mysql> DROP view vPokemons;\nQuery OK, 0 rows affected (0,02 sec)\n\nmysql> SELECT *\n    -> FROM vPokemons;\nERROR 1146 (42S02): Table 'pokemondb.vPokemons' doesn't exist\nmysql>"
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "5.3. Lenguaje de Control de Datos (DCL)",
+      "short": "Control de datos DCL",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El último de los lenguajes que nos quedaba por explicar es el de control de datos. Este lenguaje se basa en la asignación de permisos y privilegios de seguridad los usuarios sobre ciertos objetos de la base de datos. Estos también permiten que se gestionen las transacciones de la base de datos."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "5.3.1. Control de acceso a los datos",
+      "short": "Control de acceso",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El control de acceso a los datos es un componente fundamental en la gestión de bases de datos, diseñado para proteger la confidencialidad, integridad y disponibilidad de la información almacenada. Consiste en regular y gestionar qué usuarios o aplicaciones tienen permiso para acceder, modificar o eliminar los datos dentro de la base de datos."
+        },
+        {
+          "type": "text",
+          "content": "El control de acceso a los datos generalmente implica los siguientes componentes:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "Componente",
+              "title": "Identificación y autenticación",
+              "desc": "Verificar la identidad de los usuarios que intentan acceder a la base de datos, a menudo mediante la combinación de nombres de usuario y contraseñas, tokens de seguridad u otros métodos de autenticación."
+            },
+            {
+              "kicker": "Componente",
+              "title": "Autorización",
+              "desc": "Determinar qué acciones específicas están permitidas para cada usuario o grupo de usuarios. Esto incluye privilegios como lectura, escritura, actualización o eliminación de datos, así como el acceso a objetos como tablas, vistas o procedimientos almacenados."
+            },
+            {
+              "kicker": "Componente",
+              "title": "Auditoría y registro",
+              "desc": "Registrar las actividades de los usuarios, como los intentos de inicio de sesión, accesos a datos y cambios realizados en la base de datos. La auditoría proporciona un registro detallado de las actividades que pueden ser revisadas para detectar posibles violaciones de seguridad o cumplimiento normativo."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Para la identificación y autenticación, podemos gestionar los usuarios que tienen acceso a la base de datos. Mediante DCL, es posible crear o borrar usuarios utilizando las sentencias:"
+        },
+        {
+          "type": "text",
+          "content": "Crear un nuevo usuario:"
+        },
+        {
+          "type": "code",
+          "content": "CREATE USER ‘NOMBRE USUARIO’[@’localhost’] IDENTIFY BY ‘CONTRASEÑA’;"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: la sintaxis estándar de MySQL/MariaDB para crear un usuario con contraseña es IDENTIFIED BY, no IDENTIFY BY como aparece en el temario; con IDENTIFY BY (sin el sufijo -ED) la sentencia daría un error de sintaxis. Se reproduce aquí tal cual aparece en el original, sin corregirla."
+        },
+        {
+          "type": "text",
+          "content": "Eliminar un usuario:"
+        },
+        {
+          "type": "code",
+          "content": "DROP USER ‘NOMBRE USUARIO’;"
+        },
+        {
+          "type": "text",
+          "content": "Para la autorización podemos gestionar los permisos que los usuarios poseen para realizar acciones sobre elementos o objetos de la base de datos, mediante privilegios o roles."
+        },
+        {
+          "type": "text",
+          "content": "Concesión de privilegios. Son los permisos que se pueden conceder de cara a los objetos de la base de datos, desde una tabla a toda la base de datos. Los permisos que se almacenen en las tablas pueden ser:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            {
+              "kicker": "Privilegio",
+              "title": "SELECT",
+              "desc": "Permite al usuario recuperar datos de una tabla."
+            },
+            {
+              "kicker": "Privilegio",
+              "title": "INSERT",
+              "desc": "Permite al usuario agregar nuevos registros a una tabla."
+            },
+            {
+              "kicker": "Privilegio",
+              "title": "UPDATE",
+              "desc": "Permite al usuario modificar los registros existentes en una tabla."
+            },
+            {
+              "kicker": "Privilegio",
+              "title": "DELETE",
+              "desc": "Permite al usuario eliminar registros de una tabla."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Y si usamos la opción WITH GRANT OPTION, damos permiso al usuario para que también pueda otorgar dichos privilegios. La sintaxis de la sentencia es:"
+        },
+        {
+          "type": "code",
+          "content": "GRANT [CONNECT|RESOURCE|DBA|ALL\nPRIVILEGES|SELECT|UPDATE|INSERT|DELETE]\n ON objeto\n TO usuarios\n [WITH GRANT OPTION];"
+        },
+        {
+          "type": "text",
+          "content": "Revocación de privilegios. Es el proceso opuesto a la concesión de privilegios. Permite eliminar los privilegios previamente otorgados a un usuario. La sintaxis básica para la revocación de privilegios:"
+        },
+        {
+          "type": "code",
+          "content": "REVOKE [CONNECT|RESOURCE|DBA|ALL\nPRIVILEGES|SELECT|UPDATE|INSERT|DELETE]\nFROM usuarios\n[ON objetos];"
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario (recuadro IMPORTANTE): es importante tener en cuenta que cuando se revocan privilegios, no es necesario especificar los objetos a los que se están revocando los privilegios. Si no se especifican, se eliminarán todos los privilegios para ese usuario en todos los objetos. Además, la opción WITH GRANT OPTION no se incluye en la revocación de privilegios."
+        },
+        {
+          "type": "text",
+          "content": "Siempre que se realice cualquier cambio en los privilegios es recomendable trasladar estos cambios para que surtan los efectos oportunos inmediatamente y sin necesitar de reiniciar el servidor. Para esta funcionalidad se dispone de la función."
+        },
+        {
+          "type": "code",
+          "content": "FLUSH;"
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "DML", "def": "Data manipulation language; sublenguaje SQL que permite consultar, insertar, modificar y eliminar los registros que ya contiene la base de datos." },
+    { "term": "JOIN (composición)", "def": "Operación que permite realizar consultas SQL sobre varias tablas al mismo tiempo para obtener un resultado más preciso o concreto." },
+    { "term": "INNER JOIN", "def": "Cláusula de composición incluida en el estándar SQL-92 que devuelve los registros con relación entre dos tablas, con la sintaxis FROM TablaA INNER JOIN TablaB ON A.Clave = B.Clave." },
+    { "term": "OUTER JOIN", "def": "Composición que permite incluir también los registros que se quedan fuera de la comparación; tiene tres subtipos: LEFT, RIGHT y FULL (OUTER) JOIN." },
+    { "term": "Subconsulta", "def": "Consulta anidada dentro de otra consulta que se usa para obtener el dato con el que esta se compara; no existe un número limitado de subconsultas que se puedan anidar." },
+    { "term": "Vista", "def": "Objeto definido con CREATE VIEW que almacena una consulta SELECT para simplificarla o renombrarla; al consultarla se ejecuta realmente la consulta que contiene." },
+    { "term": "DCL", "def": "Data control language; sublenguaje SQL usado para administrar la seguridad de los datos mediante permisos y usuarios, y que también permite gestionar las transacciones de la base de datos." },
+    { "term": "GRANT", "def": "Sentencia DCL que concede privilegios (como SELECT, INSERT, UPDATE o DELETE) sobre un objeto a uno o varios usuarios." },
+    { "term": "REVOKE", "def": "Sentencia DCL que elimina los privilegios previamente otorgados a un usuario; si no se especifican objetos, se eliminan todos los privilegios de ese usuario sobre todos los objetos." },
+    { "term": "HAVING", "def": "Cláusula que establece una condición sobre el resultado de una agrupación realizada con GROUP BY, con un funcionamiento parecido a WHERE pero sobre el resultado agrupado." }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué hace la opción DISTINCT en una sentencia SELECT?",
+      "options": ["Ordena los resultados alfabéticamente", "Elimina valores repetidos", "Limita el número de filas devueltas", "Agrupa los resultados por campos"],
+      "correct": 1,
+      "explanation": "Según el temario, la opción DISTINCT elimina valores repetidos, al explicar los campos de la sentencia SELECT."
+    },
+    {
+      "question": "¿Qué comodín del operador LIKE representa exactamente un carácter en el lugar donde se encuentra?",
+      "options": ["%", "*", "_", "?"],
+      "correct": 2,
+      "explanation": "El comodín '_' representa exactamente un carácter en el lugar donde se encuentra; '%' representa cero, uno o varios caracteres."
+    },
+    {
+      "question": "Según el temario, ¿qué tipo de JOIN incluye todos los registros de ambas tablas, tengan o no relación entre sí?",
+      "options": ["INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL (OUTER) JOIN"],
+      "correct": 3,
+      "explanation": "FULL (OUTER) JOIN incluye todos los registros de ambas tablas, tengan o no relación entre sí."
+    },
+    {
+      "question": "En una subconsulta con un operador de comparación (=, <, >...), ¿qué ocurre si la subconsulta devuelve más de un valor?",
+      "options": ["Da error", "Se toma el primer valor devuelto", "Se toma el valor máximo", "Se ignoran los valores adicionales"],
+      "correct": 0,
+      "explanation": "La subconsulta devuelve un único valor cuando se usan operadores de comparación, o si no, nos dará error."
+    },
+    {
+      "question": "¿Qué cláusula permite filtrar los resultados de una agrupación GROUP BY, de forma parecida a WHERE pero sobre el resultado agrupado?",
+      "options": ["ORDER BY", "HAVING", "WHERE", "GROUP FILTER"],
+      "correct": 1,
+      "explanation": "HAVING da una condición sobre el resultado de la agrupación, con un funcionamiento parecido a WHERE pero sobre GROUP BY."
+    },
+    {
+      "question": "¿Con qué sentencia del temario se crea un nuevo usuario mediante DCL?",
+      "options": ["GRANT USER", "ADD USER", "NEW USER", "CREATE USER"],
+      "correct": 3,
+      "explanation": "Mediante DCL es posible crear un nuevo usuario con la sentencia CREATE USER 'NOMBRE USUARIO'[@'localhost'] IDENTIFY BY 'CONTRASEÑA';"
+    },
+    {
+      "question": "¿Qué operador de combinación de consultas muestra los datos de la primera consulta quitando los que coinciden con la segunda?",
+      "options": ["UNION ALL", "MINUS", "INTERSECT", "UNION"],
+      "correct": 1,
+      "explanation": "MINUS muestra todos los datos que muestra la primera consulta, pero quitando los que coincidan con la segunda."
+    },
+    {
+      "question": "¿Con qué sentencia se elimina una vista creada previamente?",
+      "options": ["REMOVE VIEW vista;", "DELETE VIEW vista;", "DROP VIEW vista;", "CLEAR VIEW vista;"],
+      "correct": 2,
+      "explanation": "El borrado de una vista se realiza con la sentencia DROP VIEW vista;"
+    },
+    {
+      "question": "¿Qué opción de la sentencia GRANT permite que el usuario que recibe el privilegio también pueda otorgárselo a otros?",
+      "options": ["WITH GRANT OPTION", "ALL PRIVILEGES", "ON GRANT", "GRANT CASCADE"],
+      "correct": 0,
+      "explanation": "Si se usa la opción WITH GRANT OPTION, se da permiso al usuario para que también pueda otorgar dichos privilegios."
+    }
+  ],
+  "_sources": {
+    "s1": "U5 El lenguaje SQL. DML y DCL.pdf, p.4",
+    "s2": "U5 El lenguaje SQL. DML y DCL.pdf, p.4",
+    "s3": "U5 El lenguaje SQL. DML y DCL.pdf, p.5-9",
+    "s4": "U5 El lenguaje SQL. DML y DCL.pdf, p.10-12",
+    "s5": "U5 El lenguaje SQL. DML y DCL.pdf, p.13-17",
+    "s6": "U5 El lenguaje SQL. DML y DCL.pdf, p.18",
+    "s7": "U5 El lenguaje SQL. DML y DCL.pdf, p.19-20",
+    "s8": "U5 El lenguaje SQL. DML y DCL.pdf, p.21",
+    "s9": "U5 El lenguaje SQL. DML y DCL.pdf, p.22",
+    "s10": "U5 El lenguaje SQL. DML y DCL.pdf, p.23",
+    "s11": "U5 El lenguaje SQL. DML y DCL.pdf, p.24-25",
+    "s12": "U5 El lenguaje SQL. DML y DCL.pdf, p.26",
+    "s13": "U5 El lenguaje SQL. DML y DCL.pdf, p.27",
+    "s14": "U5 El lenguaje SQL. DML y DCL.pdf, p.28",
+    "s15": "U5 El lenguaje SQL. DML y DCL.pdf, p.28-29"
+  }
+}

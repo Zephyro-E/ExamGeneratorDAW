@@ -1,0 +1,384 @@
+{
+  "subject": "ed",
+  "unit": 3,
+  "title": "Diseño y realización de pruebas",
+  "intro": "La Unidad 3 aborda el diseño y la realización de pruebas de software: parte de los procedimientos de prueba y los planes de prueba, de los casos de prueba y de su codificación y ejecución, y repasa los tipos de pruebas (funcionales, no funcionales, estructurales y de regresión). A continuación distingue las pruebas de caja blanca, basadas en técnicas de análisis del código fuente, de las pruebas de caja negra, que agrupan las pruebas de clases de equivalencia de datos, de valores límite y de interfaces, estas últimas con sus pruebas de usabilidad y de accesibilidad. Presenta JUnit como herramienta de depuración de código y recorre la planificación de las pruebas (unitarias, de integración ascendente y descendente, de aceptación o validación mediante pruebas alfa y beta, y su automatización) para terminar con la calidad del software y sus medidas o métricas de calidad.",
+  "objectives": [
+    "Conoceremos la importancia de la fase de pruebas para el software.",
+    "Habremos comprendido los conceptos de procedimientos y casos de prueba, así como los tipos de pruebas que tiene un software.",
+    "Sabremos cuál es la diferencia entre una prueba de caja blanca y otra de caja negra.",
+    "Seremos capaces de ver ampliamente de qué consta un desarrollo de software al completo."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "3.1. Procedimientos de pruebas y casos de prueba",
+      "short": "Procedim. de pruebas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El procedimiento de prueba detalla qué queremos conseguir realizando una prueba, qué se va a probar y cómo se va a realizar la prueba. Cuando se hace una prueba no siempre se hace con la intención de detectar errores, sino también que el rendimiento sea aceptable y que se cumplan todos los requisitos mínimos para los que se desarrolla dicho software. Esto se traduce en que, aunque en las pruebas no haya errores, eso no quiere decir que se hayan pasado. En el diseño de los procedimientos también se decide qué personas hacen las pruebas y cómo las van a realizar. Es muy recomendable que ciertas pruebas las realice personal externo al equipo de programación, para detectar errores que a lo mejor los desarrolladores pasaron por alto."
+        },
+        {
+          "type": "text",
+          "content": "Los planes de prueba son un documento en el que se detallan las pruebas a realizar y que normalmente cubre los siguientes aspectos:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "1. Introducción", "content": "Una pequeña introducción al software desarrollado." },
+            { "title": "2. Módulos o partes del software por probar", "content": "Se detallan estas partes o módulos." },
+            { "title": "3. Características del software por probar", "content": "Individual y en conjunto." },
+            { "title": "4. Características del software que no ha de probarse", "content": "Se detallan las características que quedan fuera del alcance de las pruebas." },
+            { "title": "5. Enfoque de las pruebas", "content": "Aquí se detallan los responsables de las pruebas, la planificación de dichas pruebas, cuánto van a durar, etc." },
+            { "title": "6. Criterios de validez o invalidez del software", "content": "En esta fase se detalla qué criterios ha de cumplir el software para ser aprobado como válido." },
+            { "title": "7. Proceso de pruebas", "content": "Proceso y especificación de las pruebas a realizar." },
+            { "title": "8. Requerimientos del entorno", "content": "Comunicaciones, herramientas, etc. Necesidades para la realización de pruebas." },
+            { "title": "9. Homologación o aprobación del plan", "content": "Firma de los interesados en el software y responsables del proyecto para aprobar este plan de prueba." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Las demás fases del proceso de pruebas consisten en cumplir con este plan preestablecido."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "3.1.1. Casos de prueba",
+      "short": "Casos de prueba",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En la fase de pruebas de un software se diseñan y preparan los casos de prueba creados para encontrar fallos en el programa desarrollado. Lo más importante aquí es no malgastar el tiempo en redundancias, es decir, que cada prueba se enfoque a una parte del software en especial, porque si se prueba algo y funciona, no hay necesidad de volver a probarlo."
+        },
+        {
+          "type": "text",
+          "content": "Las pruebas no deben constar de amplia complejidad, porque entonces puede que no se encuentre el origen del fallo, pero tampoco deben ser muy sencillas, pues podrían no detectar los fallos. El diseño de los casos de prueba es muy importante, porque en la mayoría de los casos los fallos que se encontrarán son los que se van buscando y no otros; por eso hay que contemplar varias posibilidades y prestar atención a esta parte del diseño de pruebas."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "3.1.2. Codificación y ejecución de las pruebas",
+      "short": "Codificación pruebas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando se han diseñado los casos de prueba, la infraestructura debe adecuarse para que se puedan realizar estos casos. En la mayoría de los casos deberán codificarse, dando lugar a un set o conjunto de datos. En dichos sets se van a almacenar los datos válidos e inválidos y ciertos datos que se encuentran fuera de rango o disparatados. Además, las máquinas sobre las que se efectuarán las pruebas deberán contar con los recursos y el software necesarios."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "3.2. Tipos de pruebas: funcionales, estructurales y regresión",
+      "short": "Tipos de pruebas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El tipo de pruebas que se pueden realizar es muy variado. Las pruebas funcionales buscan que los componentes del software funcionen de acuerdo con el objetivo de su diseño: lo que se testea aquí son las funcionalidades o características que ofrece el sistema, es decir, qué hace. El realizador de pruebas o tester se basa en la documentación elaborada durante el desarrollo del software, además de solicitar que ciertos usuarios finales del aplicativo también testeen el software, puesto que ellos saben qué debe ejecutar. Estas últimas son las llamadas pruebas de caja negra: aquí no se evalúa el funcionamiento interno del sistema, sino, de nuevo, qué funciones realiza. Las pruebas de seguridad también son funcionales, y comprueban qué fallos de seguridad pueden acarrear las funciones del sistema, sobre todo cuando este interactúa con otros sistemas, de los que puede haber fallos de compatibilidad."
+        },
+        {
+          "type": "text",
+          "content": "Aunque siguen siendo pruebas de caja negra, existen las pruebas no funcionales, que se encargan de comprobar el funcionamiento interno del sistema; este tipo de pruebas son pruebas de estrés, de fiabilidad, etc. Hay otro tipo de pruebas, las de caja blanca, que se basan en técnicas de análisis de código y que constan de pruebas estructurales, donde se examina la aplicación y su arquitectura de manera más profunda. También existen las pruebas de regresión o repetidas, que son las que se realizan repitiendo la prueba cuando se ha modificado algo en la aplicación, para comprobar que los cambios no han afectado al software; este tipo de pruebas no se usa para el descubrimiento de errores, sino para asegurarse de que no existen ciertos errores. Las pruebas de regresión suelen estar automatizadas y agrupadas en conjuntos llamados regression test suites."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Tipo de prueba", "title": "Funcionales", "desc": "Comprueban que los componentes del software funcionan de acuerdo con el objetivo de su diseño; son pruebas de caja negra, basadas en la documentación del desarrollo y en el testeo de usuarios finales." },
+            { "kicker": "Tipo de prueba", "title": "No funcionales", "desc": "Siguen siendo pruebas de caja negra, pero se encargan de comprobar el funcionamiento interno del sistema, como las pruebas de estrés o de fiabilidad." },
+            { "kicker": "Tipo de prueba", "title": "Estructurales (caja blanca)", "desc": "Se basan en técnicas de análisis de código y examinan la aplicación y su arquitectura de manera más profunda." },
+            { "kicker": "Tipo de prueba", "title": "De regresión o repetidas", "desc": "Se realizan repitiendo la prueba cuando se ha modificado algo en la aplicación, para comprobar que los cambios no la han afectado; suelen estar automatizadas en regression test suites." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "3.3. Pruebas de caja blanca",
+      "short": "Caja blanca",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las pruebas de caja blanca, también denominadas clear box testing, consisten en emplear técnicas de análisis del código fuente del programa para detectar errores en las distintas partes de este. Hay varias clases de este tipo de pruebas:"
+        },
+        {
+          "type": "chips",
+          "items": ["Pruebas de cubrimiento", "Pruebas de condiciones", "Pruebas de bucles"]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "3.4. Pruebas de caja negra",
+      "short": "Caja negra",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las pruebas de caja negra son las que solo comprueban el funcionamiento de la aplicación sin comprobar el código. Son las siguientes:"
+        },
+        {
+          "type": "chips",
+          "items": ["Pruebas de interfaces", "Pruebas de clases de equivalencia de datos", "Pruebas de valores límite"]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "3.4.1. Pruebas de clases de equivalencia de datos",
+      "short": "Equivalencia datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Mientras se prueba un software, se puede imaginar que hay que generar un usuario y una clave de acceso al sistema. Por motivos de seguridad, tanto el usuario como la contraseña deben tener mayúsculas y minúsculas, letras y caracteres alfanuméricos, además de una extensión mínima de 8 caracteres. Para probar el funcionamiento de esto hay que crear clases de equivalencia tanto para el código de usuario como para la contraseña, pero también hay que ver clases inválidas para asegurarse de que no se aceptan. Un ejemplo sería:"
+        },
+        {
+          "type": "table",
+          "headers": ["Campo", "Clase válida", "Clase inválida"],
+          "rows": [
+            ["Usuario", "Pepe123#", "Jose"],
+            ["Contraseña", "$Cambiame321", "1234567890"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "3.4.2. Prueba de valores límites",
+      "short": "Valores límites",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Estas pruebas se complementan con las pruebas de particiones y tienen como objetivo comprobar que los valores que debe recibir la aplicación son los correctos para comprobar su funcionamiento. Por ejemplo, en una aplicación de cita médica, si solo deja solicitar una cita al día, se puede probar la solicitud de dos citas: si esto funciona, quiere decir que realmente hay un error. También se podría hacer en una calculadora que solo permita introducir números positivos del uno al mil: si se insertan valores negativos o mayores de mil, al estar fuera de rango, también debería fallar. No obstante, también hay que probar valores válidos para asegurarse de que funciona bien. El objetivo de este tipo de pruebas es comprobar que los límites se han establecido correctamente en las comparaciones."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "3.4.3. Prueba de interfaces",
+      "short": "Prueba interfaces",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las GUI o interfaces de usuario deben probarse por lo general con la denominada prueba de interfaces. Una interfaz es, por lo general, una serie de objetos con ciertas propiedades en conjunto; cada vez que se hace clic o se introducen valores en las interfaces, los objetos que la componen van adquiriendo ciertos valores durante la ejecución del programa. Dependiendo de los valores que la interfaz reciba desde la entrada, la salida será de un modo u otro, pero en estas pruebas debe darse la salida esperada; por eso es importante conocer la funcionalidad del programa previamente al testeo."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Cómo testear una interfaz", "content": "El primer consejo a la hora de testear una interfaz es realizar todo lo que figure en el manual de usuario para su funcionamiento. Lo mejor en este punto es trabajar con valores reales para comprobar que las salidas son las esperadas. Si se llega a este tipo de prueba con el software, es común que el testeo sea más serio, puesto que está cerca de instalarse en producción." },
+            { "title": "Testear la usabilidad", "content": "En este testeo se busca comprobar que el software generado cumple con los resultados que espera el usuario final; se trabaja como lo va a hacer el usuario final, usando datos reales para su comprobación. Este tipo de testeo tiene, sobre todo, la finalidad de que el usuario se encuentre cómodo en su manejo, pues solo él puede indicar si se trata de una aplicación tediosa o dificultosa de usar; si es así, se realizan los cambios oportunos para su fácil manejo, pues el cliente final es quien tiene que usar dicho software. Los test de usabilidad se encuentran generalmente integrados en el ciclo de vida de desarrollo de software, y la usabilidad no se debe tener en cuenta únicamente cuando se realizan las pruebas, sino también en el diseño de la interfaz; por eso es necesario plantearse antes del diseño si los usuarios comprenderán cómo funciona la interfaz de una manera sencilla y si la interfaz es lo suficientemente rápida y eficiente para el trabajo del usuario. Todo lo que se pueda añadir para mejorar la usabilidad, como atajos de teclado, autocompletados o guardado de secuencias, añadirá un valor extra al software." },
+            { "title": "Testear la accesibilidad", "content": "Cuando se habla de accesibilidad no solo se hace referencia a que cualquier tipo de usuario pueda acceder, sino también a que haya frameworks de test automatizados que cuenten con acceso. Además, un software cuenta con una amplia accesibilidad si todo tipo de usuarios, independientemente de que cuenten con ciertas discapacidades, pueden acceder a sus funciones de manera correcta y sencilla; hay ciertos estándares que ya regulan y obligan a que todo software tenga un nivel medio de accesibilidad implementado. En ciertos casos, incluso expertos en accesibilidad deben testear el software y realizar una auditoría para comprobar que los mínimos exigidos se encuentran presentes." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "3.5. Herramientas de depuración de código",
+      "short": "Herramientas depuración",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las herramientas de depuración de código pueden usarse de diferente manera; por ejemplo, existe JUnit, un framework que da la oportunidad de realizar pruebas de repetición. Esto consiste generalmente en diseñar una prueba en concreto para cierta aplicación, que se ejecuta varias veces en busca de distintos errores. Estas pruebas deben ejecutarse cada vez que se haya modificado el código, para ir verificando que los cambios no alteran su funcionamiento."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "3.6. Planificación de pruebas",
+      "short": "Planificación pruebas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Nada más empezar con el diseño de software es necesario plantearse qué tipo de pruebas se van a realizar y en qué punto van a ser realizadas. Cuando se trata de un proyecto de gran envergadura, se seguirán las pruebas que se tratan a continuación; si, por otro lado, el proyecto es pequeño o de bajo presupuesto, será decisión de los encargados del proyecto determinar las pruebas a seguir."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "3.6.1. Pruebas unitarias",
+      "short": "Pruebas unitarias",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Estas pruebas normalmente se dan durante las primeras fases del desarrollo del software. Es importante no retrasarlas mucho, porque luego habrá que integrar todas las demás partes del proyecto y, en caso de fallos, costará más encontrarlos y repararlos. Cuando se trabaja con programación orientada a objetos, las pruebas unitarias se realizan a nivel de objeto y después a nivel de librerías; un paquete o librería no tendría efecto de comprobación si no se han comprobado antes los objetos individualmente."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "3.6.2. Pruebas de integración",
+      "short": "Pruebas integración",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Si ya se han probado individualmente todos los componentes, es el momento de pasar a la integración de los módulos. Estas pruebas se realizan siempre al final del diseño y al final de la codificación del programa o aplicación. Hay tanto pruebas de integración ascendentes como pruebas de integración descendentes: se pueden probar los módulos de más general a más específico, o al contrario."
+        },
+        {
+          "type": "text",
+          "content": "Como muestra la Imagen 1 de la unidad (\"Pruebas de integración ascendente y descendente\"), en el esquema de integración ascendente los módulos Mod A y Mod B de nivel inferior confluyen en un módulo Mod E de nivel superior, que a su vez forma parte de un nivel junto a otro módulo, Mod D; en el esquema de integración descendente, un módulo superior, Mod C, se relaciona con los módulos de nivel inferior Mod A y Mod B, partiendo de un nivel superior formado por dos módulos Mod E. La imagen incluye una leyenda con tres categorías para los módulos:"
+        },
+        {
+          "type": "chips",
+          "items": ["Ya probado", "En pruebas", "Sin probar o simulado"]
+        },
+        {
+          "type": "text",
+          "content": "Aunque ambas filosofías son contrarias, el objetivo siempre va a ser que el sistema en conjunto funcione de manera correcta."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "3.6.3. Pruebas de aceptación o validación",
+      "short": "Aceptación/validación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En las pruebas de aceptación se comprueba el programa al completo. No solo se comprobarán los requisitos del programa y su funcionamiento individualmente, también se observará si se cuenta con algún fallo técnico y si el funcionamiento del programa en general se mantiene en el tiempo. En esta fase se realizan sobre el software pruebas de carga y de estrés, para observar el rendimiento del sistema en casos en los que el pico de trabajo sea muy alto, esperando siempre una buena aceptación de estos casos. Aquí tenemos dos tipos de pruebas:"
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Alfa", "def": "Se comprueba el funcionamiento del sistema en un entorno cerrado con unas ciertas características predefinidas." },
+            { "term": "Beta", "def": "Los usuarios finales testean el sistema sin el control del desarrollador." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "3.6.4. Automatización de pruebas",
+      "short": "Automatización pruebas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando las pruebas son de regresión, es decir, se repiten en varias ocasiones, es recomendable automatizarlas para no perder mucho tiempo y asegurarse de que siempre se realiza la misma prueba. Para poder realizar estas automatizaciones es necesario contar con una documentación bien estructurada que ayude a saber qué datos se han ido usando y qué tipo de pruebas deben repetirse, además de su periodo de repetición."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "3.7. Calidad del software",
+      "short": "Calidad del software",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La calidad que tenga un software es un aspecto fundamental a tratar cuando se desarrolla, pues dependiendo de que tenga más o menos calidad, nuestro software competirá mejor o peor de cara al mercado. Debido a la estructura con la que cuenta un software, es mucho más difícil determinar su calidad, y su proceso de garantía es igual de complicado. Los sistemas que se desarrollen no deben tener fallos y, además, deben cumplir con las garantías que el cliente solicita; existen multitud de tipos de software, desde sistemas empotrados hasta software en electrodomésticos de uso diario. Para determinar la calidad de un sistema no solo se tiene en cuenta su funcionamiento, sino también, por ejemplo, el soporte que ofrezca la aplicación con respecto a futuros problemas, así como el mantenimiento que se vaya a hacer. Para la valoración total de la calidad de un sistema se evalúa la aplicación al completo y su rendimiento."
+        },
+        {
+          "type": "text",
+          "content": "Las mediciones de cómo rinde un sistema se pueden hacer desde el usuario, evaluando los tiempos de respuesta, o desde el sistema en que se aloje, comprobando su gasto de recursos. Varias medidas que se tienen en cuenta son, por ejemplo, la capacidad de ejecución o la carga de trabajo que conlleva en el sistema anfitrión. Es necesario que, para que la evaluación sea correcta, nos atengamos a diferentes puntos de vista, para poder verlo desde varios ámbitos."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Prueba de rendimiento", "title": "Pruebas de carga", "desc": "Se realizan sobre el sistema lanzando a este una serie de simulaciones de carga reales, bajas, medias y altas, para comprobar cómo responde en tiempos de ejecución y en gasto de recursos el software." },
+            { "kicker": "Prueba de rendimiento", "title": "Pruebas de estrés", "desc": "Consisten en elevar la carga del equipo poco a poco, para ver cómo va funcionando la aplicación conforme esta carga aumenta hasta niveles extremos." },
+            { "kicker": "Prueba de rendimiento", "title": "Pruebas de estabilidad o de picos", "desc": "Se mantiene una carga constante o se va cambiando drásticamente, de manera respectiva. Estas pruebas se pueden realizar también con software de terceros." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "3.7.1. Medidas o métricas de calidad del software",
+      "short": "Métricas de calidad",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los criterios de calidad con los que debe contar un software se definen cuando se comienza el proyecto y no deben moverse. Todos y cada uno de los criterios que se especifiquen deben poder medirse, y los dos criterios más comunes son el número de errores por un número determinado de líneas de código y el número medio de revisiones realizadas a una función o módulo de programa. Para ir evaluando estos criterios se suelen realizar revisiones técnicas formales o RTF."
+        },
+        {
+          "type": "text",
+          "content": "Las medidas para evaluar los principales criterios de calidad son las siguientes:"
+        },
+        {
+          "type": "chips",
+          "items": ["Tolerancia a errores", "Facilidad de expansión", "Independencia de la plataforma del hardware", "Modularidad", "Estandarización de los datos"]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Procedimiento de prueba", "def": "Detalla qué se quiere conseguir con una prueba, qué se va a probar y cómo se va a realizar." },
+    { "term": "Plan de pruebas", "def": "Documento que detalla las pruebas a realizar sobre un software, con aspectos como la introducción, los módulos a probar, las características a probar y a no probar, el enfoque, los criterios de validez, el proceso de pruebas, los requerimientos del entorno y la homologación del plan." },
+    { "term": "Caso de prueba", "def": "Prueba diseñada y preparada en la fase de pruebas de un software para encontrar fallos en el programa desarrollado." },
+    { "term": "Prueba de caja blanca (clear box testing)", "def": "Prueba que emplea técnicas de análisis del código fuente del programa para detectar errores en sus distintas partes; incluye pruebas de cubrimiento, de condiciones y de bucles." },
+    { "term": "Prueba de caja negra", "def": "Prueba que solo comprueba el funcionamiento de la aplicación sin comprobar el código; incluye pruebas de interfaces, de clases de equivalencia de datos y de valores límite." },
+    { "term": "Prueba de regresión", "def": "Prueba repetida que se realiza cuando se ha modificado algo en la aplicación, para comprobar que los cambios no han afectado al software; no se usa para descubrir errores, sino para asegurarse de que no existen." },
+    { "term": "JUnit", "def": "Framework que permite realizar pruebas de repetición: se diseña una prueba para una aplicación y se ejecuta varias veces en busca de distintos errores cada vez que se modifica el código." },
+    { "term": "Prueba Alfa", "def": "Prueba de aceptación en la que se comprueba el funcionamiento del sistema en un entorno cerrado con unas ciertas características predefinidas." },
+    { "term": "Prueba Beta", "def": "Prueba de aceptación en la que los usuarios finales testean el sistema sin el control del desarrollador." },
+    { "term": "RTF (revisión técnica formal)", "def": "Revisión que se realiza para ir evaluando los criterios de calidad del software." }
+  ],
+  "quiz": [
+    {
+      "question": "Según la unidad, ¿qué detalla un procedimiento de prueba?",
+      "options": ["Qué se quiere conseguir con la prueba, qué se va a probar y cómo se va a realizar", "Solo el presupuesto económico destinado a las pruebas", "El código fuente completo de la aplicación", "El manual de usuario del software"],
+      "correct": 0,
+      "explanation": "El temario indica que el procedimiento de prueba detalla qué queremos conseguir realizando una prueba, qué se va a probar y cómo se va a realizar la prueba."
+    },
+    {
+      "question": "En el ejemplo de clases de equivalencia de datos de la unidad, ¿cuál de las siguientes es una clase válida de contraseña?",
+      "options": ["Jose", "$Cambiame321", "1234567890", "admin"],
+      "correct": 1,
+      "explanation": "El temario pone como ejemplo de clase válida de contraseña \"$Cambiame321\", frente a \"1234567890\" como clase inválida, ya que debe tener mayúsculas, minúsculas y caracteres alfanuméricos."
+    },
+    {
+      "question": "Según la unidad, ¿qué es JUnit?",
+      "options": ["Un lenguaje de programación orientado a objetos", "Una interfaz gráfica de usuario", "Un framework que permite realizar pruebas de repetición", "Un sistema operativo para pruebas de estrés"],
+      "correct": 2,
+      "explanation": "El temario explica que JUnit es un framework que da la oportunidad de realizar pruebas de repetición, diseñando una prueba que se ejecuta varias veces en busca de distintos errores."
+    },
+    {
+      "question": "Según la unidad, ¿qué diferencia hay entre las pruebas Alfa y las pruebas Beta?",
+      "options": ["Ambas las realiza el mismo equipo de desarrolladores en producción", "Las pruebas Alfa las realizan los usuarios finales sin control del desarrollador", "No existe diferencia, son sinónimos", "En las pruebas Alfa se comprueba el sistema en un entorno cerrado con características predefinidas, mientras que en las Beta los usuarios finales testean el sistema sin el control del desarrollador"],
+      "correct": 3,
+      "explanation": "El temario distingue las pruebas Alfa, en un entorno cerrado con características predefinidas, de las pruebas Beta, en las que los usuarios finales testean el sistema sin el control del desarrollador."
+    },
+    {
+      "question": "Según la unidad, en las pruebas de integración, ¿qué se puede hacer con los módulos?",
+      "options": ["Probarlos de más general a más específico, o al contrario", "Solo se pueden probar en orden alfabético", "No se pueden probar módulos por separado", "Se prueban únicamente en la fase de mantenimiento"],
+      "correct": 0,
+      "explanation": "El temario indica que hay pruebas de integración ascendentes y descendentes, y que los módulos se pueden probar de más general a más específico, o al contrario."
+    },
+    {
+      "question": "¿Cuál de las siguientes NO es una clase de prueba de caja blanca según la unidad?",
+      "options": ["Pruebas de cubrimiento", "Pruebas de clases de equivalencia de datos", "Pruebas de condiciones", "Pruebas de bucles"],
+      "correct": 1,
+      "explanation": "El temario sitúa las pruebas de clases de equivalencia de datos entre las pruebas de caja negra, mientras que las pruebas de cubrimiento, de condiciones y de bucles son clases de prueba de caja blanca."
+    },
+    {
+      "question": "Según la unidad, ¿cuáles son los dos criterios de calidad más comunes que se pueden medir en un software?",
+      "options": ["El número de líneas de código y el lenguaje de programación utilizado", "El coste del proyecto y el número de desarrolladores", "El número de errores por un número determinado de líneas de código y el número medio de revisiones realizadas a una función o módulo", "El tiempo de desarrollo y el número de reuniones con el cliente"],
+      "correct": 2,
+      "explanation": "El temario señala que los dos criterios más comunes son el número de errores por un número determinado de líneas de código y el número medio de revisiones realizadas a una función o módulo de programa."
+    },
+    {
+      "question": "En el ejemplo de la calculadora de la unidad sobre pruebas de valores límite, ¿qué rango de valores debería aceptar la aplicación?",
+      "options": ["Cualquier número, positivo o negativo", "Solo números negativos", "Números del cero al cien", "Números positivos del uno al mil"],
+      "correct": 3,
+      "explanation": "El temario pone como ejemplo una calculadora que solo debe dejar introducir números positivos del uno al mil, de forma que los valores negativos o mayores de mil, al estar fuera de rango, deberían fallar."
+    }
+  ],
+  "_sources": {
+    "s1": "U3 Diseño y realización de pruebas.pdf, p. 4",
+    "s2": "U3 Diseño y realización de pruebas.pdf, p. 5",
+    "s3": "U3 Diseño y realización de pruebas.pdf, p. 5",
+    "s4": "U3 Diseño y realización de pruebas.pdf, p. 6",
+    "s5": "U3 Diseño y realización de pruebas.pdf, p. 7",
+    "s6": "U3 Diseño y realización de pruebas.pdf, p. 7",
+    "s7": "U3 Diseño y realización de pruebas.pdf, p. 7",
+    "s8": "U3 Diseño y realización de pruebas.pdf, p. 8",
+    "s9": "U3 Diseño y realización de pruebas.pdf, pp. 8-9",
+    "s10": "U3 Diseño y realización de pruebas.pdf, p. 9",
+    "s11": "U3 Diseño y realización de pruebas.pdf, p. 10",
+    "s12": "U3 Diseño y realización de pruebas.pdf, p. 10",
+    "s13": "U3 Diseño y realización de pruebas.pdf, pp. 10-11",
+    "s14": "U3 Diseño y realización de pruebas.pdf, p. 11",
+    "s15": "U3 Diseño y realización de pruebas.pdf, p. 11",
+    "s16": "U3 Diseño y realización de pruebas.pdf, p. 12",
+    "s17": "U3 Diseño y realización de pruebas.pdf, p. 13"
+  }
+}

@@ -1,0 +1,527 @@
+{
+  "subject": "bd",
+  "unit": 2,
+  "title": "Base de datos relacionales",
+  "intro": "La Unidad 2 presenta el origen y los fundamentos del diseño de bases de datos relacionales. Los primeros atisbos del diseño relacional se dan en los años 60 y 70 de la mano del investigador de IBM Edgar Frank Codd, que publica el trabajo Un modelo relacional de datos para grandes bancos de datos compartidos, donde propone una serie de instrucciones lógicas y algebraicas para gestionar de manera eficiente la información dentro de las bases de datos. El modelo relacional se caracteriza por las relaciones que se establecen entre los datos, que definen la estructura lógica necesaria para entender cómo se almacena la información, y hace ver la base de datos como una serie de relaciones que se manipulan mediante un lenguaje relacional estándar: SQL (Structured Query Language), implementado en los SGBD (Sistemas Gestores de Bases de Datos), que facilitan la comunicación entre la base de datos, el usuario y las aplicaciones. Codd planteó cuatro objetivos para este modelo: independencia lógica y física de los datos, flexibilidad y seguridad, estandarización lógica y simplicidad. A partir de ahí, la unidad recorre la modelización conceptual del software, el diccionario de datos, el modelo conceptual de datos y la arquitectura ANSI/SPARC, las etapas del diseño de una base de datos, el diagrama entidad/relación (entidades, relaciones, cardinalidad y modalidad, atributos de relación, claves primarias y candidatas) con un ejemplo completo, y el diagrama entidad/relación extendido con sus restricciones, jerarquías, generalizaciones y agregación.",
+  "objectives": [
+    "Ubicar el diseño de bases de datos relacionales en el marco del análisis de desarrollo del software.",
+    "Familiarizarse con el concepto de diccionario de datos.",
+    "Comprender la utilidad del diagrama entidad/relación como herramienta primordial en el diseño de bases de datos relacionales.",
+    "Dominar los conceptos y la terminología asociados al diagrama entidad/relación.",
+    "Describir apropiadamente la cardinalidad y modalidad de una relación.",
+    "Conocer los elementos que definen el diagrama entidad/relación extendida."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "2.1. Modelización conceptual del software",
+      "short": "Modelización conceptual",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Todos los sistemas de información parten de un problema a solucionar, y para resolverlo es necesario examinar las necesidades que hay que cubrir. Roger S. Pressman propuso una metodología para realizar este análisis, que toma el diccionario de datos como centro de la arquitectura y se centra en el contexto relacional, dividiendo la problemática en tres ámbitos distintos representados mediante herramientas gráficas."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Ámbito", "title": "Descripción de objetos de datos", "desc": "Se representan los objetos de datos y sus relaciones mediante el diagrama de entidad/relación (DER)." },
+            { "kicker": "Ámbito", "title": "Especificación de proceso", "desc": "Identifica todas las funciones que debe desarrollar el sistema, cómo se relacionan entre ellas y cómo se transforma la información al pasar por ellas. Se expresa con el diagrama de flujo de datos (DFD)." },
+            { "kicker": "Ámbito", "title": "Especificación de control", "desc": "Muestra los estados en los que se va a encontrar el sistema a medida que avanza el proceso, y las transiciones que hacen cambiar esos estados, mediante el diagrama de transición de estados (DTE)." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En el temario de bases de datos, y dado que es la problemática que nos ocupa, nos vamos a centrar en el primero de estos tres ámbitos: la descripción de objetos de datos mediante el diagrama entidad/relación."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "2.1.1. Modelización de datos",
+      "short": "Modelización de datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A la hora de desarrollar un sistema de información, los datos se van modelando en varias fases sucesivas."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "Fase 1", "label": "Modelo conceptual de datos", "detail": "Se crea nada más comenzar el proceso de análisis." },
+            { "year": "Fase 2", "label": "Modelo lógico de datos", "detail": "Se da forma al modelo conceptual mediante el diagrama entidad/relación." },
+            { "year": "Fase 3", "label": "Modelo físico de datos", "detail": "Al comenzar a diseñar el software, se va perfeccionando el diagrama entidad/relación hasta convertirlo en un modelo físico." },
+            { "year": "Fase 4", "label": "Implantación en el SGBD", "detail": "De manera final, se implanta el modelo en el sistema gestor de bases de datos elegido." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "2.1.2. Diccionario de datos",
+      "short": "Diccionario de datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El diccionario de datos, o metabase, se encarga de almacenar los datos sobre los datos, los llamados metadatos. Es una herramienta de uso recurrente para un desarrollador de software a la hora de encontrar información sobre los distintos elementos de una base de datos. En este diccionario se categorizan los datos de manera lógica, incluyendo descripciones, significado, estructura y consideraciones de edición, uso y seguridad de dichos datos."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "2.1.3. Modelo conceptual de datos (MCD)",
+      "short": "Modelo conceptual (MCD)",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El modelo conceptual de datos (MCD) representa una visión estática y estructurada de los datos, identificando la estructura interna de los datos y las relaciones que existen entre las propias entidades. Para ser válido, tiene que contener toda la información que se maneja en el sistema, el estado final de los datos debe quedar representado, y todos los cambios que se realicen en el sistema de información deben reflejarse en el modelo de datos, y viceversa. Esta modelización conceptual de datos se lleva a cabo, en la gran mayoría de las ocasiones, mediante un diagrama entidad/relación."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "2.1.3. Arquitectura ANSI/SPARC",
+      "short": "Arquitectura ANSI/SPARC",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En 1975, el grupo ANSI propuso la estandarización de la arquitectura o modelo X3/SPARC, también llamada ANSI-SPARC: un estándar de diseño abstracto para los sistemas de gestión de bases de datos que busca dar independencia de los usuarios respecto a los datos. Aunque la gran mayoría de bases de datos utilizan esta arquitectura, nunca llegó a convertirse en un estándar formal. La arquitectura define tres niveles de abstracción."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Nivel", "title": "Externo", "desc": "Punto de vista de cada usuario. Consta de las distintas visiones que tienen los usuarios de la base de datos." },
+            { "kicker": "Nivel", "title": "Conceptual", "desc": "Punto de vista de todos los usuarios. El esquema es la visión común de la base de datos: especifica su contenido de información independientemente de cómo se almacene." },
+            { "kicker": "Nivel", "title": "Interno", "desc": "Punto de vista de la máquina. Especifica cómo se representan los datos, en qué orden se almacenan los registros, qué índices y punteros se han creado y qué esquema de dispersión se ha utilizado, si es el caso." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Todo sistema de gestión de bases de datos que separe los tres niveles debe tener correspondencias entre los esquemas, para transformar las peticiones de los usuarios y los resultados de un nivel al siguiente; sin embargo, la mayoría de los sistemas no separan los tres niveles por completo. La independencia de datos hace que cada nivel de la arquitectura sea inmune a los cambios en los niveles de debajo: la independencia de datos lógica se refiere a la inmunidad de los esquemas externos frente a los cambios en el esquema conceptual, y la independencia de datos física se refiere a la inmunidad del esquema conceptual frente a los cambios en el esquema interno."
+        },
+        {
+          "type": "text",
+          "content": "Los niveles externo y conceptual se conocen como modelos lógicos, mientras que el nivel interno se conoce como modelo físico. A su vez, los modelos lógicos pueden dividirse en conceptuales, que describen el mundo real sin tener en cuenta la tecnología (por ejemplo, el modelo entidad-relación o UML para objetos), y convencionales, orientados a la implementación del mundo real en un SGBD (por ejemplo, el modelo jerárquico, en red o relacional)."
+        },
+        {
+          "type": "table",
+          "headers": ["Conceptual", "Convencional"],
+          "rows": [
+            ["No tiene por qué implementarse en SGBD", "Están implementados en SGBD"],
+            ["Es independiente del SGBD", "Es dependiente del SGBD"],
+            ["Tiene un nivel de abstracción", "Es más cercano a la máquina"],
+            ["Mayor capacidad semántica", "Menor capacidad semántica"],
+            ["Enfocado al diseño de alto nivel", "Enfocado a la implementación"],
+            ["Interfaz usuario/informático", "Interfaz informático/sistema"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "2.2. Diseño de base de datos",
+      "short": "Diseño de BD",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El diseño de una base de datos es el proceso en el que se define la estructura de los datos que debe tener la base de datos de un sistema de información determinado. Este proceso implica, por lo general, varias etapas sucesivas."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "Etapa 1", "label": "Análisis de requisitos", "detail": "Se determina el propósito y el alcance de la base de datos, así como el problema y los requisitos que debe cubrir." },
+            { "year": "Etapa 2", "label": "Diseño conceptual", "detail": "Se crea una representación de alto nivel de los datos y de las relaciones entre los elementos de datos, sin tener en cuenta el tipo de base de datos. El diagrama entidad-relación (E/R) es la mejor forma de representarlo, con los datos obtenidos en la etapa de requisitos." },
+            { "year": "Etapa 3", "label": "Diseño lógico", "detail": "Se transforma el modelo conceptual en una representación más detallada, utilizando un sistema de gestión de base de datos específico (relacional, orientado a objetos, documental, etc.)." },
+            { "year": "Etapa 4", "label": "Diseño físico", "detail": "Se optimiza la base de datos en términos de rendimiento, seguridad y capacidad de almacenamiento." },
+            { "year": "Etapa 5", "label": "Implementación y población", "detail": "Se implementa la base de datos y se incorporan los datos." },
+            { "year": "Etapa 6", "label": "Pruebas y validación", "detail": "Se comprueba que la base de datos cumple con los requisitos y funciona como se espera." },
+            { "year": "Etapa 7", "label": "Mantenimiento y actualización", "detail": "Se mantiene la base de datos con el tiempo, reflejando los cambios en las necesidades de datos de la organización." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "2.3. Diagrama entidad/relación (E/R)",
+      "short": "Diagrama E/R",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En la etapa de diseño conceptual se realiza la representación de alto nivel del problema general que se plantea y se analiza en la etapa de requerimientos. La mejor forma de realizar esta representación es mediante el diagrama entidad/relación. Según Métrica-3, un diagrama E/R se define como una técnica cuyo objetivo es la representación y definición de todos los datos que se introducen, almacenan, transforman y producen dentro de un sistema de información, sin tener en cuenta las necesidades de la tecnología existente ni otras restricciones."
+        },
+        {
+          "type": "table",
+          "headers": ["Elemento", "Representación gráfica"],
+          "rows": [
+            ["Entidad", "Rectángulo"],
+            ["Atributo", "Elipse (óvalo)"],
+            ["Relación", "Rombo"],
+            ["Conexión", "Línea entre atributos y relaciones"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Es necesario recalcar la importancia de la independencia respecto al resultado y a la implementación que se dé al final. El diagrama sirve para obtener la solución al problema planteado de manera indiferente al SGBD que se vaya a usar, de modo que no debe reflejar ninguna característica del tipo de SGBD elegido."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "2.3.1. Entidad",
+      "short": "Entidad",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Una entidad es un concepto abstracto que hace referencia a un objeto real o abstracto. Su existencia depende solo de sí misma y es necesario que su identificación sea clara y precisa. Es el elemento principal del modelo entidad/relación y se nombra con un sustantivo en singular que encierra un concepto que el analista debe identificar; un ejemplo puede ser Trabajador. Las entidades contienen elementos concretos referentes a sí mismas, llamados ocurrencias o instancias: cada trabajador en concreto es una ocurrencia de la entidad Trabajador."
+        },
+        {
+          "type": "text",
+          "content": "Dentro de cada ocurrencia, para poder distinguirlas, hay que tener otros datos asociados (nombre, dirección, DNI, número de teléfono, etc.); estos datos son los atributos, y tienen un valor asociado. Opcionalmente se puede indicar el tipo de dato de un atributo (número, cadena, fecha, booleano), separado por dos puntos para diferenciar el nombre del campo de su tipo."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Característica de entidad", "title": "Mismo número de atributos", "desc": "Todas las ocurrencias deben tener el mismo número de atributos, aunque carezcan de algún valor." },
+            { "kicker": "Característica de entidad", "title": "Sin duplicidad", "desc": "No puede haber dos ocurrencias con los mismos valores para todos sus atributos, porque sería una duplicidad." },
+            { "kicker": "Característica de entidad", "title": "Atributos opcionales", "desc": "Los atributos opcionales se indican con la especificación [0..1]." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Gráficamente, una entidad se representa dibujando un rectángulo con su nombre en el interior, en mayúsculas siempre que sea posible; sus atributos pueden representarse mediante óvalos (con el nombre dentro) o mediante círculos pequeños (con el nombre al lado). Otra posibilidad es usar el mismo rectángulo de la entidad dividido en dos partes: la primera con el nombre de la entidad y la segunda con sus atributos."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Entidad fuerte o regular", "content": "Es totalmente independiente de las demás entidades. Son la mayoría de las entidades." },
+            { "title": "Entidad débil", "content": "Sus ocurrencias dependen de la existencia de ocurrencias de otra entidad distinta. Una forma de distinguirla es preguntarse si la entidad puede existir sin que exista previamente otra entidad; si se elimina la entidad fuerte, debe eliminarse también la entidad débil dependiente. Por ejemplo, Libro es una entidad fuerte, porque puede existir sin tener ningún ejemplar, mientras que Ejemplar es una entidad débil, porque si no hay un libro no puede haber un ejemplar. Las entidades débiles deben serlo respecto a todas las entidades con las que se relacionan." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "2.3.2. Relación",
+      "short": "Relación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las ocurrencias de varias entidades distintas pueden tener aspectos en común, lo que da lugar a una relación entre ellas. Las relaciones se nombran usando la tercera persona del singular del indicativo de un verbo; un ejemplo podría ser la relación conduce entre camionero y camión. Gráficamente, una relación se representa dibujando un rombo con su nombre dentro. Dependiendo del número de entidades cuyas ocurrencias tienen alguna relación, se distinguen varios tipos."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Tipo de relación", "title": "Binaria", "desc": "Relaciona entre sí ocurrencias de solamente dos entidades distintas. Ejemplo: un alumno cursa alguna materia." },
+            { "kicker": "Tipo de relación", "title": "Ternaria", "desc": "Relaciona las ocurrencias de tres entidades distintas entre sí. Ejemplo: un alumno cursa una materia que pertenece a un ciclo específico." },
+            { "kicker": "Tipo de relación", "title": "N-aria", "desc": "Relaciona las ocurrencias de más de tres entidades al mismo tiempo, cuando la complejidad de la base de datos lo exige. Ejemplo: un alumno cursa el módulo de un ciclo específico en un centro en particular (relación cuaternaria, con cuatro entidades)." },
+            { "kicker": "Tipo de relación", "title": "Reflexiva", "desc": "Relaciona entre sí ocurrencias que tienen cabida en la misma entidad, porque aunque estén en la misma entidad ocupan funciones distintas. Ejemplo: varios alumnos de una clase, de los que uno debe ser el delegado de los demás." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: un pequeño consejo para el diseño de bases de datos es identificar relaciones ternarias o n-arias cuando la acción que se realice afecte de manera simultánea a todas las ocurrencias de las distintas entidades implicadas."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "2.3.3. Cardinalidad y modalidad",
+      "short": "Cardinalidad y modalidad",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para dotar de contenido lógico y estructurado a una relación hay que especificar cómo se relacionan las ocurrencias de las entidades en cuestión, gracias a una serie de ámbitos, límites y restricciones preestablecidos. La cardinalidad, o tipo de correspondencia, indica el número máximo de ocurrencias de una entidad que se pueden relacionar con una ocurrencia de la otra."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Cardinalidad", "title": "Uno a mucho (1:N)", "desc": "La ocurrencia del lado del 1 se puede relacionar con muchas del otro extremo, mientras que las del lado N solo pueden relacionarse con una como máximo. Ejemplo: una asignatura puede ser impartida por varios profesores, pero un profesor solo puede impartir una asignatura de manera normal." },
+            { "kicker": "Cardinalidad", "title": "Muchos a muchos (M:N)", "desc": "Ambas ocurrencias pueden relacionarse al mismo tiempo con varias ocurrencias del extremo opuesto. Ejemplo: un alumno puede cursar varios módulos, y un mismo módulo puede ser cursado por varios alumnos." },
+            { "kicker": "Cardinalidad", "title": "Uno a uno (1:1)", "desc": "Una ocurrencia de un extremo solo se puede relacionar con otra del extremo opuesto, en ambas direcciones. Ejemplo: un director puede dirigir un solo departamento, y un departamento solo puede tener un director." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La cardinalidad establece los límites superiores de una relación, pero no implica que esa cantidad sea obligatoria. Para resolverlo existe la modalidad, que permite establecer, dentro de la cardinalidad, unos límites mínimo y máximo de la propia ocurrencia. La modalidad se indica a ambos lados de la relación, y el valor máximo siempre coincide con el que se haya asignado mediante la cardinalidad."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Modalidad", "title": "Cero a uno (0,1)", "desc": "La ocurrencia de la entidad contraria se puede relacionar con ninguna ocurrencia de esta entidad, y como máximo con una; nunca con varias." },
+            { "kicker": "Modalidad", "title": "Uno a uno (1,1)", "desc": "La ocurrencia contraria en la relación debe relacionarse, sí o sí, con una única ocurrencia de esta entidad." },
+            { "kicker": "Modalidad", "title": "Uno a mucho (1,N)", "desc": "La ocurrencia contraria se relaciona con al menos una ocurrencia de esta entidad, y puede que con varias." },
+            { "kicker": "Modalidad", "title": "Cero a muchos (0,N)", "desc": "La ocurrencia contraria se relaciona con esta entidad pudiendo hacerlo con ninguna o con varias ocurrencias a la vez, es indiferente." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La unidad plantea un ejemplo de relación binaria 1:N en una tienda de ordenadores, con modalidad (0,1) en un lado y (0,N) en el otro; su modalidad se lee en el lado opuesto: un cliente puede comprarse ninguno o varios ordenadores, sin estar obligado a comprar ninguno; y un ordenador en concreto (no un modelo) puede ser comprado por un único cliente, o puede que no sea comprado nunca."
+        },
+        {
+          "type": "text",
+          "content": "En otro ejemplo, un autor puede escribir uno o varios libros (mínimo uno, porque si no, no sería autor), mientras que un libro únicamente puede ser escrito por un autor, siempre con modalidad mínima y máxima de uno, porque si no se escribe, no existe."
+        },
+        {
+          "type": "text",
+          "content": "En una relación M:N entre alumno y módulo, con modalidades (0,N) y (1,N), un alumno debe cursar como mínimo un módulo (si no, no sería alumno), pero puede cursar varios al mismo tiempo; y un módulo puede ser cursado por varios alumnos, pero también puede que no lo curse ninguno, si nadie se ha matriculado en él."
+        },
+        {
+          "type": "text",
+          "content": "Un último ejemplo combina cuatro entidades (alumno, ciclo, módulo y centro): un alumno puede cursar un ciclo en uno o varios centros, puede cursar uno o varios módulos, y puede cursar más de un ciclo a la vez, pero como mínimo uno; mientras que, desde el lado de alumno, la modalidad es (0,N), porque puede que no haya alumnos matriculados en algunos módulos o ciclos, y puede que varios alumnos cursen distintos módulos y ciclos a la vez."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "2.3.4. Atributos de relación",
+      "short": "Atributos de relación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Hay ocasiones en las que una propiedad afecta al mismo tiempo a dos entidades y, a su vez, tiene que ver con la relación formada entre ellas. En ese momento se crea un atributo de relación, que afecta directamente a la relación y, por tanto, a las dos o más entidades que forman parte de ella. Se representa como un atributo normal, pero no en cada entidad, sino en la propia relación."
+        },
+        {
+          "type": "text",
+          "content": "Por ejemplo, para identificar a un empleado se tiene en cuenta su código de empleado, su NIF, su nombre y su salario; y de un curso se almacena su código, su nombre y el número de horas que dura. Sin embargo, también hay que almacenar cuándo empezó dicho curso, un dato que depende tanto de cuándo lo empezó el empleado como de cuándo comienza el curso en sí; por eso, este atributo se almacena en la relación entre empleado y curso, y no en cada entidad por separado."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "2.3.5. Clave primaria y claves candidatas",
+      "short": "Clave primaria/candidata",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Siempre que se tenga una entidad, habrá un atributo o un conjunto de atributos que, por su valor, ayudan a identificar cada ocurrencia frente a todas las demás; es lo que se llama clave primaria. Es única para cada dato que se introduzca, igual que el DNI de cada persona, que no puede repetirse. En el ejemplo de un socio de una organización, con atributos código de socio, nombre, tipo, domicilio, teléfono y apellido, la clave primaria es el código de socio, porque es el único atributo que no se repite entre socios."
+        },
+        {
+          "type": "text",
+          "content": "Si los atributos se representan mediante círculos, la clave primaria se marca con un círculo relleno; si se representan mediante óvalos, la clave primaria es la palabra subrayada; y si se usa un único rectángulo con todos los atributos, la clave primaria se diferencia con las siglas <P> o <PK> en negrita."
+        },
+        {
+          "type": "text",
+          "content": "No siempre es posible identificar los datos con un solo atributo, porque este se puede repetir; en estos casos, suele ser una combinación de varios atributos la que logra una identificación única, dando lugar a una clave primaria compuesta. Es el caso de la entidad Empleado, cuya clave primaria está formada por el código de usuario y el código de empleado, porque ninguno de los dos es único por separado, pero su combinación sí lo es."
+        },
+        {
+          "type": "text",
+          "content": "Además de la clave primaria, puede existir en la misma entidad otro atributo que cumpla condiciones similares a las de una posible clave; se le llama clave candidata. Por ejemplo, en la entidad Cliente, cuya clave primaria es el código de cliente, el atributo NIF también identifica de forma única a cada cliente, por lo que es una clave candidata. Para representarla se subraya el nombre del atributo con una línea discontinua, o se marca con <U> sin negrita si se usa un único rectángulo con los atributos."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "2.3.6. Ejemplo de diagrama entidad/relación",
+      "short": "Ejemplo diagrama E/R",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La unidad plantea un sistema de venta con los siguientes requisitos: hay proveedores que ofrecen distintos productos, de los que se almacena código de proveedor, nombre, web, teléfono y dirección; de cada producto se almacena su id, nombre, stock y precio; los productos pertenecen a una categoría, de la que se almacena id, nombre y una breve descripción; los productos participan en una venta, de la que se almacena el coste total del producto vendido, el precio por unidad y la cantidad vendida; de la venta se almacena el número de factura, el descuento aplicado, la fecha y el coste final; y estas ventas las realiza un cliente, del que se almacena código, nombre, dirección y teléfono."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Entidad", "title": "PROVEEDOR", "desc": "Clave primaria: código de proveedor. Además: nombre, web, teléfono y dirección." },
+            { "kicker": "Entidad", "title": "PRODUCTO", "desc": "Clave primaria: id de producto. Además: nombre, stock y precio." },
+            { "kicker": "Entidad", "title": "CATEGORIA", "desc": "Clave primaria: id de categoría. Además: nombre y descripción." },
+            { "kicker": "Entidad", "title": "VENTA", "desc": "Clave primaria: número de factura. Además: descuento, fecha y coste final." },
+            { "kicker": "Entidad", "title": "CLIENTE", "desc": "Clave primaria: código de cliente. Además: nombre, dirección y teléfono." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Relación", "Entidades", "Cardinalidad", "Lectura"],
+          "rows": [
+            ["tiene", "PROVEEDOR – PRODUCTO", "M:N", "Un producto puede ser traído por uno o varios proveedores (mínimo uno); un proveedor puede traer uno o varios productos."],
+            ["se clasifica", "PRODUCTO – CATEGORIA", "N:1", "Una categoría puede englobar uno o varios productos (mínimo uno); un producto solo puede pertenecer a una categoría."],
+            ["participa", "PRODUCTO – VENTA", "M:N", "Un producto puede venderse en ninguna o varias ventas; una venta vende como mínimo un producto, pero puede vender varios. En esta relación se guardan los atributos coste total del producto, precio por unidad y cantidad de venta."],
+            ["compra", "CLIENTE – VENTA", "N:1", "Una venta corresponde a un único cliente; un mismo cliente puede realizar varias ventas, como mínimo una."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Para construir el diagrama se crean las entidades Proveedor, Producto, Categoria, Venta y Cliente; se añaden las relaciones entre ellas; se añaden los atributos de cada entidad y se seleccionan sus claves primarias; se añaden los atributos de relación donde corresponde; y, por último, se determinan los tipos de datos genéricos de cada atributo y cuáles de ellos son opcionales."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "2.4. Diagrama entidad/relación extendido",
+      "short": "Diagrama E/R extendido",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Tal y como se planteó en un primer momento, el diagrama entidad/relación dejaba sin solución una serie de cuestiones del modelo conceptual de datos. Por eso, algunos expertos añadieron restricciones adicionales para ampliar su capacidad semántica en ciertos casos. No se trata de un conjunto de reglas que se aplique de forma unánime en el diseño de bases de datos, pero sí hay algunos elementos muy reconocibles del diagrama entidad/relación extendido."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "2.4.1. Restricciones sobre las relaciones",
+      "short": "Restricciones relaciones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Sobre las relaciones que hay entre las entidades pueden surgir diferentes casos que implican aplicar un nivel de restricción."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Restricción", "title": "Exclusividad", "desc": "Si existe una relación, no puede existir otra al mismo tiempo. Ejemplo: un vehículo puede consumir litros de gasoil o litros de gasolina, pero nunca las dos cosas a la vez. Puede ser disjunta, si una entidad solo puede pertenecer a una única relación, o solapada, si una entidad puede pertenecer a más de una relación al mismo tiempo." },
+            { "kicker": "Restricción", "title": "Exclusión", "desc": "Si existe más de una relación entre dos entidades, ambas ocurrencias de cada entidad solo pueden usar una de ellas. Se representa con una línea discontinua entre las dos relaciones. Ejemplo: un profesor que imparte un curso o lo recibe, pero nunca las dos cosas a la vez." },
+            { "kicker": "Restricción", "title": "Inclusión", "desc": "Asocia dos ocurrencias a través de una relación que previamente pudo haber estado asociada mediante otra relación distinta. Se representa con una línea discontinua acabada en flecha hacia la relación que puede haber ocurrido antes. Ejemplo: un profesor puede haber recibido un curso antes de impartirlo." },
+            { "kicker": "Restricción", "title": "Inclusividad", "desc": "Igual que la inclusión, pero la asociación previa es obligatoria. Se representa con una flecha envolvente que apunta hacia la relación previa. Ejemplo: un profesor tiene que haber recibido obligatoriamente un curso antes de impartirlo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "2.4.2. Jerarquías y generalizaciones",
+      "short": "Jerarquías/generaliz.",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Existe una primera entidad, llamada supertipo, con una ocurrencia que se relaciona al mismo tiempo con varias ocurrencias de distintas entidades o subtipos. El supertipo comparte atributos con los subtipos, mientras que las entidades de menor jerarquía cuentan con esos atributos compartidos y con otros propios. Por ejemplo, una empresa con empleados que pueden ser asalariados fijos o estar contratados por horas: tienen algunas cosas en común, pero otras no, por lo que se usa una jerarquía."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Restricción de jerarquía", "title": "Total", "desc": "La superentidad debe pertenecer a alguna subentidad." },
+            { "kicker": "Restricción de jerarquía", "title": "Parcial", "desc": "La superentidad puede no pertenecer a ninguna subentidad." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Cuando la jerarquía parte de la entidad supertipo, las entidades subtipo ayudan a crear una especialización, que da un sentido más específico a la información que se agregue. Si, por el contrario, el punto de partida son los subtipos, se habla de generalización, que ayuda a crear un conjunto de entidades para facilitar su comprensión."
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "2.4.3. Agregación",
+      "short": "Agregación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En la agregación, varias ocurrencias de entidades distintas se agrupan en conjunto para crear una ocurrencia de otra entidad distinta. Por ejemplo, las entidades Empresa y Solicitante se podrían agrupar en otra entidad llamada Entrevista."
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "2.5. Caso práctico",
+      "short": "Caso práctico",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Durante la etapa de análisis de requisitos se plantea el siguiente problema: la fundación Vacunak ha encargado la creación de una base de datos para el registro de información sobre las vacunas que es necesario inocular a los animales de los parques naturales que gestiona."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Vacunas y dosis", "content": "Cada vacuna se identifica mediante un código alfanumérico, tiene un nombre único, una unidad de medida y, opcionalmente, una descripción. Cada vacuna requiere su aplicación en una o varias dosis; cada dosis se identifica mediante un número que se puede repetir para diferentes vacunas, y se puede almacenar textualmente la utilidad de cada dosis." },
+            { "title": "Especies, edades y dosis aplicadas", "content": "Cada especie se identifica mediante su nombre científico, y se almacena además su nombre popular, que es único, y su género, anotado textualmente. Cada edad se identifica mediante un número entero y una unidad de tiempo (día, semana, mes o año). Para cada especie, a una edad determinada, puede ser necesario aplicar varias dosis de vacunas, y de cada una se almacena un número real que indica el tamaño de la dosis en la unidad de medida de la vacuna. Puede ser necesario suministrar la misma dosis a la misma especie en diferentes momentos de su vida, y una dosis puede ser necesario inocularla a varias especies a la misma edad." },
+            { "title": "Enfermedades", "content": "Cada vacuna se usa para prevenir una determinada enfermedad, aunque una enfermedad puede prevenirse con más de una vacuna. Solo se registran en la base de datos las enfermedades que se puedan prevenir mediante, al menos, una vacuna. Cada enfermedad se identifica con un código alfanumérico y tiene un nombre único y una descripción." },
+            { "title": "Efectos secundarios", "content": "Algunas vacunas pueden originar efectos secundarios. Cada efecto secundario tiene un código alfanumérico único, un nombre y una descripción opcional. Una vacuna puede tener más de un efecto secundario, y un mismo efecto secundario puede ser producido por una o varias vacunas. De cada combinación se registra la frecuencia con la que la vacuna puede provocar ese efecto secundario: baja, media o alta." },
+            { "title": "Componentes", "content": "Se almacena también la composición de las vacunas. Cada vacuna consta de uno o varios componentes, cada uno identificado mediante un código numérico, con un nombre único y una descripción opcional. Un componente puede aparecer en una o varias vacunas." },
+            { "title": "Laboratorio", "content": "Cada vacuna es suministrada a Vacunak por un único laboratorio. Cada laboratorio se identifica mediante su nombre, y se almacena además la ciudad en la que está ubicado, un teléfono de contacto y un correo electrónico, si es conocido. Solo se almacenan laboratorios que suministran al menos una vacuna, aunque un laboratorio puede suministrar varias." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Solución del caso práctico: para elaborar los diagramas se puede emplear el software gráfico de diagramas UML gratuito Draw.io (app.diagrams.net), que se puede usar tanto de forma online como offline, ya que dispone de una versión de escritorio."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Diccionario de datos", "def": "También llamado metabase. Almacena los datos sobre los datos (metadatos): descripciones, significado, estructura y consideraciones de edición, uso y seguridad." },
+    { "term": "Modelo conceptual de datos (MCD)", "def": "Representación estática y estructurada de los datos que identifica su estructura interna y las relaciones entre las entidades; se lleva a cabo normalmente mediante un diagrama entidad/relación." },
+    { "term": "Arquitectura ANSI/SPARC", "def": "Estándar de diseño abstracto propuesto por ANSI en 1975 (también llamado X3/SPARC), que define tres niveles de abstracción (externo, conceptual e interno) para dar independencia de los usuarios respecto a los datos; nunca llegó a ser un estándar formal." },
+    { "term": "Diagrama entidad/relación (E/R)", "def": "Según Métrica-3, técnica cuyo objetivo es representar y definir todos los datos que se introducen, almacenan, transforman y producen en un sistema de información, sin tener en cuenta la tecnología existente." },
+    { "term": "Entidad", "def": "Concepto abstracto que hace referencia a un objeto real o abstracto, cuya existencia depende solo de sí misma; se representa mediante un rectángulo." },
+    { "term": "Ocurrencia o instancia", "def": "Elemento concreto referente a una entidad; por ejemplo, un trabajador en concreto es una ocurrencia de la entidad Trabajador." },
+    { "term": "Relación", "def": "Vínculo que surge cuando ocurrencias de varias entidades distintas comparten aspectos en común; se nombra con un verbo en tercera persona del singular y se representa mediante un rombo." },
+    { "term": "Cardinalidad", "def": "Número máximo de ocurrencias de una entidad que se pueden relacionar con una ocurrencia de otra entidad en una relación (1:N, M:N o 1:1)." },
+    { "term": "Modalidad", "def": "Límites mínimo y máximo de una ocurrencia dentro de la cardinalidad de una relación, indicados a ambos lados de esta." },
+    { "term": "Clave primaria", "def": "Atributo, o conjunto de atributos, que identifica de forma única cada ocurrencia de una entidad frente a todas las demás." },
+    { "term": "Clave candidata", "def": "Atributo de una entidad, distinto de la clave primaria, que también cumple condiciones para identificar de forma única cada ocurrencia." },
+    { "term": "Entidad débil", "def": "Entidad cuyas ocurrencias dependen de la existencia de ocurrencias de otra entidad distinta; si se elimina la entidad fuerte de la que depende, debe eliminarse también la débil." }
+  ],
+  "quiz": [
+    {
+      "question": "¿A qué investigador de IBM se atribuyen los primeros atisbos del diseño relacional de bases de datos, en los años 60 y 70?",
+      "options": ["Edgar Frank Codd", "Roger S. Pressman", "Peter Chen", "E.F. Métrica"],
+      "correct": 0,
+      "explanation": "La unidad sitúa el origen del diseño relacional en el trabajo de Edgar Frank Codd, investigador de IBM que publicó Un modelo relacional de datos para grandes bancos de datos compartidos. Roger S. Pressman es el autor de la metodología de modelización conceptual del software citada en otra sección de la unidad."
+    },
+    {
+      "question": "En la metodología de Roger S. Pressman, ¿qué diagrama se usa para la descripción de objetos de datos?",
+      "options": ["Diagrama de flujo de datos (DFD)", "Diagrama de transición de estados (DTE)", "Diagrama entidad/relación (DER)", "Diccionario de datos"],
+      "correct": 2,
+      "explanation": "La descripción de objetos de datos representa los objetos de datos y sus relaciones mediante el diagrama de entidad/relación (DER); el DFD se usa para la especificación de proceso y el DTE para la especificación de control."
+    },
+    {
+      "question": "Dentro de la modelización de datos de la unidad, ¿qué ocurre en la fase en la que se empieza a diseñar el software?",
+      "options": ["Se crea el modelo conceptual de datos", "El diagrama entidad/relación se perfecciona hasta convertirse en un modelo físico de datos", "Se da forma al modelo mediante el diagrama entidad/relación como modelo lógico", "Se implanta el modelo en el sistema gestor de bases de datos"],
+      "correct": 1,
+      "explanation": "Según la unidad, cuando se comienza a diseñar el software se va perfeccionando el diagrama entidad/relación, que pasa a ser un modelo físico de datos; la implantación en el SGBD es la fase siguiente y final."
+    },
+    {
+      "question": "¿Qué nivel de la arquitectura ANSI/SPARC representa el punto de vista de la máquina, especificando cómo se almacenan los datos, los índices y los punteros?",
+      "options": ["Externo", "Conceptual", "Lógico", "Interno"],
+      "correct": 3,
+      "explanation": "El nivel interno es la visión que el ordenador tiene de la base de datos: especifica cómo se representan los datos, en qué orden se almacenan los registros, qué índices y punteros se han creado y qué esquema de dispersión se ha utilizado."
+    },
+    {
+      "question": "Según la definición de Métrica-3 que recoge la unidad, ¿qué es un diagrama entidad/relación?",
+      "options": ["Una técnica cuyo objetivo es la representación y definición de todos los datos que se introducen, almacenan, transforman y producen dentro de un sistema de información, sin tener en cuenta la tecnología existente", "Un lenguaje de consultas estándar para bases de datos relacionales", "Un algoritmo para normalizar las tablas de una base de datos", "Un sistema gestor de bases de datos orientado a objetos"],
+      "correct": 0,
+      "explanation": "Esa es, literalmente, la definición de diagrama E/R que la unidad atribuye a Métrica-3."
+    },
+    {
+      "question": "¿Cómo se representa gráficamente una relación en un diagrama entidad/relación?",
+      "options": ["Mediante un rectángulo", "Mediante un óvalo o elipse", "Mediante un rombo", "Mediante una línea discontinua"],
+      "correct": 2,
+      "explanation": "Según los elementos básicos del diagrama E/R, la entidad se representa con un rectángulo, el atributo con una elipse, y la relación con un rombo; la conexión se representa con una línea."
+    },
+    {
+      "question": "¿Qué diferencia a una entidad fuerte o regular de una entidad débil?",
+      "options": ["La entidad fuerte siempre tiene clave candidata y la débil no", "La entidad débil depende de la existencia de ocurrencias de otra entidad distinta, mientras que la fuerte es totalmente independiente", "La entidad débil nunca tiene atributos opcionales", "No existe diferencia real entre ambas"],
+      "correct": 1,
+      "explanation": "La entidad fuerte o regular es totalmente independiente de las demás entidades, mientras que las ocurrencias de una entidad débil dependen de la existencia de ocurrencias de otra entidad distinta, como Ejemplar respecto a Libro."
+    },
+    {
+      "question": "En el ejemplo de la unidad sobre la cardinalidad 1:1, ¿qué situación se describe?",
+      "options": ["Un alumno puede cursar varios módulos y un módulo puede ser cursado por varios alumnos", "Una asignatura puede ser impartida por varios profesores", "Un cliente puede comprar varios ordenadores", "Un director puede dirigir un solo departamento, y un departamento solo puede tener un director"],
+      "correct": 3,
+      "explanation": "La unidad usa el ejemplo de director y departamento para ilustrar la cardinalidad uno a uno (1:1): un director solo puede dirigir un departamento, y un departamento solo puede tener un director."
+    },
+    {
+      "question": "¿Qué restricción sobre las relaciones del diagrama E/R extendido impide que, existiendo una relación, pueda existir otra al mismo tiempo (como un vehículo que consume gasoil o gasolina, pero nunca ambos)?",
+      "options": ["Inclusión", "Inclusividad", "Exclusividad", "Agregación"],
+      "correct": 2,
+      "explanation": "La exclusividad establece que, si existe una relación, no puede existir otra al mismo tiempo; el ejemplo del vehículo que consume gasoil o gasolina, pero nunca las dos cosas a la vez, ilustra esta restricción."
+    }
+  ],
+  "_sources": {
+    "s1": "U2 Base de datos relacionales.pdf p. 4",
+    "s2": "U2 Base de datos relacionales.pdf p. 4",
+    "s3": "U2 Base de datos relacionales.pdf p. 5",
+    "s4": "U2 Base de datos relacionales.pdf p. 6",
+    "s5": "U2 Base de datos relacionales.pdf pp. 6-7",
+    "s6": "U2 Base de datos relacionales.pdf p. 8",
+    "s7": "U2 Base de datos relacionales.pdf p. 9",
+    "s8": "U2 Base de datos relacionales.pdf pp. 9-11",
+    "s9": "U2 Base de datos relacionales.pdf pp. 11-12",
+    "s10": "U2 Base de datos relacionales.pdf pp. 13-15",
+    "s11": "U2 Base de datos relacionales.pdf p. 16",
+    "s12": "U2 Base de datos relacionales.pdf pp. 17-18",
+    "s13": "U2 Base de datos relacionales.pdf pp. 19-21",
+    "s14": "U2 Base de datos relacionales.pdf p. 22",
+    "s15": "U2 Base de datos relacionales.pdf pp. 22-24",
+    "s16": "U2 Base de datos relacionales.pdf pp. 24-25",
+    "s17": "U2 Base de datos relacionales.pdf p. 25",
+    "s18": "U2 Base de datos relacionales.pdf pp. 26-27"
+  }
+}

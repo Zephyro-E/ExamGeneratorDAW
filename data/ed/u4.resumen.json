@@ -1,0 +1,513 @@
+{
+  "subject": "ed",
+  "unit": 4,
+  "title": "Optimización y documentación",
+  "intro": "La Unidad 4 se centra en la mejora del código ya escrito y en su documentación. La primera parte presenta la refactorización como el proceso de reestructuración interna del código para mejorar su eficiencia sin cambiar su comportamiento externo, y recorre los patrones de refactorización más usuales, desde el extract method hasta el reemplazo de tipos de objeto por subclases, así como los patrones de diseño creacionales, estructurales y de comportamiento. La segunda parte presenta los sistemas de control de versiones (SCV), como Git, que permiten registrar y guardar el trabajo para poder retirar cualquier cambio sin complicaciones, especialmente en el desarrollo colaborativo, y distingue los sistemas centralizados de los distribuidos, así como los flujos de trabajo centralizado, con gestor de integración y con dictador y tenientes. Por último, la unidad aborda la documentación de un proyecto: cómo escribir documentación de calidad, los tipos de documentos técnicos y funcionales que se generan en cada fase del desarrollo, desde la fase inicial hasta el mantenimiento, y la generación automática de documentación mediante comentarios en el código y herramientas como Javadoc.",
+  "objectives": [
+    "Conoceremos los mecanismos que podemos usar para mejorar nuestro código de programación, simplificándolo y evitando errores.",
+    "Estudiaremos los patrones de diseño y cómo pueden ayudarnos.",
+    "Describiremos qué es un sistema de control de versiones y cómo emplearlo.",
+    "Entenderemos cómo elaborar una documentación de calidad.",
+    "Descubriremos cuáles son los documentos que debemos realizar en cada una de las etapas."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "4.1. Refactorización",
+      "short": "Refactorización",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La refactorización es el proceso de reestructuración interna del código, generalmente para mejorar su eficiencia, sin cambiar su estructura externa; es decir, es una reescritura para optimizar el comportamiento del código sin modificarlo. Este proceso es comúnmente llamado \"limpiar el código\"."
+        },
+        {
+          "type": "text",
+          "content": "A pesar de que el programa manejado por el código no sufre ninguna modificación por este cambio, se producen numerosas ventajas con este proceso: permitirá descubrir errores ocultos en el código; con menos errores en un código, el programa se ejecutará más rápido; permitirá la simplificación del código; la simplificación llevará a un código más robusto y, por lo tanto, de mayor calidad; y permitirá evitar redundancias y duplicados en la lógica."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "4.1.1. Patrones de refactorización más usuales",
+      "short": "Patrones refactoriz.",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Algunos de los modelos de refactorización más empleados son los siguientes."
+        },
+        {
+          "type": "text",
+          "content": "Extract method o reducción lógica se basa en la creación de códigos cortos con instrucciones muy precisas, lo cual supone una serie de ventajas: realizar tareas concretas específicas y permitir el empleo de otros métodos de complejidad mayor."
+        },
+        {
+          "type": "code",
+          "content": "public void construirCuerpo() {\n    construirCabeza();\n    construirBrazo();\n    construirPierna();\n    construirPie();\n}\n\nprivate void construirPie() {\n    // Código para construir un pie\n}\n\nprivate void construirPierna() {\n    // Código para constrcuir una pierna\n}\n\nprivate void construirBrazo() {\n    // Código para construir un brazo\n}\n\nprivate void construirCabeza() {\n    // Código para construir una cabeza\n}"
+        },
+        {
+          "type": "text",
+          "content": "Los métodos inline o código embebido evitan ralentizar el programa al factorizar el código en exceso: en busca de mostrar claramente la función del código podemos llegar a ralentizar el programa, por lo que resulta mejor la creación de un código más simple, lo cual está especialmente recomendado para programas de Java."
+        },
+        { "type": "text", "content": "Antes:" },
+        {
+          "type": "code",
+          "content": "public boolean esNumeroMayor(int num1, int num2) {\n\n    boolean resultado;\n\n    if (num1 > num2)\n        resultado = true;\n    else\n        resultado = false;\n\n    return resultado;\n\n}"
+        },
+        { "type": "text", "content": "Refactorizado:" },
+        {
+          "type": "code",
+          "content": "public boolean esNumeroMayor(int num1, int num2) {\n    return num1 > num2 ? true : false;\n}"
+        },
+        {
+          "type": "text",
+          "content": "Podemos encontrar este mismo problema en el empleo de variables temporales cuya única función es la comparación, y también cuando se usan para el almacenamiento de información como intermedio en un proceso; en estos casos puede ser mejor eliminar los elementos variables y sustituirlos por otro método de mayor utilidad."
+        },
+        { "type": "text", "content": "Antes:" },
+        {
+          "type": "code",
+          "content": "public float obtenerAreaSegunLimite (float limite) {\n\n    float area = base * altura;\n\n    if(area <= limite) {\n        return area / 2;\n    } else {\n        return area * 2;\n    }\n\n}"
+        },
+        { "type": "text", "content": "Refactorizado:" },
+        {
+          "type": "code",
+          "content": "public float obtenerAreaSegunLimite (float limite) {\n\n    if(getArea() <= limite) {\n        return getArea() / 2;\n    } else {\n        return getArea() * 2;\n    }\n\n}\n\npublic float getArea() {\n    return base * altura;\n}"
+        },
+        {
+          "type": "text",
+          "content": "Si se desean incluir variables sin factorizarlas se recomienda declararlas como \"final\", ya que evita la doble instanciación, la cual puede ser problemática."
+        },
+        {
+          "type": "code",
+          "content": "public float obtenerAreaSegunLimite (float limite, float base, float altura) {\n    final float area = base * altura;\n\n    if(area <= limite) {\n        return area / 2;\n    } else {\n        return area * 2;\n    }\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "El empleo de variables autoexplicativas permite la creación de un código sencillo y legible, lo cual permite evitar el empleo de códigos con líneas excesivamente complejas."
+        },
+        { "type": "text", "content": "Antes:" },
+        {
+          "type": "code",
+          "content": "public static void contarDinero(int dinero) {\n\n    int monedero = dinero;\n\n    if (monedero / 500 > 0) {\n        System.out.println(\"Billetes de 500: \" + dinero / 500);\n        monedero -= ((monedero / 500) * 500);\n    }\n\n    if (dinero / 200 > 0) {\n        System.out.println(\"Billetes de 200: \" + dinero / 200);\n        monedero -= ((monedero / 200) * 200);\n    }\n\n}"
+        },
+        { "type": "text", "content": "Refactorizado:" },
+        {
+          "type": "code",
+          "content": "public static void contarDinero(int dinero) {\n\n    int monedero = dinero;\n    int cantidadBilletes500;\n    int cantidadBilletes200;\n\n    cantidadBilletes500 = monedero/500;\n    monedero -= cantidadBilletes500*500;\n\n    cantidadBilletes200 = monedero/200;\n    monedero -= cantidadBilletes200 * 200;\n\n    System.out.println(\"Billetes de 500: \" +cantidadBilletes500);\n    System.out.println(\"Billetes de 200: \" +cantidadBilletes200);\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "El empleo de variables temporales puede provocar problemas, ya que se crean con la intención de definir su valor una única vez, por lo que el cambio de su valor implicará la necesidad de crear una segunda variable durante el proceso; además, para evitar la doble instanciación, ambas variables deben declararse como \"final\". Los parámetros deberían modificarse solo de forma excepcional, por lo que se debe configurar el código para evitar las circunstancias que puedan llevar a ello."
+        },
+        { "type": "text", "content": "Antes:" },
+        {
+          "type": "code",
+          "content": "public static void sumarRestarNumeroXVeces(int numero, int cantidad) {\n\n    int j = 0;\n    int a = cantidad;\n\n    while(a>0) {\n        j += numero;\n        a--;\n    }\n    System.out.println(\"Suma: \" + j);\n\n    j = 0;\n    a = cantidad;\n\n    while(a>0) {\n        j -= numero;\n        a--;\n    }\n\n    System.out.println(\"Resta: \" + j);\n\n}"
+        },
+        { "type": "text", "content": "Refactorizado:" },
+        {
+          "type": "code",
+          "content": "public static void sumarRestarNumeroXVeces(int numero, int cantidad) {\n\n    int resultadoSuma = 0;\n    int resultadoResta = 0;\n    int numeroVecesSuma = cantidad;\n    int numeroVecesResta = cantidad;\n\n    while(numeroVecesSuma>0) {\n        resultadoSuma += numero;\n        numeroVecesSuma--;\n    }\n\n    while(numeroVecesResta>0) {\n        resultadoResta -= numero;\n        numeroVecesResta--;\n    }\n\n    System.out.println(\"Suma: \" + resultadoSuma);\n    System.out.println(\"Resta: \" + resultadoResta);\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "Cambiar algoritmos: siempre que sea posible se debe reformular el código para simplificarlo, sin modificar en ningún momento su función. Con el fin de evitar problemas con las modificaciones del código, es recomendable el empleo de pruebas de regresión antes de la implementación, las cuales evitarán la mayoría de los problemas. Este proceso de simplificación permite mejorar la eficiencia del código y su legibilidad."
+        },
+        { "type": "text", "content": "Antes:" },
+        {
+          "type": "code",
+          "content": "public static int producto5PrimerosNumeros() {\n  int i = 0; int resultado = 1; while (i < 5) { if (i == 0) resultado = resultado * 1; else resultado=resultado*(i+1); i++; } return resultado;\n}"
+        },
+        { "type": "text", "content": "Refactorizado:" },
+        {
+          "type": "code",
+          "content": "public static int producto5PrimerosNumeros() {\n\n    int resultado = 1;\n\n    for (int i = 1; i <= 5; i++) {\n        resultado *= i;\n    }\n\n    return resultado;\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "Mover métodos entre clases: es importante repartir las tareas entre las diferentes clases con el fin de evitar una sobreexplotación de algunas de las clases mientras que otras permanecen con una carga de trabajo inferior. Este tipo de actos prevendrá la ralentización del programa al evitar que uno de los elementos, con un exceso de labores, arrastre al resto."
+        },
+        {
+          "type": "text",
+          "content": "Mover variables miembro entre clases: en muchas ocasiones la refactorización no depende de un cambio en las líneas de código, sino en el cambio de lugar de estas, moviendo los métodos y campos a las clases donde se van a emplear con asiduidad y eliminándolos de las clases donde no serán empleados."
+        },
+        {
+          "type": "text",
+          "content": "Autoencapsular campos (getters y setters): en los casos donde en una clase una de sus variables es empleada con asiduidad es posible autoencapsularla mediante el empleo de getters y setters para mejorar su rendimiento. El temario lo ejemplifica con una clase Coche cuyos campos tipo y modelo pasan de ser públicos a privados, accesibles mediante getTipo/setTipo y getModelo/setModelo:"
+        },
+        {
+          "type": "code",
+          "content": "public class Coche {\n\n    private String tipo;\n    private String modelo;\n\n    public String getTipo() {\n        return tipo;\n    }\n\n    public void setTipo(String tipo) {\n        this.tipo = tipo;\n    }\n\n    public String getModelo() {\n        return modelo;\n    }\n\n    public void setModelo(String modelo) {\n        this.modelo = modelo;\n    }\n\n    public static void main(String[] args) {\n        Coche coche = new Coche();\n        coche.setModelo(\"modelo de coche\");\n    }\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "Extraer clases: cuando una clase se sobrecarga con código y no es posible distribuirlo entre diferentes clases, podemos decir que la creación del esquema de clases no se diseñó correctamente, ya que este tipo de casos deberían evitarse mediante la previsión de las necesidades desde el inicio de la creación de esquemas. Si nos encontramos con este problema existen diversas formas de solucionarlo."
+        },
+        {
+          "type": "text",
+          "content": "Clases delegadas: la resolución de este problema se puede realizar mediante la creación y distribución de los elementos en las llamadas clases delegadas, permitiendo que cierta información, en lugar de encontrarse en una clase principal, se mueva a dichas clases inferiores donde sí es relevante, liberando así parte de la carga en la principal donde dicha información no era necesaria."
+        },
+        { "type": "text", "content": "Antes:" },
+        {
+          "type": "code",
+          "content": "public class CorreoPostal {\n\n    private Persona origen;\n    private Persona destino;\n    private Carte carta;\n\n}\n\npublic class Persona {\n\n    private String nombre;\n    private string direccion;\n\n}\n\npublic class Carta {\n\n    private String tipo;\n    private String contenido;\n    private Persona origen;\n    private Persona destino;\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el código del temario tiene dos erratas reales y comprobables en la clase CorreoPostal y en la clase Persona: \"private Carte carta;\" no compilaría, porque el tipo declarado es \"Carte\" y la clase definida se llama \"Carta\"; y \"private string direccion;\" tampoco compilaría, porque en Java el tipo se escribe \"String\", con mayúscula inicial, y \"string\" (en minúscula) no es un tipo válido. Se reproduce tal cual, sin corregirlo."
+        },
+        { "type": "text", "content": "Refactorizado:" },
+        {
+          "type": "code",
+          "content": "public class CorreoPostal {\n\n    private Carta carta;\n\n}\n\npublic class Carta {\n\n    private String tipo;\n    private String contenido;\n    private Persona origen;\n    private Persona destino;\n\n    public Persona getOrigen() {\n        return origen;\n    }\n\n    public void setOrigen(Persona origen) {\n        this.origen = origen;\n    }\n\n    public Persona getDestino() {\n        return destino;\n    }\n\n    public void setDestino(Persona destino) {\n        this.destino = destino;\n    }\n\n}\n\npublic class Persona {\n\n    private String nombre;\n    private String direccion;\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "Foreign methods o métodos foráneos: con el fin de evitar estropear clases con mucha tarea que funcionan correctamente, si se necesita añadir algo más a ella, se opta por usar el llamado método foráneo, donde los nuevos elementos se incluyen en una clase cliente con un objeto de la clase utilidad como argumento."
+        },
+        { "type": "text", "content": "Antes:" },
+        {
+          "type": "code",
+          "content": "public static void operaciones(int tipo, float[] operandos) {\n\n    switch(tipo) {\n        case 1:\n            System.out.println(\"Raiz \" + Math.sqrt(operandos[0]));\n            break;\n        case 2:\n            double a = operandos[0];\n            double b = operandos[1];\n            double c = operandos[2];\n\n            double resultadoPositivo = -b + Math.sqrt( Math.pow(b, 2)  - (4 * a * c) ) / (2 * a);\n            double resultadoNegativo = -b - Math.sqrt( Math.pow(b, 2) - (4 * a * c) ) / (2 * a);\n            System.out.println(\"Ecuacion segundo grado : \"\n                + \"Resultado + \"+ resultadoPositivo + \"Resultado - \"+resultadoNegativo);\n            break;\n\n    }\n\n}"
+        },
+        { "type": "text", "content": "Refactorizado:" },
+        {
+          "type": "code",
+          "content": "public static void operaciones(int tipo, float[] operandos) {\n\n    switch(tipo) {\n        case 1:\n            System.out.println(\"Raiz \" + Math.sqrt(operandos[0]));\n            break;\n        case 2:\n            double a = operandos[0];\n            double b = operandos[1];\n            double c = operandos[2];\n\n            double resultadoPositivo = calcularEcuacionSegundoGrado(a, b, c)[0];\n            double resultadoNegativo = calcularEcuacionSegundoGrado(a, b, c)[1];\n            System.out.println(\"Ecuacion segundo grado : \"\n                + \"Resultado + \"+ resultadoPositivo + \"Resultado - \"+resultadoNegativo);\n            break;\n\n    }\n\n}\n\npublic static double[] calcularEcuacionSegundoGrado(double a, double b, double c) {\n\n    double[] resultado = new double[2];\n\n    resultado[0] = -b + Math.sqrt( Math.pow(b, 2) - (4 * a * c) ) / (2 * a);\n    resultado[1] = -b - Math.sqrt( Math.pow(b, 2) - (4 * a * c) ) / (2 * a);\n\n    return resultado;\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "Reemplazar valores con objetos: es posible que los elementos de una clase, con el tiempo, requieran de un aumento de importancia, pasando de poder permanecer como un simple elemento dentro de una clase hasta requerir la formación de su propia clase; este tipo de suceso es común en los programas que se expanden. Este tipo de problema se soluciona de manera sencilla con la creación de la nueva clase y la mudanza de los elementos requeridos a ella, permitiendo que la clase inicial se aligere y que la nueva clase cuente con espacio para crecer."
+        },
+        { "type": "text", "content": "Antes:" },
+        {
+          "type": "code",
+          "content": "public class Persona {\n\n    private String nombre;\n    private String direccion;\n    private String ciudad;\n    private String codigopostal;\n    private String pais;\n\n}"
+        },
+        { "type": "text", "content": "Refactorizado:" },
+        {
+          "type": "code",
+          "content": "public class Persona {\n\n    private String nombre;\n    private Direccion direccion;\n\n}\n\npublic class Direccion {\n\n    private String tipoVia;\n    private String nombre;\n    private String ciudad;\n    private String codigopostal;\n    private String pais;\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "Empleo de constantes: es necesario para mejorar la eficiencia, ya que evita los problemas de emplear un valor en una sola línea y emplear continuas variables. No debemos olvidar que es mejor el empleo de constantes de manera periódica."
+        },
+        {
+          "type": "code",
+          "content": "public class Celda {\n\n    public static final String COLOR_NEGRO = \"NEGRO\";\n    public static final String COLOR_BLANCO = \"BLANCO\";\n\n    //..\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "Encapsular arrays: los arrays no son recomendados, ya que existen alternativas mejores, pero su uso es amplio. Con el fin de mejorar la eficiencia de estos es necesario, siempre que se pueda, encapsularlos mediante el establecimiento de getters y setters, en ocasiones devolviendo copias de los objetos en lugar del objeto mismo."
+        },
+        {
+          "type": "code",
+          "content": "public class EncapsularArrays {\n\n    private int[] billetes = {5,10,20,50,100,200,500};\n\n    public int[] getBilletes() {\n        return billetes;\n    }\n\n    public int[] getBilletesCopia() {\n        int [] var = new int[billetes.length];\n        System.arraycopy(billetes, 0, var, 0, billetes.length);\n        return var;\n    }\n\n    public void setBilletes(int[] billetes) {\n        this.billetes = billetes;\n    }\n\n    public void setBillete(int posicion, int billete) {\n        billetes[posicion] = billete;\n    }\n\n}"
+        },
+        {
+          "type": "text",
+          "content": "Reemplazar tipos de objeto con subclases: la clasificación interna de un objeto no es recomendable, ya que esto desemboca en el empleo de numerosas condicionales, que complicarán el texto y pueden ralentizarlo. En lugar de realizar dicha acción se recomienda el empleo del polimorfismo y la herencia para la creación de subclases, o clases derivadas, que permitan un código más limpio y la liberación de la superclase original."
+        },
+        { "type": "text", "content": "Antes:" },
+        {
+          "type": "code",
+          "content": "public class Animal {\n\n    private final String tigre = \"Tigre\";\n    private final String tortuga = \"Tortuga\";\n\n    public String getTipo(String animal) {\n        if(animal.equalsIgnoreCase(tigre)) {\n            return \"Soy de tipo tigre\";\n        } else if (animal.equalsIgnoreCase(tortuga)) {\n            return \"Soy de tipo tortuga\";\n        }\n\n        return \"No soy de ningun tipo\";\n    }\n\n}"
+        },
+        { "type": "text", "content": "Refactorizado:" },
+        {
+          "type": "code",
+          "content": "public class Animal {\n\n    public Animal getTipo(String animal) {\n        if(animal.equalsIgnoreCase(\"Tigre\")) {\n            return new Tigre();\n        } else if (animal.equalsIgnoreCase(\"Tortuga\")) {\n            return new Tortuga();\n        }\n\n        return null;\n    }\n\n}\n\npublic class Tortuga extends Animal {\n    // Código tortuga\n}\n\npublic class Tigre extends Animal {\n    // Código tigre\n}"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "4.2. Patrones de diseño",
+      "short": "Patrones de diseño",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los patrones de diseño, como patrones que son, intentan resolver problemas comunes con soluciones predefinidas, por lo que se relacionan en gran medida con la búsqueda de soluciones para las problemáticas que se encuentran en los programas orientados a objetos."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Característica de los patrones", "title": "Reutilización", "desc": "De los mismos patrones tantas veces como sea necesario." },
+            { "kicker": "Característica de los patrones", "title": "Efectividad probada", "desc": "Su eficacia para resolver el problema ya ha sido demostrada." },
+            { "kicker": "Característica de los patrones", "title": "Vocabulario común", "desc": "Entre ingenieros de software." },
+            { "kicker": "Característica de los patrones", "title": "Estandarización", "desc": "Del código." },
+            { "kicker": "Característica de los patrones", "title": "Facilitación de la comprensión", "desc": "De estructuras complejas." },
+            { "kicker": "Característica de los patrones", "title": "Permite el empleo de otras estrategias", "desc": "Simultáneamente." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Existen tres tipos de patrones de diseño:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Patrones creacionales", "content": "Permiten la creación con facilidad de nuevos objetos. Permiten la reutilización del código y otorgan flexibilidad de creación. Incluyen: Abstract Factory, Builder Patterns, Factory Method, Prototype y Singleton." },
+            { "title": "Patrones estructurales", "content": "Trabajan en los problemas de relaciones entre objetos, generalmente a partir del concepto de herencia, para la composición de interfaces o nuevas funcionalidades. Incluyen: Adapter, Bridge, Composite, Decorator, Facade, Flyweight y Proxy." },
+            { "title": "Patrones de comportamiento", "content": "Permiten descubrir comunicaciones entre objetos de clase y modificarlas. Incluyen: Chain of responsability, Command, Interpreter, Iterator, Mediator, Memento, Observer, State, Strategy, Template method y Visitor." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "4.3. Control de versiones",
+      "short": "Control de versiones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Es normal, y muy probable, que cada programa creado sufra continuas modificaciones a lo largo de su vida, por lo que en ocasiones poco queda del programa original, pero tanto cambio puede llevar a errores imprevistos. La mejor manera de evitar estos problemas es mantener un registro de todas las versiones implementadas, de modo que, ante un imprevisto, sea posible volver a una versión anterior."
+        },
+        {
+          "type": "text",
+          "content": "Entre las herramientas de este tipo podemos encontrar Git, el cual, entre otras cosas, destaca por:"
+        },
+        {
+          "type": "chips",
+          "items": ["Ser gratuito y de código abierto", "Servir tanto para grandes como para pequeños proyectos", "Buen rendimiento", "Muy sencillo e intuitivo"]
+        },
+        {
+          "type": "text",
+          "content": "El empleo de este tipo de sistemas es especialmente necesario cuando se trabaja en un trabajo colaborativo, ya que una modificación de un colaborador, realizada junto con otras del resto de colaboradores, puede crear un problema sin que el resto sepa cuál es el elemento que produce el error. En casos como estos, la posibilidad de simplemente volver a una versión anterior e ir probando hasta encontrar el error es invaluable."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "4.3.1. Almacenamiento de las distintas versiones",
+      "short": "Almacenam. versiones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El modo de almacenamiento de las versiones anteriores será el elemento empleado para la división de los tipos de SCV, sistemas de control de versiones, quedando en dos grupos:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Sistemas centralizados", "content": "Se almacena todo el código de las versiones anteriores en un único repositorio común. Es el sistema con mayor control y de gestión más sencilla, ya que este tipo de almacenamiento permite que las versiones anteriores se guarden con una única numeración, aunque en ocasiones puede ser demasiado rígido." },
+            { "title": "Sistemas distribuidos", "content": "Se crea un repositorio para cada usuario, por lo que otorga una gran seguridad por la existencia de diversas copias que servirán de respaldo. Al permitir que cada usuario trabaje desde su hogar permitirá que el servidor no sufra tanto, por lo que no se requerirá que este sea tan potente. Además, otorgará una gran flexibilidad, ya que pondrá en manos de los desarrolladores todas las copias de las versiones del programa, pudiendo \"jugar\" con estas versiones para encontrar mejores soluciones." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "4.3.2. Tipos de colaboración en un SCV",
+      "short": "Colaboración en SCV",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Existen diversos modos de colaboración con los SCV; estos modos de trabajo son llamados workflow o flujo de trabajo y determinarán el modelo de trabajo. Los principales modelos son los siguientes."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Flujo de trabajo centralizado o workflow centralizado", "content": "Se emplea para trabajar con un servidor centralizado y, a costa de una mayor rigidez, permite una gran seguridad a la hora de cargar cambios, ya que la localización del fallo y su recuperación será sencilla. Este tipo de método de trabajo emplea el sistema de trabajo en exclusiva, el cual permite el trabajo en segmentos y con un único desarrollador modificándolo simultáneamente: una vez que un desarrollador ha escogido un segmento para su modificación, este se bloqueará para el resto de usuarios hasta que se haya cargado el trabajo modificado, momento en el que se desbloqueará a la espera de una futura modificación. Este modelo de trabajo es bastante rígido y puede ralentizar el proyecto, pero otorga una gran seguridad a la hora de conocer la procedencia de las actualizaciones y evita conflictos entre modificaciones simultáneas." },
+            { "title": "Flujo de trabajo con gestor de integración", "content": "Es el trabajo colaborativo, donde todos pueden trabajar en una copia local de la versión para cargarla posteriormente; este modelo da una gran libertad y agilidad, ya que permite el trabajo simultáneo de una misma versión, por lo que nadie debe esperar turno. A pesar de sus ventajas, cuenta con grandes desventajas, como problemas para encontrar modificaciones que den problemas o conflictos entre dos elementos sobre los que se trabaja simultáneamente y que dan problemas al cargarlos juntos. Este tipo de problemas se soluciona trabajando con un gestor de integración, una persona que recibirá todas las versiones modificadas y tendrá la responsabilidad de subirlas ella al repositorio común, evitando que los desarrolladores puedan modificarlo directamente, aunque sí podrán verlo para trabajar con él, al tiempo que se crea una línea de filtrado con la que se pueden detectar algunos errores obvios." },
+            { "title": "Flujo de trabajo con dictador y tenientes", "content": "Es una evolución del método anterior, empleado para proyectos masivos que, por su tamaño, requieren medidas especiales de control, como ocurre con el kernel de Linux. En este sistema de trabajo colaborativo se crean tres niveles: los desarrolladores, encargados de modificar el código; los tenientes, encargados de recoger por equipos el trabajo creado por los desarrolladores y revisarlo; y el dictador, el único con acceso al repositorio, que recibe los cambios ya recopilados y revisados de manos de los tenientes y los carga en el repositorio común." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "4.4. Documentación",
+      "short": "Documentación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El proceso de documentación de un proyecto es importante, tanto en el proceso de creación como en las partes previas y posteriores. Este tipo de elementos, que no influyen directamente en el proceso, suelen descuidarse por parte de los desarrolladores."
+        },
+        {
+          "type": "text",
+          "content": "El proceso de documentación debe hacerse con cuidado para evitar que lo que debería ser una ayuda se convierta en un trabajo extra o genere elementos de baja calidad que llegan a ser inservibles, como suele pasar con elementos como los manuales de instrucciones."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "4.4.1. Escritura de documentación de calidad",
+      "short": "Doc. de calidad",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para llevar a cabo la elaboración de elementos de calidad es conveniente seguir ciertas pautas que garanticen su calidad:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Esquemas", "content": "La elaboración de esquemas nos permite estructurar las ideas al tiempo que evita el olvido de algún elemento. Estos mismos esquemas pueden incorporarse a los documentos si pueden ser de utilidad." },
+            { "title": "Clasificar", "content": "No toda la información es relevante o importante, por lo que su inclusión puede entorpecer nuestra labor; para evitar esto es mejor clasificar la información destacando la que sea relevante, de modo que se incluya esa en el documento, mientras que la menos importante puede incluirse en anexos." },
+            { "title": "Síntesis", "content": "Preparar resúmenes, índices y esquemas de los documentos permite un control mayor de ellos y facilita su acceso a nuevos usuarios." },
+            { "title": "Empleo de estándares", "content": "Muchos lenguajes de código o herramientas poseen elementos estandarizados; en la medida de lo posible es mejor emplear estos." },
+            { "title": "Anticipación", "content": "Es necesario, en la medida de lo posible, resolver las posibles dudas que puedan llegar a surgir a los usuarios anticipándose a ellas con elementos como los apartados de \"Preguntas frecuentes\"." },
+            { "title": "Claridad", "content": "La información debe ser entendida, en ocasiones por personas no expertas, por lo que es necesario que se mantenga un lenguaje claro y preciso y, por lo tanto, fácilmente entendible sin ambigüedades." },
+            { "title": "Empleo de las herramientas adecuadas", "content": "El empleo de procesadores de texto está ampliamente extendido por su manejo simple y flexibilidad, pero no siempre son la herramienta idónea, por lo que es posible que sea necesario buscar alternativas que se adapten mejor a nuestras necesidades." },
+            { "title": "Empleo de los documentos apropiados", "content": "Las guías de usuario y los manuales de referencia no son lo mismo: cada uno, a pesar de su semejanza, tiene unas características propias y, por lo tanto, unos usos idóneos. Emplear el documento adecuado en el momento adecuado es fundamental." },
+            { "title": "El nivel del usuario", "content": "Como expertos podemos usar un lenguaje especializado, pero debemos tener en cuenta que es posible que el usuario no posea los conocimientos necesarios para descifrarlo, por lo que debemos adaptar nuestro nivel de lenguaje al suyo, evitando, en la medida de lo posible, el empleo de jerga técnica." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "4.4.2. Tipos de documentación",
+      "short": "Tipos de documentación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Existen dos tipos de documentos fundamentales en la creación de software en función de su naturaleza, y dependiendo de la fase de vida en la que se encuentre el producto se requerirá con mayor urgencia un tipo de documento u otro."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Tipo de documento", "title": "Documentos técnicos", "desc": "Contienen información técnica sobre el producto, ya sea sobre sus componentes, características, bases de datos, etc." },
+            { "kicker": "Tipo de documento", "title": "Documentos funcionales", "desc": "Contienen información sobre la funcionalidad del producto, como puede ser el funcionamiento del programa, el modo de empleo, etc." }
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "Fase 1", "label": "Fase inicial", "detail": "Es la fase de planificación del proyecto, por lo que no existe aún nada del proyecto; es posible que los desarrolladores aún no estén contratados, por lo que se centrará más en los temas económicos del costo y la rentabilidad del proyecto. Se generan numerosos documentos con las decisiones tomadas, las estimaciones supuestas y los objetivos que se pretenden lograr. En esta etapa la información registrada es más hipotética que objetiva." },
+            { "year": "Fase 2", "label": "Análisis", "detail": "Es el primer acercamiento al proyecto como tal: se centra en el estudio de los objetivos del futuro proyecto y los problemas que surgirán de ellos. Se reúnen los problemas predecibles, así como los recursos y requisitos necesarios. Los documentos de este proceso registrarán los requisitos del proyecto y los posibles inconvenientes, con el fin de que sean visualizados por el cliente; en muchos casos estos documentos pueden llegar a ser contractuales." },
+            { "year": "Fase 3", "label": "Diseño", "detail": "Es el inicio de la creación del proyecto propiamente dicho, ya que implica la búsqueda de las necesidades reales y precisas del proyecto, así como la creación de un esquema arquitectónico de este y de las aplicaciones que lo acompañarán. En esta etapa ya se cuenta con los técnicos, por lo que los documentos serán de carácter técnico, aunque se elaborará una segunda copia de carácter divulgativo para el cliente y el resto de elementos de la empresa sin conocimiento técnico." },
+            { "year": "Fase 4", "label": "Codificación o implementación", "detail": "Mediante un lenguaje de programación se lleva a la práctica los planes elaborados en la fase de diseño, siguiéndolos o modificándolos en caso de necesidad. En esta etapa los documentos serán muy técnicos y relacionados con la elaboración del código; generalmente serán de carácter interno y de registro para posibles errores, por lo que será imposible de comprender sin los conocimientos necesarios." },
+            { "year": "Fase 5", "label": "Pruebas", "detail": "Tras la elaboración del proyecto, el periodo de pruebas será una mezcla entre personal cualificado y no cualificado, con la creación de dos tipos de documentos: uno con las expectativas del programa, usado para realizar las pruebas siempre en presencia del cliente, anotando los resultados, éxitos y fracasos; y otro con las pruebas llevadas a cabo por los técnicos, sin presencia del cliente, de carácter técnico." },
+            { "year": "Fase 6", "label": "Explotación", "detail": "En este periodo se hace uso del sistema por los usuarios, por lo que suele ser el proceso más largo. Se registran los errores e incidencias en un documento; al ser registrados por los usuarios, no se redactarán con un lenguaje técnico, pero sí siendo lo más específico posible, con el fin de que los programadores puedan entenderlos y solucionar los fallos." },
+            { "year": "Fase 7", "label": "Mantenimiento", "detail": "En esta etapa se modifica el código para solventar fallos y carencias; para ello es necesario emplear los documentos técnicos del programa y los documentos recogidos durante la explotación. Esta etapa registrará los cambios realizados, el desarrollador que los realizó y, siempre que sea posible, la identidad del probador que realiza la prueba de esa modificación." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Por último, es necesario tener en cuenta que, además de la documentación generada en las distintas etapas, no es correcto entregar una aplicación sin los siguientes documentos:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Documento obligatorio", "title": "Manual de usuario", "desc": "Debe ser fácilmente comprensible para los usuarios sin conocimiento técnico, y permitir comprender la finalidad y los modos de empleo del producto sin ambigüedades." },
+            { "kicker": "Documento obligatorio", "title": "Manual técnico", "desc": "Dirigido a los técnicos, contendrá conocimientos con un lenguaje específico y no apto para usuarios normales, con el fin de que sus destinatarios conozcan toda la información necesaria de un producto." },
+            { "kicker": "Documento obligatorio", "title": "Manual de instalación", "desc": "Al igual que el manual de usuario, debe ser comprensible para personas sin conocimiento técnico; su función es explicar clara y detalladamente los procesos de instalación de un programa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "4.4.3. Generación automática de documentación",
+      "short": "Generación automática",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El código cambia constantemente, por lo que la creación de documentos aparte para anotaciones no es efectiva, ya que quedan desactualizados con rapidez. Una mejor solución a este problema es el empleo de comentarios en el propio código, los cuales se pueden extraer posteriormente como HTML con programas como Javadoc."
+        },
+        {
+          "type": "text",
+          "content": "En el código de Java es posible incluir comentarios en el mismo fichero: estos deben insertarse siempre precedidos de dos barras inclinadas \"//\" y duran hasta el final de la línea, mientras que los comentarios de varias líneas se intercalan entre \"/*\" y \"*/\"."
+        },
+        {
+          "type": "code",
+          "content": "//Comentarios de una línea.\n\n/*Comentarios\nde varias\nlíneas*/"
+        },
+        {
+          "type": "text",
+          "content": "Si deseamos ser más específicos podemos, iniciando con \"/**\" y acabando con \"*/\", con \"*\" en cada línea, incluir las siguientes etiquetas:"
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "@author", "def": "Indica la identidad del autor del código." },
+            { "term": "@versión", "def": "Indica la versión del código." },
+            { "term": "@return", "def": "Indica un valor de retorno que no sea void." },
+            { "term": "@since", "def": "Indica la fecha de creación." },
+            { "term": "@deprecated", "def": "Indica elementos obsoletos." },
+            { "term": "@param <nombre_par>", "def": "Describe el parámetro indicado." },
+            { "term": "@see", "def": "Indica una redirección para el lector." },
+            { "term": "@link <URL>", "def": "Indica una redirección a la URL especificada." }
+          ]
+        },
+        {
+          "type": "code",
+          "content": "/**\n* @author Nombre del autor\n* @version Número de la versión\n* @since Fecha de modificación\n*/"
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Refactorización", "def": "Proceso de reestructuración interna del código, generalmente para mejorar su eficiencia, sin cambiar su estructura externa; se conoce comúnmente como \"limpiar el código\"." },
+    { "term": "Extract method o reducción lógica", "def": "Patrón de refactorización basado en la creación de códigos cortos con instrucciones muy precisas, que permite realizar tareas concretas específicas y el empleo de otros métodos de mayor complejidad." },
+    { "term": "Variable final", "def": "Variable que, al declararse como \"final\", evita la doble instanciación; se recomienda especialmente cuando se incluyen variables sin factorizarlas." },
+    { "term": "Clases delegadas", "def": "Solución para clases sobrecargadas de código que consiste en mover cierta información a clases inferiores donde sí es relevante, liberando así parte de la carga de la clase principal." },
+    { "term": "Patrón de diseño", "def": "Solución predefinida a un problema común, especialmente en programas orientados a objetos; se reutiliza, tiene efectividad probada y forma parte del vocabulario común entre ingenieros de software." },
+    { "term": "SCV (sistema de control de versiones)", "def": "Herramienta, como Git, que permite mantener un registro de todas las versiones implementadas de un programa para poder volver a una versión anterior ante un imprevisto." },
+    { "term": "Workflow centralizado", "def": "Flujo de trabajo de un SCV que emplea un servidor centralizado y el sistema de trabajo en exclusiva, bloqueando un segmento para un único desarrollador hasta que este carga su trabajo modificado." },
+    { "term": "Gestor de integración", "def": "Persona que recibe todas las versiones modificadas por los desarrolladores y tiene la responsabilidad de subirlas ella misma al repositorio común, evitando que lo modifiquen directamente." },
+    { "term": "Documento técnico", "def": "Documento que contiene información técnica sobre el producto, como sus componentes, características o bases de datos." },
+    { "term": "Javadoc", "def": "Programa que permite extraer como HTML los comentarios incluidos en el código Java, evitando que la documentación quede desactualizada." }
+  ],
+  "quiz": [
+    {
+      "question": "Según la unidad, ¿qué es la refactorización?",
+      "options": ["El proceso de reestructuración interna del código para mejorar su eficiencia sin cambiar su estructura externa", "La fase final de pruebas antes de pasar a producción", "El proceso de documentación técnica de un proyecto", "La creación de nuevas funcionalidades para el programa"],
+      "correct": 0,
+      "explanation": "El temario define la refactorización como el proceso de reestructuración interna del código, generalmente para mejorar su eficiencia, sin cambiar su estructura externa; se conoce comúnmente como \"limpiar el código\"."
+    },
+    {
+      "question": "Según la unidad, ¿qué ventaja ofrece el patrón extract method o reducción lógica?",
+      "options": ["Eliminar por completo la necesidad de comentarios en el código", "Crear códigos cortos con instrucciones muy precisas que permiten realizar tareas concretas y el empleo de otros métodos de mayor complejidad", "Sustituir todas las variables por constantes", "Convertir el código interpretado en código compilado"],
+      "correct": 1,
+      "explanation": "El temario explica que extract method o reducción lógica se basa en la creación de códigos cortos con instrucciones muy precisas, lo que permite realizar tareas concretas y el empleo de otros métodos de complejidad mayor."
+    },
+    {
+      "question": "Según la unidad, ¿qué se recomienda hacer con una variable que se incluye sin factorizar?",
+      "options": ["Declararla como static", "Convertirla en un array", "Declararla como final, para evitar la doble instanciación", "Eliminarla del código"],
+      "correct": 2,
+      "explanation": "El temario indica que si se desean incluir variables sin factorizarlas se recomienda la declaración \"final\", ya que evita la doble instanciación, la cual puede ser problemática."
+    },
+    {
+      "question": "Según la unidad, ¿cuáles son los tres tipos de patrones de diseño?",
+      "options": ["Centralizados, distribuidos y mixtos", "Técnicos, funcionales y mixtos", "Ascendentes, descendentes y de aceptación", "Creacionales, estructurales y de comportamiento"],
+      "correct": 3,
+      "explanation": "El temario distingue tres tipos de patrones de diseño: los patrones creacionales, los patrones estructurales y los patrones de comportamiento."
+    },
+    {
+      "question": "¿Cuál de los siguientes patrones es un patrón de diseño creacional según la unidad?",
+      "options": ["Adapter", "Singleton", "Observer", "Facade"],
+      "correct": 1,
+      "explanation": "El temario sitúa Singleton entre los patrones creacionales (junto a Abstract Factory, Builder Patterns, Factory Method y Prototype), mientras que Adapter y Facade son estructurales y Observer es de comportamiento."
+    },
+    {
+      "question": "Según la unidad, ¿qué caracteriza a los sistemas de control de versiones centralizados frente a los distribuidos?",
+      "options": ["Almacenan todo el código de las versiones anteriores en un único repositorio común", "Crean un repositorio distinto para cada usuario", "No permiten volver a una versión anterior", "Solo funcionan con el lenguaje Java"],
+      "correct": 0,
+      "explanation": "El temario explica que en los sistemas centralizados se almacena todo el código de las versiones anteriores en un único repositorio común, frente a los sistemas distribuidos, que crean un repositorio para cada usuario."
+    },
+    {
+      "question": "Según la unidad, ¿qué papel desempeña el dictador en el flujo de trabajo con dictador y tenientes?",
+      "options": ["Es el encargado de modificar directamente el código fuente", "Es el encargado de recoger por equipos el trabajo de los desarrolladores", "No tiene acceso al repositorio común", "Es el único con acceso al repositorio, y recibe los cambios ya recopilados y revisados de manos de los tenientes"],
+      "correct": 3,
+      "explanation": "El temario indica que el dictador es el único con acceso al repositorio, y recibe los cambios ya recopilados y revisados de manos de los tenientes para cargarlos en el repositorio común."
+    },
+    {
+      "question": "Según la unidad, ¿qué tipo de información se registra en la documentación de la fase inicial de un proyecto?",
+      "options": ["Los resultados de las pruebas unitarias del código", "Los comentarios Javadoc generados automáticamente", "Información más hipotética que objetiva, centrada en el coste y la rentabilidad del proyecto", "Los errores e incidencias detectados por los usuarios finales"],
+      "correct": 2,
+      "explanation": "El temario señala que en la fase inicial no existe aún nada del proyecto, por lo que se centra más en los temas económicos del costo y la rentabilidad, y que en esta etapa la información registrada es más hipotética que objetiva."
+    }
+  ],
+  "_sources": {
+    "s1": "U4 Optimización y documentación.pdf, p. 4",
+    "s2": "U4 Optimización y documentación.pdf, pp. 4-10",
+    "s3": "U4 Optimización y documentación.pdf, p. 11",
+    "s4": "U4 Optimización y documentación.pdf, p. 12",
+    "s5": "U4 Optimización y documentación.pdf, p. 12",
+    "s6": "U4 Optimización y documentación.pdf, p. 13",
+    "s7": "U4 Optimización y documentación.pdf, p. 14",
+    "s8": "U4 Optimización y documentación.pdf, p. 14",
+    "s9": "U4 Optimización y documentación.pdf, pp. 15-16",
+    "s10": "U4 Optimización y documentación.pdf, p. 17"
+  }
+}

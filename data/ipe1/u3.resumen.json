@@ -1,0 +1,918 @@
+{
+  "subject": "ipe1",
+  "unit": 3,
+  "title": "Medidas de prevención y protección en la empresa",
+  "intro": "Esta unidad analiza el marco normativo y la gestión de la prevención de riesgos laborales en la empresa: las leyes que establecen los derechos y las obligaciones de empresarios y trabajadores, la planificación de la prevención a través de la política de prevención y su organización efectiva, y la representación de los trabajadores en estas cuestiones. También se abordan las responsabilidades que recaen tanto en el empresario como en el trabajador, así como las medidas de protección colectiva e individual y la señalización de seguridad. Por último, se adquieren los conocimientos básicos necesarios para actuar ante un accidente laboral o cualquier situación de urgencia en el lugar de trabajo, siguiendo las tres claves de los primeros auxilios: proteger, avisar y socorrer.",
+  "objectives": [
+    "Sabremos los derechos y obligaciones tanto de la empresa como del trabajador en cuanto a prevención de riesgos laborales.",
+    "Estudiaremos la organización y gestión de la prevención de riesgos en la empresa, dando especial importancia a la evaluación y estimación de la magnitud de los riesgos.",
+    "Conoceremos la participación de los trabajadores en la prevención.",
+    "Entenderemos los principios de la acción preventiva.",
+    "Analizaremos las medidas de protección colectiva e individual.",
+    "Conoceremos las tres claves de los primeros auxilios: proteger, avisar y socorrer.",
+    "Determinaremos las diferentes técnicas de primeros auxilios, en función de las diferentes lesiones, heridas, quemaduras, hemorragias y fracturas."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "3.1. Marco normativo básico de la prevención",
+      "short": "Marco normativo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El desarrollo legislativo en materia de prevención parte del Derecho Comunitario y de la Constitución española. La Constitución impone a los poderes públicos la obligación de velar por la seguridad e higiene en el trabajo: «Asimismo, los poderes públicos fomentarán una política que garantice la formación y readaptación profesionales; velarán por la seguridad e higiene en el trabajo y garantizarán el descanso necesario, mediante la limitación de la jornada laboral, las vacaciones periódicas retribuidas y la promoción de centros adecuados» (artículo 40.2) y «Se reconoce el derecho a la protección a la salud» (artículo 43.1)."
+        },
+        {
+          "type": "text",
+          "content": "La Unión Europea también ha jugado un papel relevante en la armonización de las normas relativas a las condiciones de seguridad y salud en los centros de trabajo de todos los Estados miembros. La más importante es la Directiva Marco 89/391/CEE, cuya transposición al derecho interno se tradujo en la Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales. Esta ley, con sus posteriores modificaciones (Ley 54/2003, de 12 de diciembre, de reforma del marco normativo de la prevención de riesgos laborales), es la que sentó las bases normativas en España sobre seguridad y salud en el trabajo. Su desarrollo se ha ido realizando a través de distintos decretos. Lo más característico de la LPRL es que se trata de una ley con un carácter activo, es decir, que actúa sobre los riesgos laborales incluso antes de que se hagan realidad. Su contenido puede mejorarse mediante los convenios colectivos, pero nunca empeorarse."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Derecho comunitario", "content": "Directiva Marco 89/391/CEE." },
+            { "title": "Constitución española de 1978", "content": "Impone a los poderes públicos velar por la seguridad e higiene en el trabajo y reconoce el derecho a la protección de la salud." },
+            { "title": "Derecho Internacional", "content": "Convenios de la Organización Internacional del Trabajo (OIT) en materia de Prevención de Riesgos Laborales." },
+            { "title": "Derecho nacional", "content": "Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales; Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social; Real Decreto Legislativo 5/2000, de 4 de agosto, por el que se aprueba el texto refundido de la Ley sobre Infracciones y Sanciones en el Orden Social." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Real Decreto", "Objeto"],
+          "rows": [
+            ["Real Decreto 39/1997, de 17 de enero", "Aprueba el Reglamento de los Servicios de Prevención"],
+            ["Real Decreto 485/1997, de 14 de abril", "Disposiciones mínimas en materia de señalización de seguridad y salud en el trabajo"],
+            ["Real Decreto 486/1997, de 14 de abril", "Establece las disposiciones mínimas de seguridad y salud en los lugares de trabajo"],
+            ["Real Decreto 487/1997, de 14 de abril", "Disposiciones mínimas de seguridad y salud relativas a la manipulación manual de cargas que entrañe riesgos, en particular dorsolumbares, para los trabajadores"],
+            ["Real Decreto 488/1997, de 14 de abril", "Disposiciones mínimas de seguridad y salud relativas al trabajo con equipos que incluyen pantallas de visualización"],
+            ["Real Decreto 664/1997, de 12 de mayo", "Protección de los trabajadores contra los riesgos relacionados con la exposición a agentes biológicos durante el trabajo"],
+            ["Real Decreto 773/1997, de 30 de mayo", "Disposiciones mínimas de seguridad y salud relativas a la utilización por los trabajadores de equipos de protección individual"]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Nacional", "Internacional"],
+          "rows": [
+            ["Instituto Nacional de Seguridad, Salud y Bienestar en el Trabajo (INSST)", "Organización Internacional del Trabajo (OIT)"],
+            ["Inspección de Trabajo y Seguridad Social (ITSS)", "Agencia Europea para la Seguridad y la Salud en el Trabajo (EU-OSHA)"],
+            ["Comisión Nacional de Seguridad y Salud en el Trabajo (CNSST)", ""],
+            ["Fundación para la Prevención de Riesgos Laborales", ""]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "3.2. Derechos y deberes en materia de prevención de riesgos laborales",
+      "short": "Derechos y deberes",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para evitar o, al menos, minimizar los daños que los empleados pueden sufrir en el trabajo, los implicados en la relación laboral deben aceptar y cumplir los derechos y las obligaciones que tienen legalmente atribuidas."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "1. Deberes generales", "content": "Garantizar la seguridad y la salud de sus trabajadores; integrar la actividad preventiva en toda la actividad empresarial; cumplir la normativa de prevención de riesgos laborales; asumir el coste de las medidas de seguridad y salud." },
+            { "title": "2. Deberes con respecto a los trabajadores", "content": "Informar y formar a los trabajadores sobre los riesgos del centro de trabajo y de cada puesto, las medidas de prevención y protección aplicadas, el correcto uso de máquinas, herramientas y dispositivos de seguridad, y el uso de nuevos equipos y tecnologías; consultar y permitir su participación en materia de prevención; proporcionar los medios y equipos necesarios para su protección; vigilar su salud; proteger de manera especial a ciertos colectivos (embarazadas, menores, empleados temporales o de ETT); paralizar la actividad cuando haya riesgos graves o inminentes." },
+            { "title": "3. Deberes con respecto al centro de trabajo", "content": "Elaborar un plan de prevención que incluya la identificación, la evaluación y el control de los riesgos de la empresa, así como la actividad de prevención y protección; organizar los recursos necesarios para la actividad preventiva; adoptar medidas para las situaciones de emergencia; elaborar y conservar la documentación relacionada; coordinar las medidas de prevención cuando haya varias empresas en un grupo o cuando haya contratas y subcontratas." }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": ["Protección eficaz frente a los riesgos en materia de seguridad y salud", "Integración de la prevención de riesgos laborales en la organización", "Seguimiento permanente de la actividad preventiva para su mejora continua", "Imposibilidad de delegar la responsabilidad, aunque la actividad preventiva se derive a una entidad especializada"]
+        },
+        {
+          "type": "text",
+          "content": "El hecho de que los trabajadores tengan reconocidos unos derechos supone la existencia correlativa de unas obligaciones asociadas."
+        },
+        {
+          "type": "chips",
+          "items": ["Ser informado de los riesgos para su salud y seguridad y de las medidas preventivas adoptadas", "Recibir formación teórica y práctica, suficiente y adecuada, en el momento de su contratación y cuando cambie la tarea o se introduzcan nuevas tecnologías o equipos de trabajo", "Interrumpir su actividad e, incluso, abandonar el lugar de trabajo, cuando haya un riesgo grave e inminente para su vida o su salud", "Tener garantizada una vigilancia periódica de su estado de salud, en función de los riesgos inherentes a su puesto de trabajo", "Disponer de medidas de protección específicas cuando lo demanden sus características personales, su estado biológico conocido o una incapacidad física, psíquica o sensorial", "Ser consultado y participar en cuestiones de seguridad y salud en el trabajo"]
+        },
+        {
+          "type": "chips",
+          "items": ["Velar, según sus posibilidades y mediante el cumplimiento de las medidas de prevención, por su propia seguridad y salud y por la de quienes le rodean", "Usar adecuadamente máquinas, herramientas, sustancias peligrosas, equipos y cualquier otro medio de trabajo", "Usar correctamente los medios y equipos de protección facilitados por el empresario, conforme a las instrucciones que indique", "Utilizar correctamente los dispositivos de seguridad y no suspender su funcionamiento", "Informar inmediatamente a su superior jerárquico, a los trabajadores con funciones de protección y prevención y al servicio de prevención, sobre cualquier situación que pueda entrañar un riesgo", "Contribuir al cumplimiento de las obligaciones establecidas por la autoridad competente", "Cooperar con el empresario para garantizar unas condiciones de trabajo seguras"]
+        },
+        {
+          "type": "table",
+          "headers": ["Derecho del trabajador", "Deber correlativo"],
+          "rows": [
+            ["Derecho a la información", "Deber de respetar las normas que conocen"],
+            ["Derecho a la formación", "Deber de hacer un uso adecuado de máquinas, herramientas y equipos"],
+            ["Derecho a paralizar la actividad en caso de riesgo grave o inminente", "Deber de informar de las situaciones que puedan suponer un riesgo"],
+            ["Derecho a la vigilancia de su salud", "Deber de velar por su seguridad y la de sus compañeros"],
+            ["Derecho a participar y ser consultados", "Deber de cooperar para garantizar la prevención y protección"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "3.3. Responsabilidades y sanciones",
+      "short": "Responsabilidades",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para evaluar las responsabilidades del empresario, el temario distingue tres tipos de responsabilidad."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Responsabilidad administrativa", "content": "Incumplimiento de la normativa legal, incluidos los convenios colectivos. Esta responsabilidad concurre sin la necesidad de que ocurra un accidente." },
+            { "title": "Responsabilidad civil", "content": "Daños y perjuicios causados a las personas. Puede ser contractual, por incumplir las obligaciones en materia de prevención de riesgos recogidas en el contrato laboral, o extracontractual, por incumplir otras obligaciones en materia de prevención de riesgos." },
+            { "title": "Responsabilidad penal", "content": "Comisión de faltas o delitos contemplados en el Código Penal." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Tipo de responsabilidad", "Sanciones", "Órgano sancionador"],
+          "rows": [
+            ["Administrativa", "Económicas; suspensión temporal o cierre de la empresa; paralización de trabajos; recargo en las prestaciones de la Seguridad Social; aumento de las primas; abono directo de las prestaciones económicas de la Seguridad Social; inhabilitación", "La autoridad laboral (la Inspección de Trabajo y Seguridad Social inicia el proceso, pero no sanciona)"],
+            ["Civil", "Indemnización por daños y perjuicios", "Tribunales sociales si es contractual; tribunales civiles si es extracontractual"],
+            ["Penal", "Multas; prisión; indemnización por daños y perjuicios", "Tribunales penales"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Las responsabilidades del trabajador siguen un esquema similar."
+        },
+        {
+          "type": "table",
+          "headers": ["Tipo de responsabilidad", "Sanciones", "Órgano sancionador"],
+          "rows": [
+            ["Administrativa (carácter disciplinario, por incumplir las obligaciones en materia de prevención)", "Según lo que se establezca en la norma o convenio colectivo: amonestación, suspensión de empleo y sueldo, despido disciplinario, etc.", "El empresario, con sanciones revisables por la jurisdicción competente, o la autoridad laboral"],
+            ["Civil (extracontractual, por causar daños a terceros)", "Indemnización por daños y perjuicios", "Tribunales civiles"],
+            ["Penal (por cometer un delito reflejado en el Código Penal)", "Multas; prisión", "Tribunales penales"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "3.4. Representación de los trabajadores en materia de prevención",
+      "short": "Representación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La participación de los trabajadores de la empresa en aquellas actividades relacionadas con su seguridad y su salud en el trabajo es uno de los aspectos básicos que caracterizan a la gestión de los riesgos laborales. Para que esta participación sea mucho más activa, existen unos representantes designados de forma específica para que se involucren en la actividad preventiva: los delegados de prevención y el Comité de Seguridad y Salud de la empresa. La elección de los delegados de prevención se hará a través de los representantes de los trabajadores y de entre ellos."
+        },
+        {
+          "type": "table",
+          "headers": ["Número de trabajadores", "Delegados de Prevención", "Comité de Seguridad y Salud"],
+          "rows": [
+            ["1 - 30", "1 delegado de prevención, que será el delegado de personal", ""],
+            ["31 - 49", "1 delegado de prevención, elegido por y entre los delegados de personal", ""],
+            ["50 - 100", "", "2 delegados de prevención"],
+            ["101 - 500", "", "3 delegados de prevención"],
+            ["501 - 1000", "", "4 delegados de prevención"],
+            ["1001 - 2000", "", "5 delegados de prevención"],
+            ["2001 - 3000", "", "6 delegados de prevención"],
+            ["3001 - 4000", "", "7 delegados de prevención"],
+            ["4001 en adelante", "", "8 delegados de prevención"]
+          ]
+        },
+        {
+          "type": "chips",
+          "items": ["Colaborar con la dirección de la empresa en la mejora de la acción preventiva", "Promover y fomentar la cooperación de los trabajadores en la ejecución de la normativa sobre prevención de riesgos laborales", "Ser consultados sobre las materias objeto de consulta obligatoria para el empresario", "Vigilar y controlar el cumplimiento de la normativa de prevención de riesgos laborales"]
+        },
+        {
+          "type": "text",
+          "content": "Se constituirá un Comité de Seguridad y Salud en todas las empresas o centros de trabajo que cuenten con 50 o más trabajadores. Estará formado por los delegados de prevención, por un lado, y por el empresario y/o sus representantes en número igual al de los delegados de prevención, por otro. En las reuniones participarán, con voz pero sin voto, los delegados sindicales y los responsables técnicos de la prevención en la empresa, en el caso de que no estén incluidos en la composición anterior. Las reuniones serán trimestrales, aunque las partes representadas podrán solicitar una en cualquier momento. Las empresas con varios centros de trabajo dotados de Comité de Seguridad y Salud podrán acordar con sus trabajadores la creación de un Comité Intercentros."
+        },
+        {
+          "type": "chips",
+          "items": ["Participar en la elaboración, puesta en práctica y evaluación de los planes y programas de prevención de riesgos de la empresa", "Promover iniciativas sobre métodos y procedimientos para la efectiva prevención de los riesgos"]
+        },
+        {
+          "type": "text",
+          "content": "En el ejercicio de sus competencias, el Comité estará facultado para conocer directamente la situación relativa a la prevención de riesgos en el centro de trabajo, acceder a los documentos e informes relativos a las condiciones de trabajo y analizar los daños producidos en la salud o en la integridad física de los trabajadores."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "3.5. Organización de la prevención",
+      "short": "Organización prevención",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Una empresa cuenta con cinco fórmulas diferentes para organizar su actividad preventiva, cada una con sus características propias."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "1. El empresario asume personalmente la actividad preventiva", "content": "Podrá optar por esta alternativa si cumple los requisitos: la empresa puede tener un máximo de 10 trabajadores (25 si solo cuenta con un centro de trabajo); el empresario debe poseer la capacitación necesaria, adquirida mediante un curso de Nivel Básico de Prevención de Riesgos Laborales, de una duración de entre 30 y 50 horas según la actividad de la empresa; el empresario debe desempeñar su trabajo en la empresa de forma habitual; el empresario no puede desarrollar por sí mismo la medicina de la salud; y la empresa no puede desarrollar una actividad considerada especialmente peligrosa en el Reglamento de los Servicios de Prevención (RD 39/1997, de 17 de enero)." },
+            { "title": "2. Uno o varios trabajadores asumen la actividad preventiva", "content": "Para dicha designación hay que tener en cuenta el número de trabajadores de la empresa; que los trabajadores sean dotados con el material y el tiempo necesario y tengan acceso a toda la información y documentación necesaria; que tengan garantía de no sufrir ningún perjuicio por realizar esta actividad; que tengan capacidad suficiente para desarrollar las funciones de prevencionistas, con nivel básico, intermedio o superior; y que rijan los deberes de sigilo profesional y de colaboración." },
+            { "title": "3. La empresa crea un servicio de prevención propio", "content": "Se destinarán los medios materiales y humanos que requieran las actividades preventivas a un área propia. Su creación será obligatoria cuando la empresa cuente con más de 500 trabajadores, cuando tenga entre 250 y 500 trabajadores y realice alguna actividad recogida en el Anexo I del Reglamento de Prevención de Riesgos, o cuando las autoridades laborales obliguen a ello por la peligrosidad de la actividad o la frecuencia y gravedad de la siniestralidad en la empresa." },
+            { "title": "4. Se contrata un servicio de prevención ajeno a la empresa", "content": "Una entidad especializada y que no pertenece a la empresa desarrollará las actividades de prevención, apoyo y asesoramiento que la empresa necesite." },
+            { "title": "5. Servicio de prevención mancomunado", "content": "Una misma entidad especializada presta servicio a distintas empresas. Esta modalidad será posible únicamente si al prestar atención a varias empresas a la vez no disminuye la eficacia y operatividad del servicio. Podrá acordarse cuando varias organizaciones desarrollen su actividad en un mismo centro comercial, edificio o centro de trabajo, o para empresas en la misma área geográfica o polígono industrial que pertenezcan al mismo grupo empresarial o sector productivo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "3.6. Sistema de gestión de la prevención",
+      "short": "Sistema de gestión",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El diseño e implementación de un sistema de gestión que contribuya a la integración de la prevención en la empresa y que consiga que todos sus miembros se involucren de forma activa en este ámbito debe ser un objetivo prioritario para cualquier organización."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Política de prevención", "detail": "Establece objetivos generales y directrices básicas en materia de prevención de riesgos laborales, mediante una declaración de principios que manifieste el compromiso de la empresa, un propósito de mejora continua y la elaboración de un plan de prevención de riesgos laborales." },
+            { "year": "2", "label": "Organización de la prevención", "detail": "La empresa establece uno de los modelos de organización del sistema preventivo que permite la normativa de Prevención de Riesgos Laborales y organiza la representación de los trabajadores." },
+            { "year": "3", "label": "Evaluación de Riesgos", "detail": "Se identifican y evalúan los riesgos que no se puedan eliminar." },
+            { "year": "4", "label": "Planificación de la actividad preventiva", "detail": "Se establecen las medidas oportunas para eliminar y reducir los riesgos detectados, especificando plazos y prioridades." },
+            { "year": "5", "label": "Ejecución y Coordinación", "detail": "Se coordina y ejecuta todo lo planificado previamente." },
+            { "year": "6", "label": "Auditoría", "detail": "Se examinan de forma sistemática, objetiva y documentada todos los elementos del sistema de gestión de prevención para evaluar su eficacia, ya que la LPRL establece que el sistema debe estar debidamente auditado y documentado." }
+          ]
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Auditorías externas", "def": "Son de carácter obligatorio y las llevan a cabo organismos ajenos a la empresa." },
+            { "term": "Auditorías internas", "def": "De carácter voluntario y ordenadas por propia iniciativa de la empresa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "3.7. Principios y técnicas de prevención de riesgos laborales",
+      "short": "Principios y técnicas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El artículo 15 de la LPRL establece una serie de principios generales que regulan la acción preventiva."
+        },
+        {
+          "type": "chips",
+          "items": ["Evitar y eliminar los riesgos, sin que importe el coste", "Evaluar los riesgos que no se puedan evitar, para saber su gravedad exacta y la probabilidad de que sucedan", "Combatir los riesgos en su origen y no en el lugar de transmisión o recepción", "Adaptar el trabajo a la persona, en particular para atenuar el trabajo monótono y repetitivo", "Estudiar los riesgos que cualquier innovación técnica conlleve y considerar los avances tecnológicos que puedan evitar riesgos", "Sustituir lo peligroso por lo que entrañe poco o ningún peligro", "Planificar la prevención, buscando un conjunto coherente", "Adoptar medidas que antepongan la protección colectiva a la individual", "Dar instrucciones adecuadas e informar siempre de los peligros del lugar de trabajo y del puesto específico"]
+        },
+        {
+          "type": "text",
+          "content": "En cualquier caso, el empresario tendrá presentes las capacidades profesionales de los trabajadores en materia de seguridad y de salud en el momento de encomendarles las tareas. Solo aquellos que hayan recibido información suficiente y adecuada podrán acceder a las zonas de riesgo grave y específico. Por otro lado, las medidas preventivas deberán prever las distracciones o imprudencias no temerarias que pudiera cometer el trabajador."
+        },
+        {
+          "type": "text",
+          "content": "Las técnicas de prevención de riesgos laborales que se encargan de promover la mejora de las condiciones de trabajo y la salud de los trabajadores son las siguientes."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Seguridad en el trabajo", "content": "Está orientada a evitar accidentes de trabajo. Dado que no siempre es posible, tratará de detectar y corregir todos aquellos factores de riesgo que puedan derivar en accidentes de trabajo, además de controlar aquellos que no se hayan podido evitar y han tenido lugar." },
+            { "title": "Higiene en el trabajo", "content": "Su finalidad es prevenir las posibles enfermedades profesionales derivadas de la actividad laboral, en especial por los contaminantes ambientales. Se encarga de detectar los contaminantes físicos, biológicos y/o químicos; medirlos y valorarlos, concretando el periodo de exposición perjudicial para la salud; y establecer las medidas correctoras que se consideren adecuadas." },
+            { "title": "Ergonomía", "content": "Adapta tanto el puesto de trabajo como su medio ambiente a las distintas condiciones fisiológicas y psicológicas del trabajador, para optimizar la seguridad, la eficacia y el confort." },
+            { "title": "Psicología aplicada", "content": "El desempeño del trabajo puede causar ciertos daños psicológicos, derivados tanto del propio trabajo como de su organización. Esta técnica estudia los factores causantes, como la monotonía en las tareas, el grado de responsabilidad y autonomía o el clima laboral." },
+            { "title": "Medicina laboral", "content": "Su finalidad es que el trabajador mantenga su salud en un estado óptimo, con líneas de actuación preventiva (evitar que el trabajador enferme), curativa (paliar los efectos una vez enfermo) o reparadora (técnicas de rehabilitación)." }
+          ]
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Ambiental", "def": "Hace referencia a factores como iluminación, humedad, temperatura o ruidos, entre otros." },
+            { "term": "Geométrica", "def": "Condiciones relativas al tamaño del puesto de trabajo, es decir, las distancias y dimensiones óptimas para cuidar las posturas y los movimientos." },
+            { "term": "Comunicativa", "def": "Comunicación entre los trabajadores y entre estos y la maquinaria que deben utilizar, mediante señalizaciones, tableros, pantallas y similares." },
+            { "term": "Temporal", "def": "Estudio y adaptación de los turnos y horarios dedicados al trabajo." },
+            { "term": "Perceptiva", "def": "Adaptación de los utensilios, máquinas y herramientas necesarios para el desempeño del trabajo a las características de los trabajadores." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "3.8. Medidas de protección",
+      "short": "Medidas de protección",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La existencia de multitud de riesgos que no pueden llegar a ser eliminados por completo implica la necesidad de evitar o reducir al máximo sus posibles consecuencias y efectos nocivos sobre el trabajador. El medio para conseguirlo serán las medidas de protección. Se dispone de dos tipos de medidas de protección, las colectivas y las individuales."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "3.8.1. Medidas de protección colectiva",
+      "short": "Protección colectiva",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Este tipo de medidas pretenden proteger de un riesgo concreto a todas las personas que se puedan encontrar expuestas a él de forma simultánea. Tienen prioridad con respecto a las individuales, que solo serán utilizadas en el caso de actuar como complemento a las colectivas, o cuando estas no pudieran ser utilizadas o resultaran ineficaces."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "3.8.2. Medidas de protección individual",
+      "short": "Protección individual",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Estas medidas protegen únicamente al trabajador que las utiliza, por lo que suponen la última barrera ante un riesgo que no se ha podido eliminar. La LPRL define el Equipo de Protección Individual (EPI) como todo aquel equipo que el trabajador lleva puesto o sujeto a él mismo para que le proteja de uno o varios riesgos que amenacen su seguridad o su salud. También se considera como tal cualquier complemento o accesorio que cumpla esa misma función."
+        },
+        {
+          "type": "text",
+          "content": "Según lo establecido en el artículo 17 de la LPRL, el empresario deberá proporcionar a sus trabajadores equipos de protección individual adecuados para el desempeño de sus funciones y velar por el uso efectivo de los mismos cuando, por la naturaleza de los trabajos realizados, sean necesarios. Es importante que el empresario proporcione al trabajador todas las instrucciones necesarias (preferentemente por escrito) y, si es posible, que se realice una formación con entrenamiento práctico, en especial si se trata de equipos complejos. Las instrucciones del fabricante también deben encontrarse en un lugar accesible para el trabajador, procurando que su comprensión sea sencilla."
+        },
+        {
+          "type": "chips",
+          "items": ["Utilizar y cuidar los EPI de forma correcta", "Una vez utilizados, devolverlos a su lugar siguiendo los protocolos establecidos", "Informar de forma inmediata a su superior de cualquier defecto o daño en el equipo que pueda suponer una disminución en su protección"]
+        },
+        {
+          "type": "text",
+          "content": "Características de los EPI:"
+        },
+        {
+          "type": "chips",
+          "items": ["La protección que garanticen debe ser eficaz y su uso no debe ocasionar ni molestias ni riesgos adicionales", "Cuando surja algún cambio o evolución en la técnica, es importante revisar sus características e idoneidad", "Deben poseer la homologación de la CE", "Su uso se acota al fin para el que están previstos, durante el tiempo y de la forma que indique el fabricante, salvo casos excepcionales", "Su uso será de carácter personal; si tuvieran que ser utilizados por más de una persona, es imprescindible acometer labores de higiene y desinfección", "Para un correcto almacenamiento, mantenimiento y reparación, hay que seguir las instrucciones facilitadas por el fabricante", "Cuando el puesto de trabajo conlleve riesgos múltiples y requiera varios EPI de forma simultánea, hay que asegurarse de su compatibilidad para garantizar su eficacia"]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Protectores de cara y ojos", "content": "Pantallas faciales; gafas de montura universal; pantallas para soldadura (acoplables al casco, de cabeza o de mano)." },
+            { "title": "Protectores de cabeza", "content": "Cascos de protección contra impactos y choques; cascos de protección frente a productos químicos, fuego, etc.; cascos de seguridad (construcción, minas, obras públicas); sombreros y gorros para proteger la cabeza." },
+            { "title": "Protectores de las vías respiratorias", "content": "Mascarillas; equipos filtrantes; equipos respiratorios; equipos aislantes del aire libre con suministro de aire; equipos de submarinismo." },
+            { "title": "Protectores de oído", "content": "Tapones; protectores auditivos desechables; protectores auditivos con aparatos de intercomunicación; cascos antirruido." },
+            { "title": "Protectores de manos y brazos", "content": "Guantes de protección frente a infecciones, perforaciones, cortes o vibraciones; manoplas, mangas y manguitos; guantes para evitar agresiones químicas o eléctricas." },
+            { "title": "Protectores de piernas y pies", "content": "Calzado de seguridad o protección; protectores amovibles del empeine y suelas amovibles (antiperforación, antitranspiración, antitérmicas); rodilleras; cubre calzado contra el frío, el calor o la electricidad." },
+            { "title": "Protectores de la piel", "content": "Pomadas y cremas de protección." },
+            { "title": "Protectores del abdomen y el tronco", "content": "Chalecos salvavidas; mandiles para rayos X; chaquetas, chalecos y mandiles de protección contra agresiones mecánicas y químicas; fajas y cinturones antivibraciones; cinturones de sujeción al tronco." },
+            { "title": "Protección para todo el cuerpo", "content": "Arneses y cinturones de sujeción; equipos de protección contra caídas de altura; ropa de protección térmica, contra agresiones mecánicas o químicas, infecciones o radioactividad; ropa antipolvo, antigás y accesorios de señalización (fluorescente, reflectante)." }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": ["Ropa de trabajo, bien sea de calle o uniformes, que no esté destinada específicamente a la protección de la salud", "Equipos utilizados por los servicios de salvamento y socorro", "Los EPI propios de los policías, los servicios de mantenimiento del orden y los militares", "Los EPI de los medios de transporte por carretera", "El material de autodefensa o disuasión y el de deporte", "Los aparatos portátiles que se utilizan para la señalización y/o detección de riesgos"]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "3.9. Señalización de seguridad",
+      "short": "Señalización",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La señalización de seguridad es una técnica de seguridad que ofrece indicaciones u obligaciones, dependiendo del caso concreto, en relación con la seguridad o la salud en el puesto de trabajo. Dicha señalización no elimina el riesgo, por lo que suele ir acompañada de la adopción de otras medidas de prevención y protección, según corresponda. Tampoco exime al empresario de la obligación de informar y formar a sus trabajadores en materia de salud y seguridad."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Señales auditivas", "content": "Acústicas: aviso sonoro codificado que se emite sin intervención de voz, ni sintética ni humana (sirenas o alarmas de incendio, evacuación o emergencias), que pueden ser continuas o intermitentes. Comunicación verbal: mensaje verbal a través de una voz humana o sintética, predeterminado y formado por frases simples, claras y cortas." },
+            { "title": "Señales táctiles", "content": "Se utilizan en recipientes con sustancias tóxicas, en forma de rugosidades que advierten del peligro." },
+            { "title": "Señales olfativas", "content": "A determinados gases tóxicos se les añaden una serie de aditivos olorosos que facilitan la detección de un escape." },
+            { "title": "Señales ópticas", "content": "Luminosas: si son intermitentes significa que hay mayor peligro. Gestuales: están definidas en el Anexo VI del Real Decreto 485/1997, de 14 de abril, sobre disposiciones mínimas en materia de señalización de seguridad y salud en el trabajo." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Significado", "Descripción"],
+          "rows": [
+            ["Comienzo, atención, toma de mando", "Los dos brazos extendidos de forma horizontal, las palmas de las manos hacia delante"],
+            ["Alto, interrupción, fin de movimiento", "El brazo derecho extendido hacia arriba, la palma de la mano derecha hacia delante"],
+            ["Fin de las operaciones", "Las dos manos juntas a la altura del pecho"]
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Significado", "Descripción"],
+          "rows": [
+            ["Izar", "Brazo derecho extendido hacia arriba, la palma de la mano derecha hacia adelante, describiendo lentamente un círculo"],
+            ["Bajar", "Brazo derecho extendido hacia abajo, palma de la mano derecha hacia el interior, describiendo lentamente un círculo"],
+            ["Distancia vertical", "Las manos indican la distancia"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "3.9.1. Señales en forma de panel",
+      "short": "Señales de panel",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Este tipo de señales combinan colores y formas geométricas. Esta combinación determina tanto el tipo de señal ante la que nos encontramos como su significado. Deben ser visibles y de fácil comprensión y suelen incluir un dibujo básico o pictograma que facilita la interpretación de su significado."
+        },
+        {
+          "type": "table",
+          "headers": ["Color", "Forma", "Significado"],
+          "rows": [
+            ["Rojo con contraste blanco", "Circular", "Señal de prohibición"],
+            ["Rojo con contraste blanco", "Rectangular o cuadrada", "Lucha contra incendios, peligro o alarma"],
+            ["Amarillo o anaranjado con contraste negro", "Triangular", "Señal de advertencia"],
+            ["Azul con contraste blanco", "Circular", "Señal de obligación"],
+            ["Verde con contraste blanco", "Rectangular o cuadrada", "Situación de seguridad, salvamento o auxilio"]
+          ]
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Color rojo, forma circular", "title": "Señales de prohibición", "desc": "El temario incluye pictogramas como prohibido fumar, prohibido el paso de peatones o prohibido encender fuego, entre otros." },
+            { "kicker": "Color rojo, forma rectangular o cuadrada", "title": "Señales de lucha contra incendios", "desc": "El temario recoge ejemplos con rótulos en inglés: FIRE EXTINGUISHER, FIRE HOSE, FIRE ALARM, NO SMOKING, FLAMMABLE MATERIALS." },
+            { "kicker": "Color amarillo o anaranjado, forma triangular", "title": "Señales de advertencia", "desc": "El temario incluye pictogramas como riesgo eléctrico, materias inflamables, riesgo biológico, radiaciones o caída a distinto nivel, entre otros." },
+            { "kicker": "Color azul, forma circular", "title": "Señales de obligación", "desc": "El temario incluye pictogramas de protección obligatoria de ojos, manos, cabeza, pies, vías respiratorias u oído, entre otros." },
+            { "kicker": "Color verde, forma rectangular o cuadrada", "title": "Señales de salvamento o auxilio", "desc": "El temario recoge ejemplos con rótulos en inglés: FIRST AID, FIRST AID KIT, EMERGENCY TELEPHONE, EMERGENCY SHOWER, FIRE EXIT, MASTER POINT." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "3.10. Plan de autoprotección y plan de actuación en emergencias",
+      "short": "Plan de autoprotección",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El Real Decreto 393/2007, de 23 de marzo, por el que se aprueba la Norma Básica de Autoprotección de los centros, establecimientos y dependencias dedicados a actividades que puedan dar origen a situaciones de emergencia, define el Plan de Autoprotección como el documento que establece el marco orgánico y funcional previsto para un centro, establecimiento, espacio, instalación o dependencia en materia de prevención y control de los riesgos sobre las personas y los bienes. Este plan persigue responder adecuadamente a las posibles situaciones de emergencia, garantizando la integración de las actuaciones con el sistema público de protección civil. Por tanto, aborda la identificación y evaluación de los riesgos, las acciones y medidas necesarias para la prevención y control de esos riesgos y las actuaciones a adoptar en caso de emergencia. Debe ser actualizado y revisado, al menos, cada tres años y su responsable será el titular de la actividad."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "3.10.1. Plan de actuación en emergencias",
+      "short": "Actuación emergencias",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Dentro de las situaciones de emergencia que se puedan dar en una empresa, es imprescindible tener en cuenta aspectos como la actividad de la empresa, su tamaño o la presencia de personas ajenas a la misma. Así, el Plan de Autoprotección incluirá un Plan de Actuación en Emergencias, que indicará cómo se debe proceder ante las emergencias y qué medidas de protección e intervención, procedimientos y secuencias de actuación se han de seguir. Al igual que sucede con el resto de los planes, se debe verificar su idoneidad de forma periódica."
+        },
+        {
+          "type": "text",
+          "content": "El empresario tiene la responsabilidad de tomar todas aquellas medidas que se consideren necesarias para actuar ante cualquier emergencia que pueda surgir, ya sean incendios, evacuaciones o primeros auxilios. Para ello, es importante que la empresa disponga de una jerarquía interna de emergencia, con empleados formados de manera específica para tal fin y con acceso a todo el material que necesiten."
+        },
+        {
+          "type": "table",
+          "headers": ["Figura", "Función"],
+          "rows": [
+            ["Director del Plan de Emergencias", "Encargado de activar el Plan de Emergencias y de dirigir y coordinar la actuación de todos los intervinientes"],
+            ["Jefe de Intervención", "Dirige a los equipos de intervención e informa al director"],
+            ["Centro de Control", "Centraliza la información y da los avisos de alarma"],
+            ["Equipos de Primera Intervención (EPI)", "Intentan eliminar la emergencia de forma inmediata"],
+            ["Equipos de Segunda Intervención (ESI)", "Actúan si los EPI no pueden controlar la emergencia"],
+            ["Equipos de Alarma y Evacuación (EAE)", "En caso de evacuación, la dirigen y supervisan hasta que todo el mundo es evacuado"],
+            ["Equipos de Primeros Auxilios (EPA)", "Se encargan de prestar primeros auxilios, hasta la llegada de la asistencia médica"],
+            ["Equipos de Apoyo", "Prestan asistencia especializada a otros equipos"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La Norma Básica de Autoprotección de los centros, establecimientos y dependencias dedicados a actividades que puedan dar origen a situaciones de emergencia regula una serie de procedimientos y secuencias de actuación que pretenden garantizar la detección, alerta, intervención coordinada, evacuación y socorro durante la emergencia. La empresa debe cuidar la organización de sus relaciones con aquellos servicios externos a los que sea necesario acudir en caso de emergencia, como policía, salvamento, servicios sanitarios o bomberos, de forma que el plan de emergencias tenga en cuenta la integración y coordinación con el sistema público de protección civil, que intervendrá como unidad de mando externa para socorrer a la empresa en caso necesario."
+        },
+        {
+          "type": "table",
+          "headers": ["Paso", "Descripción"],
+          "rows": [
+            ["1. Detección y alarma", "Se localiza la emergencia y se da la voz de alarma: alarma directa (una persona es quien la activa) o alarma automática (es detectada por un dispositivo)"],
+            ["2. Comprobación", "Se procede a comprobar que no se trata de una falsa alarma, recopilando datos del lugar de los hechos, de lo que está ocurriendo y sobre quién informa"],
+            ["3. Declaración de la emergencia", "Conato de emergencia (los EPI la pueden controlar y suele afectar a una zona determinada); emergencia parcial (precisa de la intervención de los ESI y puede requerir una evacuación parcial); emergencia general (precisa ayuda exterior y una evacuación total)"],
+            ["4. Transmisión", "Transmisión externa y/o interna de la emergencia a través de sirenas, megafonía, radio, teléfono o a viva voz, dependiendo del caso. El final de la emergencia se declara oficialmente por el Director del Plan de Emergencias"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "3.10.2. Plan de evacuación",
+      "short": "Plan de evacuación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El conjunto de actuaciones destinadas a desplazar a los ocupantes de una determinada zona o edificio hacia un espacio exterior que se considere seguro es lo que se conoce como el Plan de Evacuación."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Detección de la emergencia", "detail": "El director del Plan de Actuación, de forma conjunta con el jefe de Intervención y el EPI, debe valorar la gravedad de la situación y decidir si es necesaria la evacuación total o parcial del lugar." },
+            { "year": "2", "label": "Alarma y alerta", "detail": "El Centro de Control informa a los equipos de emergencia, los trabajadores y las unidades externas (si procede) de la situación de emergencia. Si se decide evacuar, la orden ha de ser clara y llegar a todos los afectados." },
+            { "year": "3", "label": "Evacuación", "detail": "Se reduce lo máximo posible el tiempo de evacuación, pero manteniendo el orden y respetando siempre el procedimiento establecido. Es recomendable realizar al menos un simulacro al año. Habrá responsables que irán comprobando la completa evacuación de cada planta y zona." },
+            { "year": "4", "label": "Desalojo y finalización de la evacuación", "detail": "Se alcanza el punto de reunión en el exterior, donde los empleados se agrupan para hacer recuento y comunicar si falta alguien. Se prohíbe volver al puesto de trabajo mientras persista el riesgo." }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": ["Rapidez", "Calma", "Orden", "Control por parte de los responsables", "Eficacia"]
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "3.11. Técnicas básicas de primeros auxilios",
+      "short": "Primeros auxilios",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando se produce un accidente o una situación de emergencia, ser capaz de actuar de forma inmediata resulta fundamental para minimizar la gravedad de las consecuencias. Por este motivo, es imprescindible contar con ciertos conocimientos para intervenir ante accidentes, enfermedades súbitas o cualquier otra casuística similar, mientras se espera la llegada del personal sanitario especializado al lugar de los hechos."
+        },
+        {
+          "type": "text",
+          "content": "Tal y como indican las distintas instituciones y organizaciones de ámbito nacional, europeo e internacional, conviene que todos los ciudadanos sean capaces de actuar ante dichas situaciones, gracias a la adquisición de unas nociones básicas y primarias de primeros auxilios, que serán válidas para la vida real, ya sea laboral o no. Poseer un conocimiento básico de determinadas técnicas de primeros auxilios será beneficioso tanto a nivel particular como a nivel general."
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "3.11.1. Protocolo de actuación ante una situación de emergencia",
+      "short": "Protocolo emergencia",
+      "blocks": [
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Mantener la calma", "detail": "Actuar de forma serena, pero con rapidez, tratando en todo momento de tranquilizar a la persona accidentada." },
+            { "year": "2", "label": "Examinar el lugar", "detail": "Comprobar rápidamente si existen otros peligros (riesgos eléctricos, gases tóxicos...); si los hay, eliminarlos o, si no es posible, trasladar a los heridos a una zona sin peligro." },
+            { "year": "3", "label": "No mover al herido", "detail": "Salvo que sea estrictamente necesario para apartarlo de una amenaza; se le trasladará con mucho cuidado, comprobando su estado y proporcionándole cuidados hasta que llegue la ayuda especializada." },
+            { "year": "4", "label": "Atender primero a los más graves", "detail": "Hay que examinar a los accidentados de forma detallada (consciencia, respiración, pulso, hemorragias, heridas, fracturas) para determinar quién requiere atención prioritaria." },
+            { "year": "5", "label": "Víctima que no responde", "detail": "Se debe solicitar ayuda y abrir las vías aéreas. Si aun así no respira, avisar inmediatamente a Emergencias (112)." },
+            { "year": "6", "label": "Cuidados imprescindibles", "detail": "No hacer más que lo imprescindible (cuidados simples) hasta que lleguen los servicios médicos." },
+            { "year": "7", "label": "Mantener caliente", "detail": "Intentar mantener caliente al accidentado, tapándolo con abrigos o mantas." },
+            { "year": "8", "label": "Vómitos", "detail": "Si se producen vómitos, poner la cabeza de lado para evitar que penetren en el aparato respiratorio." },
+            { "year": "9", "label": "No dar de beber", "detail": "No dar nada de beber a una persona aparentemente inconsciente, ya que podría ahogarse." },
+            { "year": "10", "label": "No dejar solo al accidentado", "detail": "Salvo que otra persona más grave requiera de ayuda." },
+            { "year": "11", "label": "Evitar el shock", "detail": "El shock se caracteriza por una caída de la presión arterial que dificulta la circulación de la sangre y su oxigenación; hay que abrigar al afectado y mantenerle en posición horizontal, decúbito supino. Si no hay pulso, iniciar la reanimación cardiorrespiratoria de inmediato." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "3.11.2. El botiquín",
+      "short": "El botiquín",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Todas las empresas deben contar con un botiquín portátil. En los centros de trabajo de más de 50 trabajadores (o más de 25 que realicen trabajos peligrosos) ubicados en un lugar en el que sea complicado llegar a un centro de asistencia, se contará también con una camilla y una fuente de agua potable."
+        },
+        {
+          "type": "chips",
+          "items": ["Desinfectantes", "Antisépticos", "Gasas estériles", "Vendas", "Pinzas", "Guantes desechables", "Tijeras", "Esparadrapos", "Gel hidroalcohólico", "Termómetro", "Tiritas o bolsa de frío"]
+        },
+        {
+          "type": "text",
+          "content": "Todos estos elementos deben estar ordenados y etiquetados y se revisarán de forma periódica para sustituir los que caduquen y reponer los que escaseen. También se aconseja incluir en el botiquín un listado con los teléfonos de urgencias más cercanos. Es importante que el empresario adopte las medidas oportunas en materia de primeros auxilios, formando e informando a los trabajadores y designando, en su caso, a un socorrista laboral voluntario."
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "label": "3.11.3. Proteger, Avisar y Socorrer (PAS): las tres claves de los primeros auxilios",
+      "short": "PAS: primeros auxilios",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Una vez desarrollado el protocolo inicial, para realizar una correcta actuación en la aplicación de los primeros auxilios y proceder en el orden adecuado, es importante conocer en qué consiste la conducta PAS, que corresponde a las siglas de los tres principios básicos que rigen ante cualquier situación de auxilio."
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Proteger", "def": "Tanto el accidentado como la propia persona que lo está auxiliando deben evitar la fuente de peligro. Es necesario señalizar la zona del accidente, identificar la fuente del peligro y eliminar las posibles amenazas. No se moverá al accidentado, salvo que sea imprescindible para protegerle, supuesto en el que será prioritario mantener recto el eje cabeza-cuello-tronco durante el traslado." },
+            { "term": "Avisar", "def": "Tras completar las medidas de protección, lo siguiente es alertar a los servicios de emergencia (112) y facilitarles la información de lo sucedido de forma clara, además de aportar detalles del estado del accidentado y del lugar exacto donde deben acudir." },
+            { "term": "Socorrer", "def": "Se procede a la atención directa de la persona accidentada: una valoración inicial rápida de su estado de consciencia, respiración y pulso, y se comprueba si tiene alguna hemorragia visible, heridas o fracturas de gravedad, transmitiéndole calma y tranquilidad en todo momento." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Atendiendo a lo expuesto por el European Resuscitation Council (ERC 2021), es recomendable mantener una mínima oxigenación de los órganos vitales, mediante un conjunto de auxilios básicos conocido como Soporte Vital Básico (SVB)."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Valorar el estado de consciencia", "content": "Se comprueban los signos vitales y la respuesta de la víctima a estímulos, sacudiéndola de forma suave por los hombros y preguntándole con un tono elevado de voz cómo se encuentra o qué ha sucedido. Si responde, se le deja en la posición en la que está (siempre que no se exponga a mayores peligros) y se intenta concretar su estado y dolencias para informar al 112. Si no responde, se efectuarán estímulos más intensos e incluso dolorosos; si continúa sin responder, se considera que la víctima está inconsciente y se solicita ayuda, sin abandonarla." },
+            { "title": "Comprobar la respiración", "content": "Si respira con normalidad, se controlarán otras lesiones y se le colocará en posición de recuperación o posición lateral de seguridad (PLS), siempre que no haya sufrido traumatismos; a continuación se pide asistencia médica y se vigila regularmente su estado. Si no respira con normalidad, se pedirá ayuda, aunque si no hay nadie cerca habrá que llamar al servicio de emergencia sin apartarse de la víctima y comenzar con las maniobras de recuperación cardiopulmonar." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Durante la comprobación de la ventilación, se verifica que no existan cuerpos extraños en el conducto de respiración. Si existe una obstrucción, se aplica el protocolo de actuación en caso de obstrucción de la vía aérea por cuerpo extraño (OVACE), conocido como maniobra de Heimlich. Esta técnica consiste en realizar cinco compresiones abdominales para empujar el cuerpo extraño hacia la tráquea y la boca, provocando su expulsión; comienza con cinco golpes interescapulares, seguidos de las cinco compresiones abdominales. Las compresiones se realizan en la boca del estómago, con un movimiento de presión hacia dentro y hacia arriba que desplaza el diafragma, comprimiendo los pulmones y aumentando la presión del aire en las vías respiratorias, simulando una tos artificial."
+        },
+        {
+          "type": "chips",
+          "items": ["En niños, podemos colocarnos de rodillas, a la altura del niño, para hacer la maniobra de forma efectiva y cómoda", "En mujeres embarazadas o personas muy obesas, las compresiones serán torácicas y no abdominales", "En lactantes, las compresiones son torácicas, sujetando la cabeza del bebé con la mano y apoyado en el antebrazo"]
+        },
+        {
+          "type": "chips",
+          "items": ["Arrodillarse junto al paciente y colocarlo en posición decúbito supino (boca arriba)", "Para evitar la hipoxia, utilizar una cánula de Guedel de instalación bucofaríngea, que levante la base de la lengua, si se dispone de ella", "Abrir la vía aérea con la maniobra frente-mentón cada vez que se insufle aire", "Proceder al masaje cardiopulmonar"]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Posición de las manos", "detail": "De rodillas, junto al paciente colocado en decúbito supino, se posiciona el talón de una mano sobre el punto de presión, en la mitad inferior del esternón (apófisis xifoides); el talón de la otra mano irá sobre la primera, entrelazando los dedos de ambas." },
+            { "year": "2", "label": "Brazos rectos", "detail": "Mantener los brazos rectos y utilizar el propio peso corporal para hacer la compresión." },
+            { "year": "3", "label": "Presión del esternón", "detail": "Presionar el esternón hacia abajo, con la fuerza necesaria para desplazarlo de 5 a 6 centímetros, a un ritmo de 100 compresiones por minuto." },
+            { "year": "4", "label": "Insuflaciones", "detail": "Combinar las compresiones con las insuflaciones, boca a boca o boca a boca-nariz en bebés." },
+            { "year": "5", "label": "Ritmo de reanimación", "detail": "Mantener un ritmo de 30 compresiones torácicas y 2 insuflaciones. Se aconseja cambiar de reanimador cada dos minutos, ya que es una técnica agotadora. Si no se consigue ventilar, no se pierde tiempo y se pasa a efectuar compresiones torácicas." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Las maniobras de reanimación continuarán hasta que llegue la ayuda, hasta el agotamiento o hasta que la víctima se recupere; en este último caso, se la coloca en PLS, reevaluando continuamente su estado. Es muy común que los niños menores de un año sufran episodios de asfixia por atragantamiento. Si el niño está inconsciente, se comprueba la respiración y la circulación y, si no tiene signos de vida, se comienza la reanimación con cinco insuflaciones de rescate, seguidas de quince compresiones torácicas más dos ventilaciones, hasta que lleguen los servicios de emergencia; en personal lego se recomiendan ciclos de 30:2. Las compresiones se podrán realizar con una o dos manos, dependiendo del cuerpo del niño y la fuerza del reanimador."
+        },
+        {
+          "type": "text",
+          "content": "La posición lateral de seguridad (PLS) tiene como objetivo que la persona no se atragante con los fluidos que necesite arrojar por la boca. La persona que está ayudando sitúa el brazo más próximo de la víctima en ángulo recto con el cuerpo, con el codo doblado y la palma de la mano hacia arriba; a continuación, trae el brazo más alejado cruzando por encima del tórax, apoyando la mejilla del lado contrario sobre el dorso de esa mano; después, agarra la pierna más alejada y la coloca justo por encima de la rodilla, levantándola y manteniendo el pie apoyado en el suelo, para poder girar el cuerpo hasta que finalmente quede de lado."
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "label": "3.11.4. Clasificación de los heridos",
+      "short": "Clasificación heridos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Dependiendo de las circunstancias, puede ocurrir que la actuación de socorro sea demandada por varias personas de forma simultánea, lo que requiere un primer análisis de la situación para realizar lo que se conoce como triaje. Este término, de origen francés, hace referencia a una técnica en la cual se realiza una rápida clasificación de los heridos para garantizar la supervivencia del mayor número de ellos, en función de la prioridad de atención que requiera cada uno. A través del triaje se pretende atender en el menor tiempo posible al mayor número de víctimas, mediante maniobras imprescindibles y sencillas, hasta que lleguen refuerzos y/o asistencia sanitaria especializada, utilizando cartulinas de diferentes colores basadas en un código internacional."
+        },
+        {
+          "type": "table",
+          "headers": ["Color", "Significado"],
+          "rows": [
+            ["Rojo", "Máxima prioridad. El herido precisa para su supervivencia una atención médica de forma inmediata, como en casos de hemorragias severas o quemaduras graves"],
+            ["Amarillo", "Los heridos precisan de cuidados, pero su supervivencia no depende de ellos; no obstante, precisan de una evacuación para una mejor atención y es importante estabilizar al accidentado"],
+            ["Verde", "Los accidentados son capaces de valerse por sí mismos; sus heridas o síntomas son leves y, tras una exploración médica, pueden continuar con sus tareas"],
+            ["Negro", "Personas fallecidas"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La identificación de las víctimas mediante tarjetas de triaje permite garantizar que tengan un cuidado continuado, según su situación y grado de prioridad. Están diseñadas de tal forma que la parte inferior queda precortada con cuatro o cinco bandas con los códigos que indican la clasificación del paciente; los colores están ordenados de la situación menos grave a la más grave, de abajo hacia arriba, para ir cortando en función de la gravedad de la víctima. Los métodos de triaje siguen protocolos que permiten que esta actividad la realice personal no sanitario, como bomberos, protección civil o socorristas."
+        },
+        {
+          "type": "chips",
+          "items": ["S: Sale caminando", "H: Habla sin dificultad", "O: Obedece órdenes", "R: Respira", "T: Taponar heridas"]
+        },
+        {
+          "type": "text",
+          "content": "También es muy utilizado el método START, que analiza de forma sucesiva si el herido camina, si respira y con qué frecuencia respiratoria, el relleno capilar o el pulso radial, y si obedece órdenes sencillas, para clasificarlo en una de cuatro prioridades: caminar deriva en prioridad 3 (demorable); no respirar, ni siquiera tras abrir la vía aérea, se clasifica como fallecido (prioridad 4); una frecuencia respiratoria superior a 30 respiraciones por minuto, un relleno capilar superior a 2 segundos o la ausencia de pulso radial, con control de hemorragias, derivan en prioridad 1 (inmediato); y si el herido no presenta esos signos pero no obedece órdenes sencillas, también se clasifica como prioridad 1 (inmediato), mientras que si las obedece se clasifica como prioridad 2 (demorable)."
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "label": "3.11.5. Técnicas de primeros auxilios en función de las lesiones",
+      "short": "Técnicas por lesión",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En las heridas se produce una rotura de la piel, lo cual aumenta notablemente el riesgo de infección, al ser una vía de entrada al interior de nuestro cuerpo."
+        },
+        {
+          "type": "chips",
+          "items": ["Profundidad", "Extensión", "Localización", "Sangrado o hemorragia", "Órganos afectados", "Combinación de los factores anteriores"]
+        },
+        {
+          "type": "table",
+          "headers": ["Tipo de herida", "Características"],
+          "rows": [
+            ["Leve", "Poca extensión; poca profundidad; no afecta a estructuras u órganos internos; no está infectada; no contiene cuerpos extraños"],
+            ["Grave", "Extensión severa; profundidad importante; contaminación del objeto causante; hemorragia que puede derivar en shock hipovolémico"]
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Incisas", "content": "Tienen bordes limpios y bien definidos. Normalmente están producidas por objetos cortantes afilados." },
+            { "title": "Contusas", "content": "Los bordes son irregulares y presentan contusiones en la zona afectada. Se producen comúnmente por impactos con objetos contundentes." },
+            { "title": "Punzantes", "content": "Tienen poca extensión, pero una profundidad considerable. Pueden ser difíciles de desinfectar." },
+            { "title": "Laceradas", "content": "Tienen una forma característica, producida por bordes dentados o irregulares, pero afilados. Son heridas que se infectan con facilidad." },
+            { "title": "Abrasiones", "content": "Se producen por rozamiento, teniendo gran superficie en relación con su profundidad." },
+            { "title": "Desgarros", "content": "Se produce una pérdida de superficie dérmica, como en mordeduras." },
+            { "title": "Avulsión", "content": "Desgarro parcial o completo de la piel y destrucción del tejido debajo de ella. Presenta bordes irregulares y es sangrante e infecciosa." },
+            { "title": "Amputación", "content": "Herida que separa una extremidad." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En el caso de las heridas leves, el primer paso es desinfectarla limpiándola con agua y jabón o suero fisiológico, siempre desde dentro de la herida hacia afuera. Una vez limpia, se aplica un antiséptico incoloro (clorhexidina) que permita observar si existe alguna posible infección; no son recomendables el alcohol o el agua oxigenada, por su efecto irritante. Si el ambiente no está sucio o contaminado, se dejará la herida descubierta para favorecer el proceso de cicatrización; en caso contrario, se debe tapar con una gasa sujeta con esparadrapo para reducir el riesgo de infección."
+        },
+        {
+          "type": "text",
+          "content": "Las heridas graves llegan a tejidos internos y pueden afectar a órganos clave, por lo que su tratamiento debe ser más cuidadoso y requiere atención especializada. Se comienza con la búsqueda de los puntos más dolorosos de la herida y los síntomas de fracturas, hemorragias o contusiones, para actuar de la manera más adecuada en función de la situación concreta."
+        },
+        {
+          "type": "chips",
+          "items": ["Avisar a los servicios de emergencias", "Retirar la ropa que pueda obstaculizar el acceso a la herida", "Localizar la hemorragia y detenerla, aplicando presión directa sobre la zona con gasas o compresas estériles", "Si las gasas se empapan de sangre no se retiran, sino que se colocan nuevas por encima", "Si la hemorragia está controlada, se retiran las manos y se aplica un vendaje compresivo", "Si la compresión directa no es efectiva, se aplicará un torniquete en extremidades o un agente hemostático tópico con presión directa donde no se pueda aplicar torniquete", "Una vez controlada la hemorragia, colocar a la persona afectada en la posición más cómoda posible", "Comprobar qué órganos pueden verse afectados", "Nunca extraer objetos clavados, sino asegurarlos en posición fija, y esperar a la llegada de los servicios de emergencias"]
+        },
+        {
+          "type": "chips",
+          "items": ["Desinfectar con alcohol", "Usar algodón u otros tejidos que desprendan fibras", "Aplicar pomadas, cremas o remedios caseros", "Retirar el primer apósito", "Retirar cuerpos extraños enclavados", "Manipular la herida"]
+        },
+        {
+          "type": "text",
+          "content": "Algunos manuales aún mencionan la elevación del miembro y la presión arterial directa como pasos previos a la aplicación del torniquete para detener una hemorragia severa en un miembro. La mayoría de las nuevas guías los han suprimido porque no existen suficientes evidencias sobre su efectividad cuando se trata de hemorragias severas que amenazan la vida; no obstante, para hemorragias menos graves y que no son potencialmente mortales, sí se podrían aplicar. Si la hemorragia se localiza en un brazo o en una pierna y se sospecha de una posible fractura ósea, no se elevará el miembro afectado en ningún caso, dado que esta maniobra puede causar que una fractura cerrada se convierta en abierta o provocar un aumento de la hemorragia interna; en ese caso es preferible mantener al paciente en decúbito supino."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Compresión directa" },
+            { "year": "2", "label": "Elevación de la extremidad" },
+            { "year": "3", "label": "Compresión arterial" },
+            { "year": "4", "label": "Torniquete" }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La compresión directa sobre la arteria que lleva la sangre a la zona lesionada se hace siempre en un plano duro, hueso o músculo principal de la zona, por encima de la herida y en los mismos puntos de palpación de pulso, con lo que se reduce el flujo de sangre que llega a la herida. Las zonas de compresión arterial se encuentran en el cuello (sobre la arteria carótida), la cara interna del brazo (arteria humeral), la zona radial de la muñeca (arteria radial) y el muslo, donde se encuentra el triángulo de Scarpa y la arteria femoral."
+        },
+        {
+          "type": "text",
+          "content": "Las quemaduras son lesiones que se producen por la sobreexposición de calor sobre los tejidos del cuerpo humano."
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Primer grado", "def": "Afectan a las capas más superficiales de la piel. Suelen presentar enrojecimiento." },
+            { "term": "Segundo grado", "def": "Producen ampollas con un líquido amarillento y pueden afectar a la dermis y la hipodermis." },
+            { "term": "Tercer grado", "def": "Pueden llegar a causar daño tanto a los nervios como a los músculos y el tejido graso; producen una destrucción total de la epidermis, la dermis y la hipodermis, así como necrosis de las glándulas sudoríparas y los folículos pilosos." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Ante un accidentado con quemaduras, lo primero es alejarlo de la fuente de calor e intentar establecer el tipo de quemadura que presenta; en caso de duda, se tratará como una quemadura grave y se llamará al número de emergencias 112. Si el herido está ardiendo, hay que cubrirlo con una manta y/o conseguir que ruede por el suelo, evitando que corra para que no avive las llamas. Salvo que la ropa esté impregnada en líquido inflamable o algún producto químico, no hay que quitársela; en grandes quemaduras, solo se retirará aquella ropa que no esté pegada y se cubrirá a la víctima con un abrigo o manta para evitar la hipotermia."
+        },
+        {
+          "type": "text",
+          "content": "Para quemaduras leves, es importante lavar la zona afectada con agua templada y limpia durante unos 10 minutos. Después, se cubre con un pañuelo limpio o gasas estériles (empapadas con suero fisiológico, si es posible), tratando al accidentado con mucho cuidado para que no se rompan las ampollas y sin usar nunca alcohol, algodón o agua oxigenada. Si se forman ampollas y están rotas, se tapan con apósitos estériles para evitar que se infecten, pero no se aplican cremas."
+        },
+        {
+          "type": "chips",
+          "items": ["Neutralizar el agente causante del daño (llama, electricidad, químicos, etc.)", "Pedir ayuda llamando al 112", "Si la ropa está en llamas, tapar a la víctima con una manta o hacerla rodar por el suelo hasta que se apague", "Retirar la ropa que no esté pegada a la piel de la víctima", "No dar comida ni bebida al accidentado", "Retirar anillos, pulseras y relojes que puedan comprimir o conservar el calor", "No aplicar antisépticos, medicamentos, cremas, aceites, hielo ni ningún remedio casero", "En quemaduras por productos químicos, aplicar abundante agua durante 20-30 minutos, sin salpicar otras partes del cuerpo", "No tocar las ampollas de las quemaduras", "Tapar con apósitos estériles las zonas quemadas para evitar que se infecten", "Controlar signos vitales y, si fuera necesario, comenzar las maniobras de resucitación cardiopulmonar", "Prevenir el shock, colocando a la persona en decúbito supino con la zona quemada elevada por encima del nivel del corazón y cubriéndola con una manta o abrigo, si no tiene lesiones en cuello, cabeza, espalda o piernas"]
+        },
+        {
+          "type": "text",
+          "content": "Una hemorragia supone la salida de sangre fuera del sistema circulatorio, bien hacia el exterior del organismo o hacia las cavidades del cuerpo, sin poder volver a su recorrido natural. Los signos y síntomas más frecuentes son palidez, sudor, pulso rápido y débil, hipotensión, alteración del nivel de consciencia y aumento de la frecuencia respiratoria. Algunos medicamentos, como los anticoagulantes (heparina), y trastornos hemorrágicos, como la hemofilia, aumentan la gravedad de la hemorragia."
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Capilar", "def": "Sangre de color rojo intenso, de flujo lento y babeante, fácilmente controlable y que se detiene espontáneamente." },
+            { "term": "Venosa", "def": "Sangre oscura, de flujo estable, fácil de controlar y con presión baja de salida." },
+            { "term": "Arterial", "def": "Sangre de color rojo intenso, de salida rápida y profunda, cuyo flujo sigue el ritmo cardíaco (presión elevada) y es difícil de controlar." }
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Internas", "content": "La sangre no sale al exterior y se considera muy grave. Es necesario mantener al accidentado quieto, en decúbito supino y vigilando sus signos vitales; se pueden aplicar paños de agua fría sobre la zona afectada mientras acuden los servicios sanitarios. Es importante no dar de beber al afectado, protegerlo del frío o el calor y retirar las prendas que opriman su cuerpo." },
+            { "title": "Externas", "content": "La sangre sale al exterior a través de una herida abierta. Se tapona la zona con un apósito limpio y se presiona para detener la hemorragia; si no funciona, se realiza una compresión arterial y, como último recurso, un torniquete en miembros, empaquetamiento en zonas de no torniquete o parches sellados en tórax y abdomen." },
+            { "title": "Exteriorizadas", "content": "Son internas, pero con salidas de sangre de manera secundaria a través de orificios naturales (oído, nariz, boca, vagina, ano, etc.)." }
+          ]
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Epistaxis (sangrado por la nariz)", "def": "Muy frecuente, con causas diversas, desde traumatismos a presión sanguínea elevada. Se trata presionando el orificio nasal contra el tabique nasal, con el paciente sentado levemente inclinado hacia adelante, hasta que el sangrado cese." },
+            { "term": "Otorragia (sangrado por el oído)", "def": "No se tapona el oído; se coloca a la víctima en PLS sobre el oído sangrante, con una gasa o apósito estéril debajo para que vaya absorbiendo la sangre. No se extrae ningún cuerpo extraño y, si se sospecha un traumatismo craneoencefálico, no se mueve al afectado hasta la llegada de los servicios de emergencia." },
+            { "term": "Hemoptisis (salida de sangre por la boca procedente de las vías respiratorias)", "def": "Se produce por lesiones en las vías respiratorias, con sangre disuelta en la saliva o expulsada mediante toses. Se deja al paciente en decúbito supino semisentado, sin darle de comer ni de beber y controlando constantemente su estado." },
+            { "term": "Hematemesis (salida de sangre por la boca procedente del tracto digestivo)", "def": "Vómito de sangre con restos digestivos, de color rojo oscuro o café, como manifestación de una hemorragia del aparato digestivo. Se deja al afectado en PLS o decúbito supino con piernas flexionadas, sin darle de comer ni de beber." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Un torniquete es un dispositivo que se utiliza para evitar o contener la hemorragia en operaciones y heridas en las extremidades. Es un método simple y eficaz para controlar de forma aguda la hemorragia, pero solo se utiliza cuando han fracasado todas las medidas anteriores para intentar detener la hemorragia profusa en la extremidad. Como excepción, en las amputaciones sí podrá ser la primera opción. Las amputaciones son cortes o interrupciones parciales de una o más estructuras anatómicas mediante un traumatismo o cirugía; cuando esta interrupción se produce de manera irregular, quedando colgajos, se denomina avulsión."
+        },
+        {
+          "type": "chips",
+          "items": ["Amputación de un miembro", "Aplastamiento de un miembro (antes de liberarlo para evitar el sangrado)", "Sangrado que amenaza la vida del paciente", "Sangrados múltiples en diferentes áreas", "Fallo de hemostasia en las técnicas aplicadas anteriormente"]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Material", "detail": "Si no se dispone de torniquete comercial, se usará un material blando, ancho y no cortante, colocado al menos 5 centímetros por encima de la herida (nunca sobre el codo o la rodilla)." },
+            { "year": "2", "label": "Anudar", "detail": "Enrollar y anudar el vendaje blando en el miembro." },
+            { "year": "3", "label": "Sujetar", "detail": "Dar vueltas alrededor del miembro y sujetarlo con un nudo; encima de este nudo se sitúa un objeto duro, tipo barra, sujeto con varios nudos." },
+            { "year": "4", "label": "Girar", "detail": "Girar el objeto hasta que deje de salir sangre por la herida, aplicando la presión necesaria hasta que desaparezca el pulso distal; si resulta inefectivo, se puede aplicar otro torniquete por encima y próximo al primero." },
+            { "year": "5", "label": "Fijar", "detail": "Colocar un tensor y dejarlo fijo para que no se afloje el torniquete." },
+            { "year": "6", "label": "Anotar", "detail": "Anotar la hora y la zona en la que se ha colocado el torniquete; el tiempo máximo de aplicación se fija en 2 horas, aunque hay experiencias militares en las que se han salvado miembros después de 6 horas." },
+            { "year": "7", "label": "Comprobar", "detail": "Comprobar el pulso de la extremidad." },
+            { "year": "8", "label": "Trasladar", "detail": "Trasladar a la víctima tumbada, con el torniquete a la vista, y no aflojarlo hasta la llegada al centro sanitario." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Una fractura supone una rotura del hueso, ya sea completa o incompleta."
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Fracturas abiertas", "def": "Presentan una herida, lo que conlleva un riesgo de infección." },
+            { "term": "Fracturas cerradas", "def": "No hay herida y la piel se encuentra intacta; se debe tener mucha precaución si hay que mover al accidentado, ya que pueden existir fragmentos de huesos puntiagudos que atraviesen el músculo o dañen algún vaso sanguíneo." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Ante una fractura, lo primero es tranquilizar a la persona accidentada e inmovilizar la zona afectada; a partir de ahí, se debe avisar a los servicios sanitarios para evacuar al accidentado a un centro hospitalario, donde realicen el diagnóstico y tratamiento adecuado, según el criterio del personal especializado. También se protegerá térmicamente al accidentado para evitar la hipotermia. En fracturas abiertas, se lavará la herida a chorro con agua o suero fisiológico, preferiblemente hacia fuera para arrastrar todo lo que pueda contaminarla; se cubrirá con un material limpio, sin hacer presión, y nunca se intentará reducir la fractura."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Fractura de mano", "content": "Colocar la mano encima de una tablilla o similar que sobresalga de la muñeca, poniendo el brazo en cabestrillo e intentando mantener la mano alineada." },
+            { "title": "Fractura de hombro", "content": "Sujetar el brazo contra el tórax con el cabestrillo." },
+            { "title": "Fractura de brazo", "content": "Inmovilizar el hombro y el codo con cabestrillo; en este caso, la función de férula la realiza el tórax." },
+            { "title": "Fractura de codo", "content": "Intentar mantener la misma posición del codo: si está flexionado, se emplea un cabestrillo, y si está extendido, una férula." },
+            { "title": "Fractura de vértebras", "content": "Mantener al accidentado tumbado sobre su espalda e intentar no moverlo hasta la llegada de los servicios de emergencia." },
+            { "title": "Fractura de cráneo", "content": "Si se sospecha de lesión medular, procurar no mover al herido hasta la llegada de los servicios de emergencia; si no, ponerlo en PLS." },
+            { "title": "Fractura de pierna y rodilla", "content": "Inmovilizar bloqueando con férulas o elementos de fortuna desde la rodilla al tobillo." }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Plan de Autoprotección", "def": "Documento que establece el marco orgánico y funcional previsto para un centro, establecimiento, espacio, instalación o dependencia en materia de prevención y control de los riesgos sobre las personas y los bienes, definido por el Real Decreto 393/2007, de 23 de marzo." },
+    { "term": "Equipo de Protección Individual (EPI)", "def": "Todo aquel equipo que el trabajador lleva puesto o sujeto a él mismo para que le proteja de uno o varios riesgos que amenacen su seguridad o su salud, según la definición de la LPRL." },
+    { "term": "Delegado de prevención", "def": "Representante de los trabajadores, elegido entre ellos, que colabora con la dirección de la empresa en la mejora de la acción preventiva y vigila el cumplimiento de la normativa de prevención de riesgos laborales." },
+    { "term": "Comité de Seguridad y Salud", "def": "Órgano paritario y colegiado de participación, constituido obligatoriamente en empresas o centros de trabajo con 50 o más trabajadores, formado por los delegados de prevención y por el empresario y/o sus representantes en igual número." },
+    { "term": "Auditoría", "def": "Examen sistemático, objetivo y documentado de todos los elementos del sistema de gestión de prevención para evaluar su eficacia; puede ser externa (obligatoria, realizada por organismos ajenos a la empresa) o interna (voluntaria, por iniciativa de la propia empresa)." },
+    { "term": "Conducta PAS", "def": "Siglas de los tres principios básicos que rigen ante cualquier situación de auxilio: Proteger, Avisar y Socorrer." },
+    { "term": "Triaje", "def": "Técnica en la cual se realiza una rápida clasificación de los heridos para garantizar la supervivencia del mayor número de ellos, en función de la prioridad de atención que requiera cada uno." },
+    { "term": "Torniquete", "def": "Dispositivo que se utiliza para evitar o contener la hemorragia en operaciones y heridas en las extremidades, utilizado solo cuando han fracasado las demás medidas, salvo en el caso de amputación, donde puede ser la primera opción." },
+    { "term": "Posición Lateral de Seguridad (PLS)", "def": "Posición en la que se coloca a una persona inconsciente que respira con normalidad para evitar que se atragante con los fluidos que necesite arrojar por la boca." },
+    { "term": "Maniobra de Heimlich (OVACE)", "def": "Técnica de desobstrucción de la vía aérea por cuerpo extraño que consiste en realizar cinco compresiones abdominales, tras cinco golpes interescapulares, para provocar la expulsión del objeto que obstruye la vía respiratoria." }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué ley tradujo al derecho español la Directiva Marco 89/391/CEE y sentó las bases normativas sobre seguridad y salud en el trabajo?",
+      "options": ["Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales", "Real Decreto Legislativo 8/2015, de 30 de octubre", "Real Decreto Legislativo 5/2000, de 4 de agosto", "Real Decreto 393/2007, de 23 de marzo"],
+      "correct": 0,
+      "explanation": "El temario indica que la Directiva Marco 89/391/CEE se tradujo en la Ley 31/1995, de 8 de noviembre, de Prevención de Riesgos Laborales, que sentó las bases normativas en España."
+    },
+    {
+      "question": "Según el temario, ¿cuál de los siguientes deberes de la empresa pertenece a los deberes con respecto al centro de trabajo, y no a los deberes con respecto a los trabajadores?",
+      "options": ["Vigilar la salud de los trabajadores", "Elaborar un plan de prevención que incluya la identificación, evaluación y control de los riesgos", "Proporcionar los medios y equipos necesarios para la protección", "Proteger de manera especial a ciertos colectivos"],
+      "correct": 1,
+      "explanation": "El temario distingue deberes generales, deberes con respecto a los trabajadores y deberes con respecto al centro de trabajo; elaborar un plan de prevención con la identificación, evaluación y control de los riesgos pertenece a este último grupo."
+    },
+    {
+      "question": "Según el temario, ¿qué tipo de responsabilidad del empresario concurre sin necesidad de que ocurra un accidente?",
+      "options": ["Responsabilidad civil contractual", "Responsabilidad penal", "Responsabilidad administrativa", "Responsabilidad civil extracontractual"],
+      "correct": 2,
+      "explanation": "El temario indica que la responsabilidad administrativa, derivada del incumplimiento de la normativa legal, concurre sin necesidad de que ocurra un accidente."
+    },
+    {
+      "question": "Según el temario, ¿a partir de cuántos trabajadores es obligatorio constituir un Comité de Seguridad y Salud?",
+      "options": ["10 trabajadores", "30 trabajadores", "100 trabajadores", "50 trabajadores"],
+      "correct": 3,
+      "explanation": "El temario establece que se constituirá un Comité de Seguridad y Salud en todas las empresas o centros de trabajo que cuenten con 50 o más trabajadores."
+    },
+    {
+      "question": "¿Cuál de las siguientes fórmulas de organización de la prevención exige que el empresario curse un curso de Nivel Básico de Prevención de Riesgos Laborales de entre 30 y 50 horas?",
+      "options": ["El empresario asume personalmente la actividad preventiva", "La empresa crea un servicio de prevención propio", "Se contrata un servicio de prevención ajeno", "Servicio de prevención mancomunado"],
+      "correct": 0,
+      "explanation": "El temario indica que, para que el empresario asuma personalmente la actividad preventiva, debe poseer la capacitación adquirida mediante un curso de Nivel Básico de Prevención de Riesgos Laborales de entre 30 y 50 horas."
+    },
+    {
+      "question": "Según el artículo 15 de la LPRL citado en el temario, ¿qué principio antepone la acción preventiva?",
+      "options": ["Combatir los riesgos en el lugar de transmisión o recepción", "Adoptar medidas que antepongan la protección colectiva a la individual", "Planificar la prevención de forma aislada por áreas", "Sustituir siempre lo peligroso por maquinaria automatizada"],
+      "correct": 1,
+      "explanation": "El temario recoge, entre los principios generales del artículo 15 de la LPRL, adoptar medidas que antepongan la protección colectiva a la individual."
+    },
+    {
+      "question": "Según el temario, ¿qué requisito deben cumplir los Equipos de Protección Individual (EPI)?",
+      "options": ["Deben ser de uso colectivo siempre que sea posible", "Deben sustituirse cada 30 horas de uso", "Deben poseer la homologación de la CE", "Deben fabricarse exclusivamente con materiales reciclados"],
+      "correct": 2,
+      "explanation": "El temario indica entre las características de los EPI que deben poseer la homologación de la CE."
+    },
+    {
+      "question": "Según el temario, ¿qué color y forma identifican una señal de obligación?",
+      "options": ["Rojo y forma circular", "Amarillo o anaranjado y forma triangular", "Verde y forma rectangular o cuadrada", "Azul y forma circular"],
+      "correct": 3,
+      "explanation": "El temario señala que cuando la señal es azul con contraste blanco y forma circular, se trata de una señal de obligación."
+    },
+    {
+      "question": "Según el temario, ¿cuál es el orden correcto de las tres claves de los primeros auxilios (PAS)?",
+      "options": ["Avisar, Proteger, Socorrer", "Proteger, Avisar, Socorrer", "Socorrer, Proteger, Avisar", "Proteger, Socorrer, Avisar"],
+      "correct": 1,
+      "explanation": "El temario establece que la conducta PAS sigue el orden Proteger, Avisar y Socorrer."
+    },
+    {
+      "question": "Según el método START descrito en el temario, ¿qué prioridad se asigna a un herido que camina por sí mismo?",
+      "options": ["Prioridad 1 (inmediato)", "Prioridad 2 (demorable)", "Prioridad 4 (fallecido)", "Prioridad 3 (demorable)"],
+      "correct": 3,
+      "explanation": "El temario indica que, en el método START, si el herido camina se le asigna la prioridad 3 (demorable)."
+    }
+  ],
+  "_sources": {
+    "s1": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 4-5",
+    "s2": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 6-7",
+    "s3": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 8-9",
+    "s4": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 10-11",
+    "s5": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 12-13",
+    "s6": "U3 Medidas de prevención y protección en la empresa.pdf, p. 14",
+    "s7": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 15-16",
+    "s8": "U3 Medidas de prevención y protección en la empresa.pdf, p. 17",
+    "s9": "U3 Medidas de prevención y protección en la empresa.pdf, p. 17",
+    "s10": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 17-19",
+    "s11": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 20-21",
+    "s12": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 22-24",
+    "s13": "U3 Medidas de prevención y protección en la empresa.pdf, p. 25",
+    "s14": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 25-26",
+    "s15": "U3 Medidas de prevención y protección en la empresa.pdf, p. 27",
+    "s16": "U3 Medidas de prevención y protección en la empresa.pdf, p. 28",
+    "s17": "U3 Medidas de prevención y protección en la empresa.pdf, p. 29",
+    "s18": "U3 Medidas de prevención y protección en la empresa.pdf, p. 29",
+    "s19": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 30-35",
+    "s20": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 35-36",
+    "s21": "U3 Medidas de prevención y protección en la empresa.pdf, pp. 37-44"
+  }
+}

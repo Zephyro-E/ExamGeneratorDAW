@@ -1,0 +1,289 @@
+{
+  "subject": "bd",
+  "unit": 8,
+  "title": "Las bases de datos objeto-relacionales",
+  "intro": "La programación orientada a objetos se crea en los años noventa como una alternativa a la metodología que se usaba hasta aquel entonces. Esto se usa también en las bases de datos, donde empiezan a surgir los primeros SGBDOO, sistemas gestores de bases de datos orientados a objetos. En estos sistemas la información se almacena en la base de datos de manera que luego sea sencillo usarse en el lenguaje de programación orientado a objetos. Estas bases de datos además presentaban menos complejidades que las creadas en el modelo relacional. Hoy en día todavía no se usan mucho estas bases de datos, pero las vamos a ver porque sí que creemos que es un sistema en auge y que puede que sean las principales en un futuro no muy lejano.",
+  "objectives": [
+    "Sabremos cuales son los antecedentes históricos sobre la incidencia del paradigma de la orientación a objetos en la evolución del desarrollo de software.",
+    "Conoceremos los elementos básicos de la orientación a objetos.",
+    "Estaremos familiarizados con las características de las bases de datos objeto-relacionales.",
+    "Seremos capaces de usar de manera adecuada los arrays y tipos complejos.",
+    "Podremos trabajar con referencias.",
+    "Conoceremos como aplicar el concepto de herencia correctamente.",
+    "Seremos capaces de declarar y definir métodos."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "8.1.1. El paradigma de la orientación a objetos",
+      "short": "Paradigma POO",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El paradigma de POO supuso una revolución en el mundo de la programación al incluir novedosos conceptos que permitían generar código de más calidad, facilitar el desarrollo y reutilizar de una forma más práctica el código desarrollado."
+        },
+        {
+          "type": "text",
+          "content": "De la misma forma que la POO partió de paradigmas de programación existentes, otros paradigmas han tomado la POO como punto de partida para ser desarrollados. Con la creciente demanda de aplicaciones que ofreciesen una interfaz gráfica cada vez más sofisticada, surgió la necesidad de adaptar la POO a un tipo de programación que permitiese controlar los eventos que se producían sobre las interfaces gráficas con las que el usuario interactuaba."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "8.1.2. Características de las bases de datos objeto-relacionales",
+      "short": "Características BD-OR",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El repertorio objeto-relacional que nos ofrecen los distintos sistemas gestores de bases de datos ha cambiado mucho a lo largo de la historia, pero todos se siguen basando en el estándar SQL:1999. La teoría de la orientación a objetos nos dice que los modelos objeto-relacionales toman cada registro de una tabla como un objeto, y la definición de la tabla será la clase de dicho objeto."
+        },
+        {
+          "type": "text",
+          "content": "La principal característica de las bases de datos objeto-relacionales se basa en la capacidad de gestionar tipos de datos complejos que se hayan definido previamente por el usuario, pero esto acarreará una serie de consecuencias graves para el modelo relacional subyacente:"
+        },
+        {
+          "type": "text",
+          "content": "Los campos aceptan varios tipos de valores. Esto choca directamente con la primera forma normal ya que no podemos garantizar que todos los atributos vayan a ser atómicos."
+        },
+        {
+          "type": "text",
+          "content": "Al sufrir los datos cambios hasta poder representar una estructura, ya no tenemos a las tablas como elementos bidimensionales, pues se pueden incluir varias dimensiones para dotar de profundidad a la información."
+        },
+        {
+          "type": "text",
+          "content": "La forma de almacenar la información que tienen las bases de datos objeto-relacionales se conoce como modelo relacional anidado ya que los valores de un campo pueden ser registro de otra tabla, y estos de otra, y así sucesivamente. Esta característica nos da la posibilidad de eliminar las tablas dedicadas a las relaciones y así poder simplificar las sentencias SELECT."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "8.2.1. Colecciones (arrays)",
+      "short": "Colecciones (arrays)",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los arrays en programación son un conjunto de elementos listados a los que accedemos indicando su posición en dicha lista. Como un array nos permite asignar varios valores a un mismo campo, pasamos a conocer a estos campos con arrays como atributos multivaluados."
+        },
+        {
+          "type": "text",
+          "content": "Si quisiéramos implementarlo en SQL, dependiendo del SGBD que usemos sería de un modo o de otro. En MySQL se usan las concatenaciones, no existiendo un tipo array como tal."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "8.2.2. Tipos complejos",
+      "short": "Tipos complejos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La creación de un elemento tipo array requerirá muchas veces que se creen tipos nuevos como vimos en temas anteriores. Estos tipos pueden ser usados o bien para definir algunos campos de la tabla o bien para definir una tabla completa."
+        },
+        {
+          "type": "text",
+          "content": "Un array también puede ser definido como tipo."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "8.3. Referencias e identificadores",
+      "short": "Referencias",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando usamos un modelo objeto-relacional de la base de datos, nuestro fin no es únicamente la definición de tipos estructurados. Sino que también queremos que los valores de dichos tipos se almacenen como registros distintos en tablas independiente. Con esto conseguimos tres cosas:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Independencia física", "desc": "El valor de un campo no reside físicamente en la tabla a la que pertenezca." },
+            { "title": "Reutilización de valores", "desc": "Al tener correspondencia con otro registro en otra tabla distinta, pueden ser usados los valores por varias tablas como si fuesen valores propios. Con esto eliminamos las redundancias." },
+            { "title": "Acceso desde el origen", "desc": "Alineado con este último punto, podemos dictaminar que se puede trabajar con valores de los campos de este registro directamente en su tabla de origen." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Si se usa este tipo de almacenamiento, las tablas guardan una referencia a la información almacenada en un campo. Esta información se almacena físicamente en otra tabla distinta."
+        },
+        {
+          "type": "text",
+          "content": "Si pretendemos insertar datos, se haría de manera similar a con los tipos complejos. De otro modo, cuando vamos a realizar consultas, se tienen que usar un operador nuevo, llamado puntero (->). Con este lo que pretendemos es referenciar al valor que buscamos en la tabla principal."
+        },
+        {
+          "type": "text",
+          "content": "Hay ocasiones en las que nos confundimos con la terminología normal de SQL y usamos un punto en vez de un puntero para especificar la información referenciada. Esto es un error que no dará ninguna información relevante."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "8.4. Herencia",
+      "short": "Herencia",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La herencia es una propiedad que solo poseen las clases que permite declarar nuevas clases a partir de otras clases declaradas con anterioridad. La clase original desde la que se hereda, se llama clase base, clase padre, clase ancestra o superclase, y la clase que hereda se llama clase extendida, clase hija, clase derivada o subclase."
+        },
+        {
+          "type": "text",
+          "content": "Cuando una clase llamada \"A\" hereda de otra clase llamada \"B\", se transfieren desde la clase \"A\" a la \"B\" todos los miembros de esa clase, excepto destructores y constructores. La clase \"B\" puede añadir miembros de su propia clase (campos, métodos y propiedades) o puede sobrescribir los miembros que ha heredado."
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el temario invierte los términos en este párrafo. Según la propia definición dada justo antes (la clase original de la que se hereda es la clase base o padre, y la que hereda es la clase derivada o hija), si \"A\" hereda de \"B\", es \"B\" la clase base, de la que proceden los miembros, y \"A\" la clase derivada, que los recibe y puede añadir o sobrescribir miembros. El texto dice lo contrario: que los miembros se transfieren \"desde la clase A a la B\" y que es \"B\" quien puede añadir o sobrescribir los miembros heredados."
+        },
+        {
+          "type": "text",
+          "content": "El paradigma de la POO indica que la herencia puede ser múltiple, esto quiere decir que puede haber más de una clase padre de la cuál derive una clase. Pero son pocos los lenguajes de programación que utilizan herencia múltiple, como son C++ y Eiffel."
+        },
+        {
+          "type": "text",
+          "content": "El concepto de visibilidad va unido al de herencia. Si bien, exceptuando constructores y destructores, todos los miembros son heredados, solo podrá accederse desde la clase hija a aquellos declarados como miembros públicos (+) o protegidos (#). Volveremos a este concepto más adelante."
+        },
+        {
+          "type": "text",
+          "content": "El temario incluye un diagrama de ejemplo (Imagen 1) de una cadena de herencia con cuatro clases: Persona, de la que hereda Alumno, de la que hereda Trabajador, de la que hereda Profesor. Cada clase añade sus propios atributos (con su visibilidad: + público, # protegido, - privado) y un método constructor que se llama igual que la clase:"
+        },
+        {
+          "type": "table",
+          "headers": ["Clase", "Atributos propios", "Constructor", "Hereda de"],
+          "rows": [
+            ["Persona", "#dni : string, #nombre : string, #apellido1 : string, #apellido2 : string, #fechaNacimiento : Date", "+Persona() : Persona", "—"],
+            ["Alumno", "#nia : int", "+Alumno() : Alumno", "Persona"],
+            ["Trabajador", "#nrp : int", "+Trabajador() : Trabajador", "Alumno"],
+            ["Profesor", "-departamento: string", "+Profesor() : Profesor", "Trabajador"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "8.4.1. De tipos",
+      "short": "Herencia de tipos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Si queremos que un subtipo herede todos los atributos y métodos de un supertipo debemos de usar la cláusula UNDER. Podemos al final de toda la declaración especificar la orden NOT FINAL para que se creen otros subtipos derivados de estos. Si por otra parte ponemos FINAL, no se pueden crear más subtipos."
+        },
+        {
+          "type": "chips",
+          "items": ["UNDER", "NOT FINAL", "FINAL"]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "8.4.2. De tablas",
+      "short": "Herencia de tablas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando en las primeras unidades tratamos sobre conceptos de jerarquías en el modelo entidad relación, existía tanto la especialización como la generalización. Esto se puede implementar en la base de datos usando la herencia de tablas. En este caso, se heredan atributos y registros. La tabla padre posee tanto registros propios, como registros de sus tablas hijas, que son las que heredan."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "8.5. Métodos",
+      "short": "Métodos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando se realiza la programación orientada a objetos, cada bloque de código se ejecuta como un método asociado a un objeto de cada clase mientras que, en otros paradigmas de programación, se invocaban funciones y procedimientos independientes unos de otros. Cada uno de estos métodos, junto con los atributos, forman parte de la definición de una clase. Si, además, nos ponemos en el contexto objeto-relacional, los métodos también se asocian con la definición de los tipos de datos."
+        },
+        {
+          "type": "text",
+          "content": "En la POO, los métodos trabajan sobre los atributos de cada uno de los registros. En ese tipo de programación, si nos queremos referir al registro sobre el que el método se encuentra trabajando, usaremos la palabra reservada SELF."
+        },
+        {
+          "type": "text",
+          "content": "En los tipos estructurados, arrays o ROW, existen una función especial que sirve para que los atributos de un registro se inicialicen y así devolver ya creado, es la llamada función constructora. Esta función debe de nombrarse igual que el tipo, y como es implícita, no necesitamos codificarla salvo en caso de que se añadan restricciones o comprobaciones de carácter especial. Esta función se ejecuta de manera automática cada vez que creemos un nuevo registro."
+        },
+        {
+          "type": "text",
+          "content": "Siguiendo con la idea de la encapsulación, las interfaces de todos los registros deben de ser manejadas y administradas únicamente con el uso de métodos. En estos métodos deberíamos de albergar las instrucciones de programación concretas para poder desarrollar las funciones necesarias."
+        },
+        {
+          "type": "text",
+          "content": "En las bases de datos objeto-relacionales, el polimorfismo está admitido, lo que hace que un mismo método pueda ser usado para distintos tipos."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "SGBDOO", "def": "Sistema gestor de bases de datos orientado a objetos. Almacena la información de manera que luego sea sencillo usarla en el lenguaje de programación orientado a objetos, y presenta menos complejidades que las bases de datos creadas en el modelo relacional." },
+    { "term": "Modelo relacional anidado", "def": "Forma de almacenar la información en las bases de datos objeto-relacionales según la cual los valores de un campo pueden ser registro de otra tabla, y estos de otra, y así sucesivamente, lo que permite eliminar las tablas dedicadas a las relaciones y simplificar las sentencias SELECT." },
+    { "term": "Atributo multivaluado", "def": "Campo al que, mediante un array, se le pueden asignar varios valores." },
+    { "term": "Puntero (->)", "def": "Operador nuevo que se usa en las consultas sobre referencias para referenciar al valor que se busca en la tabla principal." },
+    { "term": "Herencia", "def": "Propiedad que solo poseen las clases y que permite declarar nuevas clases a partir de otras clases declaradas con anterioridad." },
+    { "term": "Clase base (padre, ancestra o superclase)", "def": "Clase original desde la que se hereda." },
+    { "term": "Clase extendida (hija, derivada o subclase)", "def": "Clase que hereda de otra clase." },
+    { "term": "Herencia múltiple", "def": "Posibilidad de que una clase derive de más de una clase padre. Son pocos los lenguajes de programación que la utilizan, como C++ y Eiffel." },
+    { "term": "UNDER", "def": "Cláusula que se usa para que un subtipo herede todos los atributos y métodos de un supertipo." },
+    { "term": "SELF", "def": "Palabra reservada que se usa, en la programación orientada a objetos, para referirse al registro sobre el que el método se encuentra trabajando." },
+    { "term": "Función constructora", "def": "Función especial e implícita de los tipos estructurados, arrays o ROW, que inicializa los atributos de un registro y lo devuelve ya creado; se nombra igual que el tipo y se ejecuta de manera automática cada vez que se crea un nuevo registro." },
+    { "term": "Polimorfismo", "def": "Capacidad, admitida en las bases de datos objeto-relacionales, de que un mismo método pueda ser usado para distintos tipos." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿en qué estándar se siguen basando los distintos SGBD a la hora de ofrecer su repertorio objeto-relacional?",
+      "options": ["SQL:1999", "SQL:92", "SQL:2003", "XML Schema"],
+      "correct": 0,
+      "explanation": "El temario indica que el repertorio objeto-relacional que ofrecen los distintos SGBD ha cambiado mucho, pero todos se siguen basando en el estándar SQL:1999."
+    },
+    {
+      "question": "Según la unidad, ¿cómo se implementan los arrays en MySQL?",
+      "options": ["Con un tipo de dato ARRAY nativo", "Con el operador puntero (->)", "Mediante concatenaciones, al no existir un tipo array como tal", "Mediante la cláusula UNDER"],
+      "correct": 2,
+      "explanation": "El temario señala que en MySQL se usan las concatenaciones para los arrays, ya que no existe un tipo array como tal."
+    },
+    {
+      "question": "¿Qué operador se utiliza en las consultas para referenciar el valor buscado en la tabla principal cuando se trabaja con referencias?",
+      "options": ["El punto (.)", "La cláusula UNDER", "La palabra reservada SELF", "El puntero (->)"],
+      "correct": 3,
+      "explanation": "El temario explica que para realizar consultas sobre referencias se usa un operador nuevo, llamado puntero (->), para referenciar el valor que se busca en la tabla principal."
+    },
+    {
+      "question": "¿Qué cláusula debe usarse para que un subtipo herede todos los atributos y métodos de un supertipo?",
+      "options": ["UNDER", "FINAL", "NOT FINAL", "SELF"],
+      "correct": 0,
+      "explanation": "El temario indica que, si queremos que un subtipo herede todos los atributos y métodos de un supertipo, debemos usar la cláusula UNDER."
+    },
+    {
+      "question": "Según el temario, ¿qué dos lenguajes de programación se citan como ejemplo de los pocos que utilizan herencia múltiple?",
+      "options": ["Java y Python", "C++ y Eiffel", "C# y Ruby", "PHP y JavaScript"],
+      "correct": 1,
+      "explanation": "El temario cita a C++ y Eiffel como ejemplos de los pocos lenguajes de programación que utilizan herencia múltiple."
+    },
+    {
+      "question": "Según el diagrama de ejemplo de herencia de la unidad (Imagen 1), ¿de qué clase hereda directamente la clase Profesor?",
+      "options": ["Persona", "Alumno", "Trabajador", "No hereda de ninguna"],
+      "correct": 2,
+      "explanation": "En el diagrama de ejemplo, la clase Profesor hereda de la clase Trabajador, que a su vez hereda de Alumno, que hereda de Persona."
+    },
+    {
+      "question": "¿Qué visibilidad deben tener los miembros heredados de una clase para que se pueda acceder a ellos desde la clase hija?",
+      "options": ["Privados (-)", "Públicos (+) o protegidos (#)", "Solo privados (-) y protegidos (#)", "Cualquier visibilidad, sin excepción"],
+      "correct": 1,
+      "explanation": "El temario señala que, aunque todos los miembros son heredados (salvo constructores y destructores), solo podrá accederse desde la clase hija a los declarados como miembros públicos (+) o protegidos (#)."
+    },
+    {
+      "question": "¿Qué palabra reservada se usa en la POO para referirse al registro sobre el que un método se encuentra trabajando?",
+      "options": ["THIS", "CURRENT", "ROW", "SELF"],
+      "correct": 3,
+      "explanation": "El temario indica que, si nos queremos referir al registro sobre el que el método se encuentra trabajando, usaremos la palabra reservada SELF."
+    }
+  ],
+  "_sources": {
+    "s1": "U8 Las bases de datos objeto-relacionales.pdf, p. 4",
+    "s2": "U8 Las bases de datos objeto-relacionales.pdf, p. 4",
+    "s3": "U8 Las bases de datos objeto-relacionales.pdf, p. 5",
+    "s4": "U8 Las bases de datos objeto-relacionales.pdf, p. 5",
+    "s5": "U8 Las bases de datos objeto-relacionales.pdf, p. 6",
+    "s6": "U8 Las bases de datos objeto-relacionales.pdf, p. 7",
+    "s7": "U8 Las bases de datos objeto-relacionales.pdf, p. 7",
+    "s8": "U8 Las bases de datos objeto-relacionales.pdf, p. 7",
+    "s9": "U8 Las bases de datos objeto-relacionales.pdf, p. 8"
+  }
+}

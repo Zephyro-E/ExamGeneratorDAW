@@ -1,0 +1,412 @@
+{
+  "subject": "ed",
+  "unit": 6,
+  "title": "Elaboración de diagramas de clases",
+  "intro": "Esta unidad presenta los diagramas de clases de UML, la notación gráfica que permite construir los programas orientados a objetos, POO. La orientación a objetos, OO, sustituye la búsqueda de una funcionalidad total por la representación de objetos, con los que se designan las acciones a realizar y las características de cada uno. Este tipo de programas permite emplear diversas funciones mediante el uso de una sola clase de objetos o a partir de la asociación de diversos objetos, lo que permite crear acciones más complejas, con una programación con una clara visualización de los distintos elementos que se emplearán para realizar la acción o que forman parte del proceso.",
+  "objectives": [
+    "Conoceremos los distintos elementos que componen los diagramas de clases.",
+    "Estudiaremos las distintas asociaciones que se pueden realizar entre los elementos del diagrama.",
+    "Describiremos los distintos tipos de relaciones dentro del diagrama que no sean asociaciones.",
+    "Definiremos los distintos conceptos que permiten el empleo de atributos y métodos de forma correcta."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "6.1. Notación de los diagramas de clases",
+      "short": "Notación diagramas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El UML, Unified Modeling Language o lenguaje unificado de modelado, es la notación empleada para la representación de diferentes diagramas de clases u objetos, ya que este es un conjunto de herramientas empleadas para la construcción y elaboración de los programas orientados a objetos."
+        },
+        {
+          "type": "text",
+          "content": "El uso de UML como estándar se establece con el fin de evitar grandes variaciones en los modos de construcción, permitiendo tener un único sistema con el que todos puedan trabajar y que todos los dispositivos puedan interpretar."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "6.1.1. Clases",
+      "short": "Clases",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Clases es la denominación que reciben los diferentes tipos de objetos. La representación de las clases se estructura en un conjunto de tres celdas, generalmente en columna, donde se pueden apreciar tres elementos:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "En la primera celda podremos encontrar el nombre de la clase",
+            "En la segunda celda se encontrarán los atributos de la clase, el número de atributos no es fijo",
+            "En la tercera celda se incluyen las funciones de la clase, es decir, las acciones que realiza"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Celda", "nombre (plantilla)", "cliente (ejemplo, imagen 1)"],
+          "rows": [
+            ["Nombre de la clase", "nombre", "cliente"],
+            ["Atributos", "atributo", "nombre_usuario; número_registro; teléfono"],
+            ["Métodos", "funciones()", "reserva(); fecha_entrega(); fecha_devolución()"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La clase es un modelo que nos permitirá identificar elementos de la vida real."
+        },
+        {
+          "type": "text",
+          "content": "Es posible, en el caso de las palabras compuestas, escribirlas empleando la notación camelCase, donde en lugar de separarse con un «_» ambas palabras se separarían con la mayúscula de la segunda palabra, la primera permanece en minúscula; ejemplo, nombreUsuario, númeroRegistro, etc."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "6.1.2. Atributos",
+      "short": "Atributos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los atributos emplean un tipo de UML para definir su valor; los posibles formatos de tipo empleados son:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "String o cadena de caracteres", "content": "Empleo de la escritura para la designación del atributo." },
+            { "title": "Integer/int o número entero", "content": "Empleo de un número, positivo o negativo, como valor, pero siempre entero." },
+            { "title": "Float o número con coma flotante", "content": "Empleo de un número con decimales como valor." },
+            { "title": "Boolean o Booleano", "content": "Empleo de una designación bipartita de verdadero o falso." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Los atributos empleados por el ejemplo anterior usarían los distintos elementos según su tipo de valor (imagen 2):"
+        },
+        {
+          "type": "table",
+          "headers": ["Celda", "Contenido"],
+          "rows": [
+            ["Nombre", "cliente"],
+            ["Atributos", "nombre_usuario: string; número_registro: string; teléfono: int"],
+            ["Métodos", "reserva(); fecha_entrega(); fecha_devolución()"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Es posible incluir valores predeterminados a los atributos, ya sea porque sean fijos o porque sean los predeterminados antes de su cambio."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "En el caso de los valores fijos se emplearía un igual y el valor entre comillas, ejemplo: estado_usuario: string = \"Registrado\"",
+            "En el caso de los valores predeterminados se emplearía solamente un igual con el valor sin ninguna marca, ejemplo, en este caso con el valor \"nulo\" hasta ser empleado por primera vez: últimoRegistro: int = null",
+            "Es posible también, mediante corchetes, estipular valores predeterminados a elegir, ejemplo: estadoUsuario: string = conectado {estadoUsuario=conectado o desconectado}"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "6.1.3. Notas adjuntas",
+      "short": "Notas adjuntas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Es posible insertar información extra mediante el empleo de notas adjuntas, las cuales pueden llegar a contener incluso imágenes; su escritura no afecta al objeto, tan solo sirven como información añadida a la hora de registrar el código, generalmente a modo de recordatorio."
+        },
+        {
+          "type": "text",
+          "content": "El temario lo ejemplifica (imagen 3) con la misma clase cliente (atributos nombre_usuario: string, número_registro: string y teléfono: int; métodos reserva(), fecha_entrega() y fecha_devolución()) unida mediante una línea a una nota con el siguiente contenido: «El nombre de usuario debe incluir los dos objetivos, en caso de que se posean más o menos se debe indicar con una marca previa.»"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "6.1.4. Métodos",
+      "short": "Métodos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El método u operación de una clase es la acción que puede realizar; esta acción puede ser tanto una realización física como una entrega de datos, en este último caso es necesario incluir el tipo de datos entregado como un atributo."
+        },
+        {
+          "type": "text",
+          "content": "La devolución de datos generalmente se hace mediante números, ya sea con el valor exacto si este debe expresarse en números o empleándolos como código, normalmente usando el «0» como un valor positivo y el resto de números para otros valores."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "6.1.5. Objetos: instanciación",
+      "short": "Objetos: instanciación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La instancia de una clase es la determinación de un objeto real concreto de las clases, por lo que podemos decir que la clase es un modelo y cada una de las instancias son los resultados específicos extraídos a partir de él."
+        },
+        {
+          "type": "text",
+          "content": "Usando nuestro ejemplo como muestra, la clase sería el modelo usado para registrar a los usuarios de una biblioteca, mientras que las instancias son cada uno de los usuarios registrados con él. Un modelo de usuario, con la clase anterior, sería este (imagen 4):"
+        },
+        {
+          "type": "table",
+          "headers": ["Celda", "Contenido"],
+          "rows": [
+            ["Nombre de la instancia", "Pedro Gil"],
+            ["Atributos", "nombre_usuario: Pedro Gil Cas; número_registro: 43216ALE; teléfono: 666 66 66 66"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "6.1.6. Relaciones: asociaciones",
+      "short": "Relac.: asociaciones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las clases no suelen ser elementos aislados, sino que forman relaciones con otras clases con el fin de desarrollar su labor; por ejemplo, podemos decir que en una biblioteca existe una relación entre la clase «Usuario» y la clase «Libro»."
+        },
+        {
+          "type": "text",
+          "content": "Generalmente en las asociaciones la relación se da en una dirección mediante un rol. El temario lo ejemplifica (imagen 5) con la clase Usuario unida mediante una flecha a la clase libro: junto a Usuario figura el rol «lector», sobre la línea el verbo «alquila» y junto a libro el rol «objeto»."
+        },
+        {
+          "type": "text",
+          "content": "La asociación no tiene por qué ser bipartita: en este caso un mismo usuario podría adquirir varios libros simultáneamente, por lo que podemos encontrar una asociación formada por diversos elementos unidos a uno solo, en este caso diversas instancias de Libro asociadas a un único Usuario."
+        },
+        {
+          "type": "text",
+          "content": "Es posible establecer otro tipo de asociaciones en función de diversas circunstancias:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Múltiple elección con restricción", "content": "El caso de que una instancia solo pueda asociarse con un grupo de instancias entre las que debe elegir se debe marcar con líneas discontinuas y la cláusula {or}. El temario lo ejemplifica (imagen 6) con la clase usuario, que posee una cuenta tipo A mediante una línea continua, o bien, con línea discontinua y la cláusula {or} posee, una cuenta tipo B." },
+            { "title": "Asociación de múltiples niveles", "content": "El caso de que una asociación funcione como una clase, y por tanto se asocie a su vez con otra clase. El temario lo ejemplifica (imagen 7) con la clase usuario, que posee una cuenta tipo A, asociación que a su vez se une, con una línea discontinua, a la clase acuerdo." },
+            { "title": "Restricciones de cantidad", "content": "El caso de que se puedan especificar las instancias durante la asociación: se demarcaría el número exacto o el rango posible y, en el caso de no existir un máximo, se marcaría con «n» o con «*». Ejemplo de número exacto, número demarcado y número sin máximo determinado: 1, 1 .. 5, 1 .. n, etc. Los elementos que demarcan un número no especificado entre una gama de números se deben intercalar con dos puntos; si se dan opciones a elegir deben separarse por comas: 1,5,6, en este caso solo se podría escoger uno de estos tres números. El temario lo ejemplifica (imagen 8) con la asociación entre Usuario (rol lector, cardinalidad 1) y libro (rol objeto, cardinalidad 1 .. 5)." },
+            { "title": "Asociaciones reflexivas", "content": "Conectan una instancia consigo misma o dos instancias de una misma clase, siendo obligatorio el empleo de un rol. El temario lo ejemplifica (imagen 9) con la clase usuario asociada consigo misma mediante el rol «Cliente VIP», con cardinalidades 1 y 1 .. *." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "6.1.7. Relaciones: herencia",
+      "short": "Relaciones: herencia",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La herencia marca un conjunto de elementos considerados como subclases o clases secundarias que poseen una relación con un elemento clase principal o superclase que las engloba. Estas relaciones pueden darse en diversos niveles, permitiendo que una subclase sea a la vez una superclase para otro elemento inferior; la herencia se marca con un triángulo en blanco."
+        },
+        {
+          "type": "table",
+          "headers": ["Superclase", "Subclases (imagen 10)"],
+          "rows": [
+            ["libro", "novela; cuenta; diccionario"],
+            ["novela", "adolescente; adulta"]
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Asociación y herencia", "content": "Las subclases, al ser un subtipo, deben poseer los mismos atributos, métodos, etc. que la superclase; en caso de que no se compartan estos, sería una asociación en lugar de herencia." },
+            { "title": "Clases abstractas", "content": "Existen clases denominadas abstractas que sirven como modelo superclase, por lo que de ellas nunca se generan instancias, ya que estas se crean directamente en su subclase específica. Con el fin de marcar este tipo de clase sin instancias se escribe su nombre en cursiva." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "6.1.8. Visibilidad",
+      "short": "Visibilidad",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La subclase permite designar la autorización de visibilidad y uso que una clase posee sobre los atributos y métodos de su superclase. Existen diversas autorizaciones:"
+        },
+        {
+          "type": "table",
+          "headers": ["Nivel", "Símbolo", "Significado"],
+          "rows": [
+            ["Público", "+", "El elemento puede ser tanto visualizado como heredado por una subclase."],
+            ["Protegido", "#", "El elemento puede ser visualizado, pero no heredado por una subclase."],
+            ["Privado", "-", "El elemento no puede ser visualizado ni heredado por una subclase."],
+            ["Paquete", "~", "El elemento solo es accesible por las clases del mismo paquete."],
+            ["Estático", "Subrayado", "El elemento es propio de la clase, por lo que siempre debe ser visible por sus subclases e incluirse en estas."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El temario ejemplifica la visibilidad y la herencia (imagen 11) con una superclase y una subclase:"
+        },
+        {
+          "type": "table",
+          "headers": ["superclase", "subclase"],
+          "rows": [
+            ["+atributo A", "+atributo A"],
+            ["-atributo B", "+atributo C"],
+            ["#método A", "+método B"]
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "El atributo A puede ser visto y es heredado por la subclase",
+            "El atributo B no puede ser visto ni heredado por la subclase",
+            "El método A puede ser visto pero no heredado por la subclase"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Generalmente los valores de los atributos suelen ser privados y permanecer bajo los métodos de setters y getters para lograr los cambios de los atributos de una manera segura, evitando que estos se modifiquen por otros medios o personas ajenas. Al mismo tiempo, el uso de los setters permite la comprobación de los valores bajo normas establecidas, de modo que no se incluyan en él valores con un formato no apto."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "6.1.9. Relaciones: Composición y agregación",
+      "short": "Composición y agreg.",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La agregación es la suma de diversas clases con el fin de crear otra que las englobe, de la misma manera que las partes de un coche forman un vehículo completo."
+        },
+        {
+          "type": "text",
+          "content": "La agregación se marca con un rombo vacío; también se pueden incluir los números de las diversas estancias, como ya se ha visto antes, en diversos elementos. El temario lo ejemplifica (imagen 12) con la clase «Grupo de música», que agrega:"
+        },
+        {
+          "type": "table",
+          "headers": ["Elemento", "Cardinalidad"],
+          "rows": [
+            ["cantantes", "1 .. *"],
+            ["guitarristas", "1 .. 4"],
+            ["baterista", "1"],
+            ["bailarines", "0 .. *"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Diferente a la agregación tenemos a la composición, donde la diferencia radica en el empleo de estancias que no se pueden usar en otras agregaciones y, por lo tanto, son indivisibles; es decir, mientras que el cantante de la agregación puede cambiar de grupo fácilmente, el motor del automóvil permanecerá siempre con este. Por razones lógicas se excluyen de este término los elementos separados por fuerza mayor; un motor puede separarse del automóvil, pero no sin esfuerzo. Se marca con un rombo negro."
+        },
+        {
+          "type": "text",
+          "content": "El temario lo ejemplifica (imagen 13) con la clase «automóvil» (cardinalidad 1), que se compone de:"
+        },
+        {
+          "type": "table",
+          "headers": ["Elemento", "Cardinalidad"],
+          "rows": [
+            ["volante", "1"],
+            ["motor", "1"],
+            ["ruedas", "4"],
+            ["carrocería", "1"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "6.2. Herramientas para la elaboración de diagramas de clases",
+      "short": "Herramientas CASE",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Existen programas que simplifican este proceso de creación de diagramas UML, como son DIA, el cual posee una licencia GNU, o MagicDraw."
+        },
+        {
+          "type": "text",
+          "content": "Existe una multitud de estas herramientas para el diseño de diagramas UML en el mercado; con el fin de diferenciar una buena de una mala herramienta es necesario que cumpla con ciertos requisitos. Estos requisitos son comunes para todas las herramientas CASE, Computer Aided Software Engineering o Ingeniería de Software Asistida por Computadora, como puede ser:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Que su uso sea sencillo e intuitivo",
+            "Que se adapte a las necesidades del usuario, como el lenguaje empleado en el código",
+            "Que permita la inclusión de módulos o plugins",
+            "Que permita colaboraciones mediante acceso simultáneo a un mismo archivo",
+            "Que permita la conversión en ambas direcciones: de diagrama a código y de código a diagrama"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "UML (Unified Modeling Language)", "def": "Lenguaje unificado de modelado; notación empleada para la representación de diferentes diagramas de clases u objetos, que constituye un conjunto de herramientas para la construcción y elaboración de los programas orientados a objetos." },
+    { "term": "Clase", "def": "Denominación que reciben los diferentes tipos de objetos; se representa mediante tres celdas (nombre, atributos y métodos) y es un modelo que permite identificar elementos de la vida real." },
+    { "term": "Atributo", "def": "Elemento de una clase que define un valor según un tipo de UML: string, integer/int, float o boolean." },
+    { "term": "Nota adjunta", "def": "Información extra, que puede incluir imágenes, que se adjunta a una clase sin afectar al objeto, generalmente a modo de recordatorio." },
+    { "term": "Método (operación)", "def": "Acción que puede realizar una clase, ya sea una realización física o una entrega de datos; en este último caso el tipo de dato entregado se incluye como un atributo." },
+    { "term": "Instancia", "def": "Determinación de un objeto real concreto a partir de una clase; la clase es el modelo y la instancia es el resultado específico extraído de él." },
+    { "term": "Herencia", "def": "Relación entre un conjunto de subclases o clases secundarias y una superclase que las engloba; se marca con un triángulo en blanco y puede darse en diversos niveles." },
+    { "term": "Clase abstracta", "def": "Clase que sirve como modelo superclase de la que nunca se generan instancias directamente; se marca escribiendo su nombre en cursiva." },
+    { "term": "Agregación", "def": "Suma de diversas clases para crear otra que las englobe, con estancias que sí pueden pertenecer a otras agregaciones; se marca con un rombo vacío." },
+    { "term": "Composición", "def": "Relación similar a la agregación, pero con estancias indivisibles que no se pueden usar en otras agregaciones; se marca con un rombo negro." },
+    { "term": "Herramienta CASE", "def": "Computer Aided Software Engineering o Ingeniería de Software Asistida por Computadora; programa, como DIA o MagicDraw, que simplifica el proceso de creación de diagramas UML." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿cuántas celdas componen, generalmente en columna, la representación de una clase?",
+      "options": ["Tres", "Dos", "Cuatro", "Cinco"],
+      "correct": 0,
+      "explanation": "El temario indica que la representación de las clases se estructura en un conjunto de tres celdas, generalmente en columna: nombre, atributos y métodos."
+    },
+    {
+      "question": "Según el temario, ¿qué notación se emplea para escribir los nombres compuestos de los atributos, en la que las palabras se separan con la mayúscula de la segunda palabra?",
+      "options": ["snake_case", "camelCase", "kebab-case", "PascalCase"],
+      "correct": 1,
+      "explanation": "El temario señala que es posible, en el caso de las palabras compuestas, escribirlas empleando la notación camelCase, ejemplo: nombreUsuario, númeroRegistro."
+    },
+    {
+      "question": "Según el temario, ¿con qué finalidad se emplean las notas adjuntas en un diagrama de clases?",
+      "options": ["Para modificar los atributos de la clase en tiempo de ejecución", "Para marcar una relación de herencia entre dos clases", "Para insertar información extra que no afecta al objeto, a modo de recordatorio", "Para indicar el nivel de visibilidad de un atributo"],
+      "correct": 2,
+      "explanation": "El temario explica que las notas adjuntas permiten insertar información extra, que puede incluir incluso imágenes, y que su escritura no afecta al objeto, sirviendo solo como información añadida a modo de recordatorio."
+    },
+    {
+      "question": "Según el temario, ¿qué es la instancia de una clase?",
+      "options": ["Un atributo privado de la clase", "Un método que devuelve un valor booleano", "La relación de herencia entre dos clases", "La determinación de un objeto real concreto a partir de la clase"],
+      "correct": 3,
+      "explanation": "El temario define la instancia de una clase como la determinación de un objeto real concreto de las clases, siendo la clase el modelo y las instancias los resultados específicos extraídos a partir de él."
+    },
+    {
+      "question": "Según el temario, ¿qué cláusula y tipo de línea se emplean cuando una instancia solo puede asociarse con un grupo de instancias entre las que debe elegir?",
+      "options": ["Línea discontinua y la cláusula {or}", "Línea continua y la cláusula {and}", "Línea discontinua y la cláusula {xor}", "Línea continua y la cláusula {not}"],
+      "correct": 0,
+      "explanation": "El temario indica que, cuando una instancia solo puede asociarse con un grupo de instancias entre las que debe elegir, se debe marcar con líneas discontinuas y la cláusula {or}."
+    },
+    {
+      "question": "Según el temario, ¿con qué figura geométrica se representa la herencia en un diagrama de clases?",
+      "options": ["Un rombo negro", "Un triángulo en blanco", "Un rombo vacío", "Un círculo relleno"],
+      "correct": 1,
+      "explanation": "El temario señala que, en las relaciones de herencia entre subclases y superclase, la herencia se marca con un triángulo en blanco."
+    },
+    {
+      "question": "Según el temario, ¿qué nivel de visibilidad se designa con el símbolo «#» e indica que el elemento puede ser visualizado pero no heredado por una subclase?",
+      "options": ["Nivel público", "Nivel privado", "Nivel protegido", "Nivel de paquete"],
+      "correct": 2,
+      "explanation": "El temario indica que el nivel protegido se designa con un «#» e indica que el elemento puede ser visualizado, pero no heredado por una subclase."
+    },
+    {
+      "question": "Según el temario, ¿cuál es la diferencia entre agregación y composición?",
+      "options": ["La agregación se marca con un rombo negro y la composición con uno vacío", "La composición no admite cardinalidades y la agregación sí", "La agregación solo puede darse entre dos clases y la composición entre varias", "En la composición se emplean estancias indivisibles que no se pueden usar en otras agregaciones, a diferencia de la agregación"],
+      "correct": 3,
+      "explanation": "El temario explica que, a diferencia de la agregación, en la composición se emplean estancias que no se pueden usar en otras agregaciones y que, por lo tanto, son indivisibles, como el motor de un automóvil."
+    }
+  ],
+  "_sources": {
+    "s1": "U6 Elaboración de diagramas de clases.pdf, p. 4",
+    "s2": "U6 Elaboración de diagramas de clases.pdf, p. 4",
+    "s3": "U6 Elaboración de diagramas de clases.pdf, p. 5",
+    "s4": "U6 Elaboración de diagramas de clases.pdf, pp. 5-6",
+    "s5": "U6 Elaboración de diagramas de clases.pdf, p. 6",
+    "s6": "U6 Elaboración de diagramas de clases.pdf, p. 6",
+    "s7": "U6 Elaboración de diagramas de clases.pdf, pp. 6-8",
+    "s8": "U6 Elaboración de diagramas de clases.pdf, pp. 8-9",
+    "s9": "U6 Elaboración de diagramas de clases.pdf, p. 9",
+    "s10": "U6 Elaboración de diagramas de clases.pdf, p. 10",
+    "s11": "U6 Elaboración de diagramas de clases.pdf, p. 11"
+  }
+}

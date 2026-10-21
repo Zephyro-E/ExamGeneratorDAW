@@ -1,0 +1,216 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 10:22
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 10:22
+Tiempo empleado	39 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El lenguaje más empleado en bases de datos es:
+Pregunta 1Respuesta
+
+A.
+SUL.
+
+B.
+SDL.
+
+C.
+SFL.
+
+D.
+SQL.
+Retroalimentación
+La respuesta correcta es: SQL.
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El mayor problema de la indexación es:
+Pregunta 2Respuesta
+
+A.
+Que requiere de más espacio.
+
+B.
+Que al actualizarse automáticamente puede cometer fallos.
+
+C.
+Que no se actualiza automáticamente, por lo que resulta laboroso mantenerlo actualizado.
+
+D.
+Ninguna de la anteriores.
+Retroalimentación
+La respuesta correcta es: Que no se actualiza automáticamente, por lo que resulta laboroso mantenerlo actualizado.
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El modelo de red:
+Pregunta 3Respuesta
+
+A.
+Mejora la flexibilidad del jerárquico.
+
+B.
+Introdujo una multitud de novedades a su predecesor.
+
+C.
+Poseía una complejidad considerable.
+
+D.
+Todas las anteriores son ciertas.
+Retroalimentación
+La respuesta correcta es: Todas las anteriores son ciertas.
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El modelo relacional se ha fusionado con este para crear el que es hoy en día el más usado:
+Pregunta 4Respuesta
+
+A.
+jerárquico.
+
+B.
+indexado.
+
+C.
+Orientado a objetos.
+
+D.
+Multidimensional.
+Retroalimentación
+La respuesta correcta es: Orientado a objetos.
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El soporte de datos direccionable permite:
+Pregunta 5Respuesta
+
+A.
+La lectura, pero solo secuencialmente.
+
+B.
+La lectura, desde el dato deseado.
+
+C.
+El almacenamiento de datos jerárquicos indexados.
+
+D.
+No existe este tipo de soporte.
+Retroalimentación
+La respuesta correcta es: La lectura, desde el dato deseado.
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La codificación más común en el texto plano de los ficheros es:
+Pregunta 6Respuesta
+
+A.
+UTF-8 o UTF-16.
+
+B.
+UTF-12 o UTF-24.
+
+C.
+UTF-8 o UTF-24.
+
+D.
+UTF-12 o UTF-16.
+Retroalimentación
+La respuesta correcta es: UTF-8 o UTF-16.
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La indexación permite:
+Pregunta 7Respuesta
+
+A.
+Mayor almacenamiento.
+
+B.
+Una búsqueda más eficiente.
+
+C.
+Un registro automático de la información.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: Una búsqueda más eficiente.
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los ficheros:
+Pregunta 8Respuesta
+
+A.
+Tienen su propio sistema de escritura.
+
+B.
+Contienen texto plano.
+
+C.
+Contienen código binario.
+
+D.
+Puede contener tanto texto plano como binario.
+Retroalimentación
+La respuesta correcta es: Puede contener tanto texto plano como binario.
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Podemos encontrar punteros en:
+Pregunta 9Respuesta
+
+A.
+Los ficheros secuenciales.
+
+B.
+Las bases de datos jerárquicas.
+
+C.
+Los ficheros secuenciales encadenados.
+
+D.
+Las bases de datos objeto-relacional.
+Retroalimentación
+La respuesta correcta es: Los ficheros secuenciales encadenados.
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Un fichero secuencial encadenado:
+Pregunta 10Respuesta
+
+A.
+Posee un índice.
+
+B.
+Posee una doble ordenación, secuencial y lógica.
+
+C.
+Permite la ordenación por objetos.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: Posee una doble ordenación, secuencial y lógica.

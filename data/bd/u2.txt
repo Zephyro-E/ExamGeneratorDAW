@@ -1,0 +1,217 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 10:24
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 10:24
+Tiempo empleado	31 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Es la modalidad que implica una única ocurrencia siempre:
+Pregunta 1Respuesta
+
+A.
+0,1.
+
+B.
+1,1.
+
+C.
+1,N.
+
+D.
+0,N.
+Retroalimentación
+La respuesta correcta es: 1,1.
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Existen dos tipos de clave, la primaria y:
+Pregunta 2Respuesta
+
+A.
+La secundaria.
+
+B.
+La exclusiva.
+
+C.
+La jerarquizada.
+
+D.
+La candidata.
+Retroalimentación
+La respuesta correcta es: La candidata.
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La clave primaria se marca con:
+Pregunta 3Respuesta
+
+A.
+Un círculo relleno.
+
+B.
+Un círculo en blanco
+
+C.
+Un rombo en blanco.
+
+D.
+Un rombo relleno.
+Retroalimentación
+La respuesta correcta es: Un círculo relleno.
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La clave primaria:
+Pregunta 4Respuesta
+
+A.
+Puede ser única.
+
+B.
+Puede estar formada por un único campo o ser compuesta.
+
+C.
+Se deriva de la clave secundaria.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: Puede estar formada por un único campo o ser compuesta.
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+¿Cómo surge la modalidad?
+
+Pregunta 5Respuesta
+
+A.
+A partir de toda la relación de las entidades.
+
+B.
+A partir de los mínimos y máximos de las ocurrencias de cada entidad.
+
+C.
+A partir del número de atributos que tenga cada entidad.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: A partir de los mínimos y máximos de las ocurrencias de cada entidad.
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La relación N-arias indica una relación entre:
+Pregunta 6Respuesta
+
+A.
+5 entidades o más.
+
+B.
+Cualquier número de entidades.
+
+C.
+4 entidades o más.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: 4 entidades o más.
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las instancias se extraen de:
+Pregunta 7Respuesta
+
+A.
+Las relaciones.
+
+B.
+Las entidades.
+
+C.
+La modalidad.
+
+D.
+De ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: Las entidades.
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las ternarias son:
+Pregunta 8Respuesta
+
+A.
+Elementos de cardinalidad.
+
+B.
+Elementos de Modalidad.
+
+C.
+Elementos de Entidades.
+
+D.
+Todas las anteriores son incorrectas.
+Retroalimentación
+La respuesta correcta es: Todas las anteriores son incorrectas.
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+M:N es un concepto de:
+Pregunta 9Respuesta
+
+A.
+Las claves.
+
+B.
+La cardinalidad.
+
+C.
+La modalidad.
+
+D.
+Multidimensional.
+Retroalimentación
+La respuesta correcta es: La cardinalidad.
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Un profesor que imparte clase a diversos alumnos formaría una relación:
+Pregunta 10Respuesta
+
+A.
+M:N.
+
+B.
+1:N.
+
+C.
+N:M.
+
+D.
+1:1.
+Retroalimentación
+La respuesta correcta es: 1:N.

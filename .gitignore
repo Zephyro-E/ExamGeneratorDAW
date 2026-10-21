@@ -18,3 +18,7 @@ Thumbs.db
 docs/stitch/
 docs/diseno-resumen-referencia.txt
 extract_pdfs.py
+
+# Material de trabajo local (temario con copyright, tests en borrador)
+/temario/
+/tests/

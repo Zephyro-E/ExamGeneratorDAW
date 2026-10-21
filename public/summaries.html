@@ -378,6 +378,7 @@ const SUBJECT_NAMES = {
   si: 'Sistemas Informáticos', ed: 'Entornos de Desarrollo',
   bd: 'Bases de Datos', prog: 'Programación', lm: 'Lenguaje de marcas y sistemas de gestión de información',
   ip: 'Inglés profesional', ipe: 'Ampliación de itinerario personal para la empleabilidad',
+  ipe1: 'Itinerario personal para la empleabilidad I',
   dwec: 'Desarrollo Web en Entorno Cliente', dwes: 'Desarrollo Web en Entorno Servidor',
 };
 const SUBJECT_FULL_NAMES = {
@@ -388,12 +389,13 @@ const SUBJECT_FULL_NAMES = {
   bd:   'Bases de Datos',
   ip:   'Inglés profesional',
   ipe:  'Ampliación de itinerario personal para la empleabilidad',
+  ipe1: 'Itinerario personal para la empleabilidad I',
   dwec: 'Desarrollo Web en Entorno Cliente',
   dwes: 'Desarrollo Web en Entorno Servidor',
 };
 const SUBJECT_ICONS = {
   si: '🖥️', ed: '🛠️', bd: '🗄️', prog: '💻', lm: '📄',
-  dwec: '🌐', dwes: '⚙️', ip: '📘', ipe: '💼',
+  dwec: '🌐', dwes: '⚙️', ip: '📘', ipe: '💼', ipe1: '🎯',
 };
 function subjectName(code) { return SUBJECT_NAMES[code] || code.toUpperCase(); }
 function subjectFullName(code) { return SUBJECT_FULL_NAMES[code] || SUBJECT_NAMES[code] || code.toUpperCase(); }

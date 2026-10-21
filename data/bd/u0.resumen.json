@@ -1,0 +1,217 @@
+{
+  "subject": "bd",
+  "unit": 0,
+  "title": "Introducción a las bases de datos",
+  "intro": "La Unidad 0 presenta los fundamentos de las bases de datos: qué son, por qué se usan frente al almacenamiento en archivos sueltos, qué papel juegan los SGBD, cómo se diseña una base de datos por fases y cómo se organiza la información a nivel de archivos, registros y bloques físicos.",
+  "objectives": [
+    "Entender qué es una base de datos y qué problemas resuelve frente a archivos independientes.",
+    "Conocer las ventajas de usar una base de datos frente a un almacenamiento desorganizado.",
+    "Comprender qué es un SGBD y qué objetivos debe cumplir.",
+    "Identificar las fases del diseño de una base de datos: lógico, físico, implementación y mantenimiento.",
+    "Diferenciar registro lógico de registro físico (bloque) y calcular el factor de bloqueo.",
+    "Conocer las operaciones básicas que se pueden realizar sobre los registros de un archivo."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "short": "Fundamentos",
+      "label": "Fundamentos de bases de datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Una base de datos es un conjunto organizado de datos almacenado de manera estructurada para facilitar su consulta, modificación y administración, garantizando integridad y disponibilidad. Lo que distingue a una base de datos de un simple almacenamiento es precisamente esa estructura organizada y su gestión sistemática: acceso más rápido, menos redundancia y mayor coherencia de la información."
+        },
+        {
+          "type": "text",
+          "content": "El problema que resuelven surge cuando varios usuarios o departamentos necesitan acceder y modificar los mismos datos. Si cada uno mantiene su propio archivo y lo comparte solo cuando se le solicita, aparecen copias independientes que evolucionan de forma distinta y terminan desincronizadas e inconsistentes. Centralizar los datos mediante un SGBD evita esta fragmentación."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "short": "Por qué usar una BD",
+      "label": "¿Por qué es útil utilizar una base de datos?",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Gestión de los datos", "title": "Independencia y centralización", "desc": "Los datos no están ligados a una única aplicación, son accesibles desde distintos dispositivos y se sincronizan automáticamente al modificarse, con control de acceso y copias de seguridad." },
+            { "kicker": "Gestión de los datos", "title": "Sin duplicación", "desc": "Evita la duplicación de datos de los archivos dispersos, optimizando espacio y mejorando la velocidad de inserción y actualización." },
+            { "kicker": "Explotación de la información", "title": "Datos fiables y consultas optimizadas", "desc": "Al estar bien estructurados y sin duplicados, los datos extraídos son más precisos; las consultas permiten recuperar información rápidamente sin recorrer archivos manualmente." },
+            { "kicker": "Usuarios", "title": "Simplicidad de uso y reutilización", "desc": "El usuario solo necesita conocer las herramientas de consulta, sin preocuparse de la organización interna; la información puede reutilizarse en distintos proyectos sin perder integridad." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "short": "Modelos y SGBD",
+      "label": "Modelos de base de datos y SGBD",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Según cómo se estructuran y almacenan los datos existen diferentes modelos de bases de datos (jerárquico, de red, relacional, objeto-relacional...). Cada modelo define un paradigma distinto de organización de los datos y sus relaciones, con ventajas e inconvenientes propios."
+        },
+        {
+          "type": "text",
+          "content": "Un Sistema Gestor de Bases de Datos (SGBD) actúa como intermediario entre los datos y las aplicaciones que los utilizan. Permite que distintas aplicaciones, aunque tengan objetivos distintos, compartan la misma base de datos, entregando a cada una solo la información que necesita."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Objetivo del SGBD", "title": "Acceso transparente", "desc": "El usuario no debe preocuparse de los detalles técnicos de la estructura interna de la base de datos." },
+            { "kicker": "Objetivo del SGBD", "title": "Protección de los datos", "desc": "Garantiza que solo los usuarios autorizados puedan acceder a la información sensible." },
+            { "kicker": "Objetivo del SGBD", "title": "Eficiencia", "desc": "Debe gestionar grandes volúmenes de datos y responder con fluidez a múltiples peticiones simultáneas." },
+            { "kicker": "Objetivo del SGBD", "title": "Gestión de transacciones", "desc": "Las transacciones son operaciones indivisibles (añadir, eliminar, modificar); el SGBD mantiene la integridad incluso ante fallos durante el proceso." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "short": "Diseño de una BD",
+      "label": "Diseño y creación de una base de datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Diseñar una base de datos sin planificación es como construir una casa sin planos: el sistema puede volverse ineficaz o insostenible. Por eso se sigue un proceso en fases."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "Fase 1", "label": "Diseño lógico", "detail": "Aún no se conoce el SGBD que se va a usar. Se modela el contenido de forma abstracta mediante el diagrama E/R, representando los datos y sus relaciones." },
+            { "year": "Fase 2", "label": "Diseño físico", "detail": "Adapta el modelo conceptual a las especificaciones del SGBD elegido: estructuras de tablas, índices y claves. Aquí se aplica, por ejemplo, la normalización." },
+            { "year": "Fase 3", "label": "Implementación", "detail": "Se crea la base de datos siguiendo los esquemas definidos y se incorporan los datos al sistema." },
+            { "year": "Fase 4", "label": "Mantenimiento", "detail": "Monitorización continua, actualización de datos y adaptación de la estructura a nuevos requisitos." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "short": "Primeras BBDD",
+      "label": "Las primeras bases de datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Antes de existir los SGBD, los datos se almacenaban en archivos con formatos cerrados, pensados para ser leídos y escritos exclusivamente por una aplicación concreta. La propia aplicación era responsable de la integridad de los datos y del acceso concurrente, lo que limitaba su capacidad para operaciones complejas. Como ventaja, al estar todo optimizado para un propósito específico, el rendimiento podía ser mayor, pero a costa de la flexibilidad, la escalabilidad y la posibilidad de reutilizar los datos en otros sistemas."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "short": "Ficheros y registros",
+      "label": "Los archivos o ficheros",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Un archivo o fichero es una colección de registros que comparten características comunes y están organizados con un propósito específico. Un registro es una unidad de información asociada a una entidad (por ejemplo, un empleado) y está formado por varios campos (nombre, dirección, salario...). Una base de datos puede entenderse, en sentido amplio, como un conjunto de archivos relacionados entre sí a los que se accede mediante un SGBD."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Operación", "title": "Creación", "desc": "Establece la estructura del archivo para que sea accesible; requiere planificar cómo se organizan los datos y el espacio de almacenamiento." },
+            { "kicker": "Operación", "title": "Consulta", "desc": "Permite acceder y recuperar información específica de uno o varios registros." },
+            { "kicker": "Operación", "title": "Actualización", "desc": "Incluye inserción, eliminación y modificación de registros para mantener el archivo correcto." },
+            { "kicker": "Operación", "title": "Clasificación", "desc": "Ordena los registros según un campo, de forma ascendente o descendente." },
+            { "kicker": "Operación", "title": "Reorganización", "desc": "Crea una copia del archivo con estructura optimizada tras múltiples operaciones, eliminando fragmentación." },
+            { "kicker": "Operación", "title": "Destrucción", "desc": "Elimina completamente el archivo; es la operación contraria a la creación." },
+            { "kicker": "Operación", "title": "Unión de archivos", "desc": "Combina varios archivos en uno solo, intercalando sus registros según criterios de orden." },
+            { "kicker": "Operación", "title": "Partición de archivos", "desc": "Divide un archivo grande en varios más pequeños para facilitar su manejo." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "A nivel físico, un registro físico o bloque es la unidad mínima de datos transferida en una operación de entrada/salida entre la RAM y el almacenamiento secundario. El factor de bloqueo indica cuántos registros lógicos caben en un bloque físico: si es menor que 1, un registro necesita varios bloques (más operaciones de E/S); si es igual a 1, cada bloque contiene exactamente un registro; si es mayor que 1, un bloque contiene varios registros, optimizando espacio y reduciendo operaciones de E/S."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            {
+              "title": "Ejemplo: cálculo del factor de bloqueo",
+              "content": "Registros de empleados (nombre, dirección, teléfono, salario) que ocupan 1 KB cada uno. Si el bloque físico es de 4 KB:\nFactor de bloqueo = 4 KB / 1 KB = 4 → cada bloque contiene hasta 4 registros lógicos.\nSi los registros ocupasen 4 KB (igual que el bloque), el factor de bloqueo sería 1: un registro por bloque."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "short": "Mapas conceptuales",
+      "label": "Mapas conceptuales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El material cierra la unidad con mapas conceptuales que resumen visualmente los grandes bloques temáticos que se desarrollarán en el módulo de Bases de Datos."
+        },
+        {
+          "type": "chips",
+          "items": ["Almacenamiento de la información", "Diseño y modelado de bases de datos", "Lenguaje SQL y manipulación de datos", "Programación procedural", "Seguridad en bases de datos", "Bases de datos objeto-relacional"]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Base de datos", "def": "Conjunto organizado de datos almacenado de forma estructurada para facilitar su consulta, modificación y administración." },
+    { "term": "SGBD", "def": "Sistema Gestor de Bases de Datos. Software intermediario entre los datos y las aplicaciones que garantiza acceso transparente, protección, eficiencia y gestión de transacciones." },
+    { "term": "Diseño lógico", "def": "Primera fase del diseño de una base de datos; modela los datos y sus relaciones de forma abstracta (diagrama E/R), independiente del SGBD concreto." },
+    { "term": "Diseño físico", "def": "Fase que adapta el modelo lógico a las especificaciones del SGBD elegido: tablas, índices, claves y normalización." },
+    { "term": "Registro lógico", "def": "Unidad de información asociada a una entidad, formada por varios campos relacionados entre sí (p. ej., los datos de un empleado)." },
+    { "term": "Registro físico (bloque)", "def": "Unidad mínima de datos que se transfiere en una operación de E/S entre la memoria central y el almacenamiento secundario." },
+    { "term": "Factor de bloqueo", "def": "Relación entre el tamaño del registro lógico y el del bloque físico; indica cuántos registros lógicos caben en un bloque." },
+    { "term": "Transacción", "def": "Operación indivisible sobre la base de datos (añadir, eliminar, modificar) que el SGBD debe completar manteniendo la integridad incluso ante fallos." }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué es lo que realmente distingue a una base de datos de un simple almacenamiento de información?",
+      "options": ["Su estructura organizada y su gestión sistemática", "El tamaño de los archivos", "Que solo puede usarla una aplicación", "Que no permite copias de seguridad"],
+      "correct": 0,
+      "explanation": "La estructura organizada y la gestión sistemática son las que permiten un acceso más rápido, evitan redundancias y garantizan la coherencia de la información, a diferencia de un simple almacenamiento desorganizado."
+    },
+    {
+      "question": "¿Qué problema aparece cuando varios departamentos mantienen cada uno su propia copia de los mismos datos?",
+      "options": ["Ninguno, mientras se comuniquen por email", "Las copias pueden desincronizarse y volverse inconsistentes entre sí", "El SGBD las sincroniza automáticamente sin necesidad de centralizarlas", "Se necesita menos espacio de almacenamiento"],
+      "correct": 1,
+      "explanation": "Cuando cada usuario o departamento mantiene su propia versión de los datos, estas evolucionan de forma independiente y, con el tiempo, dejan de estar sincronizadas, generando información desactualizada o inconsistente."
+    },
+    {
+      "question": "¿Cuál de estos NO es uno de los objetivos que debe cumplir un SGBD?",
+      "options": ["Acceso transparente a los datos", "Protección de los datos", "Eliminar la necesidad de hacer copias de seguridad", "Gestión de transacciones"],
+      "correct": 2,
+      "explanation": "Los objetivos esenciales de un SGBD son acceso transparente, protección, eficiencia y gestión de transacciones. Las copias de seguridad son precisamente uno de los mecanismos que facilita, no algo que elimine."
+    },
+    {
+      "question": "En el diseño de una base de datos, ¿qué caracteriza a la fase de diseño lógico frente a la de diseño físico?",
+      "options": ["El diseño lógico ya tiene en cuenta el SGBD concreto que se usará", "El diseño físico se hace antes del lógico", "No hay diferencia, son sinónimos", "El diseño lógico modela los datos de forma abstracta (diagrama E/R) sin conocer aún el SGBD; el físico adapta ese modelo a un SGBD concreto"],
+      "correct": 3,
+      "explanation": "El diseño lógico (Fase 1) representa conceptualmente los datos y sus relaciones mediante el diagrama E/R sin depender del SGBD. El diseño físico (Fase 2) traduce ese modelo a las estructuras concretas del SGBD elegido, aplicando procesos como la normalización."
+    },
+    {
+      "question": "Si los registros de un archivo ocupan 2 KB cada uno y el bloque físico es de 8 KB, ¿cuál es el factor de bloqueo?",
+      "options": ["4", "1", "2", "8"],
+      "correct": 0,
+      "explanation": "El factor de bloqueo se calcula dividiendo el tamaño del bloque físico entre el del registro lógico: 8 KB / 2 KB = 4. Cada bloque físico puede almacenar hasta 4 registros lógicos."
+    },
+    {
+      "question": "Antes de existir los SGBD, ¿quién era responsable de gestionar la integridad de los datos y el acceso concurrente?",
+      "options": ["El propio sistema operativo", "La propia aplicación que manejaba esos datos", "Un servidor central dedicado", "No era necesario gestionarlo"],
+      "correct": 1,
+      "explanation": "Al no existir SGBD, los datos estaban ligados directamente a la aplicación que los usaba, y era esa aplicación la que debía encargarse de la integridad y la concurrencia, lo que limitaba su capacidad para manejar operaciones complejas."
+    },
+    {
+      "question": "¿Cuál de las siguientes es una operación sobre los registros de un archivo que consiste en dividirlo en varios archivos más pequeños?",
+      "options": ["Unión de archivos", "Reorganización", "Partición de archivos", "Clasificación"],
+      "correct": 2,
+      "explanation": "La partición de archivos divide un archivo grande en varios más pequeños, por ejemplo cuando es demasiado grande o se quiere organizar los datos en categorías. La unión hace justo lo contrario: combina varios archivos en uno."
+    }
+  ],
+  "_sources": {
+    "s1": "U0 Introducción a las bases de datos.pdf pp. 3-5",
+    "s2": "U0 Introducción a las bases de datos.pdf pp. 6-7",
+    "s3": "U0 Introducción a las bases de datos.pdf pp. 7-9",
+    "s4": "U0 Introducción a las bases de datos.pdf pp. 10",
+    "s5": "U0 Introducción a las bases de datos.pdf pp. 11",
+    "s6": "U0 Introducción a las bases de datos.pdf pp. 11-14",
+    "s7": "U0 Introducción a las bases de datos.pdf pp. 15-19"
+  }
+}

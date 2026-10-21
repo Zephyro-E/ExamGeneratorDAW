@@ -1,0 +1,216 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 12:18
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 12:20
+Tiempo empleado	1 minutos 27 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Algunas características del software son:
+Pregunta 1Respuesta
+
+A.
+Es intangible.
+
+B.
+Todas son correctas.
+
+C.
+Se desarrolla.
+
+D.
+En algunas ocasiones, es a medida.
+Retroalimentación
+La respuesta correcta es: Todas son correctas.
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Dentro del personal que se necesita para desarrollar una aplicación, el que decir qué lenguaje se va a usar es:
+Pregunta 2Respuesta
+
+A.
+Arquitecto de software.
+
+B.
+Analista de sistemas.
+
+C.
+Programador.
+
+D.
+Jefe de proyecto.
+Retroalimentación
+La respuesta correcta es: Arquitecto de software.
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El link-programa exe es generado por:
+Pregunta 3Respuesta
+
+A.
+El intérprete.
+
+B.
+Ninguno.
+
+C.
+El compilador.
+
+D.
+Ambos.
+Retroalimentación
+La respuesta correcta es: El compilador.
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El primer paso sobre cómo funciona un compilador es:
+Pregunta 4Respuesta
+
+A.
+Se compilan lo archivos del código fuente.
+
+B.
+Se realiza un preprocesado del código fuente.
+
+C.
+Se enlaza el linker con el código abierto.
+
+D.
+Se traduce el lenguaje ensamblador o el código abierto.
+Retroalimentación
+La respuesta correcta es: Se realiza un preprocesado del código fuente.
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El tipo de software que se desarrolla según ciertas características acordes a las necesidades es:
+Pregunta 5Respuesta
+
+A.
+Software estándar.
+
+B.
+Software desarrollado.
+
+C.
+Software enlatado.
+
+D.
+Software específico.
+Retroalimentación
+La respuesta correcta es: Software específico.
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La fase en la que se realiza un análisis léxico del programa informático es: :
+Pregunta 6Respuesta
+
+A.
+Fase 1.
+
+B.
+Fase 3
+
+C.
+Fase 2
+
+D.
+Fase 4
+Retroalimentación
+La respuesta correcta es: Fase 1.
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las pruebas que se deben realizar para comprobar que el software ofrece todo lo necesario y funciona son:
+Pregunta 7Respuesta
+
+A.
+Diseñadas o mantenidas.
+
+B.
+Codificadas o implementadas.
+
+C.
+Explotadas o analizadas.
+
+D.
+Funcionales o estructurales.
+Retroalimentación
+La respuesta correcta es: Funcionales o estructurales.
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los lenguajes de programación que se clasifican dependiendo de cómo se ejecutan son:
+Pregunta 8Respuesta
+
+A.
+Lenguajes compilados, interpretados y virtuales.
+
+B.
+Lenguajes de máquina y de medio nivel.
+
+C.
+Ninguna es correcta.
+
+D.
+Lenguajes de alto nivel y de ensamblador.
+Retroalimentación
+La respuesta correcta es: Lenguajes compilados, interpretados y virtuales.
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Un programa informático está compuesto por:
+Pregunta 9Respuesta
+
+A.
+Aplicaciones informáticas.
+
+B.
+Recomendaciones.
+
+C.
+Ninguna es correcta.
+
+D.
+Instrucciones.
+Retroalimentación
+La respuesta correcta es: Instrucciones.
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Una característica de JavaScript es:
+Pregunta 10Respuesta
+
+A.
+Al interpretarse en el lado del cliente, cualquier puede ver su código.
+
+B.
+Se suele programar el código fuente en la herramienta Microsoft Visual Studio.
+
+C.
+No hace falta definir variables, es un lenguaje interpretado.
+
+D.
+Aunque casis todo el alto nivel, se pueden dar trozos de códigos a bajo nivel.
+Retroalimentación
+La respuesta correcta es: Al interpretarse en el lado del cliente, cualquier puede ver su código.

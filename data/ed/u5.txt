@@ -1,0 +1,216 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 12:29
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 12:30
+Tiempo empleado	1 minutos 15 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El diagrama de casos de uso permite:
+Pregunta 1Respuesta
+
+A.
+Representar varias aplicaciones de un sistema y los elementos que lo llevan a cabo.
+
+B.
+Clasifica las clases y especifica las relaciones entre ellas.
+
+C.
+A y B don correctas.
+
+D.
+Secuenciación temporal del programa con las interacciones entre objetos.
+Retroalimentación
+La respuesta correcta es: Representar varias aplicaciones de un sistema y los elementos que lo llevan a cabo.
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El OO es:
+Pregunta 2Respuesta
+
+A.
+Orientación a objetos.
+
+B.
+Un programa de asistencia.
+
+C.
+Ninguna en realidad es POO.
+
+D.
+Objetivo de orientación.
+Retroalimentación
+La respuesta correcta es: Orientación a objetos.
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La diagramación es:
+Pregunta 3Respuesta
+
+A.
+Ninguna de las anteriores es correcta.
+
+B.
+El acto o cualidad de transformar algo en un diagrama.
+
+C.
+Un programa CASE.
+
+D.
+Un modelo de elaboración de elementos.
+Retroalimentación
+La respuesta correcta es: El acto o cualidad de transformar algo en un diagrama.
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La UML es:
+Pregunta 4Respuesta
+
+A.
+Un tipo de programa OO.
+
+B.
+Una OO.
+
+C.
+Ninguna de las anteriores es correcta.
+
+D.
+Un lenguaje de Modelado.
+Retroalimentación
+La respuesta correcta es: Un lenguaje de Modelado.
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La versión 3.1 de UML:
+Pregunta 5Respuesta
+
+A.
+Aún no se ha publicado.
+
+B.
+Se publicó en 2009.
+
+C.
+No se llegó a publicar como tal, ya que se pasó directamente a la 3.1.1.
+
+D.
+Es la última publicada en 2017 y la que empleamos.
+Retroalimentación
+La respuesta correcta es: Aún no se ha publicado.
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál de las siguientes no es una herramienta para el diseño de UML?
+Pregunta 6Respuesta
+
+A.
+MagicDraw
+
+B.
+Microsoft Vision
+
+C.
+Poseidon
+
+D.
+Adobe Photoshop
+Retroalimentación
+La respuesta correcta es: Adobe Photoshop
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los case permiten:
+Pregunta 7Respuesta
+
+A.
+La reutilización del software.
+
+B.
+Todas las anteriores son correctas.
+
+C.
+La estandarización de la documentación.
+
+D.
+La portabilidad del software.
+Retroalimentación
+La respuesta correcta es: Todas las anteriores son correctas.
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál es un propósito de la carga o descarga de datos en una herramienta CASE?
+Pregunta 8Respuesta
+
+A.
+Generar prototipos de aplicaciones.
+
+B.
+Limitar la portabilidad de las aplicaciones.
+
+C.
+Facilitar la comunicación con otras herramientas.
+
+D.
+Simplificar el mantenimiento de los programas.
+Retroalimentación
+La respuesta correcta es: Facilitar la comunicación con otras herramientas.
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los diagramas se dividen en las dos categorías de:
+Pregunta 9Respuesta
+
+A.
+Estandarizados o anómalos.
+
+B.
+Estructura y comportamiento.
+
+C.
+OO o POO.
+
+D.
+Clase y estado.
+Retroalimentación
+La respuesta correcta es: Estructura y comportamiento.
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+UML cuenta con las características de:
+Pregunta 10Respuesta
+
+A.
+Diagramación únicamente.
+
+B.
+Nivel público de visibilidad.
+
+C.
+Estandarización y diagramación.
+
+D.
+Agregación de cardinales.
+Retroalimentación
+La respuesta correcta es: Estandarización y diagramación.

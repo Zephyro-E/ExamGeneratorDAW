@@ -1,0 +1,216 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 12:24
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 12:26
+Tiempo empleado	1 minutos 42 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Algunos de los criterios más comunes que se miden para evaluar la calidad del software son:
+Pregunta 1Respuesta
+
+A.
+El número de errores por un número determinado de líneas de código.
+
+B.
+El número medio de revisiones realizadas a una función o módulo del programa.
+
+C.
+El número repeticiones de las pruebas a todo el sistema.
+
+D.
+A y B son correctas.
+Retroalimentación
+La respuesta correcta es: A y B son correctas.
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El testers se basará en:
+Pregunta 2Respuesta
+
+A.
+Opinión sobre el software.
+
+B.
+Documentación sobre el software.
+
+C.
+Uso del software.
+
+D.
+Recomendaciones del software.
+Retroalimentación
+La respuesta correcta es: Documentación sobre el software.
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El tipo de prueba de clases de equivalencia de datos es un tipo de prueba de:
+Pregunta 3Respuesta
+
+A.
+Prueba de caja negra.
+
+B.
+Prueba de caja blanca.
+
+C.
+Prueba de regresión.
+
+D.
+Ninguna es correcta.
+Retroalimentación
+La respuesta correcta es: Prueba de caja negra.
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El tipo de prueba que se realiza para asegurarnos de que los cambios no han afectado al software son:
+Pregunta 4Respuesta
+
+A.
+Prueba de caja negra.
+
+B.
+Prueba de caja blanca.
+
+C.
+Prueba de regresión.
+
+D.
+Ninguna es correcta.
+Retroalimentación
+La respuesta correcta es: Prueba de regresión.
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las primeras pruebas que se realizan durante las primeras fases del desarrollo del software son:
+Pregunta 5Respuesta
+
+A.
+Pruebas de integración.
+
+B.
+Pruebas de aceptación.
+
+C.
+Pruebas unitarias.
+
+D.
+Pruebas de validación.
+Retroalimentación
+La respuesta correcta es: Pruebas unitarias.
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las pruebas de caja blanca pueden ser del tipo:
+Pregunta 6Respuesta
+
+A.
+Prueba de cubrimiento.
+
+B.
+Prueba de condiciones.
+
+C.
+Prueba de bucles.
+
+D.
+Todas son correctas.
+Retroalimentación
+La respuesta correcta es: Todas son correctas.
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las pruebas de caja negra analizan:
+Pregunta 7Respuesta
+
+A.
+La arquitectura del sistema.
+
+B.
+Los errores que comete el sistema.
+
+C.
+El funcionamiento interno del sistema.
+
+D.
+Las funciones que realiza el sistema.
+Retroalimentación
+La respuesta correcta es: Las funciones que realiza el sistema.
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las pruebas deben estar enfocadas a:
+Pregunta 8Respuesta
+
+A.
+Partes específicas del software por separado.
+
+B.
+La totalidad del software.
+
+C.
+Lo más viejo del software.
+
+D.
+Lo más nuevo del software.
+Retroalimentación
+La respuesta correcta es: Partes específicas del software por separado.
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las pruebas se realizan con el fin de:
+Pregunta 9Respuesta
+
+A.
+Convencer de que el software cumple con los objetivos.
+
+B.
+Comprobar que no hay errores en el software.
+
+C.
+Asegurar que el software está operativo.
+
+D.
+Todas son correctas.
+Retroalimentación
+La respuesta correcta es: Todas son correctas.
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Testear la usabilidad es un proceso correspondiente al tipo de prueba:
+Pregunta 10Respuesta
+
+A.
+Prueba de valores límite.
+
+B.
+Prueba de interfaces.
+
+C.
+Prueba de cubrimiento.
+
+D.
+Prueba de clases de equivalencia de datos.
+Retroalimentación
+La respuesta correcta es: Prueba de interfaces.

@@ -1,0 +1,218 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 10:33
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 10:33
+Tiempo empleado	30 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Es un fallo físico:
+Pregunta 1Respuesta
+
+A.
+Avería en un servidor.
+
+B.
+Problema con el suministro eléctrico.
+
+C.
+Robo.
+
+D.
+Todas son correctas.
+Retroalimentación
+La respuesta correcta es: Todas son correctas.
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La principal clasificación de fallos en las bases de datos se distingue en: 
+
+Pregunta 2Respuesta
+
+A.
+Fallos físicos y químicos.
+
+B.
+Fallos físicos y lógicos.
+
+C.
+Fallos de software y aplicaciones.
+
+D.
+Todas son incorrectas.
+Retroalimentación
+La respuesta correcta es: Fallos físicos y lógicos.
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La restauración:
+Pregunta 3Respuesta
+
+A.
+Es la remodelación de los dispositivos de la empresa.
+
+B.
+Es la recuperación de los datos de una copia de seguridad.
+
+C.
+Es el fin del ciclo de vida de una base de datos.
+
+D.
+Es una técnica de inserción de datos.
+Retroalimentación
+La respuesta correcta es: Es la recuperación de los datos de una copia de seguridad.
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las copias de seguridad
+Pregunta 4Respuesta
+
+A.
+Son un respaldo de la información del sistema.
+
+B.
+Se pueden recuperar más tarde en caso de fallo del sistema.
+
+C.
+A y B son correctas.
+
+D.
+Todas las anteriores son incorrectas.
+Retroalimentación
+La respuesta correcta es: A y B son correctas.
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las copias de seguridad pueden ser:
+Pregunta 5Respuesta
+
+A.
+Borradas cada dos días
+
+B.
+Hechas a mano.
+
+C.
+Invisibles o espejadas.
+
+D.
+Todas son incorrectas
+Retroalimentación
+La respuesta correcta es: Todas son incorrectas
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las copias de seguridad:
+Pregunta 6Respuesta
+
+A.
+Se dividen en completas e incompletas.
+
+B.
+No se pueden realizar en una base de datos.
+
+C.
+Son una mala gestión de la seguridad,
+
+D.
+Todas son incorrectas
+Retroalimentación
+La respuesta correcta es: Todas son incorrectas
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los fallos lógicos:
+Pregunta 7Respuesta
+
+A.
+Son los que se producen por fallos de software.
+
+B.
+Un virus es un fallo lógico.
+
+C.
+A Y B son correctas.
+
+D.
+Son los que se producen por fallos de hardware.
+Retroalimentación
+La respuesta correcta es: A Y B son correctas.
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los tipos de datos de una base de datos:
+Pregunta 8Respuesta
+
+A.
+Se pueden diferenciar dependiendo del tipo del sistema que usemos.
+
+B.
+Son iguales en todos los SGBD.
+
+C.
+No se deben tener en cuenta cuando se hagan traspaso de datos.
+
+D.
+Todas son correctas.
+Retroalimentación
+La respuesta correcta es: Se pueden diferenciar dependiendo del tipo del sistema que usemos.
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Para restaurar un backup:
+
+Pregunta 9Respuesta
+
+A.
+Primero tenemos que restaurar todo lo que queramos no tener.
+
+B.
+En última instancia debemos eliminar todas las copias para ahorrar espacio.
+
+C.
+Lo primero que hay que hacer es restaurar la última copia de seguridad total.
+
+D.
+Ninguna es correcta.
+Retroalimentación
+La respuesta correcta es: Lo primero que hay que hacer es restaurar la última copia de seguridad total.
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Para solucionar un fallo físico:
+Pregunta 10Respuesta
+
+A.
+Podemos tirar todo y comprar nuevos equipos.
+
+B.
+La gestión de los backups es una buena opción.
+
+C.
+No es necesario recuperar un fallo físico.
+
+D.
+Todas las anteriores son correctas.
+Retroalimentación
+La respuesta correcta es: La gestión de los backups es una buena opción.

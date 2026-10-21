@@ -1,0 +1,730 @@
+{
+  "subject": "ipe1",
+  "unit": 2,
+  "title": "Evaluación de riesgos profesionales",
+  "intro": "Cualquier actividad laboral está vinculada a una serie de riesgos y condicionantes que, en mayor o menor medida, pueden afectar a la integridad física, el estado de salud o el bienestar general del trabajador. El objetivo principal de esta unidad es poner de manifiesto la relación existente entre la actividad laboral y la salud, prestando atención a las implicaciones derivadas de esta relación, estableciendo una clara diferenciación entre los conceptos de enfermedad profesional y accidente de trabajo. Los lugares de trabajo en los que, día a día, los trabajadores desempeñan su labor profesional son una fuente habitual de riesgos para su salud o su seguridad, por lo que esta unidad hace un recorrido por los principales factores de riesgo presentes en los lugares y espacios de trabajo. Las condiciones medioambientales en las que se realiza el trabajo también son motivo de análisis, diferenciando entre agentes físicos (ruido, vibraciones...), agentes químicos (explosivos, comburentes, inflamables...) y agentes biológicos (bacterias, virus, hongos...). La ergonomía y el riesgo eléctrico se exponen como otros riesgos complementarios presentes en la inmensa mayoría de los puestos de trabajo.",
+  "objectives": [
+    "Conoceremos la relación existente entre la actividad laboral y la salud de los trabajadores.",
+    "Distinguiremos entre accidente profesional y accidente de trabajo.",
+    "Conoceremos y analizaremos los factores de riesgo derivados de los lugares y espacios de trabajo.",
+    "Comprenderemos los riesgos derivados de las condiciones medioambientales y los agentes físicos, químicos y biológicos.",
+    "Distinguiremos los factores de riesgo psicosociales que afectan a la satisfacción del trabajador.",
+    "Seremos capaces de diferenciar los factores de riesgo relacionados con la ergonomía.",
+    "Sabremos cuáles son las particularidades del riesgo eléctrico."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "2.1. La cultura preventiva",
+      "short": "Cultura preventiva",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La Organización Mundial de la Salud (OMS) define el término salud como el estado de completo bienestar físico, mental y social, que supone más que la mera ausencia de afecciones o enfermedades. El hecho de que la OMS considere que la salud no es solo la ausencia de afecciones o enfermedades da un giro a todas las definiciones anteriores e impulsa un avance clave: ahora, cuando se analizan aquellas cuestiones que son perjudiciales para la salud de los trabajadores, se hace desde una perspectiva integral y protectora."
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Salud física", "def": "Referida a la integridad corporal." },
+            { "term": "Salud social", "def": "El bienestar en las relaciones con otras personas." },
+            { "term": "Salud psíquica", "def": "Relativa al equilibrio emocional." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "De esta manera, las condiciones de trabajo serán cualquier particularidad laboral que pueda influenciar en la generación de riesgos para la seguridad y la salud del trabajador. Entre ellas encontramos las siguientes:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Características generales de los locales y las instalaciones", "content": "Altura del techo, espacio mínimo para cada trabajador, salidas de emergencia, limpieza, señalización de seguridad, condiciones ambientales, etc." },
+            { "title": "Equipos, productos y útiles del centro de trabajo", "content": "Elementos móviles, combustibles, maquinaria, etc." },
+            { "title": "Presencia, naturaleza y nivel de concentración de agentes físicos, químicos y biológicos", "content": "Acústica, iluminación, temperatura, humedad, vibraciones, radiaciones, polvo en suspensión, gases, virus, bacterias, etc." },
+            { "title": "Procedimientos para utilizar y manipular dichos agentes", "content": "La forma en que se emplean y gestionan los agentes físicos, químicos y biológicos presentes en el puesto de trabajo." },
+            { "title": "Organización y carga de trabajo, tanto física como mental", "content": "Movimientos repetitivos, posturas inadecuadas, manipulación manual de cargas, nivel de responsabilidad, ritmo de trabajo, cantidad y calidad de información, distribución horaria, reparto de tareas, etc." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "2.2. Determinación de los posibles daños a la salud del trabajador",
+      "short": "Daños a la salud",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La Ley de Prevención de Riesgos Laborales (LPRL) estipula que tendrán la consideración de daños derivados del trabajo las enfermedades, patologías o lesiones sufridas con motivo u ocasión del trabajo. Así pues, se incluirán dentro de esta definición:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Los accidentes de trabajo (AT)",
+            "Las enfermedades profesionales (EP)",
+            "Otras patologías, como el estrés, la fatiga laboral o el mobbing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "2.2.1. La enfermedad profesional",
+      "short": "Enfermedad profesional",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La enfermedad profesional es el deterioro progresivo de la salud de un trabajador que está sobreexpuesto, de manera reiterada, a la insalubridad que produce su trabajo, el entorno laboral o la forma en la que estos se desarrollan."
+        },
+        {
+          "type": "text",
+          "content": "Sin embargo, a nivel legal, el Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social (TRLGSS), solo reconoce la enfermedad cuando se dan ciertas circunstancias: en primer lugar, debe tratarse de una enfermedad recogida en el Real Decreto 1299/2006, de 10 de noviembre, por el que se aprueba el cuadro de enfermedades profesionales en el sistema de la Seguridad Social y se establecen criterios para su notificación y registro. Además, la enfermedad debe estar provocada por la acción de los elementos o sustancias que se especifican en este Real Decreto, o bien, por la realización de alguna de las actividades que contempla."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "2.2.2. El accidente de trabajo",
+      "short": "Accidente de trabajo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Según el TRLGSS, el accidente de trabajo es toda aquella lesión corporal que el trabajador sufra con ocasión o por consecuencia del trabajo que ejecute por cuenta ajena. Por tanto, se consideran accidentes de trabajo los siguientes:"
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Ida o vuelta del trabajo", "detail": "Los que sufra al ir o al volver del lugar de trabajo." },
+            { "year": "2", "label": "Cargos sindicales", "detail": "Los que sufra durante el desempeño de cargos electivos de carácter sindical." },
+            { "year": "3", "label": "Tareas por orden o iniciativa", "detail": "Los ocurridos con ocasión o por consecuencia de las tareas que realice por orden del empresario o por propia voluntad en interés del buen funcionamiento de la empresa, aunque no sean las que tuviese atribuidas por grupo profesional." },
+            { "year": "4", "label": "Actos de salvamento", "detail": "Los acaecidos en actos de salvamento y similares, siempre que tengan conexión con el trabajo." },
+            { "year": "5", "label": "Enfermedades por el trabajo", "detail": "Las enfermedades que contraiga por causa exclusiva y probada de la ejecución del trabajo." },
+            { "year": "6", "label": "Agravamiento de dolencias previas", "detail": "Las enfermedades o defectos, padecidos con anterioridad, que se agraven como consecuencia de la lesión constitutiva del accidente." },
+            { "year": "7", "label": "Complicaciones del accidente", "detail": "Las consecuencias del accidente que resulten modificadas en su naturaleza, duración, gravedad o terminación, por enfermedades o complicaciones derivadas del proceso patológico determinado por el accidente mismo o que tengan su origen en afecciones adquiridas en el nuevo medio en que se haya situado el paciente para su curación." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Como norma general y salvo prueba en contrario, se asumirá que son constitutivas de accidente de trabajo las lesiones que sufra el trabajador durante el tiempo y en el lugar del trabajo."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Fuerza mayor extraña al trabajo", "content": "No tendrán la consideración de accidente de trabajo los producidos por fuerza mayor extraña al trabajo, que no guarde relación alguna con el trabajo que se ejecutaba en el momento del accidente. Conviene aclarar que no se considerará fuerza mayor extraña al trabajo la insolación, el rayo y otros fenómenos análogos de la naturaleza." },
+            { "title": "Dolo o imprudencia temeraria", "content": "Tampoco tendrán la consideración de accidente de trabajo los que sean debidos a dolo o a imprudencia temeraria del trabajador accidentado." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "A pesar de lo expuesto, no impedirán la calificación de un accidente como de trabajo ni la imprudencia profesional que sea consecuencia del ejercicio habitual de un trabajo y se derive de la confianza que este inspira, ni la concurrencia de culpabilidad civil o criminal del empresario, de un compañero o de un tercero, salvo que no guarde relación alguna con el trabajo."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "2.2.3. Otras patologías",
+      "short": "Otras patologías",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Por causa y desarrollo del trabajo diario se pueden sufrir otro tipo de daños, como los daños psicosociales."
+        },
+        {
+          "type": "text",
+          "content": "Estrés: el estrés es una de las manifestaciones fisiológicas y emocionales que puede desencadenar un hecho o situación en un sujeto. Se trata de la reacción que emite cuando una situación le causa un desbordamiento o supone una amenaza, y se produce como respuesta a escenarios de inestabilidad para el individuo, que exigen un esfuerzo extraordinario o hacen peligrar el bienestar personal. En el caso concreto del estrés laboral, el Instituto Nacional de Seguridad y Salud en el Trabajo (INSST) lo describe como una situación laboral en la que se dan unas condiciones psicosociales adversas o desfavorables, que se traducen en una respuesta física y emocional al desequilibrio entre las exigencias percibidas y las capacidades del trabajador para hacer frente a esas exigencias. El estrés laboral es una de las consecuencias de la exposición a riesgos psicosociales que, hoy en día, se trata como un problema común que puede afectar a todos los trabajadores, de todas las categorías y profesiones."
+        },
+        {
+          "type": "table",
+          "headers": ["Síntomas físicos", "Síntomas psicológicos"],
+          "rows": [
+            ["Dolores musculares", "Angustia"],
+            ["Cansancio", "Depresión"],
+            ["Fatiga", "Preocupación"],
+            ["Boca seca", "Histeria"],
+            ["Náuseas", "Pérdida de interés por la salud y la apariencia"],
+            ["Dolor de estómago", "Agresividad e impaciencia"],
+            ["Taquicardia", "Incapacidad para terminar tareas"]
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Cambios en la organización, gestión o diseño del trabajo",
+            "Precariedad de los contratos de trabajo",
+            "Inseguridad laboral",
+            "Aumento de la carga y velocidad de trabajo",
+            "Elevadas exigencias emocionales",
+            "Violencia y acoso psicológico",
+            "Pésimo equilibrio trabajo-vida personal"
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Absentismo laboral",
+            "Elevada rotación del personal",
+            "Problemas disciplinarios",
+            "Violencia y acoso psicológico",
+            "Menor productividad",
+            "Errores y accidentes laborales",
+            "Mayores costes de indemnización o atención sanitaria"
+          ]
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Reacciones emocionales", "def": "Irritabilidad, ansiedad, problemas de sueño, depresión, hipocondría, alienación, desgaste y problemas familiares." },
+            { "term": "Reacciones cognitivas", "def": "Dificultad para concentrarse, recordar, aprender cosas nuevas y tomar decisiones." },
+            { "term": "Reacciones conductuales", "def": "Abuso de drogas, alcohol y tabaco y conducta destructiva." },
+            { "term": "Reacciones fisiológicas", "def": "Problemas de espalda, bajas defensas, úlceras pépticas, problemas cardiológicos e hipertensión." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Fatiga laboral: es la disminución de la capacidad física y mental que aparecerá cuando la cantidad de trabajo que realice el trabajador en un corto periodo de tiempo le impida recuperarse íntegramente. Su intensidad varía según el caso, desde muy ligera hasta el agotamiento total, y no es fácil dar con una definición única y aceptable para todos. En general, la fatiga provocada por el trabajo es una manifestación, general o local, de la tensión que produce y suele eliminarse mediante un adecuado descanso."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Disminución de la capacidad de respuesta", "content": "La fatiga se traduce en una disminución de la capacidad de respuesta o de acción de la persona." },
+            { "title": "Fenómeno multicausal", "content": "Se trata de un fenómeno multicausal, aunque se pueda encontrar en su origen una contribución de gran peso de un factor concreto." },
+            { "title": "Afecta al organismo como un todo", "content": "Afecta al organismo como un todo (físico y psíquico) y en grado diverso, dado que se percibe de manera personal, por lo que se encuentran diferencias interpersonales e intrapersonales en cuanto a las formas en que se expresa y la intensidad en que se siente, en función de factores situacionales y características personales." },
+            { "title": "Mecanismo regulador del organismo", "content": "Es un mecanismo regulador del organismo de gran valor adaptativo, en tanto en cuanto es un indicador de la necesidad de descanso." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Mobbing o acoso laboral: engloba las agresiones psicológicas que se producen en el lugar de trabajo y que están dirigidas de forma reiterada y prolongada sobre una o más personas. Este hostigamiento puede ser de un superior a un subordinado, de un subordinado a un superior o entre iguales. Las conductas que incluye son muy variadas, entre las que destacan:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "No asignar tareas o encomendar tareas inútiles",
+            "Aislamiento",
+            "Burlas",
+            "Críticas continuas",
+            "Amenazas",
+            "Gritos e insultos"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Burnout o síndrome de estar quemado: un trabajador que está quemado es aquel que genera una respuesta al estrés crónico que le produce su trabajo, conformada por actitudes y sentimientos negativos hacia las personas con las que trabaja e, incluso, hacia el rol profesional que ocupa. Suele ir acompañado de agotamiento emocional. Así, el burnout abarca tres dimensiones:"
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Agotamiento emocional", "def": "Cansancio e incapacidad afectiva hacia las tareas que se realizan y las personas con las que se trabaja. El trabajador es incapaz de regularse a nivel emocional." },
+            { "term": "Despersonalización", "def": "Tratamiento distanciador que se aplica a la realidad percibida y al entorno. Es un estado de desconexión y ausencia, que altera el comportamiento habitual." },
+            { "term": "Baja realización personal", "def": "Reducción de la autoestima profesional que deriva en una autoevaluación negativa de uno mismo, sobre todo de la propia capacidad para hacer el trabajo y relacionarse con los demás. El sentimiento es de desilusión, fracaso e insatisfacción." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "2.3. Factores de riesgo laboral y medidas preventivas",
+      "short": "Riesgos y prevención",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se puede definir el riesgo laboral como la posibilidad que hay de que el trabajo o las condiciones de este provoquen un daño en la salud del empleado. Por su parte, los factores de riesgo serían aquellas condiciones de trabajo que pueden suponer un peligro para la salud de los trabajadores."
+        },
+        {
+          "type": "text",
+          "content": "¿Sabías qué? El riesgo laboral se considera grave e inminente cuando es probable que suceda en un futuro muy próximo y suponga un daño importante para la salud."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Condiciones laborales" },
+            { "year": "2", "label": "Riesgos laborales" },
+            { "year": "3", "label": "Daños" },
+            { "year": "4", "label": "Medidas de prevención o protección" }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: en el PDF del temario, la cabecera visual de este apartado (p. 9) numera la sección como «2.2.», pero según el índice de la unidad (p. 2) y las subsecciones que la desarrollan a continuación (2.3.1, 2.3.2, 2.3.3, 2.3.4 y 2.3.5) el apartado correcto es «2.3. Factores de riesgo laboral y medidas preventivas». Se trata de una errata de maquetación del temario, no de un cambio real de numeración."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "2.3.1. Factores de riesgo derivados de las condiciones de seguridad: lugares y espacios de trabajo",
+      "short": "Seguridad: lugares",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los lugares de trabajo son los espacios del centro de trabajo, ya estén edificados o no, en los que los empleados deben permanecer o a los que deben acceder como consecuencia de la realización de su labor. Es decir, se incluyen pasillos, locales, escaleras o aseos, entre muchos otros. En los lugares de trabajo, el trabajador está expuesto a daños como caídas (al mismo y a distinto nivel), golpes contra objetos, atrapamientos, enganches, arrastres, cortes, proyecciones de partículas o resbalones."
+        },
+        {
+          "type": "table",
+          "headers": ["Elemento", "Requisito (medidas de prevención y protección)"],
+          "rows": [
+            ["Altura de los locales", "Al menos 3 metros, a excepción de las oficinas, en las que se permiten 2,5 metros"],
+            ["Espacio de trabajo", "2 m² de superficie y 10 m³ de volumen por trabajador"],
+            ["Pasillos principales", "Anchura mínima de 1 metro"],
+            ["Limpieza y orden", "Primordial en las zonas de paso y en los lugares de trabajo"],
+            ["Iluminación", "Natural o artificial adaptada al tipo de actividad, con iluminación de emergencia"],
+            ["Puertas y salidas", "Señalizadas, podrán abrirse hacia el exterior y tendrán una anchura mínima de 80 centímetros"],
+            ["Escaleras", "Al menos 1 metro de ancho (55 centímetros las de servicio), con barandillas de 90 centímetros de alto"],
+            ["Suelos", "Fijos y no resbaladizos, sin irregularidades ni pendientes peligrosas"],
+            ["Aberturas y desniveles con riesgo de caída", "Se protegerán con barandillas"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "2.3.2 Factores de riesgo medioambientales",
+      "short": "Riesgos medioambientales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En los lugares de trabajo se pueden encontrar agentes físicos, químicos o biológicos cuyas características son generadoras de daños en la salud del trabajador. Su importancia y gravedad dependerá del nivel de concentración y el tiempo de exposición."
+        },
+        {
+          "type": "text",
+          "content": "Ruido: se denomina ruido a cualquier sonido no deseado que produce una sensación desagradable, provocando a corto, medio y largo plazo consecuencias nocivas para el trabajador. Mientras que un sonido es un fenómeno físico que activa las sensaciones propias del sentido humano de la audición, el ruido es un sonido peligroso, molesto, inútil o desagradable, que está conformado por tres elementos:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Intensidad", "content": "Es el volumen, medido en decibelios (dB). Los dBA (decibelios A) calculan el nivel de exposición diario equivalente, mientras que los dBC (decibelios C) miden los picos producidos en un momento dado." },
+            { "title": "Frecuencia", "content": "Determina si el tono es agudo o grave. Se mide en hercios (Hz)." },
+            { "title": "Duración", "content": "Diferencia si el ruido es continuo, discontinuo o de impacto (súbito e inesperado)." }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Daño físico: disminución de la capacidad auditiva o sordera",
+            "Daño psicológico: estrés, cansancio, irritabilidad o ansiedad",
+            "Accidentes laborales por falta de concentración y distracciones"
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Elegir la maquinaria menos ruidosa",
+            "Realizar un buen mantenimiento y aislamiento de la maquinaria",
+            "Insonorizar los lugares de trabajo",
+            "Disminuir el tiempo de exposición",
+            "Proporcionar EPIS (tapones y orejeras)",
+            "Control médico habitual",
+            "Formación e información a los empleados"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Existe una relación entre los valores de exposición al ruido y las medidas de prevención y protección que se han de aplicar, que se determina en el Real Decreto 286/2006, de 10 de marzo, sobre la protección de la salud y la seguridad de los trabajadores contra los riesgos relacionados con la exposición al ruido. En este texto se señalan los valores límite de exposición y los valores de exposición que dan lugar a una acción preventiva, referidos a los niveles de exposición diaria y a los niveles de pico, expresados en decibelios (dB)."
+        },
+        {
+          "type": "text",
+          "content": "Vibraciones: todo movimiento oscilatorio de un cuerpo sólido, respecto a una posición de referencia inicial, que se caracterice por su frecuencia (número de veces por segundo que realiza el ciclo completo de oscilación, medida en Hz) y su amplitud (intensidad de la vibración), se denomina vibración. Una vibración se transmite por el interior de un objeto y a través de los puntos de contacto entre diferentes objetos."
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Sistema mano-brazo", "def": "Los dedos o las manos tienen contacto con herramientas como los martillos neumáticos, los taladros o las pulidoras. Esto provoca hinchazón y dolor en los huesos y las articulaciones de las manos y los brazos." },
+            { "term": "Vibraciones de cuerpo completo", "def": "Se transmiten desde una fuente vibrante a todo el cuerpo. Suelen afectar a la columna vertebral y ocasionan lumbalgias, trastornos musculoesqueléticos, pinzamientos discales, deformaciones óseas y artrosis." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Tipo de vibración", "Frecuencia", "Efectos / ejemplos"],
+          "rows": [
+            ["Vibraciones de muy baja frecuencia", "Inferior a 1 Hz", "Estimulan el laberinto del oído interno, provocando mareos y vómitos (por ejemplo, el movimiento de balanceo de un barco)"],
+            ["Vibraciones de baja frecuencia", "De 1 a 20 Hz", "Generalmente son vibraciones de cuerpo completo que dañan la zona lumbar (asientos de vehículos industriales, de transporte, tractores, plataformas vibratorias, etc.)"],
+            ["Vibraciones de alta frecuencia", "De 20 a 1000 Hz", "Se dan en las vibraciones transmitidas al sistema mano-brazo por herramientas manuales vibrantes o por objetos que se sujetan (mandos o volantes); pueden provocar artrosis del codo, lesiones de muñeca, calambres y trastornos prolongados de la sensibilidad"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "No hay que pasar por alto que la exposición prolongada a vibraciones está detrás de patologías como los trastornos en el sistema nervioso central, las lesiones raquídeas menores, las lesiones por malas posturas, los problemas neurológicos relacionados con la variación del ritmo cerebral o la dificultad del equilibrio y los trastornos de visión por resonancia."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Aislar la maquinaria para que la onda vibratoria no se propague, usando elementos elásticos que actúen como filtro",
+            "Usar amortiguadores como el caucho",
+            "Limitar el tiempo de exposición",
+            "Hacer uso de EPIS (muñequeras, ropa acolchada, calzado aislante...)"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Radiaciones ionizantes y no ionizantes: las radiaciones son una fuente de energía que se desplaza de un punto a otro sin que haya un soporte material. Su peligrosidad depende de la categoría y el tiempo de exposición."
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Radiaciones ionizantes", "def": "Son potentes y peligrosas para el ser humano. Se usan para crear energía, esterilizar alimentos y realizar diagnósticos y tratamientos médicos. Destacan los rayos X, los rayos gamma, las partículas α y β y los neutrones. Sus efectos nocivos son tanto inmediatos (náuseas, vómitos, diarreas y pérdida de cabello) como a largo plazo (cáncer, leucemia, envejecimiento prematuro y malformaciones genéticas hereditarias)." },
+            { "term": "Radiaciones no ionizantes", "def": "No poseen energía suficiente para ionizar la materia, por lo que son menos peligrosas. Abarcan las radiaciones en el rango que va desde la baja frecuencia (3 Hz) a las radiaciones ultravioleta (hasta 1660 THz), como los campos eléctricos, la radiofrecuencia, las microondas, los infrarrojos y los rayos láser. Son muy frecuentes, ya que se utilizan en equipos electrónicos, hornos microondas, secadores, sistemas de telecomunicaciones, móviles, etc. Sus efectos nocivos más comunes son quemaduras, lesiones oculares y de piel, perturbación de los sistemas nervioso, circulatorio y digestivo y cáncer." }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Señalizar las zonas de riesgo",
+            "Vigilar y controlar las zonas y tiempos de exposición",
+            "Colocar barreras de protección entre las fuentes de radiación y las personas",
+            "Facilitar EPIS (gafas, pantallas con filtros especiales, etc.)",
+            "Informar y formar a los trabajadores",
+            "Realizar controles médicos de forma periódica"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Temperatura, humedad y corrientes de aire: tal y como dispone el Real Decreto 486/1997, de 14 de abril, por el que se establecen las disposiciones mínimas de seguridad y salud en los lugares de trabajo, hay parámetros en los que es obligatorio mantener ciertos niveles."
+        },
+        {
+          "type": "table",
+          "headers": ["Parámetro", "Valor"],
+          "rows": [
+            ["Temperatura en trabajos sedentarios (oficinas y similares)", "Entre 17 ºC y 27 ºC"],
+            ["Temperatura en trabajos ligeros", "Entre 14 ºC y 25 ºC"],
+            ["Humedad relativa", "Entre el 30% y el 70% (máximo el 50% en locales con riesgo por electricidad estática)"],
+            ["Corrientes de aire en ambiente no caluroso", "0,25 m/s"],
+            ["Corrientes de aire en trabajos sedentarios en ambientes calurosos", "0,5 m/s"],
+            ["Corrientes de aire en trabajos no sedentarios en ambientes calurosos", "0,75 m/s"],
+            ["Corrientes de aire acondicionado en trabajos sedentarios", "0,25 m/s"],
+            ["Corrientes de aire acondicionado en los demás casos", "0,35 m/s"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Una temperatura inadecuada puede derivar en resfriados, deshidrataciones, hipotermias, golpes de calor e, incluso, pérdida de consciencia, lesiones cerebrales y paros cardíacos. El confort térmico es aquella situación en la que no se percibe de manera especial ninguna sensación relacionada con la temperatura; sería el escenario que reúne las condiciones ideales para desarrollar una labor."
+        },
+        {
+          "type": "text",
+          "content": "Iluminación: una buena iluminación es fundamental para trabajar de forma segura y productiva. Su ausencia o deficiencia ocasiona el aumento de los accidentes de trabajo generados por la fatiga ocular, el escozor en los ojos, los dolores de cabeza, las distracciones y las dificultades para atender indicaciones. El nivel de iluminación de la zona en la que se ejecute una tarea se medirá desde la altura en la que se realice: en el caso de zonas de uso general, a 85 centímetros del suelo, y en las vías de circulación, a nivel del suelo."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Es preferible la iluminación natural antes que la artificial; con ella se distinguen los colores correctamente, se promueven los cambios de acomodación visual, se amplía el campo de visión y se reduce la fatiga visual",
+            "La iluminación artificial es recomendable como complemento a la natural",
+            "La distribución ha de ser uniforme y la intensidad apropiada, evitando brillos, reflejos, deslumbramientos, contrastes y luces intermitentes",
+            "El uso de luz general o localizada depende del trabajo",
+            "Son obligatorias unas luces de emergencia que garanticen 1 lux durante 1 hora"
+          ]
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Lumen (lm)", "def": "Determina la cantidad de luz que puede emitir una fuente luminosa." },
+            { "term": "Lux (lx)", "def": "Iluminación producida por 1 lumen en 1 m² de superficie. El instrumento de medida es el luxómetro." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Agentes químicos: un agente químico es una sustancia o mezcla de sustancias, de origen natural o artificial, que puede generar un riesgo sobre la salud del trabajador cuando queda expuesto a su acción. Estos elementos suelen ser materias primas que forman parte de los procesos productivos e interaccionan con el ser humano de diferentes maneras y con múltiples efectos. Los agentes químicos pueden ser peligrosos por sus propiedades, por la manera en la que se hace uso de ellos o por su forma de almacenamiento en el lugar de trabajo. Los efectos que provoquen se medirán a través de los valores límites ambientales, que están condicionados por el nivel de concentración (la cantidad de sustancia presente en el ambiente) y el tiempo de exposición al agente contaminante."
+        },
+        {
+          "type": "table",
+          "headers": ["Categoría (sustancias o preparados peligrosos)", "Definición"],
+          "rows": [
+            ["Explosivos", "Explotan al contacto con el fuego o por fricción. Incluso en ausencia de oxígeno, pueden detonar o deflagrar de manera muy rápida; bajo el efecto del calor, explosionan."],
+            ["Comburentes", "Al contacto con otro tipo de sustancias, sobre todo las inflamables, causan una reacción exotérmica potente (reacción química que desprenderá calor)."],
+            ["Inflamables", "Arden fácilmente, por lo que son sustancias y preparados que pueden encenderse a una temperatura baja."],
+            ["Tóxicos / muy tóxicos", "Por inhalación, ingestión o penetración cutánea, en pequeñas cantidades pueden provocar efectos agudos o crónicos e, incluso, la muerte."],
+            ["Nocivos", "Pueden causar daños o perjuicios a las personas y provocar enfermedades, trastornos o lesiones."],
+            ["Corrosivos", "Al entrar en contacto con tejidos vivos, pueden destruirlos."],
+            ["Irritantes / sensibilizantes", "Sustancias y preparados no corrosivos que, en contacto breve, prolongado o repetido con la piel o las mucosas, pueden provocar una reacción inflamatoria (irritantes) o de hipersensibilidad ante una exposición posterior (sensibilizantes)."],
+            ["Carcinógenos / mutagénicos", "Por inhalación, ingestión o penetración cutánea, pueden producir cáncer o alteraciones genéticas hereditarias, o aumentar su frecuencia."],
+            ["Tóxicos para la reproducción", "Pueden producir efectos negativos no hereditarios en la descendencia, aumentar la frecuencia de estos trastornos o afectar de forma negativa a la capacidad reproductora."],
+            ["Peligrosos para el medio ambiente", "Sustancias y preparados cuya utilización presente riesgos inmediatos o diferidos para el medio ambiente."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Para poder evaluar mejor sus peligros y tomar las precauciones necesarias, existe una clasificación internacional que abarca los reactivos más frecuentes y los agrupa en cuatro grandes categorías:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Por sus propiedades fisicoquímicas", "content": "Inflamable (F): punto de inflamabilidad igual o superior a 21 ºC e inferior o igual a 55 ºC; forman gases que arden con facilidad al acercar una llama. Altamente inflamable (F+): punto de ignición igual a 0 ºC y punto de ebullición superior a 21 ºC e inferior o igual a 35 ºC; arden fácilmente en esas condiciones. Comburente (O): en contacto con otros elementos, particularmente los inflamables, originan reacciones fuertemente exotérmicas; no arden con tanta facilidad como los productos inflamables, pero propagan el fuego fácilmente. Explosivo (E): estallan bajo el efecto de una llama o con los golpes y la fricción." },
+            { "title": "Por sus propiedades toxicológicas", "content": "Tóxico (T): por inhalación, ingestión o penetración cutánea pueden generar riesgos graves, agudos o crónicos, incluso la muerte. Muy tóxico (T+): en muy pequeñas cantidades pueden provocar efectos agudos, crónicos e, incluso, la muerte. Nocivo (Xn): pueden provocar dolencias de gravedad limitada. Irritante (Xi): en contacto breve, prolongado o repetido con la piel o las mucosas pueden provocar una reacción inflamatoria. Corrosivo (C): en contacto con tejidos vivos, ejercen sobre ellos efectos destructivos. Sensibilizante: por inhalación, ingestión o penetración cutánea pueden ocasionar una reacción del sistema inmunitario, de forma que una exposición posterior desencadena efectos negativos característicos." },
+            { "title": "Por sus efectos en la salud humana", "content": "Son sustancias citotóxicas que, por inhalación, ingestión o penetración cutánea, pueden provocar efectos mutagénicos (alteraciones genéticas hereditarias y no hereditarias), carcinógenos (producen cáncer) o teratogénicos (provocan lesiones en el feto durante el embarazo y tienen efectos peligrosos para la reproducción, como efectos negativos no hereditarios en la descendencia o sobre la capacidad reproductora)." },
+            { "title": "Por sus efectos sobre el medio ambiente", "content": "Se identifica a estas sustancias como peligrosas para el medio ambiente (N), con independencia de que el peligro sea inmediato o a largo plazo, ya sea por su toxicidad, por alterar el metabolismo de los seres vivos o por modificar el equilibrio natural de los ecosistemas." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Agentes biológicos: el agente biológico es aquel contaminante capaz de replicarse, al tratarse de materia viva. Dentro de esta categoría entran bacterias, virus, hongos, protozoos y cualquier otro organismo con la capacidad de interactuar, contagiar, dañar y reproducirse en contacto con un ser humano. Estos seres vivos están presentes en los lugares de trabajo y son la causa de enfermedades e infecciones, y suelen afectar, principalmente, a los trabajadores del sector sanitario, los laboratorios, la alimentación, la hostelería, la limpieza y a los que están en contacto con animales, por ejemplo, en mataderos y granjas. La transmisión puede darse mediante el agua, el aire, el suelo, los animales, las materias primas, la sangre, la orina, la saliva y los conductos del aire acondicionado, entre otros medios. Los daños más frecuentes son alergias, hepatitis, tuberculosis, sida, tétanos, rabia o fiebre de Malta."
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Vía respiratoria", "def": "Nariz, laringe, bronquios y pulmones." },
+            { "term": "Vía digestiva", "def": "Boca, conductos digestivos, estómago e intestinos." },
+            { "term": "Vía dérmica", "def": "A través de la piel llegan a la sangre." },
+            { "term": "Vía parenteral", "def": "Mediante heridas o llagas entran directos a la sangre." }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Sustitución de los agentes por otros menos contaminantes o aislamiento",
+            "Sistemas de ventilación, extracción, detección y alarma",
+            "Medidas higiénicas (limpieza, aseo personal, etc.)",
+            "Instalaciones para la higiene personal y EPIS adecuados",
+            "Control médico y vacunas"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "2.3.3 Factores de riesgo psicosociales.",
+      "short": "Riesgos psicosociales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los factores psicosociales consisten en interacciones entre el trabajo, su medio ambiente y las condiciones de organización y, por otra parte, las capacidades del trabajador, sus necesidades, su cultura y su situación personal fuera del trabajo. Todo ello, a través de percepciones y experiencias, puede influir en la salud, el rendimiento y la satisfacción laboral. En consecuencia, los factores psicosociales abarcan todas aquellas variables técnicas y organizativas que afectan a la satisfacción de un trabajador, como el tipo de trabajo, la organización o las particularidades que influyan en su salud."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Estrés",
+            "Violencia laboral",
+            "Mobbing o acoso laboral",
+            "Acoso sexual",
+            "Inseguridad contractual",
+            "Burnout o desgaste profesional",
+            "Conflicto familia-trabajo"
+          ]
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Efectos psicológicos", "def": "Ansiedad, estrés, depresión, tabaquismo, drogadicción, burnout, inseguridad, desmotivación y baja autoestima." },
+            { "term": "Efectos psicosomáticos", "def": "Fatiga mental, dolores de cabeza, insomnio y trastornos circulatorios." },
+            { "term": "Efectos psicosociales", "def": "Absentismo, accidentes y aislamiento." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Factores psicosociales", "Medidas de prevención"],
+          "rows": [
+            [
+              "Rasgos de la tarea: nivel de responsabilidad, nivel de atención, ritmo de trabajo, cantidad de información recibida, escaso o excesivo trabajo, grado de autonomía, monotonía",
+              "Dar forma y estructura a las tareas para enriquecerlas y provocar interés; dar autonomía, responsabilidad y control sobre el trabajo; asignar tareas más específicas cuando el trabajador tiene experiencia y autoconfianza; realizar rotación de puestos"
+            ],
+            [
+              "Organización de los tiempos de trabajo: trabajo por turnos, nocturnidad, ciclos cortos de trabajo, plazos cortos de entrega, presión en el tiempo de ejecución",
+              "Acortar los turnos de tarde y noche; proporcionar de antemano los turnos; organizar y distribuir el tiempo correctamente; proporcionar medios y espacios para los empleados, como comedores"
+            ],
+            [
+              "Estructura y comunicación empresarial: estilo de mando, escasa o confusa información sobre funciones, inexistencia de ayuda para la resolución de incidencias, inexistencia o poca utilidad en los medios de comunicación y poca participación, inestabilidad en el trabajo, pocas posibilidades para el desarrollo profesional",
+              "Posibilitar la participación; fomentar el trabajo en equipo; dar formación a los líderes; ayudar a los trabajadores y fomentar la comunicación con el jefe para que pidan asesoramiento; facilitar la promoción y apostar por la estabilidad; establecer planes de actuación"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "2.3.4. Factores de riesgo relacionados con la ergonomía.",
+      "short": "Ergonomía",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En las actividades de trabajo, los esfuerzos manuales e intelectuales coexisten en una proporción variable, que depende directamente de la tarea que se realice. Es importante entender que la carga de trabajo se compone de todos aquellos requerimientos psicofísicos que el empleado tiene que afrontar durante su jornada laboral, es decir, se trata de una carga física y mental. Cuando un puesto no está diseñado correctamente o las tareas no se han analizado como es debido, la carga de trabajo puede aumentar, provocando perjuicios en la salud del trabajador."
+        },
+        {
+          "type": "text",
+          "content": "La ergonomía es una técnica dirigida a la adaptación de las condiciones de trabajo para que haya mayor seguridad, confort y eficiencia en los puestos de trabajo. Diseñar un puesto ergonómico implica valorar ciertos factores:"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "La carga del trabajo en relación con las capacidades del empleado",
+            "La posición del cuerpo, los movimientos y esfuerzos",
+            "Los espacios de trabajo",
+            "El diseño y situación de los mandos y controles",
+            "El método y el ritmo de trabajo",
+            "La cantidad y calidad de la información recibida",
+            "Distribución de las pausas",
+            "Confort ambiental"
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Examinar y planificar", "detail": "Examinar la carga y planificar su levantamiento." },
+            { "year": "2", "label": "Realizar el levantamiento", "detail": "Separar los pies y apoyarlos fuertemente, flexionar ligeramente las rodillas, acercar el objeto al cuerpo, levantar el peso de forma gradual y no girar el tronco." },
+            { "year": "3", "label": "Transportar la carga", "detail": "Transportar la carga a la altura de la cadera y lo más cerca posible del cuerpo." }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Alteraciones musculoesqueléticas",
+            "Lumbalgias",
+            "Hernias discales",
+            "Dolores de cabeza",
+            "Fatiga física o mental",
+            "Estrés"
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Realizar una sustitución de la manipulación manual por el uso de máquinas para el levantamiento de cargas",
+            "Hacer pausas durante la realización del trabajo",
+            "Rotar tareas",
+            "Dar formación e información a los trabajadores"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Posturas en el puesto de trabajo:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Sentado", "content": "Mantener la espalda recta y apoyada en el respaldo de la silla; regular la altura de la mesa para que los codos estén apoyados; colocar los pies en el suelo o en el reposapiés; utilizar una silla regulable y ajustarla por debajo de la superficie." },
+            { "title": "De pie", "content": "Alternar posturas; adaptar la altura del puesto a la persona que realiza el trabajo; repartir el peso del cuerpo combinando la posición de los pies." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "2.3.5. El riesgo eléctrico",
+      "short": "Riesgo eléctrico",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La electricidad es una forma de energía que está presente en todos los lugares de trabajo. El paso de la corriente eléctrica a través del cuerpo humano es un factor de riesgo que puede causar graves daños en los trabajadores. En un accidente eléctrico, la gravedad dependerá de cuatro elementos:"
+        },
+        {
+          "type": "table",
+          "headers": ["Factor", "Descripción"],
+          "rows": [
+            ["Intensidad", "A mayor corriente eléctrica, mayor daño sufrido en el organismo."],
+            ["Resistencia", "Cuanto mayor sea la resistencia que el cuerpo ofrece al paso de la corriente, menor será el daño sufrido. Depende de la superficie de contacto, la dureza de la piel, la presión de contacto y la salida de corriente (normalmente por los pies)."],
+            ["Tiempo de exposición", "A mayor tiempo en contacto con la corriente, mayores daños en el cuerpo."],
+            ["Frecuencia de la señal", "Se superpone con el ritmo cardíaco, provocando arritmias o espasmos."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Los tipos de daños que se sufren como consecuencia de un accidente eléctrico son, en primer lugar, las quemaduras:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Quemaduras de primer grado", "content": "Superficiales: solo afectan a la capa externa de la piel." },
+            { "title": "Quemaduras de segundo grado", "content": "Llegan a la epidermis y parte de la dermis." },
+            { "title": "Quemaduras de tercer grado", "content": "Destruyen dermis y epidermis y pueden afectar a huesos, músculos y tendones." }
+          ]
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Paro cardíaco", "def": "La corriente atraviesa el corazón y rompe el ritmo cardíaco, provocando que no bombee sangre. Esta situación puede causar graves lesiones en el cerebro si no se realiza cuanto antes un masaje cardíaco o desfibrilación." },
+            { "term": "Fibrilación ventricular", "def": "Es un tipo de ritmo cardíaco anormal, denominado arritmia. Durante la fibrilación ventricular, las señales cardíacas desorganizadas hacen que las cámaras cardíacas inferiores (ventrículos) se contraigan inútilmente, por lo que el corazón no bombeará sangre a todo el cuerpo adecuadamente." },
+            { "term": "Paro respiratorio", "def": "La corriente eléctrica provoca daños en el sistema nervioso y corta el proceso de respiración." },
+            { "term": "Asfixia", "def": "La tetanización (contracción sostenida y máxima) en los pulmones impide la entrada de aire." },
+            { "term": "Agarrotamiento muscular o tetanización", "def": "Contracción de los músculos que impide su relajación voluntaria." }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Instalaciones diseñadas para que sean seguras",
+            "Conexiones a tierra",
+            "Equipos de desconexión automática",
+            "Interruptores diferenciales",
+            "Aislamiento doble en equipos y maquinaria",
+            "EPIS adecuados",
+            "Formación e información para los trabajadores"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Enfermedad profesional", "def": "Deterioro progresivo de la salud de un trabajador que está sobreexpuesto, de manera reiterada, a la insalubridad que produce su trabajo, el entorno laboral o la forma en la que estos se desarrollan. A nivel legal, el TRLGSS solo la reconoce cuando está recogida en el Real Decreto 1299/2006 y provocada por los elementos, sustancias o actividades que este especifica." },
+    { "term": "Accidente de trabajo (AT)", "def": "Según el TRLGSS, toda aquella lesión corporal que el trabajador sufra con ocasión o por consecuencia del trabajo que ejecute por cuenta ajena." },
+    { "term": "Estrés laboral", "def": "Situación laboral en la que se dan unas condiciones psicosociales adversas o desfavorables, que se traducen en una respuesta física y emocional al desequilibrio entre las exigencias percibidas y las capacidades del trabajador para hacer frente a esas exigencias (definición del INSST)." },
+    { "term": "Mobbing o acoso laboral", "def": "Agresiones psicológicas que se producen en el lugar de trabajo y que están dirigidas de forma reiterada y prolongada sobre una o más personas, ya sea de un superior a un subordinado, de un subordinado a un superior o entre iguales." },
+    { "term": "Burnout o síndrome de estar quemado", "def": "Respuesta al estrés crónico que produce el trabajo, conformada por actitudes y sentimientos negativos hacia las personas con las que se trabaja y hacia el rol profesional, con agotamiento emocional, despersonalización y baja realización personal." },
+    { "term": "Fatiga laboral", "def": "Disminución de la capacidad física y mental que aparece cuando la cantidad de trabajo realizada en un corto periodo de tiempo impide al trabajador recuperarse íntegramente." },
+    { "term": "Agente químico", "def": "Sustancia o mezcla de sustancias, de origen natural o artificial, que puede generar un riesgo sobre la salud del trabajador cuando queda expuesto a su acción." },
+    { "term": "Agente biológico", "def": "Contaminante capaz de replicarse, al tratarse de materia viva: bacterias, virus, hongos, protozoos y cualquier otro organismo con capacidad de interactuar, contagiar, dañar y reproducirse en contacto con un ser humano." },
+    { "term": "Ergonomía", "def": "Técnica dirigida a la adaptación de las condiciones de trabajo para que haya mayor seguridad, confort y eficiencia en los puestos de trabajo." },
+    { "term": "Factor de riesgo eléctrico", "def": "Cada uno de los cuatro elementos (intensidad, resistencia, tiempo de exposición y frecuencia de la señal) de los que depende la gravedad de un accidente eléctrico." }
+  ],
+  "quiz": [
+    {
+      "question": "Según la definición de la Organización Mundial de la Salud citada en el temario, ¿qué es la salud?",
+      "options": ["El estado de completo bienestar físico, mental y social", "La mera ausencia de afecciones o enfermedades", "Un equilibrio exclusivamente físico", "La capacidad de trabajar sin lesiones"],
+      "correct": 0,
+      "explanation": "El temario recoge que la OMS define la salud como el estado de completo bienestar físico, mental y social, que supone más que la mera ausencia de afecciones o enfermedades."
+    },
+    {
+      "question": "Según el temario, ¿qué Real Decreto aprueba el cuadro de enfermedades profesionales en el sistema de la Seguridad Social?",
+      "options": ["Real Decreto 1299/2006", "Real Decreto Legislativo 8/2015", "Real Decreto 486/1997", "Real Decreto 286/2006"],
+      "correct": 0,
+      "explanation": "El temario indica que el Real Decreto 1299/2006, de 10 de noviembre, aprueba el cuadro de enfermedades profesionales en el sistema de la Seguridad Social y establece criterios para su notificación y registro."
+    },
+    {
+      "question": "Según el TRLGSS, ¿cuál de las siguientes situaciones NO tiene la consideración de accidente de trabajo?",
+      "options": ["Los producidos por fuerza mayor extraña al trabajo", "Los sufridos al ir o volver del lugar de trabajo", "Los ocurridos en actos de salvamento relacionados con el trabajo", "Las enfermedades contraídas por causa exclusiva y probada de la ejecución del trabajo"],
+      "correct": 0,
+      "explanation": "El temario señala que no tendrán la consideración de accidente de trabajo los producidos por fuerza mayor extraña al trabajo ni los debidos a dolo o imprudencia temeraria del trabajador."
+    },
+    {
+      "question": "Según el INSST, citado en el temario, ¿cómo se describe el estrés laboral?",
+      "options": ["Como una enfermedad profesional reconocida por el TRLGSS", "Como una respuesta física y emocional al desequilibrio entre las exigencias percibidas y las capacidades del trabajador", "Como un tipo de accidente de trabajo", "Como una vibración de baja frecuencia"],
+      "correct": 1,
+      "explanation": "El temario recoge la definición del INSST: el estrés laboral es una situación con condiciones psicosociales adversas que se traduce en una respuesta física y emocional al desequilibrio entre las exigencias percibidas y las capacidades del trabajador."
+    },
+    {
+      "question": "Según el temario, ¿cuál es la altura mínima que deben tener los locales de trabajo, salvo en las oficinas?",
+      "options": ["2 metros", "2,5 metros", "3 metros", "3,5 metros"],
+      "correct": 2,
+      "explanation": "El temario indica que los locales deben tener al menos 3 metros de altura, a excepción de las oficinas, en las que se permiten 2,5 metros."
+    },
+    {
+      "question": "Según el temario, ¿qué unidad mide los picos de ruido producidos en un momento dado?",
+      "options": ["Hercios (Hz)", "Decibelios A (dBA)", "Decibelios C (dBC)", "Lux (lx)"],
+      "correct": 2,
+      "explanation": "El temario explica que los dBC (decibelios C) miden los picos de ruido producidos en un momento dado, mientras que los dBA calculan el nivel de exposición diario equivalente."
+    },
+    {
+      "question": "Según el temario, ¿qué rango de frecuencia corresponde a las vibraciones de baja frecuencia?",
+      "options": ["Inferiores a 1 Hz", "De 1 a 20 Hz", "De 20 a 1000 Hz", "Superiores a 1000 Hz"],
+      "correct": 1,
+      "explanation": "El temario clasifica las vibraciones de baja frecuencia entre 1 y 20 Hz, generalmente vibraciones de cuerpo completo que dañan la zona lumbar."
+    },
+    {
+      "question": "Según el temario, ¿cuál de los siguientes es un riesgo psicosocial citado en la unidad?",
+      "options": ["El agarrotamiento muscular", "El conflicto familia-trabajo", "La fibrilación ventricular", "La tetanización"],
+      "correct": 1,
+      "explanation": "El temario incluye el conflicto familia-trabajo entre los principales riesgos psicosociales, junto con el estrés, la violencia laboral, el mobbing, el acoso sexual, la inseguridad contractual y el burnout."
+    },
+    {
+      "question": "Según el temario, ¿qué factor de riesgo eléctrico se superpone con el ritmo cardíaco y puede provocar arritmias o espasmos?",
+      "options": ["Intensidad", "Resistencia", "Tiempo de exposición", "Frecuencia de la señal"],
+      "correct": 3,
+      "explanation": "El temario indica que la frecuencia de la señal eléctrica se superpone con el ritmo cardíaco, provocando arritmias o espasmos."
+    }
+  ],
+  "_sources": {
+    "s1": "U2 Evaluación de riesgos profesionales.pdf, p. 4",
+    "s2": "U2 Evaluación de riesgos profesionales.pdf, p. 5",
+    "s3": "U2 Evaluación de riesgos profesionales.pdf, p. 5",
+    "s4": "U2 Evaluación de riesgos profesionales.pdf, p. 6",
+    "s5": "U2 Evaluación de riesgos profesionales.pdf, pp. 7-8",
+    "s6": "U2 Evaluación de riesgos profesionales.pdf, p. 9 (índice: p. 2)",
+    "s7": "U2 Evaluación de riesgos profesionales.pdf, p. 9",
+    "s8": "U2 Evaluación de riesgos profesionales.pdf, pp. 10-16",
+    "s9": "U2 Evaluación de riesgos profesionales.pdf, p. 17",
+    "s10": "U2 Evaluación de riesgos profesionales.pdf, pp. 18-19",
+    "s11": "U2 Evaluación de riesgos profesionales.pdf, p. 20"
+  }
+}

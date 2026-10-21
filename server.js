@@ -222,7 +222,7 @@ app.get('/api/subjects', (req, res) => {
         const { units, hasPs } = getSubjectFiles(name);
         return { name, units, hasPs, summaryUnits: getSummaryUnits(name) };
       })
-      .filter(s => s.units.length > 0 || s.hasPs);
+      .filter(s => s.units.length > 0 || s.hasPs || s.summaryUnits.length > 0);
     res.json(subjects);
   } catch (e) {
     res.status(500).json({ error: 'Error interno' });

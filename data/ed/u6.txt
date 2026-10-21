@@ -1,0 +1,216 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 12:31
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 12:32
+Tiempo empleado	35 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El boolean o booleano:
+Pregunta 1Respuesta
+
+A.
+Es uno de los tipos de atributos.
+
+B.
+Es un tipo de asociación.
+
+C.
+Es un tipo de instancia.
+
+D.
+Es un tipo de valor.
+Retroalimentación
+La respuesta correcta es: Es un tipo de valor.
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El nivel de visibilidad designado con "#" es:
+Pregunta 2Respuesta
+
+A.
+El protegido.
+
+B.
+El público.
+
+C.
+El privado.
+
+D.
+El reflexivo.
+Retroalimentación
+La respuesta correcta es: El protegido.
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+El valor int:
+Pregunta 3Respuesta
+
+A.
+Indica valores en números con decimales.
+
+B.
+Indica valores en números enteros.
+
+C.
+Las dos primeras son correctas.
+
+D.
+Indica valores con una línea de caracteres alfanuméricos.
+Retroalimentación
+La respuesta correcta es: Indica valores en números enteros.
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La diferencia entre composición y agregación:
+Pregunta 4Respuesta
+
+A.
+Ninguna de las anteriores es correcta.
+
+B.
+La fuerza de la unión entre los elementos que lo componen.
+
+C.
+El tipo de valor de atributo en sus clases.
+
+D.
+El empleo de los diferentes niveles de visibilidad.
+Retroalimentación
+La respuesta correcta es: La fuerza de la unión entre los elementos que lo componen.
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La herencia:
+Pregunta 5Respuesta
+
+A.
+Están restringidas por la cantidad de instancias
+
+B.
+Es uno más de los tipos de asociaciones.
+
+C.
+Es un tipo de asociación en el que se emplean únicamente instancias.
+
+D.
+Ninguna de las anteriores es correcta.
+Retroalimentación
+La respuesta correcta es: Ninguna de las anteriores es correcta.
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las asociaciones con restricciones pueden ser:
+Pregunta 6Respuesta
+
+A.
+De un solo tipo mediante el empleo de números mínimos y máximos de entidades.
+
+B.
+De diversas formas como las anteriores.
+
+C.
+No existen restricciones en las asociaciones.
+
+D.
+De un solo tipo mediante el empleo de elecciones con "o".
+Retroalimentación
+La respuesta correcta es: De diversas formas como las anteriores.
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las herramientas CASE:
+Pregunta 7Respuesta
+
+A.
+Son herramientas de cálculo para los atributos.
+
+B.
+Ninguna es correcta.
+
+C.
+Son herramientas para asistencia en la creación de software en general.
+
+D.
+Son herramientas para la inserción de plugins.
+Retroalimentación
+La respuesta correcta es: Son herramientas para asistencia en la creación de software en general.
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Las notas adjuntas:
+Pregunta 8Respuesta
+
+A.
+Ninguna es correcta.
+
+B.
+No permite más de 10 palabras, pero si imágenes.
+
+C.
+Permiten más de 10 palabras, pero no imágenes.
+
+D.
+No permiten más de 10 palabras.
+Retroalimentación
+La respuesta correcta es: Ninguna es correcta.
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Los métodos:
+Pregunta 9Respuesta
+
+A.
+Son las acciones que podrá desempeñar cada instancia.
+
+B.
+La primera y tercera son correctas.
+
+C.
+Se muestran siempre con un valor int.
+
+D.
+No forma parte de los UML.
+Retroalimentación
+La respuesta correcta es: Son las acciones que podrá desempeñar cada instancia.
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Una instancia es:
+Pregunta 10Respuesta
+
+A.
+Cada uno de los objetos particulares de una clase.
+
+B.
+El conjunto de entidades que forman un tipo de objeto.
+
+C.
+Todas son incorrectas.
+
+D.
+Un valor de uno de los atributos.
+Retroalimentación
+La respuesta correcta es: Cada uno de los objetos particulares de una clase.

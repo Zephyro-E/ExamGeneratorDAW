@@ -1,0 +1,216 @@
+
+Comenzado el	miércoles, 14 de octubre de 2026, 10:29
+Estado	Finalizado
+Finalizado en	miércoles, 14 de octubre de 2026, 10:30
+Tiempo empleado	47 segundos
+Calificación	10 de 10 (100%)
+Pregunta 1
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Emplea la sentencia SELECT para la selección de tablas:
+Pregunta 1Respuesta
+
+A.
+DDL.
+
+B.
+DML.
+
+C.
+DCL.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: DML.
+Pregunta 2
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+INSERT es:
+Pregunta 2Respuesta
+
+A.
+Un privilegio que se nos puede otorgar.
+
+B.
+Un tipo de vista.
+
+C.
+Las dos anteriores son correctas.
+
+D.
+Todas las anteriores son incorrectas.
+Retroalimentación
+La respuesta correcta es: Un privilegio que se nos puede otorgar.
+Pregunta 3
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+IS NULL permite:
+Pregunta 3Respuesta
+
+A.
+Asignar el valor NULL.
+
+B.
+No asignar ningún valor.
+
+C.
+Comprueba si el valor es NULL.
+
+D.
+BLOB.
+Retroalimentación
+La respuesta correcta es: Comprueba si el valor es NULL.
+Pregunta 4
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La función integrada ABS con parámetro número devuelve:
+Pregunta 4Respuesta
+
+A.
+El valor absoluto del número.
+
+B.
+Valor con decimales.
+
+C.
+Resultado de la operación de la división de este número con el anterior.
+
+D.
+Todas las anteriores son incorrectas.
+Retroalimentación
+La respuesta correcta es: El valor absoluto del número.
+Pregunta 5
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La inserción de registros se puede realizar con la sentencia:
+Pregunta 5Respuesta
+
+A.
+SELECT.
+
+B.
+UPDATE.
+
+C.
+DELETE.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: Ninguna de las anteriores.
+Pregunta 6
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+La sentencia UPDATE nos permite:
+Pregunta 6Respuesta
+
+A.
+La consulta de registros sobre varias tablas.
+
+B.
+La Eliminación de registros.
+
+C.
+La modificación de registros.
+
+D.
+Ninguna de las anteriores es correcta.
+Retroalimentación
+La respuesta correcta es: La modificación de registros.
+Pregunta 7
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Lenguaje que se centra en la consulta de información :
+Pregunta 7Respuesta
+
+A.
+DDL.
+
+B.
+DML.
+
+C.
+DCL.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: DML.
+Pregunta 8
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+Para designar un alias debemos emplear el operador.
+Pregunta 8Respuesta
+
+A.
+AND.
+
+B.
+OR.
+
+C.
+AS.
+
+D.
+Todas las anteriores son incorrectas.
+Retroalimentación
+La respuesta correcta es: AS.
+Pregunta 9
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+WITH GRANT OPTION se emplea en:
+Pregunta 9Respuesta
+
+A.
+DDL.
+
+B.
+DML.
+
+C.
+DCL.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: DCL.
+Pregunta 10
+Correcta
+Se puntúa 1 sobre 1
+Marcar pregunta
+Enunciado de la pregunta
+WITH GRANT OPTION:
+Pregunta 10Respuesta
+
+A.
+Otorga el privilegio SELECT.
+
+B.
+Revoca los privilegios que se nos otorguen.
+
+C.
+Otorga el derecho a otorgar derechos.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: Otorga el derecho a otorgar derechos.

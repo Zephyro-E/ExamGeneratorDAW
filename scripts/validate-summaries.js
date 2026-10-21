@@ -14,7 +14,12 @@ function fail(file, msg) {
 }
 
 function checkText(file, loc, val) {
-  if (typeof val === 'string' && MD_RE.test(val.replace(/\/\*\*/g, '')))
+  if (typeof val !== 'string') return;
+  const stripped = val.replace(/\/\*\*/g, '');
+  // '**' o '__' como token aislado (p. ej. el operador de potencia ** de PL/SQL
+  // en una celda de tabla) no es énfasis Markdown, que siempre envuelve texto.
+  if (stripped.trim() === '**' || stripped.trim() === '__') return;
+  if (MD_RE.test(stripped))
     fail(file, `Markdown en "${loc}": ${val.substring(0,60)}`);
 }
 

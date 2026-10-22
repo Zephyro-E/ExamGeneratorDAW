@@ -1,0 +1,726 @@
+{
+  "subject": "ipe1",
+  "unit": 7,
+  "title": "Seguridad Social",
+  "intro": "El punto de partida de esta unidad será la percepción de salarios y su documentación mediante la nómina. Se identificarán y analizarán cada una de las partes que la componen (encabezado, devengos, deducciones, líquido a percibir y bases de cotización) y, además, se desarrollarán conceptos íntimamente relacionados con el de salario, como los de Salario Mínimo Interprofesional o Fondo de Garantía Salarial. Por otro lado, se abordarán los mecanismos de seguridad social, que acumulan en España más de un siglo de tradición. El Instituto Nacional de Previsión, fundado en 1908, fue el primer organismo con funciones de protección social. A partir de ese momento, los trabajadores españoles verían reconocidos distintos seguros sociales, como los de vejez, paro forzoso, enfermedad o maternidad. La gestión pública de la protección social se consolidaría con la Ley General de la Seguridad Social de 1966. Desde entonces, se han producido diferentes reformas legislativas orientadas a ajustar el funcionamiento y asegurar la financiación de la Seguridad Social, por lo que será de gran interés conocer la acción protectora que genera en nuestros días.",
+  "objectives": [
+    "Identificaremos y comprenderemos los distintos elementos que componen el salario.",
+    "Sabremos cómo es un recibo de salarios y cuál es la fórmula para realizar su cálculo.",
+    "Definiremos las principales prestaciones de la Seguridad Social y los requisitos para poder ser beneficiario de las mismas.",
+    "Entenderemos las distintas situaciones de desempleo contempladas y la cobertura que reciben."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "7.1.1. El salario",
+      "short": "El salario",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se define el salario como el conjunto de percepciones económicas de un empleado, ya sea en dinero o en especie, que se recibe como contraprestación por los servicios laborales prestados por cuenta ajena. Además, incluirá no solo el trabajo efectivo, sino también los períodos de descanso que sean computables como trabajo."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Salario en dinero", "content": "Es aquel que se cobra en una moneda de curso legal. Puede abonarse en efectivo o mediante cheque o transferencia bancaria. Además, se puede estipular por tiempo (por la duración del servicio, sin tener en cuenta la obra realizada) o por obra o destajo (se pagará por la cantidad o calidad del trabajo realizado, sin importar el tiempo invertido). Ambos podrán combinarse." },
+            { "title": "Salario en especie", "content": "Uso, consumo y obtención de bienes, derechos y servicios de manera gratuita o a un precio menor al del mercado. No puede superar el 30 % del salario total. Algunos ejemplos son hacer uso de una vivienda, hacer uso de un vehículo, un préstamo a interés menor al legal del dinero, prestaciones por manutención, hospedaje, viajes y similares, gastos de estudio y manutención del empleado o de sus parientes, planes de pensiones y primas de contrato de seguro." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El salario será, al menos, igual al Salario Mínimo Interprofesional (SMI) o al indicado en el convenio colectivo correspondiente; estas condiciones se podrán mejorar por contrato siempre que las partes así lo acuerden. El SMI se define como la cuantía mínima que se debe percibir por la realización de un trabajo por cuenta ajena a tiempo completo, sin importar la profesión u oficio que se desempeñe. Tras la actualización recogida en el Real Decreto 87/2025, de 11 de febrero, se encuentra en 1.184 € mensuales. Para fijar su cuantía, el Gobierno suele tener en cuenta cuatro parámetros."
+        },
+        {
+          "type": "chips",
+          "items": ["El Índice de Precios de Consumo (IPC)", "La productividad media nacional alcanzada", "El incremento de la participación del trabajo en la renta nacional", "La situación económica general"]
+        },
+        {
+          "type": "text",
+          "content": "El Indicador Público de Renta de Efectos Múltiples (IPREM) es el índice de referencia para otorgar el subsidio de desempleo y otras ayudas y subvenciones. Desde 2004, sustituye al SMI como referencia para establecer la cuantía de ciertas ayudas y el umbral económico para acceder a esas ayudas y a otros beneficios o servicios públicos."
+        },
+        {
+          "type": "text",
+          "content": "Periodo de pago del salario. El salario se deberá pagar en el día y hora que se acuerde, sin exceder el plazo de un mes entre un pago y el siguiente, en el caso de las retribuciones periódicas. Cuando el empresario no pague puntualmente, se le podrá exigir un 10 % de interés de mora sobre la cantidad adeudada. Además, el trabajador podrá recibir anticipos por parte de la empresa."
+        },
+        {
+          "type": "text",
+          "content": "Protección del salario. Los ingresos salariales que no superen el SMI no se pueden embargar, a no ser que sea para hacer frente al pago de pensiones alimenticias de los hijos o del cónyuge, tras un proceso de separación o divorcio. Al considerarse el salario un crédito privilegiado, los trabajadores tendrán preferencia de cobro frente a otros acreedores que tenga la empresa."
+        },
+        {
+          "type": "text",
+          "content": "Fondo de Garantía Salarial (FOGASA). Se encarga de proteger la percepción de los salarios que estén pendientes de pago y reconocidos en acta de conciliación o resolución judicial, así como las indemnizaciones por despido o extinción que estén reconocidas por vía judicial o administrativa. Es un mecanismo para cubrir los casos de insolvencia empresarial o procedimiento concursal. Posteriormente, el FOGASA se subrogará en los derechos y acciones de los trabajadores y reclamará las cantidades a los empleadores que las adeuden."
+        },
+        {
+          "type": "text",
+          "content": "La cantidad máxima que abonará el FOGASA es el doble del SMI diario, incluidas las pagas extra, con un límite de 120 días para los salarios pendientes y de un año para las indemnizaciones. Este organismo autónomo adscrito al Ministerio de Trabajo se encuentra regulado por el artículo 33.1 del Estatuto de los Trabajadores y el Real Decreto 505/1985, de 6 de marzo, sobre Organización y Funcionamiento del Fondo de Garantía Salarial."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "7.1.2. El recibo de salarios",
+      "short": "Recibo de salarios",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando se liquida y se paga el salario, es obligatorio hacer entrega de un recibo individual que justifique el pago, con el formato señalado en el modelo oficial del Ministerio de Trabajo. Hay circunstancias en las que se utiliza otro modelo, pero siempre tendrá que estar estipulado en el convenio colectivo correspondiente o mediante acuerdo entre empresa y representantes de los trabajadores."
+        },
+        {
+          "type": "text",
+          "content": "En cualquier caso, el recibo plasmará de manera clara y diferenciada las percepciones y deducciones que se aplican. Las empresas deberán llevar un archivo y conservar los recibos de salarios y los boletines de cotización, al menos, durante 4 años."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Encabezado", "content": "Datos de la empresa y del trabajador." },
+            { "title": "Periodo de liquidación", "content": "Se indicará la fecha y los días liquidados (naturales). Serán 30 en remuneración mensual, y 30, 31, 28 o 29 en remuneración diaria, según corresponda al mes." },
+            { "title": "I. Devengos", "content": "Son las cantidades que percibe el empleado: percepciones salariales y percepciones no salariales. En el apartado A. Total devengado se suman las percepciones salariales y no salariales; es el salario bruto." },
+            { "title": "II. Deducciones", "content": "Son las aportaciones del trabajador a las cotizaciones de la Seguridad Social, el IRPF, los anticipos y el valor de los productos recibidos en especie. En el apartado B. Total a deducir se pone la suma total de las deducciones." },
+            { "title": "Líquido total a percibir", "content": "Es el salario neto que recibe el trabajador: Total devengado (A) menos Total a deducir (B). La nómina se deberá firmar para que se justifique el cobro de la misma, a excepción de realizarse por transferencia. El trabajador recibe una copia." },
+            { "title": "Determinación de las bases de cotización", "content": "Las bases de cotización a la Seguridad Social y de retención del IRPF serán necesarias para el cálculo de las deducciones del apartado II y de la aportación de la empresa, que se indican aplicando los tipos establecidos." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "7.1.3. Devengos",
+      "short": "Devengos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Percepciones salariales. Son las cantidades que se entregan al trabajador como retribución por su trabajo. Los devengos salariales son las cantidades a entregar al trabajador como retribución a su trabajo, mientras que los devengos no salariales son aquellos bienes y servicios que recibe de la empresa pero que no tributan como salario. Las cantidades totales percibidas son la suma de ambos. Se distinguen los siguientes conceptos."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Salario base", "content": "Retribución fijada por unidad de tiempo u obra para cada grupo profesional o nivel retributivo. Viene predefinida por el convenio colectivo o el contrato de trabajo." },
+            { "title": "Complementos salariales", "content": "Retribuciones por circunstancias personales, laborales o empresariales que no se incluyen en el salario base; también vienen determinadas en el convenio colectivo o negociadas en el acuerdo individual. Se distinguen los complementos personales (por circunstancias particulares del trabajador, como conocimientos concretos, títulos, idiomas o antigüedad; son los únicos consolidables en nómina), los complementos del puesto de trabajo (por las peculiaridades de la actividad, como penosidad, toxicidad o peligrosidad, nocturnidad, turnicidad, responsabilidad, disponibilidad horaria y/o funcional o de residencia, comisiones, primas e incentivos, pluses de productividad o asistencia y puntualidad) y los complementos por la situación o resultados de la empresa (participación en los resultados económicos reales y primas o bonos sobre la productividad global en la empresa o en una unidad inferior)." },
+            { "title": "Horas extraordinarias y complementarias", "content": "Las horas extraordinarias son las horas de más que realiza el trabajador con respecto a las que le corresponden por su jornada habitual. Se deben abonar por una cuantía igual o superior a la de la hora ordinaria o, en su defecto, compensarlas con periodos de descanso equivalentes en los cuatro meses siguientes a su realización. Las horas complementarias son las contempladas por escrito, tras acuerdo entre empleado y empleador, en un contrato a tiempo parcial con una jornada de trabajo no inferior a diez horas semanales en cómputo anual. La suma de las horas ordinarias y complementarias nunca podrá superar las horas de una jornada completa." },
+            { "title": "Complementos de vencimiento periódico superior al mes", "content": "Cantidades que se perciben con una periodicidad superior al mes. Para calcular la base de cotización a la Seguridad Social, se prorratean a lo largo de los doce meses del año. Se tendrá derecho a un mínimo de dos pagas extraordinarias al año, una en Navidad y otra cuando indique el convenio (suele ser en junio), pudiendo prorratearse entre los doce meses. También se incluye la participación en beneficios de la empresa." },
+            { "title": "Salario en especie", "content": "Se deberá valorar económicamente siguiendo los criterios de Hacienda: el uso de vivienda (importe del alquiler o el 5-10 % del valor catastral, máximo un 10 % del salario), la entrega o uso de vehículos (coste de adquisición más tributos si se entrega, o el 20 % anual del coste de adquisición si pertenece a la empresa o el 20 % del valor de mercado si no es de su propiedad cuando solo se habilita su uso), los préstamos con tipos de interés inferiores al legal del dinero (diferencia entre la cuantía de los intereses pagados y la que resultaría de aplicar el interés legal del dinero) y las aportaciones a planes de pensiones (contribuciones exactas aportadas por la empresa)." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Percepciones no salariales. Son cuantías que percibe el trabajador como consecuencia de la relación de trabajo, pero que no retribuyen el trabajo efectivo realizado. Las indemnizaciones o suplidos compensan los gastos que conlleva la actividad laboral. No cotizan ni tributan los gastos de locomoción ocasionados por desplazamientos laborales (estarán exentos los gastos justificados con factura si se usa transporte público, y en transporte privado los peajes, el aparcamiento y hasta 0,19 €/km; las cuantías que superen los límites legales cotizan y tributan) ni las dietas, que se perciben por pernoctar o realizar las principales comidas fuera del municipio del lugar de trabajo habitual, dentro de los siguientes límites."
+        },
+        {
+          "type": "table",
+          "headers": ["Límites de dietas", "España", "Extranjero"],
+          "rows": [
+            ["Pernocta", "53,34 € al día", "91,35 € al día"],
+            ["Sin pernocta", "26,67 € al día", "48,08 € al día"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Cotizan y tributan en su totalidad los siguientes conceptos."
+        },
+        {
+          "type": "chips",
+          "items": ["Quebranto de moneda: plus para quienes operan con dinero en metálico, que cubre el desorden en el saldo de caja y las pérdidas involuntarias", "Desgaste de útiles, herramientas y prendas de trabajo que sean propiedad del trabajador", "Plus de distancia: compensación por lugares de trabajo que sean lejanos", "Plus de transporte: gastos de desplazamiento al trabajo en medio de transporte urbano"]
+        },
+        {
+          "type": "text",
+          "content": "Las prestaciones e indemnizaciones de la Seguridad Social (SS) incluyen el subsidio de incapacidad temporal o desempleo parcial, que se abonarán por el empresario a través de pago delegado. En cuanto a las indemnizaciones por traslados, suspensiones y despidos, se distinguen varios supuestos."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Traslado y suspensión", "content": "Tendrá su límite exento de cotización en la cuantía máxima prevista en el convenio colectivo." },
+            { "title": "Despido o cese del trabajador", "content": "Tendrá su límite exento de cotización en la cantidad obligatoria según convenio o contrato." },
+            { "title": "Despido colectivo u objetivo por causas económicas, técnicas, organizativas, productivas o fuerza mayor", "content": "El límite exento de cotización de la indemnización no puede superar lo dispuesto legalmente." },
+            { "title": "Extinción antes del acto de conciliación, salvo bajas incentivadas acordadas en planes colectivos", "content": "El límite exento de cotización es el importe correspondiente a un despido improcedente." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Otras percepciones no salariales, que cotizarán todas en la SS:"
+        },
+        {
+          "type": "chips",
+          "items": ["Primas de seguro, ya sea para enfermedad del trabajador o de familiares", "Ayudas por hijos en edad escolar, por nacimiento de hijos o percepciones por matrimonio", "Asistencia social para objetivos de formación, de cultura o de deportes", "Productos a precio rebajado en localizaciones de la empresa (cafetería o comedor) o tiques restaurante", "Mejora de las prestaciones de la SS distintas de la incapacidad temporal", "Primas de seguro de accidente laboral", "Productos en especie que la empresa le conceda al trabajador", "Entrega gratuita o a un precio inferior al de mercado de acciones o participaciones de la empresa"]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "7.1.4. Bases de cotización y retención IRPF",
+      "short": "Bases cotización IRPF",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las bases de cotización son cantidades que se calculan en relación con las retribuciones de los trabajadores. Sobre ellas se aplicarán los tipos porcentuales mediante los que se obtienen las cuotas a descontar de la nómina."
+        },
+        {
+          "type": "text",
+          "content": "Base de cotización por contingencias comunes. Se calcula a partir de la remuneración (salario base, complementos salariales y excesos de los complementos no salariales) más la prorrata de pagas extras."
+        },
+        {
+          "type": "table",
+          "headers": ["Concepto", "Remuneración mensual (grupos 1 a 7)", "Remuneración diaria (grupos 8 a 11)"],
+          "rows": [
+            ["Remuneración", "Salario base + Complementos salariales + Excesos de los complementos no salariales", "Salario base + Complementos salariales + Excesos de los complementos no salariales"],
+            ["Prorrata de pagas extras", "Importe anual de gratificaciones extraordinarias y conceptos de devengo superior al mensual, dividido entre 12 (en la remuneración mensual todos los meses tendrán 30 días)", "Importe anual de gratificaciones extraordinarias y conceptos de devengo superior al mensual, dividido entre 365 o 366; el resultado del cociente se multiplicará por el número de días del mes (30, 31, 28 o 29)"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Teniendo en cuenta la categoría profesional, se asigna un grupo de cotización al trabajador, con sus correspondientes bases mínimas y máximas."
+        },
+        {
+          "type": "table",
+          "headers": ["Grupo de cotización", "Categorías profesionales", "Bases mínimas", "Bases máximas"],
+          "rows": [
+            ["1", "Ingenieros y Licenciados. Personal de alta dirección no incluido en el artículo 1.3.c) del Estatuto de los Trabajadores.", "1.929,00 €/mes", "4.909,50 €/mes"],
+            ["2", "Ingenieros Técnicos, Peritos y Ayudantes Titulados.", "1.599,60 €/mes", "4.909,50 €/mes"],
+            ["3", "Jefes Administrativos y de Taller.", "1.391,70 €/mes", "4.909,50 €/mes"],
+            ["4", "Ayudantes no Titulados.", "1.381,20 €/mes", "4.909,50 €/mes"],
+            ["5", "Oficiales Administrativos.", "1.381,20 €/mes", "4.909,50 €/mes"],
+            ["6", "Subalternos.", "1.381,20 €/mes", "4.909,50 €/mes"],
+            ["7", "Auxiliares Administrativos.", "1.381,20 €/mes", "4.909,50 €/mes"],
+            ["8", "Oficiales de primera y segunda.", "46,04 €/día", "163,65 €/día"],
+            ["9", "Oficiales de tercera y Especialistas.", "46,04 €/día", "163,65 €/día"],
+            ["10", "Peones.", "46,04 €/día", "163,65 €/día"],
+            ["11", "Trabajadores menores de dieciocho años, cualquiera que sea su categoría.", "46,04 €/día", "163,65 €/día"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Si la base de cotización calculada no se haya dentro de las bases mínimas o máximas del grupo de cotización del trabajador, se deberá cotizar por la base mínima o máxima, según si la que resulta es inferior o superior."
+        },
+        {
+          "type": "text",
+          "content": "Base de cotización por contingencias profesionales. Es el importe sobre el que se aplica el porcentaje de cotización que trabajador y empresa aportan a la SS para cubrir los costes por accidentes de trabajo, enfermedades profesionales, desempleo o formación profesional. Se calcula sumando la base de cotización de contingencias comunes y las horas extraordinarias."
+        },
+        {
+          "type": "text",
+          "content": "Base de cotización por horas extraordinarias. La conforma el importe total recibido por este concepto."
+        },
+        {
+          "type": "text",
+          "content": "Base sujeta a retención del IRPF. Coincide con el total devengado, a excepción de los casos en los que haya percepciones no salariales exentas de retención."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "7.1.5. Deducciones",
+      "short": "Deducciones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las deducciones son los importes que se restarán del total devengado, convirtiendo la remuneración bruta en el salario neto o líquido. Entre ellas está la aportación del trabajador a las cotizaciones de la Seguridad Social y conceptos de recaudación conjunta, gravámenes que retiene la empresa y, posteriormente, ingresa a la SS."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Contingencias comunes", "content": "Se utiliza la Base de Cotización por Contingencias Comunes (BCCC). Cubre situaciones como los accidentes no laborales o las enfermedades comunes." },
+            { "title": "Mecanismo de Equidad Intergeneracional (MEI)", "content": "Nueva deducción sobre la BCCC introducida en el año 2023. Nutre directamente el Fondo de Reserva de la Seguridad Social y su tipo impositivo irá aumentando cada año, hasta alcanzar su valor definitivo en 2029 (1,2 %, del que el 1 % corresponderá a la empresa y el 0,2 % al trabajador)." },
+            { "title": "Formación profesional y desempleo", "content": "Usa la Base de Cotización por Contingencias Profesionales (BCCP)." },
+            { "title": "Horas extraordinarias por fuerza mayor", "content": "Se utiliza la Base de Cotización por Horas Extraordinarias (BCHE)." },
+            { "title": "Cotización adicional de solidaridad", "content": "Se introdujo en 2025 para gravar, únicamente, los tramos de renta que superen la base máxima de cotización. La distribución del tipo entre empresario y trabajador mantendrá la misma proporción que la del tipo de cotización por contingencias comunes. Los tipos irán aumentando cada año, hasta alcanzar su valor definitivo en 2045 (5,5 % a la retribución que supere en un 10 % la base máxima, un 6 % a la que la supere entre un 10 % y un 50 % y un 7 % a las que sean un 50 % superior)." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "A cada base se le aplica el tipo impositivo que corresponda para obtener la deducción que se aplica al salario bruto."
+        },
+        {
+          "type": "table",
+          "headers": ["Concepto", "Empresa (%)", "Trabajador (%)", "Total (%)"],
+          "rows": [
+            ["Contingencias comunes", "23,60", "4,70", "28,30"],
+            ["Mecanismo de Equidad Intergeneracional", "1", "0,2", "1,2 (definitivo en 2029)"],
+            ["Formación profesional", "0,60", "0,10", "0,70"],
+            ["Desempleo: tipo general", "5,50", "1,55", "7,05"],
+            ["Desempleo: contratos duración determinada", "6,70", "1,60", "8,30"],
+            ["Horas extraordinarias por fuerza mayor", "12,00", "2,00", "14,00"],
+            ["Resto horas extraordinarias", "23,60", "4,70", "28,30"],
+            ["FOGASA", "0,20", "-", "0,20"],
+            ["Cuota de solidaridad", "Solo para rentas que superen la base máxima de cotización: 5,5 % - 6 % - 7 % (definitivos en 2045)", "", ""]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Impuesto sobre la Renta de las Personas Físicas (IRPF). Es un impuesto personal, directo y progresivo que se aplica sobre el salario bruto del empleado. El tipo impositivo dependerá de la remuneración percibida (cada tramo de renta tiene un gravamen distinto), de la comunidad autónoma de residencia (el porcentaje final está compuesto por la parte estatal y la parte autonómica) y del grado de discapacidad, los mínimos exentos y las deducciones aplicables."
+        },
+        {
+          "type": "table",
+          "headers": ["Tramo de renta", "Tipo impositivo general", "Tipo autonómico", "Tipo final"],
+          "rows": [
+            ["Hasta 12.450 €", "19 %", "9,5 %", "19 %"],
+            ["De 12.450 a 20.200 €", "24 %", "12 %", "24 %"],
+            ["De 20.200 a 35.200 €", "30 %", "15 %", "30 %"],
+            ["De 35.200 a 60.000 €", "37 %", "18,5 %", "37 %"],
+            ["De 60.000 a 300.000 €", "45 %", "22,5 %", "45 %"],
+            ["Más de 300.000 €", "47 %", "22,5 %", "47 %"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Otras deducciones. De la nómina se deducirán también los anticipos de sueldo, las cuantías por sanciones o pensiones alimenticias impagadas que solicite la Agencia Tributaria, el valor de los salarios en especie o las cuotas sindicales. Así, el líquido total a percibir o salario neto es igual al total devengado (salario en bruto) menos el total que se va a deducir."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "7.2. Acción protectora de la Seguridad Social: introducción sobre contingencias, prestaciones económicas y servicios",
+      "short": "Acción protectora",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Llamamos acción protectora a aquellas prestaciones de la SS que se destinan al amparo socioeconómico de la población frente a situaciones adversas o estados de necesidad, que derivan en la pérdida severa de ingresos o en el exceso inasumible de gastos."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Contributivas", "content": "Enfocadas a los trabajadores que acrediten un tiempo de cotización mínimo, teniendo acceso a las mismas por diversas causas." },
+            { "title": "No contributivas", "content": "Sus beneficiarios no tienen recursos suficientes y no han cotizado o lo han hecho durante un tiempo insuficiente para recibir una prestación contributiva." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "7.2.1. La asistencia sanitaria",
+      "short": "Asistencia sanitaria",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La asistencia sanitaria engloba el conjunto de servicios preventivos, diagnósticos, terapéuticos, rehabilitadores y de promoción y mantenimiento de la salud dirigido a los ciudadanos. Se trata de una prestación no económica que tiene por objeto proveer servicios médicos y farmacéuticos para conservar o restablecer la salud de los beneficiarios, así como su aptitud para el trabajo (si es una persona en activo)."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "7.2.2. Incapacidad temporal (IT)",
+      "short": "Incapacidad temporal",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se produce cuando un trabajador está imposibilitado durante cierto periodo de tiempo para trabajar y necesita asistencia sanitaria. Es un subsidio que cubre la pérdida de rentas ante la imposibilidad de trabajar por una contingencia común o profesional y por períodos de observación por enfermedad profesional."
+        },
+        {
+          "type": "text",
+          "content": "Para ser beneficiario, se debe estar afiliado y de alta en la fecha del hecho causante. En caso de enfermedad común, también es necesario tener cotizados 180 días dentro de los 5 años inmediatamente anteriores a la fecha de baja (por accidente o enfermedad profesional no se exige período previo de cotización)."
+        },
+        {
+          "type": "text",
+          "content": "Situaciones protegidas:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Contingencias comunes (enfermedad común y accidente no laboral)", "content": "Los primeros cuatro días no se cobra nada. Desde el día 4º hasta el 20º inclusive, se cobra el 60 % de la base reguladora. A partir del día 21º en adelante, se cobra el 75 % de la base reguladora. La empresa es la responsable del pago hasta el día 15º; a partir del día 16º, será el INSS o la entidad gestora quien lo asuma." },
+            { "title": "Contingencias profesionales (enfermedad profesional y accidente de trabajo)", "content": "El día de la baja se cobra el salario íntegro (a cargo de la empresa). A partir del día siguiente la entidad gestora pagará el 75 % de la base reguladora." },
+            { "title": "Períodos de observación por enfermedad profesional", "content": "Se prescribe baja en el trabajo durante el tiempo necesario para llevar a cabo el estudio médico de la enfermedad profesional y emitir un diagnóstico definitivo." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Duración. La duración de la incapacidad temporal es de 365 días, prorrogable otros 180 días si se estima que la persona puede concluir su recuperación durante dicha prórroga. Transcurrido ese tiempo, se evaluará el estado de salud del trabajador para que el INSS emita el alta médica o inicie un expediente para declarar su incapacidad permanente. Si se prescribe la baja en el trabajo durante el período de observación, la duración máxima será de 6 meses, prorrogables otros 6 cuando se estime necesario para el estudio y diagnóstico de la enfermedad."
+        },
+        {
+          "type": "table",
+          "headers": ["Situación", "Cuantía sobre la base reguladora", "Nacimiento del derecho", "Duración de la situación"],
+          "rows": [
+            ["Contingencias comunes (enfermedad común y accidente no laboral)", "0 % (1º al 3º día), 60 % (4º al 20º día), 75 % (a partir del día 21º)", "A partir del 4º día", "365 días (+180 días de prórroga)"],
+            ["Contingencias profesionales (accidente de trabajo y enfermedad profesional)", "75 %", "Día siguiente al accidente o baja", "365 días (+180 días de prórroga)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "7.2.3. Prestación por riesgo durante el embarazo, lactancia natural y cuidado de menor enfermo",
+      "short": "Embarazo y lactancia",
+      "blocks": [
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "La prestación por riesgo durante el embarazo", "content": "Subsidio que tiene la finalidad de proteger la salud de la mujer durante la gestación. Cubre los supuestos en los que, debiendo el empresario cambiar de puesto de trabajo a la mujer embarazada por otro compatible con su estado, dicho cambio no resulta técnica u objetivamente posible o no puede exigirse por motivos justificados. Se suspende el contrato de trabajo y, desde el inicio de la suspensión hasta el descanso por maternidad o la reincorporación al trabajo, se otorga a la trabajadora un subsidio del 100 % de la base reguladora por contingencias profesionales." },
+            { "title": "La prestación por riesgo durante la lactancia natural", "content": "Protege la salud de la mujer trabajadora y de su hijo durante este período. Si no es posible cambiar de puesto a la trabajadora para hacerlo compatible con su situación, se suspenderá el contrato. Desde el inicio de la suspensión y hasta que el hijo cumpla 9 meses o se produzca la reincorporación a un puesto compatible con su situación, percibirá un subsidio del 100 % de la base reguladora por contingencias profesionales." },
+            { "title": "La prestación para el cuidado de menores afectados por cáncer u otra enfermedad grave", "content": "Se destina a los progenitores, adoptantes o acogedores que reducen su jornada de trabajo para el cuidado de un menor a su cargo afectado de cáncer u otra enfermedad grave. Pueden solicitarla trabajadores afiliados y de alta que acrediten un período mínimo de cotización (igual al exigido en la prestación por nacimiento y cuidado de menor), que se encuentren al corriente en el pago de sus cuotas y que reduzcan su jornada, al menos, en un 50 %. La duración de la prestación será equivalente a los periodos en los que el trabajador reduzca su jornada durante la hospitalización y el tratamiento continuado del menor, como máximo hasta que este cumpla 18 años." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "7.2.4. Prestación por nacimiento y cuidado de menor",
+      "short": "Nacimiento y cuidado",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A partir del Real Decreto-ley 6/2019, de 1 de marzo, de medidas urgentes para garantía de la igualdad de trato y de oportunidades entre mujeres y hombres en el empleo y la ocupación, las prestaciones por maternidad y paternidad se unifican en la prestación por nacimiento y cuidado de menor. El objetivo es proteger al trabajador durante los descansos y permisos por el nacimiento de un hijo, la adopción, la guarda con fines de adopción o el acogimiento."
+        },
+        {
+          "type": "text",
+          "content": "Serán beneficiarios los trabajadores en situación de alta que acrediten los períodos de cotización exigibles en cada caso."
+        },
+        {
+          "type": "table",
+          "headers": ["Edad", "Periodo de cotización exigido"],
+          "rows": [
+            ["Menos de 21 años", "Sin periodo mínimo"],
+            ["De 21 a 26 años", "90 días en los 7 años previos o 180 días en su vida laboral"],
+            ["Más de 26 años", "180 días en los 7 años previos o 360 días en su vida laboral"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "También es requisito estar al corriente en el pago de las cuotas a la SS. El derecho al subsidio nace el mismo día del parto o desde que comienza el período de descanso (que se puede anticipar hasta 4 semanas a la fecha prevista de parto). En los casos de adopción, guarda con fines de adopción o acogimiento, el subsidio nace a partir de la fecha de la resolución por la que se autoricen; en adopción internacional, puede iniciarse hasta 4 semanas antes de la resolución."
+        },
+        {
+          "type": "text",
+          "content": "Tanto la madre biológica como cualquier otro progenitor dispondrán de un período de suspensión de 19 semanas, de las cuales 6 serán ininterrumpidas justo después del parto, 11 se distribuirán en períodos semanales hasta que el hijo cumpla 12 meses y 2 se podrán utilizar antes de que el hijo cumpla 8 años. Este periodo será mayor en los siguientes supuestos."
+        },
+        {
+          "type": "chips",
+          "items": ["Se ampliará en una semana a cada progenitor por cada hijo en caso de parto o adopción múltiple (a partir del segundo) y en caso de discapacidad del hijo", "Se ampliará un máximo de 13 semanas en caso de parto prematuro y hospitalización por un período superior a 7 días"]
+        },
+        {
+          "type": "text",
+          "content": "Se pagará el 100 % de la base reguladora por contingencias comunes. Si no se alcanza el periodo mínimo de cotización, la madre podrá reclamar al INSS un subsidio equivalente al 100 % del IPREM, cuya duración será de 42 días naturales."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "7.2.5. Incapacidad permanente",
+      "short": "Incapacidad permanente",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La prestación por incapacidad permanente trata de cubrir la pérdida de ingresos que sufre una persona cuando ve reducida o anulada su capacidad para trabajar, ya sea por enfermedad o accidente. Se presenta en diferentes grados."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Incapacidad permanente parcial para la profesión habitual", "content": "Ocasiona una disminución igual o superior al 33 % en el rendimiento normal para su labor profesional, sin impedirle la realización de las tareas fundamentales de la misma." },
+            { "title": "Incapacidad permanente total para la profesión habitual", "content": "Inhabilita al trabajador para la realización de todas sus tareas o de aquellas que son fundamentales en su labor profesional, aunque aún podrá dedicarse a otra distinta." },
+            { "title": "Incapacidad permanente absoluta para todo trabajo", "content": "Inhabilita por completo al trabajador para toda profesión u oficio." },
+            { "title": "Incapacidad permanente gran invalidez", "content": "Como consecuencia de pérdidas anatómicas o funcionales, se necesita la asistencia de otra persona para los actos más esenciales de la vida (vestirse, desplazarse, comer, etc.)." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Para poder acceder a esta prestación hay que estar por debajo de la edad de jubilación, afiliado y en situación de alta. Además, se exige un período de cotización previo, siempre que la incapacidad derive de una enfermedad común, que será diferente en función del grado de incapacidad y de la edad de la persona. La cuantía de la prestación varía en función del grado de incapacidad permanente."
+        },
+        {
+          "type": "table",
+          "headers": ["Grado de incapacidad permanente", "Cuantía", "Características"],
+          "rows": [
+            ["Parcial", "Indemnización abonada en un pago único, por importe de 24 mensualidades de la base reguladora.", "Es compatible con el desarrollo de cualquier actividad laboral y con el mantenimiento del trabajo que viniera desarrollando."],
+            ["Permanente total", "55 % de la base reguladora. Se incrementa en un 20 % para mayores de 55 años que no trabajen. Se abona mensualmente y es vitalicia.", "Es compatible con el salario que pueda recibir el trabajador si realiza otras funciones profesionales."],
+            ["Permanente absoluta", "100 % de la base reguladora. Se abona mensualmente.", "Es revisable, por lo que se podría disminuir, aumentar, mantener o cancelar el grado de incapacidad."],
+            ["Gran invalidez", "100 % de la base reguladora, incrementada con un complemento destinado a remunerar a la persona que atienda al beneficiario. Se abona mensualmente.", "El importe del complemento es del 45 % de la base mínima de cotización más el 30 % de la última base de cotización del trabajador."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "7.2.6. Jubilación",
+      "short": "Jubilación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La prestación contributiva por jubilación será propia de cada beneficiario y consistirá en una pensión vitalicia reconocida según las condiciones, la cuantía y la forma correspondientes a su caso. Se accede a ella con el cese en el trabajo por cuenta ajena, una vez alcanzada la edad establecida."
+        },
+        {
+          "type": "text",
+          "content": "Requisitos: tener cumplida la edad ordinaria fijada (existen excepciones) y haber cotizado, al menos, 15 años, estando ubicados un mínimo de 2 dentro de los 15 años anteriores al hecho causante. Cabe señalar que desde 2013, cuando empezó a aplicarse la Ley 27/2011, de 1 de agosto, sobre actualización, adecuación y modernización del sistema de Seguridad Social, tanto la edad de jubilación como el periodo de cotización necesario para acceder a ella han crecido de manera constante y continuarán haciéndolo hasta 2027."
+        },
+        {
+          "type": "table",
+          "headers": ["Año", "Periodo cotizado", "Edad exigida"],
+          "rows": [
+            ["2025", "Menos de 38 años y 3 meses / Más de 38 años y 3 meses", "66 años y 8 meses / 65 años"],
+            ["2026", "Menos de 38 años y 3 meses / Más de 38 años y 3 meses", "66 años y 10 meses / 65 años"],
+            ["A partir de 2027", "Menos de 38 años y 6 meses / Más de 38 años y 6 meses", "67 años / 65 años"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Cuantía. Depende de los años cotizados: a la base reguladora se le aplica una escala que empieza desde el 50 % por los primeros 15 años y va incrementándose a partir del decimosexto año por cada mes adicional de cotización."
+        },
+        {
+          "type": "table",
+          "headers": ["Periodo", "Meses adicionales de cotización", "Porcentaje añadido"],
+          "rows": [
+            ["2023 a 2026", "De 1 a 49 / 209 restantes", "0,21 % / 0,19 %"],
+            ["A partir de 2027", "De 1 a 248 / 16 restantes", "0,19 % / 0,18 %"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La cuantía no puede sobrepasar el 100 % de la base reguladora, salvo que se prolongue la vida laboral en una edad superior a la ordinaria (jubilación flexible y jubilación parcial). La pensión se abona mensualmente, con dos pagas extraordinarias que se devengan con la mensualidad de junio y noviembre."
+        },
+        {
+          "type": "text",
+          "content": "Jubilación anticipada. La jubilación se puede adelantar, aplicando los pertinentes coeficientes reductores, en algunas situaciones."
+        },
+        {
+          "type": "chips",
+          "items": ["Por razón del grupo o actividad profesional: trabajos de naturaleza excepcionalmente peligrosa, penosa, tóxica o insalubre", "Trabajadores mutualistas a 1 de enero de 1967: pueden jubilarse a partir de los 60 años", "Demandantes de empleo durante al menos 6 meses con menos de 4 años hasta la jubilación, cesados por reestructuración empresarial y con 33 años de cotizaciones efectivas", "Por voluntad del trabajador, a falta de menos de 2 años para su jubilación y con 35 años de cotización efectiva, si el importe resultante supera la pensión mínima que recibiría a los 65 años", "Por discapacidad igual o superior al 45 % o al 65 % en la jubilación parcial"]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "7.2.7. Prestaciones por muerte y supervivencia",
+      "short": "Muerte y supervivencia",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las prestaciones por muerte y supervivencia están destinadas a compensar la situación de necesidad económica que le provoca a determinadas personas el fallecimiento de otras. Benefician a los familiares de quienes conviven y dependen económicamente del trabajador o pensionista fallecido."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Auxilio por defunción", "content": "Cuantía de 46,50 € para contribuir a los gastos del sepelio. La pueden solicitar cónyuges, parejas de hecho, hijos y otros familiares convivientes en los 5 años posteriores al fallecimiento." },
+            { "title": "Viudedad", "content": "Pensión para el cónyuge o pareja de hecho superviviente al fallecer el causante. Con carácter general, la cuantía es el 52 % de la base reguladora, pero puede verse incrementada si el pensionista tiene cargas familiares o cuando esta pensión constituye su principal o única vía de ingresos." },
+            { "title": "Orfandad", "content": "Cubre a los hijos del fallecido menores de 21 años o mayores incapacitados y a los menores de 25 con unos ingresos inferiores al SMI. En algunas circunstancias, también alcanza a los hijos que el cónyuge superviviente aportase al matrimonio. La cuantía de la pensión es el 20 % de la base reguladora, aunque puede aumentar según la causa de la muerte, la situación laboral y cuando fallezcan ambos progenitores." },
+            { "title": "Prestación y subsidio en favor de familiares", "content": "Pensión dirigida a familiares (hermanos, nietos, hijos o padres) que hayan convivido a expensas del fallecido, no tengan derecho a otra pensión pública y carezcan de medios de subsistencia." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Si el fallecimiento se ha producido por un accidente de trabajo o una enfermedad profesional, se concederá una indemnización, junto con la correspondiente pensión, a los siguientes beneficiarios."
+        },
+        {
+          "type": "chips",
+          "items": ["Al cónyuge, pareja de hecho o excónyuge: 6 mensualidades de la base reguladora por viudedad", "A los huérfanos: 1 mensualidad para cada uno de la base reguladora de orfandad (si no hubiese cónyuge o pareja de hecho, cobrarán la indemnización que les corresponde a estos)", "Al padre/madre: 9 mensualidades de la base reguladora si solo existe uno de ellos, o 12 mensualidades si existen ambos, siempre que vivan a sus expensas y no haya otros familiares con derecho a pensión"]
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "7.2.8. Lesiones permanentes no incapacitantes",
+      "short": "Lesiones permanentes",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se trata de lesiones, mutilaciones y deformidades permanentes, causadas por accidentes de trabajo y enfermedades profesionales, que no afectan a la capacidad laboral del trabajador, pero que sí repercuten en su integridad física. La prestación es una indemnización económica, abonada en un único pago, que variará en función de lo reflejado en el Baremo de Lesiones Permanentes No Invalidantes."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "7.2.9. El ingreso mínimo vital",
+      "short": "Ingreso mínimo vital",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Esta prestación está dirigida a prevenir el riesgo de pobreza y exclusión social de las personas que carecen de los recursos económicos suficientes para cubrir sus necesidades básicas. Es decir, trata de garantizar un nivel mínimo de renta a quienes se encuentran en situación de vulnerabilidad económica. Se concibió con el objetivo de permitir el tránsito desde escenarios de exclusión hacia una participación social efectiva, motivo por el que incluye incentivos al empleo."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "7.3. La protección por desempleo: situación legal de desempleo, prestación y subsidio por desempleo",
+      "short": "Protección desempleo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se produce una situación de desempleo cuando el trabajador pierde formalmente su empleo o ve reducida su jornada al menos en 1/3, con la correspondiente pérdida o reducción de salario. Se diferencian dos niveles en cuanto a la protección por desempleo."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Nivel asistencial", "content": "Para trabajadores que han agotado la prestación por desempleo o que no hayan podido acceder a ella: subsidio por desempleo." },
+            { "title": "Nivel contributivo", "content": "Para trabajadores que cuenten con una cotización previa por esta contingencia: prestación por desempleo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "7.3.1. Prestación contributiva por desempleo",
+      "short": "Prestación desempleo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La prestación por desempleo protege de la contingencia de desempleo en que se encuentran aquellos que, pudiendo y queriendo trabajar, pierden su empleo de forma temporal o definitiva; o ven reducida, al menos en una tercera parte, su jornada laboral, con la correspondiente pérdida o reducción de salario."
+        },
+        {
+          "type": "text",
+          "content": "Tipología del desempleo. Existen dos tipos de desempleo, tal y como se establece en el artículo 262 del TRLGSS."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Desempleo total", "content": "El trabajador cesa, con carácter temporal o definitivo, en la actividad que venía desarrollando y se le priva de su salario. El trabajador debe haber cesado en la actividad por días completos (continuados o alternos) durante, al menos, una jornada ordinaria de trabajo." },
+            { "title": "Desempleo parcial", "content": "El trabajador ve reducida temporalmente su jornada diaria ordinaria de trabajo (un mínimo del 10 % y un máximo del 70 %), con la equivalente reducción de su trabajo." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Requisitos para acceder a la prestación:"
+        },
+        {
+          "type": "chips",
+          "items": ["Estar afiliado y de alta en la Seguridad Social", "Tener cubierto el período mínimo de cotización de 12 meses, dentro de los 6 años anteriores a la situación de desempleo o al momento en que cesó la obligación de cotizar", "Acreditar la búsqueda activa de empleo y aceptar una colocación adecuada a través de la suscripción del compromiso de actividad", "No haber cumplido la edad ordinaria que da acceso a la pensión contributiva de jubilación, salvo excepciones", "Estar inscrito como demandante de empleo en el servicio público de empleo competente", "Solicitar el reconocimiento de la prestación en los 15 días hábiles posteriores al desempleo"]
+        },
+        {
+          "type": "text",
+          "content": "Además, hay que encontrarse en situación legal de desempleo, entre otros, en los siguientes supuestos."
+        },
+        {
+          "type": "chips",
+          "items": ["Extinción o suspensión de la relación laboral", "Reducción temporal de la jornada de trabajo", "Retorno de españoles al finalizar un trabajo en el extranjero", "Liberación de prisión al cumplir condena o en libertad condicional", "Cese involuntario en cargos de las corporaciones locales, en altos cargos de la Administración Pública y en cargos representativos de los sindicatos"]
+        },
+        {
+          "type": "text",
+          "content": "Duración de la prestación. Depende del periodo cotizado en los 6 años anteriores a la situación legal de desempleo o al momento en que cesó la obligación de cotizar. La SS ofrece una escala que parte de los 360 días de cotización mínima exigida (que darían derecho a 120 días de prestación) y llega hasta 2.160 días o más (en cuyo caso la prestación se extendería a 720 días)."
+        },
+        {
+          "type": "table",
+          "headers": ["Periodo de cotización (días)", "Periodo de prestación (días)"],
+          "rows": [
+            ["Desde 360 hasta 539", "120"],
+            ["Desde 540 hasta 719", "180"],
+            ["Desde 720 hasta 899", "240"],
+            ["Desde 900 hasta 1.079", "300"],
+            ["Desde 1.080 hasta 1.259", "360"],
+            ["Desde 1.260 hasta 1.439", "420"],
+            ["Desde 1.440 hasta 1.619", "480"],
+            ["Desde 1.620 hasta 1.799", "540"],
+            ["Desde 1.800 hasta 1.979", "600"],
+            ["Desde 1.980 hasta 2.159", "660"],
+            ["Desde 2.160 (6 años)", "720"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Cuantía. La base reguladora de la prestación por desempleo será el promedio de las bases de cotización de los 180 días anteriores a la pérdida del trabajo. Durante los primeros 180 días, se fijará en un 70 % de la base reguladora; a partir de esa fecha, se reduce a un 60 %. La cuantía mensual de la prestación en ningún caso podrá superar los valores mínimos y máximos establecidos utilizando como referencia el IPREM, incrementados en una sexta parte. Estos límites variarán en función del número de hijos."
+        },
+        {
+          "type": "table",
+          "headers": ["Situación familiar", "Cuantía mínima", "Cuantía máxima"],
+          "rows": [
+            ["Sin hijos", "560 € (80 % del IPREM + 1/6)", "1.225 € (175 % del IPREM + 1/6)"],
+            ["Con 1 hijo", "749 € (107 % del IPREM + 1/6)", "1.400 € (200 % del IPREM + 1/6)"],
+            ["Con 2 hijos o más", "749 € (107 % del IPREM + 1/6)", "1.575 € (225 % del IPREM + 1/6)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "7.3.2. Subsidio por desempleo",
+      "short": "Subsidio desempleo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El subsidio por desempleo es la prestación de nivel asistencial que se destina a los desempleados que son demandantes de empleo, siempre que no puedan rechazar una oferta de empleo adecuada ni tampoco negarse a participar, salvo causa justificada, en acciones formativas, y no tengan rentas mensuales superiores al 75 % del SMI, sin la parte proporcional de las pagas extraordinarias."
+        },
+        {
+          "type": "text",
+          "content": "La cuantía mensual del subsidio por desempleo será el 95 % del IPREM durante los 180 primeros días. Del día 181 al 360, se cobrará el 90 % del IPREM. A partir del día 361, el 80 % del IPREM."
+        },
+        {
+          "type": "table",
+          "headers": ["Situación", "Duración del subsidio"],
+          "rows": [
+            ["Agotar la prestación por desempleo y tener responsabilidades familiares, con al menos 4 meses de prestación", "24 meses"],
+            ["Agotar la prestación por desempleo y tener responsabilidades familiares, con al menos 6 meses de prestación", "30 meses"],
+            ["Agotar la prestación por desempleo y no tener responsabilidades familiares", "6 meses"],
+            ["Españoles emigrantes retornados; liberados de prisión e incapacitados permanentes declarados plena o parcialmente capaces por mejoría", "18 meses"],
+            ["No haber cotizado el tiempo mínimo, con 3, 4 o 5 meses cotizados", "Igual que los meses cotizados (3, 4 o 5)"],
+            ["No haber cotizado el tiempo mínimo, con 6 o más meses cotizados y sin responsabilidad familiar", "6 meses"],
+            ["No haber cotizado el tiempo mínimo, con 6 o más meses cotizados y con responsabilidad familiar", "21 meses"],
+            ["Mayores de 52 años con al menos 6 años de cotización en su vida laboral", "Hasta la edad de jubilación"]
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Salario", "def": "Conjunto de percepciones económicas de un empleado, ya sea en dinero o en especie, que se recibe como contraprestación por los servicios laborales prestados por cuenta ajena, incluyendo el trabajo efectivo y los periodos de descanso computables como trabajo." },
+    { "term": "Salario Mínimo Interprofesional (SMI)", "def": "Cuantía mínima que se debe percibir por la realización de un trabajo por cuenta ajena a tiempo completo, sin importar la profesión u oficio; tras el Real Decreto 87/2025, de 11 de febrero, se encuentra en 1.184 € mensuales." },
+    { "term": "Indicador Público de Renta de Efectos Múltiples (IPREM)", "def": "Índice de referencia para otorgar el subsidio de desempleo y otras ayudas y subvenciones; desde 2004 sustituye al SMI como referencia para establecer la cuantía de ciertas ayudas y el umbral económico para acceder a ellas." },
+    { "term": "Fondo de Garantía Salarial (FOGASA)", "def": "Organismo autónomo que protege la percepción de los salarios pendientes de pago y las indemnizaciones por despido o extinción reconocidas judicial o administrativamente, en casos de insolvencia empresarial o procedimiento concursal." },
+    { "term": "Base de cotización", "def": "Cantidad que se calcula en relación con las retribuciones de los trabajadores, sobre la que se aplican los tipos porcentuales mediante los que se obtienen las cuotas a descontar de la nómina." },
+    { "term": "Mecanismo de Equidad Intergeneracional (MEI)", "def": "Deducción sobre la base de cotización por contingencias comunes, introducida en 2023, que nutre el Fondo de Reserva de la Seguridad Social; su tipo irá aumentando cada año hasta alcanzar el 1,2 % en 2029." },
+    { "term": "Incapacidad temporal (IT)", "def": "Subsidio que cubre la pérdida de rentas de un trabajador imposibilitado para trabajar por una contingencia común o profesional, o durante los periodos de observación por enfermedad profesional." },
+    { "term": "Incapacidad permanente", "def": "Prestación que cubre la pérdida de ingresos de una persona cuando ve reducida o anulada su capacidad para trabajar por enfermedad o accidente, con los grados de parcial, total, absoluta y gran invalidez." },
+    { "term": "Jubilación", "def": "Pensión vitalicia reconocida al beneficiario que cesa en el trabajo por cuenta ajena una vez alcanzada la edad establecida, habiendo cotizado al menos 15 años." },
+    { "term": "Prestación contributiva por desempleo", "def": "Prestación de nivel contributivo que protege a quienes, pudiendo y queriendo trabajar, pierden su empleo o ven reducida su jornada, siempre que acrediten un período mínimo de cotización de 12 meses en los 6 años anteriores." },
+    { "term": "Subsidio por desempleo", "def": "Prestación de nivel asistencial destinada a los desempleados que son demandantes de empleo, han agotado la prestación contributiva o no han podido acceder a ella, y no superan unas rentas mensuales del 75 % del SMI." },
+    { "term": "Ingreso mínimo vital", "def": "Prestación dirigida a prevenir el riesgo de pobreza y exclusión social de las personas que carecen de recursos económicos suficientes para cubrir sus necesidades básicas, garantizando un nivel mínimo de renta." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿en qué cuantía se encuentra el Salario Mínimo Interprofesional (SMI) tras la actualización recogida en el Real Decreto 87/2025, de 11 de febrero?",
+      "options": ["1.184 € mensuales", "1.000 € mensuales", "1.250 € mensuales", "950 € mensuales"],
+      "correct": 0,
+      "explanation": "El temario indica que, tras la actualización recogida en el Real Decreto 87/2025, de 11 de febrero, el SMI se encuentra en 1.184 € mensuales."
+    },
+    {
+      "question": "Para ser beneficiario de la incapacidad temporal por enfermedad común, ¿cuántos días hay que tener cotizados dentro de los 5 años inmediatamente anteriores a la fecha de baja, según el temario?",
+      "options": ["90 días", "180 días", "270 días", "365 días"],
+      "correct": 1,
+      "explanation": "El temario señala que, en caso de enfermedad común, es necesario tener cotizados 180 días dentro de los 5 años inmediatamente anteriores a la fecha de baja."
+    },
+    {
+      "question": "Según el temario, ¿qué porcentaje de la base reguladora se cobra en la incapacidad temporal por contingencias comunes a partir del día 21º?",
+      "options": ["50 %", "60 %", "75 %", "100 %"],
+      "correct": 2,
+      "explanation": "El temario indica que, en contingencias comunes, a partir del día 21º en adelante se cobra el 75 % de la base reguladora."
+    },
+    {
+      "question": "Según el temario, ¿cuántos años, como mínimo, hay que haber cotizado para acceder a la jubilación, estando ubicados un mínimo de 2 dentro de los 15 años anteriores al hecho causante?",
+      "options": ["10 años", "12 años", "20 años", "15 años"],
+      "correct": 3,
+      "explanation": "El temario establece como requisito haber cotizado, al menos, 15 años, estando ubicados un mínimo de 2 dentro de los 15 años anteriores al hecho causante."
+    },
+    {
+      "question": "¿Cuál es la cuantía del auxilio por defunción para contribuir a los gastos del sepelio, según el temario?",
+      "options": ["46,50 €", "100 €", "25 €", "60 €"],
+      "correct": 0,
+      "explanation": "El temario fija el auxilio por defunción en una cuantía de 46,50 € para contribuir a los gastos del sepelio."
+    },
+    {
+      "question": "Según el temario, ¿cuál es el período mínimo de cotización exigido para acceder a la prestación contributiva por desempleo?",
+      "options": ["6 meses dentro de los 3 años anteriores", "12 meses dentro de los 6 años anteriores", "24 meses dentro de los 6 años anteriores", "18 meses dentro de los 4 años anteriores"],
+      "correct": 1,
+      "explanation": "El temario exige tener cubierto el período mínimo de cotización de 12 meses, dentro de los 6 años anteriores a la situación de desempleo."
+    },
+    {
+      "question": "¿Qué porcentaje de la base reguladora se percibe en la prestación contributiva por desempleo durante los primeros 180 días, según el temario?",
+      "options": ["60 %", "65 %", "70 %", "80 %"],
+      "correct": 2,
+      "explanation": "El temario indica que, durante los primeros 180 días, la cuantía del desempleo se fija en un 70 % de la base reguladora, reduciéndose después al 60 %."
+    },
+    {
+      "question": "Según el temario, ¿en qué consiste la indemnización que corresponde en la incapacidad permanente parcial?",
+      "options": ["12 mensualidades de la base reguladora", "100 % de la base reguladora, de forma vitalicia", "55 % de la base reguladora", "24 mensualidades de la base reguladora, en un pago único"],
+      "correct": 3,
+      "explanation": "El temario indica que la incapacidad permanente parcial se indemniza con un pago único por importe de 24 mensualidades de la base reguladora."
+    }
+  ],
+  "_sources": {
+    "s1": "U7 Seguridad Social.pdf, pp. 4-5",
+    "s2": "U7 Seguridad Social.pdf, pp. 5-6",
+    "s3": "U7 Seguridad Social.pdf, pp. 7-10",
+    "s4": "U7 Seguridad Social.pdf, pp. 11-12",
+    "s5": "U7 Seguridad Social.pdf, pp. 12-14",
+    "s6": "U7 Seguridad Social.pdf, p. 15",
+    "s7": "U7 Seguridad Social.pdf, p. 15",
+    "s8": "U7 Seguridad Social.pdf, pp. 15-16",
+    "s9": "U7 Seguridad Social.pdf, p. 17",
+    "s10": "U7 Seguridad Social.pdf, p. 18",
+    "s11": "U7 Seguridad Social.pdf, p. 19",
+    "s12": "U7 Seguridad Social.pdf, pp. 20-21",
+    "s13": "U7 Seguridad Social.pdf, pp. 21-22",
+    "s14": "U7 Seguridad Social.pdf, p. 22",
+    "s15": "U7 Seguridad Social.pdf, p. 22",
+    "s16": "U7 Seguridad Social.pdf, p. 23",
+    "s17": "U7 Seguridad Social.pdf, pp. 23-25",
+    "s18": "U7 Seguridad Social.pdf, p. 26"
+  }
+}

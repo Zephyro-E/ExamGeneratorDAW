@@ -1,0 +1,557 @@
+{
+  "subject": "ipe1",
+  "unit": 9,
+  "title": "Aprendizaje autónomo y herramientas digitales",
+  "intro": "Durante esta unidad se explora la importancia del aprendizaje continuo a lo largo de la vida profesional, así como los diferentes tipos de competencias y habilidades que son cruciales en el mercado laboral actual y cómo se pueden desarrollar mediante estrategias de aprendizaje permanente. Además, se aborda cómo analizar y entender el entorno laboral, desarrollar habilidades de flexibilidad y adaptación y mejorar la comunicación efectiva en el trabajo, así como técnicas para manejar el estrés y desarrollar resiliencia. La tecnología ha transformado radicalmente el mercado laboral, por lo que la habilidad para utilizar herramientas digitales es ahora un componente clave de la empleabilidad: se aprende a definir, gestionar y proteger la identidad digital, así como a construir una reputación online positiva y una marca personal efectiva. Por último, se aprende a elaborar un plan de desarrollo individual (PDI), una herramienta esencial para la planificación y el seguimiento del progreso profesional, junto con los pasos necesarios para crearlo y para su evaluación y ajuste con el fin de cumplir los objetivos personales y profesionales.",
+  "objectives": [
+    "Valoraremos la importancia de la formación permanente como factor clave para la empleabilidad y la adaptación a las exigencias del proceso productivo.",
+    "Identificaremos y aplicaremos estrategias para adaptarse eficazmente a nuevas circunstancias y cambios en el entorno laboral.",
+    "Conoceremos las habilidades blandas más valoradas actualmente por los empleadores en los procesos de selección de personal.",
+    "Analizaremos técnicas y estrategias para manejar el estrés en el lugar de trabajo, promoviendo el bienestar y la productividad personal y profesional.",
+    "Aprenderemos a gestionar la identidad digital (Identidad 2.0) y a configurar un entorno personal de aprendizaje (EPA) para mejorar la empleabilidad en el ámbito digital.",
+    "Identificaremos objetivos personales y profesionales claros, así como las competencias necesarias para su consecución en el ámbito de la creación de un Plan de Desarrollo Individual (PDI)."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "9.1. El aprendizaje permanente para el desarrollo de competencias",
+      "short": "Aprendizaje permanente",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En un mundo laboral en constante evolución, el aprendizaje permanente se ha convertido en una necesidad fundamental para cualquier profesional que desee mantenerse relevante y competitivo. Por este motivo, es de gran importancia adoptar una mentalidad de aprendizaje continuo a lo largo de toda la carrera profesional, que permita perfeccionar los diferentes tipos de competencias y habilidades que son esenciales en el mercado laboral actual. Se trata de buscar activamente oportunidades para crecer, mejorar y avanzar en la carrera. Es conveniente tomar el control de nuestro destino profesional, en lugar de depender únicamente de factores externos o de que nos guíen otros."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "9.1.1. La importancia del aprendizaje continuo",
+      "short": "Aprendizaje continuo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El aprendizaje continuo, también conocido como aprendizaje permanente, es de vital importancia en el contexto laboral moderno. En un entorno caracterizado por cambios rápidos y constantes avances tecnológicos, la capacidad de aprender y adaptarse continuamente se ha convertido en una competencia esencial para el éxito profesional, ya que proporciona los siguientes beneficios."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Capacidad de adaptación a los cambios tecnológicos", "content": "La tecnología avanza a un ritmo vertiginoso, transformando industrias y roles laborales. Mantenerse actualizado con estas tecnologías es crucial para seguir siendo relevante en el mercado laboral. El aprendizaje continuo permite a los profesionales adquirir nuevas habilidades y competencias tecnológicas esenciales para desempeñar sus funciones de manera eficiente." },
+            { "title": "Mejora de la empleabilidad", "content": "Los empleadores valoran a los trabajadores que demuestran un compromiso con su propio desarrollo profesional. La capacidad de aprender y adaptarse es una de las cualidades más buscadas entre los candidatos a un puesto. Participar en programas de formación y desarrollo mejora el currículum y aumenta las oportunidades de ser seleccionado para un puesto de trabajo, así como de promoción y avance en la carrera." },
+            { "title": "Desarrollo de competencias transversales", "content": "Además de las habilidades técnicas, el aprendizaje continuo fomenta el desarrollo de competencias transversales como la comunicación, el trabajo en equipo, el pensamiento crítico y la resolución de problemas. Estas habilidades, a menudo conocidas como «habilidades blandas», son cruciales para la efectividad en cualquier rol y están altamente valoradas por los empleadores." },
+            { "title": "Resiliencia y adaptabilidad", "content": "La capacidad para aceptar, gestionar y asimilar nuevas circunstancias es ineludible para moverse en los entornos laborales." },
+            { "title": "Innovación y creatividad", "content": "La exposición constante a nuevas ideas y conocimientos fomenta la innovación y la creatividad, por lo que los profesionales que llevan a cabo el aprendizaje continuo están mejor equipados para proponer soluciones innovadoras y contribuir al crecimiento y éxito de sus organizaciones." },
+            { "title": "Satisfacción y motivación laboral", "content": "El aprendizaje continuo no solo beneficia a los empleadores, sino también a los empleados, quienes se encuentran conformes e incentivados en sus roles. Aprender nuevas habilidades y ver el progreso personal puede ser altamente gratificante y aumentar el compromiso con el trabajo." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El aprendizaje continuo es fundamental para la adaptación y el crecimiento profesional en el mundo laboral. Al adoptar una mentalidad de aprendizaje permanente, los profesionales no solo mejoran su empleabilidad y desarrollo personal, sino que también contribuyen de manera más efectiva a sus organizaciones y al mercado laboral en general."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "9.1.2. Tipos de competencias y habilidades necesarias en el entorno laboral",
+      "short": "Competencias laborales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para que un perfil profesional sea considerado valioso, se requiere una combinación ideal de competencias y habilidades. Por tanto, es muy aconsejable conocerlas para poder alinear nuestras destrezas y aptitudes con las exigencias del mercado laboral. En primer lugar, es necesario diferenciar entre las habilidades duras y las habilidades blandas. Ambas son dos tipos de competencias que los profesionales necesitan en el entorno laboral, pero difieren significativamente en su naturaleza, desarrollo y aplicación."
+        },
+        {
+          "type": "text",
+          "content": "Las habilidades duras son competencias técnicas y conocimientos específicos que se pueden cuantificar y medir fácilmente y están relacionados con tareas y procesos específicos en el lugar de trabajo, por ejemplo:"
+        },
+        {
+          "type": "chips",
+          "items": ["Análisis de datos", "Programación y codificación", "Marketing digital", "Certificaciones profesionales", "Redacción técnica", "Idiomas", "Manejo de servicios en la nube"]
+        },
+        {
+          "type": "text",
+          "content": "Por otro lado, las habilidades blandas son competencias relacionadas con la interacción interpersonal, la comunicación y las características personales que afectan a la forma en que una persona trabaja y se relaciona con otros. Podemos destacar como ejemplos de habilidades blandas, entre otras:"
+        },
+        {
+          "type": "chips",
+          "items": ["Asertividad", "Empatía", "Trabajo en equipo", "Capacidad de liderazgo", "Resolución de problemas", "Gestión del tiempo", "Ética laboral"]
+        },
+        {
+          "type": "text",
+          "content": "Tanto las habilidades duras como las blandas son esenciales en el ámbito laboral. Las habilidades duras abarcan aquello que se ha aprendido a realizar o utilizar, como herramientas, tecnologías u otras destrezas específicas, mientras que las habilidades blandas son los rasgos interpersonales que se han desarrollado con el tiempo, como la comunicación efectiva, la credibilidad que inspiramos en los demás o la generosidad. En conjunto, estas habilidades duras y blandas constituyen los instrumentos que permiten alcanzar los objetivos laborales."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "9.1.3. Estrategias para el desarrollo de competencias a lo largo de la vida",
+      "short": "Desarrollo competencias",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Desarrollar competencias a lo largo de la vida es esencial para mantener la relevancia y competitividad en el entorno laboral. Algunas de las opciones para poner en práctica el aprendizaje continuo son las siguientes."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Formación y aprendizaje", "content": "Poseer los conocimientos necesarios para realizar el trabajo de la forma más eficiente asegura calidad y competitividad en el desempeño." },
+            { "title": "Desarrollo de habilidades blandas", "content": "Inscribirse en cursos de comunicación efectiva, liderazgo y habilidades interpersonales para mejorar la interacción con colegas y superiores, así como participar en talleres y programas que desarrollen la inteligencia emocional y la empatía." },
+            { "title": "Networking y colaboración interdisciplinar", "content": "Asistir a conferencias, ferias comerciales y eventos de la industria para construir una red profesional, así como unirse a asociaciones profesionales y grupos de interés para colaborar y aprender de otros en el campo, son buenas formas de practicar el aprendizaje continuo." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Dentro del aprendizaje a lo largo de la vida, el temario distingue tres grandes alternativas."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Educación formal", "desc": "Formación Profesional, grado universitario, certificación profesional, certificados oficiales de idiomas, etc." },
+            { "title": "Aprendizaje en el lugar de trabajo", "desc": "Mentorías, coaching, aceptar roles en proyectos de mayor nivel, etc." },
+            { "title": "Aprendizaje autónomo", "desc": "Aprender de forma independiente permite a los profesionales mantenerse actualizados, adaptarse a los cambios y mejorar continuamente sus habilidades." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El desarrollo de competencias a lo largo de la vida es un proceso continuo que requiere compromiso y proactividad. Al aprovechar una combinación de educación formal, formación en el lugar de trabajo, autoaprendizaje, desarrollo de habilidades blandas y redes profesionales, los profesionales pueden mantenerse actualizados y competitivos en un entorno laboral en constante cambio."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "9.1.4. Estrategias para la efectividad del aprendizaje autónomo",
+      "short": "Aprendizaje autónomo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para que los beneficios del aprendizaje autónomo se maximicen, es importante establecer estrategias que optimicen el uso de las herramientas disponibles y fomentar un entorno de aprendizaje productivo."
+        },
+        {
+          "type": "text",
+          "content": "En primer lugar, se deben establecer metas claras, específicas, medibles, alcanzables, relevantes y acotadas en el tiempo. Además, estos objetivos deben estar alineados con los intereses personales y las exigencias profesionales. Es útil crear un horario de estudio y seguirlo en la medida de lo posible. La autodisciplina juega un papel crucial para establecer un aprendizaje autónomo efectivo."
+        },
+        {
+          "type": "text",
+          "content": "Una vez se han seguido estos pasos, es conveniente reflexionar sobre lo aprendido y ajustar las estrategias según sea necesario. Así se consolida el conocimiento y se identifican posibles áreas de mejora. Al aplicar estas herramientas y estrategias, los individuos pueden dirigir su propio crecimiento, adaptarse a las cambiantes demandas del mercado laboral y mantenerse competitivos."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "9.2.1. Análisis del entorno laboral actual",
+      "short": "Entorno laboral actual",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El entorno laboral actual se caracteriza por varios aspectos clave que impactan profundamente en la forma en que las personas trabajan y las organizaciones operan."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Transformación digital", "content": "La digitalización ha revolucionado prácticamente todos los sectores, impulsando la automatización, la inteligencia artificial y el análisis de datos. Esto ha cambiado las expectativas en relación con las habilidades y competencias que los empleadores buscan en los trabajadores." },
+            { "title": "Flexibilidad y trabajo remoto", "content": "La pandemia de COVID-19 aceleró la adopción del trabajo remoto (teletrabajo) y flexible. Muchas empresas ahora ofrecen opciones híbridas que permiten a los empleados trabajar desde casa o desde ubicaciones remotas, lo que ha cambiado la dinámica tradicional de acudir a la oficina." },
+            { "title": "Diversidad e inclusión", "content": "Hay un enfoque creciente sobre la diversidad de género en el lugar de trabajo, cultural y generacional. Las organizaciones están trabajando para crear entornos inclusivos que promuevan la igualdad de oportunidades y el respeto de todas las identidades." },
+            { "title": "Economía gig y freelance", "content": "El modelo económico y laboral basado en trabajos temporales o de corta duración y el aumento de los trabajadores independientes han redefinido las estructuras laborales tradicionales. Las personas tienen más flexibilidad en la elección de proyectos y horarios de trabajo, pero también surgen desafíos en términos de seguridad laboral y beneficios." },
+            { "title": "Habilidades técnicas y blandas", "content": "Existe una demanda creciente de habilidades técnicas en áreas como la programación, la ciberseguridad y la analítica de datos, así como de habilidades blandas afines a la comunicación efectiva, el liderazgo y la capacidad de adaptación." },
+            { "title": "Sostenibilidad y Responsabilidad Social", "content": "Las empresas están cada vez más comprometidas con la sostenibilidad ambiental y la Responsabilidad Social Corporativa (RSC). Esto no solo afecta las prácticas comerciales, sino también las expectativas de los consumidores y empleados." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Como se ha analizado, el entorno laboral actual está marcado por la rápida evolución tecnológica, la diversidad, la flexibilidad y la necesidad constante de actualización y desarrollo de habilidades. Adaptarse a estos cambios es crucial para mantener la competitividad y el éxito tanto a nivel personal como organizacional."
+        },
+        {
+          "type": "text",
+          "content": "¿Sabías qué? La Responsabilidad Social Corporativa (RSC) se refiere al compromiso que tienen las empresas de contribuir al desarrollo sostenible y al bienestar de la sociedad en general, más allá de sus obligaciones legales y económicas. Las empresas que adoptan prácticas de RSC consideran el impacto de sus acciones en diferentes grupos de interés, como empleados, clientes, comunidades locales, medio ambiente y la sociedad en su conjunto."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "9.2.2. Habilidades de adaptación y flexibilidad",
+      "short": "Adaptación y flexibilidad",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las habilidades de adaptación y flexibilidad son competencias clave que permiten a los individuos ajustarse y responder eficazmente a cambios, desafíos y nuevas circunstancias en el entorno laboral y personal."
+        },
+        {
+          "type": "text",
+          "content": "La capacidad de adaptación implica poder modificar y ajustar respuestas, acciones o enfoques en función de nuevas situaciones o condiciones cambiantes. Es la habilidad que nos permite cambiar nuestra forma de actuar o interactuar en respuesta a nuevas demandas, estrategias o métodos de trabajo, para abordar situaciones diferentes o inesperadas y encontrar soluciones innovadoras ante desafíos que requieren otras perspectivas."
+        },
+        {
+          "type": "text",
+          "content": "En cuanto a la flexibilidad, es la capacidad de cambiar de dirección o ajustar planes, horarios y roles según las necesidades del momento. La ponemos en práctica para pasar de una tarea a otra (priorizando según la urgencia o la importancia), aceptar cambios en el entorno laboral (nuevas políticas, procedimientos o tecnologías) y manejar eficazmente diferentes situaciones laborales, como trabajar en equipo, en solitario o en ambientes nuevos o cambiantes."
+        },
+        {
+          "type": "text",
+          "content": "Finalmente, es conveniente la puesta en práctica de ciertas estrategias que ayuden a mejorar la comunicación efectiva, siempre y cuando sea necesario."
+        },
+        {
+          "type": "chips",
+          "items": ["Programas y talleres que enseñen técnicas de comunicación efectiva y escucha activa", "Herramientas colaborativas y plataformas de comunicación que faciliten la interacción y la colaboración remota", "Una cultura organizacional donde se valore la comunicación abierta, honesta y respetuosa", "Retroalimentación regular sobre la calidad de la comunicación dentro de la organización"]
+        },
+        {
+          "type": "text",
+          "content": "En resumen, la comunicación efectiva en el lugar de trabajo es esencial para la eficiencia operativa, la cohesión del equipo y el éxito de la empresa. Invertir en mejorar estas habilidades no solo beneficia a los empleados individualmente, sino que también fortalece la cultura organizacional y la capacidad de adaptación de la empresa frente a desafíos y oportunidades."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "9.2.3. La resiliencia en el entorno laboral",
+      "short": "Resiliencia laboral",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La resiliencia es la capacidad de asumir con flexibilidad situaciones límite y sobreponerse a ellas. Es crucial para mantener la productividad, la motivación y el bienestar en el trabajo, pues supone tener la capacidad de adaptarse, recuperarse y crecer frente a las adversidades y los desafíos. La resiliencia es fundamental en el entorno laboral por varias razones."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Adaptación al cambio", "content": "Permite a los empleados ajustarse rápidamente a los nuevos escenarios sin comprometer su desempeño." },
+            { "title": "Manejo del estrés", "content": "En ocasiones el entorno laboral puede ser una fuente de estrés debido a plazos ajustados, alta carga de trabajo, expectativas elevadas, etc. La resiliencia ayuda a los individuos a gestionar la presión y la exigencia de manera efectiva, manteniendo la salud mental y física." },
+            { "title": "Superación de fracasos", "content": "El fracaso es inevitable en el crecimiento profesional. Los empleados resilientes no sólo se recuperan de los errores y las decepciones, sino que también aprenden de ellos y utilizan esas experiencias como oportunidades para el desarrollo y la mejora." },
+            { "title": "Productividad y eficiencia", "content": "Los empleados resilientes tienden a rendir a un gran nivel, incluso en situaciones difíciles. Son capaces de mantenerse enfocados y motivados, lo que contribuye al éxito general de la organización." },
+            { "title": "Relaciones interpersonales", "content": "La resiliencia también mejora las relaciones laborales. A través de ella, los individuos manejan los conflictos de manera constructiva y con una actitud positiva." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Los empleados resilientes poseen ciertas características que contribuyen a enfrentarse y superar los desafíos laborales."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Optimismo realista", "content": "Mantienen una perspectiva positiva sobre el futuro, pero sin ignorar la realidad de las dificultades presentes." },
+            { "title": "Autoconciencia", "content": "Son personas conscientes de sus emociones, fortalezas y debilidades, que gestionan mejor sus reacciones ante situaciones de estrés." },
+            { "title": "Control emocional", "content": "Tienen la capacidad de regular sus estados de ánimo para no ser dominados por la ansiedad, el miedo o la frustración." },
+            { "title": "Proactividad", "content": "Suelen adoptar una actitud favorable para enfrentar los problemas, buscando soluciones y tomando medidas antes de que las situaciones se deterioren." },
+            { "title": "Redes de apoyo", "content": "Mantienen relaciones con colegas, amigos y familiares que les proporcionan un sistema de apoyo emocional." },
+            { "title": "Flexibilidad", "content": "Están dispuestos a cambiar su enfoque y adaptarse a nuevas circunstancias sin mostrar rigidez a una única manera de hacer las cosas." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La resiliencia es una habilidad vital que puede marcar la diferencia entre el éxito o el fracaso en el entorno laboral. Es importante desarrollar y fortalecer esta capacidad, tanto a nivel individual como organizacional, e implementar estrategias específicas para fomentarla."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "9.3. El mundo digital aplicado a la empleabilidad",
+      "short": "Mundo digital",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En la era digital actual, el mundo laboral ha experimentado una transformación radical, influyendo profundamente en la empleabilidad de los individuos. La digitalización ha alterado no solo la naturaleza de los trabajos disponibles, sino también las habilidades necesarias para acceder y prosperar en ellos. Este cambio ha llevado a una reconfiguración de los sectores económicos, creando nuevas oportunidades laborales al mismo tiempo que se automatizan y modifican roles tradicionales. La creciente dependencia de tecnologías avanzadas, como la inteligencia artificial, el big data y la ciberseguridad, ha elevado la demanda de competencias técnicas específicas, lo que exige a los profesionales una actualización constante de sus conocimientos y habilidades."
+        },
+        {
+          "type": "text",
+          "content": "El teletrabajo y el trabajo híbrido se han convertido en modalidades consolidadas, facilitando a las empresas y a los trabajadores una mayor flexibilidad geográfica. Esto ha ampliado el mercado laboral, dado que los empleados pueden acceder a oportunidades a nivel global y las empresas pueden buscar talento sin las restricciones impuestas por la ubicación física."
+        },
+        {
+          "type": "text",
+          "content": "Además, la identidad digital ha emergido como un componente crucial de la empleabilidad. La presencia en línea, a través de redes sociales profesionales como LinkedIn, así como la creación y mantenimiento de una marca personal sólida, pueden aumentar significativamente la visibilidad y las oportunidades de empleo. Los profesionales ahora deben considerar cómo se presentan en el ámbito digital, utilizando blogs, publicaciones y comunidades profesionales para diferenciarse en un mercado laboral muy competitivo."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "9.3.1. La identidad digital o identidad 2.0",
+      "short": "Identidad digital",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La identidad digital, también conocida como identidad 2.0, se refiere al conjunto de información sobre un individuo que hay disponible en línea y que se construye a partir de sus actividades en Internet, sus perfiles en redes sociales, sus comentarios, sus publicaciones y otros rastros digitales. En el contexto de la empleabilidad, la identidad digital juega un papel crucial, ya que los empleadores y reclutadores utilizan cada vez más esta información para evaluar a los candidatos antes de su posible contratación."
+        },
+        {
+          "type": "text",
+          "content": "Es por ello por lo que gestionar la identidad digital de manera efectiva puede abrir puertas a nuevas oportunidades, mejorar la reputación profesional y facilitar el networking. Los trabajadores deben ser conscientes de su huella digital y trabajar activamente para construir y mantener una identidad que refleje sus habilidades, conocimientos y valores profesionales de manera favorable."
+        },
+        {
+          "type": "text",
+          "content": "Para llevar a cabo este fin, el temario recomienda prestar atención a lo siguiente."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Perfiles profesionales actualizados", "content": "Plataformas como LinkedIn permiten a los profesionales mostrar sus habilidades, experiencias y logros. Tener un perfil bien elaborado y actualizado en estas plataformas es de gran ayuda para destacar en el mercado laboral." },
+            { "title": "Redes sociales", "content": "Aunque las redes sociales como Facebook, Twitter e Instagram son más personales, también influyen en la percepción que los empleadores pueden tener de un candidato si se utilizan con un enfoque profesional. Hacer publicaciones profesionales, participar en debates relevantes y presentar un comportamiento adecuado en las redes sociales contribuye positivamente a la identidad digital." },
+            { "title": "Blogs y publicaciones relevantes", "content": "Escribir blogs o artículos en plataformas como Medium o LinkedIn puede demostrar conocimientos en un área específica, posicionando al individuo como experto en su campo." },
+            { "title": "Participación en foros y comunidades", "content": "Participar en foros profesionales o comunidades en línea puede mostrar la capacidad de trabajar en equipo, compartir conocimientos y solucionar problemas." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Llevar a cabo estas acciones repercute de forma muy positiva en el trabajador, pues una identidad digital sólida y bien gestionada aumenta la visibilidad del candidato ante los reclutadores, facilitando el acceso a oportunidades. Además, las redes sociales profesionales permiten la creación de una red de contactos amplia, que puede ser utilizada para encontrar oportunidades de empleo, recibir recomendaciones y mantenerse actualizado en el sector."
+        },
+        {
+          "type": "text",
+          "content": "A su vez, no se debe descuidar la gestión de la privacidad y seguridad."
+        },
+        {
+          "type": "chips",
+          "items": ["Revisar con frecuencia las configuraciones de privacidad en todas las cuentas de redes sociales y controlar quién puede ver la información que se publica", "Utilizar contraseñas fuertes y únicas para cada una de las cuentas en línea, incluso mediante un gestor de contraseñas", "Autenticación de dos factores en las cuentas más importantes para añadir una capa extra de seguridad", "Monitorear y controlar la presencia en línea, realizando búsquedas del propio nombre en motores de búsqueda para identificar y gestionar cualquier contenido negativo o inexacto"]
+        },
+        {
+          "type": "text",
+          "content": "Mantener una correcta identidad digital es una tarea que requiere atención y esfuerzo, pero es muy importante reflejar la presencia en línea de manera precisa y positiva en el ámbito profesional."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "9.3.2. Configuración del entorno personal de aprendizaje",
+      "short": "Entorno de aprendizaje",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Un Entorno Personal de Aprendizaje (EPA) o, en inglés, Personal Learning Environment (PLE), es un sistema compuesto por un conjunto de elementos (herramientas, fuentes de información, personas y actividades) que ayuda a las personas a tomar control y gestión de su propio aprendizaje. Esto incluye proporcionar apoyo para establecer sus propios objetivos de aprendizaje, gestionar su tiempo y método de aprendizaje y comunicarse con otros en el proceso de aprender. El EPA sirve para aprender a lo largo de toda la vida, al ritmo que marque el propio individuo y en función de sus necesidades."
+        },
+        {
+          "type": "text",
+          "content": "El EPA implica varios componentes clave que permiten a los individuos personalizar y optimizar su aprendizaje de acuerdo con sus necesidades y preferencias. Estos elementos se muestran a continuación."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Objetivos de aprendizaje", "content": "Una parte fundamental del EPA es tener claro qué se desea aprender (conocimientos, habilidades específicas, obtención de un certificado, etc.). Es conveniente crear un plan de acción en el que se establezcan fechas para revisar y evaluar el progreso hacia esas metas." },
+            { "title": "Herramientas y recursos", "content": "Se recomienda elegir plataformas de aprendizaje que ofrezcan buenos recursos educativos, así como aplicaciones que faciliten el aprendizaje, ayudando a que el individuo pueda alcanzar sus metas de desarrollo personal y profesional." },
+            { "title": "Colaboración y comunicación", "content": "A menudo, el proceso de aprender no es algo individual, sino que es beneficioso contar con otras personas que se encuentren en este mismo proceso y con las que se pueda cooperar." },
+            { "title": "Evaluación y reflexión", "content": "Con el fin de analizar si el EPA está resultando efectivo, es recomendable realizar autoevaluaciones y determinar así si se están alcanzando los objetivos planteados para, en caso negativo, realizar ajustes donde sea necesario." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Dentro de las herramientas y recursos, el temario distingue varias categorías con ejemplos concretos de aplicaciones."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Plataformas de aprendizaje en línea", "desc": "Existen infinidad de plataformas que ofrecen una amplia gama de cursos en diversas disciplinas, lo que permite aprender a su propio ritmo y obtener certificaciones que mejoran el perfil profesional." },
+            { "title": "Herramientas de gestión del conocimiento", "desc": "Ayudan a organizar notas, ideas y materiales de estudio, gestionando de una manera más eficiente la información; también facilitan la creación de mapas mentales útiles para estructurar el conocimiento y planificar proyectos de aprendizaje.", "example": "OneNote y Evernote (organización de notas); Mindmanager, Mindmeister y XMind (mapas mentales)" },
+            { "title": "Recursos multimedia", "desc": "Ofrecen una amplia variedad de contenidos educativos que pueden ser consumidos durante desplazamientos o actividades del día a día, optimizando el tiempo disponible; las plataformas de vídeo ofrecen además tutoriales y conferencias que cubren una amplia gama de temas.", "example": "Audible y Spotify (contenidos de audio); YouTube (tutoriales y conferencias en vídeo)" },
+            { "title": "Aplicaciones de idiomas", "desc": "Están diseñadas para el aprendizaje de idiomas, proporcionando lecciones interactivas que ayudan a sus usuarios a mejorar y adquirir nuevas competencias lingüísticas.", "example": "Duolingo y Babbel" },
+            { "title": "Redes sociales y comunidades en línea", "desc": "Fomentan la participación en discusiones y las preguntas y respuestas.", "example": "Reddit, Quora y los grupos de Facebook" },
+            { "title": "Colaboración y comunicación", "desc": "Ofrecen la elaboración y edición de documentos en línea de forma grupal.", "example": "OneDrive y Teams" }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Según el esquema del temario (Imagen 1. Elementos necesarios para la configuración del entorno personal de aprendizaje), el EPA se compone de los siguientes elementos:"
+        },
+        {
+          "type": "chips",
+          "items": ["Objetivos de aprendizaje", "Herramientas y recursos", "Contenidos", "Colaboración y comunicación", "Evaluación y reflexión"]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "9.4. El plan de desarrollo individual",
+      "short": "Plan de desarrollo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Un Plan de Desarrollo Individual (PDI) es una herramienta estratégica que ayuda a los profesionales a estructurar y dirigir su crecimiento y evolución en el ámbito laboral. Este plan se compone de objetivos claros y específicos, estrategias de aprendizaje y acciones concretas diseñadas para mejorar las habilidades, competencias y conocimientos de una persona, con el fin de alcanzar metas profesionales a corto, medio y largo plazo. El propósito principal de un PDI es proporcionar una hoja de ruta personalizada que guíe a los trabajadores en su trayectoria profesional, alineando sus aspiraciones personales con las necesidades y oportunidades del mercado laboral."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "9.4.1. Propósito de un plan de desarrollo individual",
+      "short": "Propósito del PDI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El propósito del PDI es doble. En primer lugar, promueve el autoconocimiento y la autogestión, permitiendo a las personas reconocer sus propias capacidades y definir el camino más efectivo para su desarrollo. Este proceso de autoevaluación y planificación no solo aumenta la conciencia sobre las habilidades actuales, sino que también motiva a los profesionales a tomar el control de su crecimiento y a comprometerse con su aprendizaje continuo."
+        },
+        {
+          "type": "text",
+          "content": "En segundo lugar, el PDI sirve como una herramienta de comunicación y alineación con las organizaciones. Las empresas pueden utilizar los planes de desarrollo individual para identificar y nutrir el talento interno, asegurando que los empleados desarrollen las habilidades necesarias para enfrentar futuros desafíos organizacionales. Esto no solo beneficia al individuo al proporcionar oportunidades de crecimiento y desarrollo profesional, sino que también fortalece a la empresa al crear una fuerza laboral más capacitada y comprometida."
+        },
+        {
+          "type": "text",
+          "content": "A nivel individual, los objetivos de un Plan de Desarrollo Individual (PDI) pueden ser diversos y pueden cambiar dependiendo de la persona a la que vaya dirigido. No obstante, los más comunes se centran en los siguientes."
+        },
+        {
+          "type": "chips",
+          "items": ["Adquisición de habilidades técnicas (competencias duras)", "Desarrollo de habilidades blandas", "Mejora del desempeño laboral (productividad, gestión de proyectos, calidad de las tareas, etc.)", "Desarrollo de la carrera profesional (búsqueda de un ascenso, cambio de carrera, ampliación de la red de contactos, etc.)", "Contribución a la organización (participación en proyectos de RSC, programas de mentoría, etc.)"]
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "9.4.2. Pasos para elaborar un plan de desarrollo Individual",
+      "short": "Pasos para el PDI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La elaboración de un plan de desarrollo individual comienza con una evaluación introspectiva detallada, donde el individuo identifica sus fortalezas y áreas de mejora. Este análisis inicial es fundamental para establecer objetivos realistas y alcanzables. Los objetivos pueden ir desde adquirir nuevas habilidades técnicas o mejorar competencias blandas, hasta obtener certificaciones específicas o avanzar en la carrera hacia roles de mayor responsabilidad."
+        },
+        {
+          "type": "text",
+          "content": "Un PDI efectivo incluye una serie de pasos y acciones concretas. Estos pueden abarcar la inscripción en cursos de formación, la participación en talleres y seminarios, la búsqueda de mentores o coaches o la realización de proyectos especiales que ofrezcan oportunidades de aprendizaje práctico. Además, debe incluir indicadores de progreso y puntos de revisión periódicos para evaluar el avance y ajustar las estrategias según sea necesario."
+        },
+        {
+          "type": "text",
+          "content": "La flexibilidad es otro aspecto crucial de un plan de desarrollo individual. Dado que el entorno laboral y las aspiraciones personales pueden cambiar, es importante que el PDI sea dinámico y adaptable. Esto permite a los profesionales recalibrar sus objetivos y acciones en respuesta a nuevas oportunidades o desafíos imprevistos, asegurando que el plan siga siendo relevante y efectivo."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Evaluación introspectiva" },
+            { "year": "2", "label": "Establecer objetivos" },
+            { "year": "3", "label": "Diseñar estrategias de aprendizaje" },
+            { "year": "4", "label": "Establecer un cronograma" },
+            { "year": "5", "label": "Evaluar el progreso" },
+            { "year": "6", "label": "Realizar cambios (si fuera necesario)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "9.4.3. Evaluación y seguimiento del progreso",
+      "short": "Evaluación y seguimiento",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La evaluación y el seguimiento del progreso son componentes cruciales del Plan de Desarrollo Individual (PDI), ya que permiten medir la efectividad de las estrategias implementadas, ajustar el plan según sea necesario y asegurar que los objetivos se estén cumpliendo. Este proceso continuo de evaluación y seguimiento asegura que el PDI siga siendo relevante y esté en sintonía con las metas personales y profesionales."
+        },
+        {
+          "type": "text",
+          "content": "Además, de esta forma se puede detectar y analizar cualquier obstáculo que esté impidiendo el avance en el proceso de aprendizaje y realizar las modificaciones necesarias en las actividades, así como en los métodos de desarrollo. Gracias a estas medidas, es posible asegurarse de que el PDI sigue siendo eficaz y cumple con las necesidades y metas del individuo. Para llevar a cabo un seguimiento y evaluación exhaustivo del PDI, es importante tener en cuenta una serie de pasos."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Establecer indicadores de logro", "detail": "Son aquellos que hacen referencia a las metas que se pretenden lograr, así como a los pasos que hay que dar para alcanzarlas. Los indicadores de logro deben ser realistas (para evitar frustraciones), medibles y cuantificables." },
+            { "year": "2", "label": "Realizar revisiones periódicas", "detail": "Durante estas revisiones es conveniente comparar el estado actual con los objetivos establecidos y definidos en los indicadores de logro, así como documentar avances, desafíos encontrados, etc." },
+            { "year": "3", "label": "Buscar un feedback constructivo", "detail": "Una retroalimentación por parte de mentores o profesores es necesaria para obtener otros puntos de vista y perspectivas, de modo que se identifiquen áreas de mejora." },
+            { "year": "4", "label": "Análisis de resultados", "detail": "Una vez realizadas las revisiones y obtenido el feedback, hay que valorar los resultados obtenidos en comparación con los objetivos establecidos y analizar qué estrategias y actividades han resultado más efectivas." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Gracias a este proceso de seguimiento y evaluación, se podrán hacer los cambios y modificaciones necesarios para garantizar la efectividad del PDI en cada una de sus etapas y planificar la próxima fase de este."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "9.4.4. Ajustes y adaptaciones en el plan de desarrollo según las necesidades y objetivos personales",
+      "short": "Ajustes del PDI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A medida que se avanza en la carrera profesional y se enfrentan nuevos desafíos y oportunidades, es necesario realizar ajustes y adaptaciones en el PDI para asegurarse de que sigue siendo relevante y efectivo en la situación actual, que es diferente con respecto al momento en el que se diseñó el PDI por primera vez."
+        },
+        {
+          "type": "text",
+          "content": "Entre las razones más comunes para el ajuste y modificación del PDI podemos encontrar, en primer lugar, los cambios en los objetivos personales: los objetivos profesionales y personales pueden evolucionar con el tiempo debido a nuevas aspiraciones de carrera, intereses personales o circunstancias de vida."
+        },
+        {
+          "type": "text",
+          "content": "Otra razón frecuente que puede dar lugar a la recalibración del plan de desarrollo es la aparición de nuevas oportunidades laborales, como promociones, proyectos especiales o cambios de rol. En estos casos, puede ser necesario ajustar el plan para aprovechar estas oportunidades al máximo."
+        },
+        {
+          "type": "text",
+          "content": "Además, el feedback continuo de mentores, supervisores y colegas, así como las autoevaluaciones periódicas, pueden revelar áreas de mejora o nuevas competencias a desarrollar. Asimismo, la llegada de desafíos imprevistos o barreras puede requerir un cambio de estrategia o enfoque para superar estos obstáculos y seguir avanzando hacia los objetivos."
+        },
+        {
+          "type": "text",
+          "content": "Finalmente, las tendencias y cambios en el mercado laboral, como la introducción de nuevas tecnologías o la evolución de la industria, pueden demandar la adquisición de nuevas habilidades o competencias que debamos añadir al plan de desarrollo para mantenerlo actualizado."
+        },
+        {
+          "type": "text",
+          "content": "Para poder realizar adaptaciones en el plan de desarrollo de manera correcta y eficiente, se pueden poner en práctica las siguientes estrategias."
+        },
+        {
+          "type": "chips",
+          "items": ["Restablecer el orden de prioridad de nuestras metas en función de su relevancia y urgencia actual", "Explorar nuevas fuentes de formación y desarrollo (cursos en línea, talleres, seminarios o experiencias prácticas)", "Asegurar un equilibrio adecuado entre los objetivos a corto plazo y las metas a largo plazo", "Reevaluar los recursos y apoyos de los que disponemos y buscar nuevas fuentes de apoyo en caso de ser necesario"]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Aprendizaje continuo (permanente)", "def": "Capacidad de aprender y adaptarse continuamente a lo largo de la vida profesional, convertida en una competencia esencial para el éxito profesional en un entorno caracterizado por cambios rápidos y constantes avances tecnológicos." },
+    { "term": "Habilidades duras", "def": "Competencias técnicas y conocimientos específicos que se pueden cuantificar y medir fácilmente y que están relacionados con tareas y procesos específicos en el lugar de trabajo, como el análisis de datos, la programación o el manejo de servicios en la nube." },
+    { "term": "Habilidades blandas", "def": "Competencias relacionadas con la interacción interpersonal, la comunicación y las características personales que afectan a la forma en que una persona trabaja y se relaciona con otros, como la empatía, el trabajo en equipo o la gestión del tiempo." },
+    { "term": "Resiliencia", "def": "Capacidad de asumir con flexibilidad situaciones límite y sobreponerse a ellas, adaptándose, recuperándose y creciendo frente a las adversidades y los desafíos del entorno laboral." },
+    { "term": "Economía gig y freelance", "def": "Modelo económico y laboral basado en trabajos temporales o de corta duración y en el aumento de los trabajadores independientes, que redefine las estructuras laborales tradicionales y aporta más flexibilidad, aunque también desafíos en seguridad laboral y beneficios." },
+    { "term": "Responsabilidad Social Corporativa (RSC)", "def": "Compromiso de las empresas de contribuir al desarrollo sostenible y al bienestar de la sociedad en general, más allá de sus obligaciones legales y económicas, considerando el impacto de sus acciones en empleados, clientes, comunidades locales, medio ambiente y la sociedad." },
+    { "term": "Identidad digital (identidad 2.0)", "def": "Conjunto de información sobre un individuo que hay disponible en línea y que se construye a partir de sus actividades en Internet, sus perfiles en redes sociales, sus comentarios, sus publicaciones y otros rastros digitales." },
+    { "term": "Huella digital", "def": "Rastro que deja un trabajador en Internet a través de sus actividades, perfiles y publicaciones, del que debe ser consciente para construir y mantener una identidad digital favorable." },
+    { "term": "Entorno Personal de Aprendizaje (EPA / PLE)", "def": "Sistema compuesto por un conjunto de elementos (herramientas, fuentes de información, personas y actividades) que ayuda a las personas a tomar control y gestión de su propio aprendizaje a lo largo de toda la vida." },
+    { "term": "Plan de Desarrollo Individual (PDI)", "def": "Herramienta estratégica que ayuda a los profesionales a estructurar y dirigir su crecimiento y evolución en el ámbito laboral, mediante objetivos claros, estrategias de aprendizaje y acciones concretas para alcanzar metas a corto, medio y largo plazo." },
+    { "term": "Indicadores de logro", "def": "Referencias a las metas que se pretenden lograr y a los pasos que hay que dar para alcanzarlas; deben ser realistas, medibles y cuantificables, para evitar frustraciones en el seguimiento del PDI." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿cómo se denomina también la identidad digital?",
+      "options": ["Identidad 2.0", "Identidad virtual", "Perfil social", "Huella online"],
+      "correct": 0,
+      "explanation": "El temario indica que la identidad digital, también conocida como identidad 2.0, se refiere al conjunto de información sobre un individuo que hay disponible en línea."
+    },
+    {
+      "question": "Según el temario, ¿qué aplicaciones se citan como ejemplo para la creación de mapas mentales dentro del Entorno Personal de Aprendizaje (EPA)?",
+      "options": ["OneDrive y Teams", "Mindmanager, Mindmeister y XMind", "Duolingo y Babbel", "Reddit y Quora"],
+      "correct": 1,
+      "explanation": "El temario señala que aplicaciones como Mindmanager, Mindmeister o XMind facilitan la creación de mapas mentales, muy útiles para estructurar el conocimiento y planificar proyectos de aprendizaje."
+    },
+    {
+      "question": "Según el temario, ¿cuál de las siguientes NO se menciona como una característica de los empleados resilientes?",
+      "options": ["Optimismo realista", "Autoconciencia", "Perfeccionismo", "Proactividad"],
+      "correct": 2,
+      "explanation": "El temario enumera como características de los empleados resilientes el optimismo realista, la autoconciencia, el control emocional, la proactividad, las redes de apoyo y la flexibilidad; el perfeccionismo no aparece entre ellas."
+    },
+    {
+      "question": "Según el temario, ¿cómo se denomina la herramienta estratégica que ayuda a los profesionales a estructurar y dirigir su crecimiento y evolución en el ámbito laboral?",
+      "options": ["El análisis DAFO", "El Entorno Personal de Aprendizaje (EPA)", "La identidad 2.0", "El Plan de Desarrollo Individual (PDI)"],
+      "correct": 3,
+      "explanation": "El temario define el Plan de Desarrollo Individual (PDI) como una herramienta estratégica que ayuda a los profesionales a estructurar y dirigir su crecimiento y evolución en el ámbito laboral."
+    },
+    {
+      "question": "Según el temario, ¿qué suceso aceleró la adopción del trabajo remoto y flexible?",
+      "options": ["La pandemia de COVID-19", "La Declaración de Bolonia", "La Ley Orgánica 3/2022", "El Real Decreto 87/2025"],
+      "correct": 0,
+      "explanation": "El temario indica que la pandemia de COVID-19 aceleró la adopción del trabajo remoto (teletrabajo) y flexible, dando lugar a opciones híbridas de trabajo."
+    },
+    {
+      "question": "Según el temario, ¿qué aplicaciones se citan como ejemplo para el aprendizaje de idiomas?",
+      "options": ["OneNote y Evernote", "Duolingo y Babbel", "Audible y Spotify", "Medium y LinkedIn"],
+      "correct": 1,
+      "explanation": "El temario cita aplicaciones como Duolingo y Babbel, diseñadas para el aprendizaje de idiomas, que proporcionan lecciones interactivas para mejorar y adquirir nuevas competencias lingüísticas."
+    },
+    {
+      "question": "Según la figura resumen del temario, ¿cuántos pasos recoge el proceso de elaboración de un Plan de Desarrollo Individual (PDI)?",
+      "options": ["4 pasos", "5 pasos", "6 pasos", "8 pasos"],
+      "correct": 2,
+      "explanation": "El temario recoge, en su figura resumen, los pasos de evaluación introspectiva, establecer objetivos, diseñar estrategias de aprendizaje, establecer un cronograma, evaluar el progreso y realizar cambios si fuera necesario, es decir, 6 pasos."
+    },
+    {
+      "question": "Según el temario, ¿qué plataforma se cita como ejemplo para mostrar las habilidades, experiencias y logros profesionales?",
+      "options": ["Spotify", "OneDrive", "LinkedIn", "XMind"],
+      "correct": 3,
+      "explanation": "El temario señala que plataformas como LinkedIn permiten a los profesionales mostrar sus habilidades, experiencias y logros, siendo de gran ayuda para destacar en el mercado laboral."
+    }
+  ],
+  "_sources": {
+    "s1": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 4",
+    "s2": "U9 Aprendizaje autónomo y herramientas digitales.pdf, pp. 4-5",
+    "s3": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 5",
+    "s4": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 6",
+    "s5": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 6",
+    "s6": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 7",
+    "s7": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 8",
+    "s8": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 9",
+    "s9": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 10",
+    "s10": "U9 Aprendizaje autónomo y herramientas digitales.pdf, pp. 10-11",
+    "s11": "U9 Aprendizaje autónomo y herramientas digitales.pdf, pp. 12-13",
+    "s12": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 14",
+    "s13": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 14",
+    "s14": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 15",
+    "s15": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 15",
+    "s16": "U9 Aprendizaje autónomo y herramientas digitales.pdf, p. 16"
+  }
+}

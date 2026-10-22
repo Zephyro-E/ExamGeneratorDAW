@@ -1,0 +1,180 @@
+{
+  "subject": "si",
+  "unit": 0,
+  "title": "Introducción a la asignatura",
+  "intro": "La Unidad 0 presenta la asignatura de Sistemas informáticos: qué es un sistema informático y de qué elementos se compone, qué es un sistema operativo y qué funciones realiza, y qué herramientas de virtualización se van a usar a lo largo del curso para practicar con sistemas operativos reales sin poner en riesgo el ordenador del estudiante.",
+  "objectives": [
+    "Comprender qué es un sistema informático y los elementos que lo componen: hardware, software y usuarios.",
+    "Entender qué es un sistema operativo y su papel como intermediario entre el hardware y las aplicaciones.",
+    "Conocer las principales funciones de gestión que realiza un sistema operativo.",
+    "Identificar las herramientas de virtualización que se usarán durante el curso, en especial VirtualBox.",
+    "Aprender a activar la virtualización en la BIOS y a añadir una imagen ISO a una máquina virtual."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "¿Qué es un sistema informático?",
+      "short": "Sistema informático",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Un sistema informático es una serie de elementos que funcionan de forma coordinada para permitir la gestión automática de la información: recibe datos, los procesa, los almacena y genera resultados útiles para los usuarios. Está presente en casi todos los aspectos de la vida cotidiana, desde un ordenador personal hasta un servidor con grandes volúmenes de información de empresas y organismos públicos. A lo largo de la historia de la informática, los sistemas informáticos han avanzado de forma exponencial: hoy existen sistemas muy diversos, desde ordenadores personales hasta sistemas integrados en teléfonos móviles o coches."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Parte física", "title": "Hardware", "desc": "Todos los dispositivos electrónicos y mecánicos que intervienen en el funcionamiento del sistema: procesador, memoria RAM, disco duro o periféricos como teclado, ratón o impresora. Sin él no habría soporte físico sobre el que ejecutar las instrucciones del sistema operativo." },
+            { "kicker": "Parte lógica", "title": "Software", "desc": "Los programas y sistemas operativos que permiten que el hardware realice tareas concretas: desde el propio sistema operativo hasta aplicaciones de uso diario como navegadores web o editores de texto. Es un puente entre la máquina y el usuario." },
+            { "kicker": "Personas", "title": "Usuarios", "desc": "Las personas que interactúan con el sistema informático: usuarios finales sin conocimiento informático avanzado y usuarios con conocimiento técnico, como administradores o programadores." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "¿Qué es un sistema operativo?",
+      "short": "Sistema operativo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El sistema operativo es uno de los componentes más importantes de cualquier sistema informático: un conjunto de programas que actúan como intermediarios entre el hardware y las aplicaciones que usa el usuario. Sin él, el hardware no podría reaccionar ante las órdenes del usuario ni ejecutar tareas. Hablar del sistema operativo es similar a hablar de un director de orquesta, encargado de coordinar el funcionamiento de todos los elementos del sistema, todo ello en segundo plano para que el usuario no tenga que preocuparse de los detalles técnicos. En el ámbito de los ordenadores, los sistemas operativos más usados son Microsoft Windows, GNU/Linux y macOS; en dispositivos móviles, el mercado lo ocupan sobre todo Android e iOS."
+        },
+        {
+          "type": "table",
+          "headers": ["Función", "Descripción"],
+          "rows": [
+            ["Gestión de procesos", "Arranca, pausa, reanuda y finaliza los programas en ejecución, garantizando que cada uno tenga acceso a los recursos necesarios y evitando conflictos entre ellos."],
+            ["Gestión de la memoria", "Organiza la memoria RAM entre todos los procesos que se ejecutan de manera simultánea, evitando que se sobrepasen los límites de recursos."],
+            ["Gestión de archivos y almacenamiento", "Distribuye el almacenamiento en discos duros y otros dispositivos, permitiendo al usuario crear, leer, modificar y eliminar ficheros y carpetas."],
+            ["Gestión de dispositivos", "Controla todos los componentes físicos del ordenador mediante controladores, también llamados drivers."],
+            ["Gestión de usuarios y seguridad", "Protege el sistema de accesos no autorizados, permite la creación de cuentas con distintos permisos y garantiza la integridad de los datos."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "Herramientas a lo largo del curso",
+      "short": "Herramientas curso",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A lo largo del curso los alumnos van a usar una serie de herramientas prácticas que les van a permitir experimentar y aprender de forma activa los conceptos base de los sistemas informáticos. Estas herramientas se basan principalmente en la virtualización de sistemas operativos y en la manipulación de entornos simulados, lo que permite trabajar sin poner en riesgo el ordenador real del estudiante. La herramienta que se va a usar de manera casi única es VirtualBox."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            {
+              "title": "VirtualBox: qué es y para qué sirve",
+              "content": "VirtualBox es un software de virtualización totalmente gratuito y de código abierto, desarrollado por Oracle. Permite ejecutar uno o varios sistemas operativos de manera aislada dentro de otro sistema operativo anfitrión, es decir, permite la creación de máquinas virtuales. Durante el curso se va a pedir a los alumnos que instalen dentro de estas máquinas tanto Windows 10 como Debian u otro sistema basado en el mismo, para poder practicar lo que se enseña en las unidades didácticas."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Para descargar VirtualBox hay que acceder a la página oficial, https://www.virtualbox.org/wiki/Downloads, y descargar la versión indicada para el sistema operativo propio."
+        },
+        {
+          "type": "chips",
+          "items": ["Existen distintas versiones según el sistema operativo", "Cada versión puede tener un paquete de extensiones distinto", "Los equipos Apple con chip M1 tienen una versión distinta que no suele funcionar"]
+        },
+        {
+          "type": "text",
+          "content": "Virtualización activa. La mayoría de los equipos vienen con la virtualización desactivada. Esto es un problema porque el sistema operativo no detecta esta posibilidad y la máquina virtual dará un error indicando que está Abortada. Para activarla hay que acceder a la BIOS del equipo y habilitar AMD-V si el procesador es AMD, o VT-X si es Intel. No existe un término común para acceder a la BIOS, por lo que hay que consultar las especificaciones del fabricante; eso sí, siempre hay que entrar antes de que el equipo arranque."
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: muchos ordenadores, al mostrar la primera pantalla con el logo del fabricante, indican la secuencia de teclas que hay que pulsar para acceder a la BIOS; las más comunes son F2, F11 y Supr."
+        },
+        {
+          "type": "text",
+          "content": "Descargar imágenes ISO. Una imagen ISO es un fichero .iso que contiene la imagen de instalación de un sistema operativo, es decir, los ficheros necesarios para instalarlo. Al crear una máquina virtual se puede elegir el sistema operativo solo para adecuar las características de la máquina, pero esto no crea el sistema por sí solo: hay que añadirle la imagen ISO correspondiente. Para Windows 10 u 11 hay que acceder a la página oficial de descargas de Microsoft; para las distribuciones de Debian, a la página oficial de Debian, donde basta con descargar una imagen de instalación completa."
+        },
+        {
+          "type": "table",
+          "headers": ["Paso", "Acción"],
+          "rows": [
+            ["1", "Abrir VirtualBox, seleccionar la máquina creada y entrar en Configuración…"],
+            ["2", "Seleccionar la pestaña Almacenamiento."],
+            ["3", "En el controlador IDE, pulsar el símbolo en forma de disco para añadir una unidad óptica."],
+            ["4", "Elegir la opción Añadir: el sistema se explorará automáticamente hasta localizar el fichero ISO descargado."],
+            ["5", "Una vez introducido el fichero, aparecerá en la unidad óptica; al iniciar la máquina comenzará la pantalla de instalación."]
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Sistema informático", "def": "Serie de elementos que funcionan de forma coordinada para permitir la gestión automática de la información: recibe datos, los procesa, los almacena y genera resultados útiles para el usuario." },
+    { "term": "Hardware", "def": "Parte física de un sistema informático: los dispositivos electrónicos y mecánicos que intervienen en su funcionamiento, como el procesador, la memoria RAM, el disco duro o los periféricos." },
+    { "term": "Software", "def": "Parte intangible del ordenador, formada por los programas y sistemas operativos que permiten que el hardware realice tareas concretas; actúa como puente entre la máquina y el usuario." },
+    { "term": "Sistema operativo", "def": "Conjunto de programas que actúan como intermediarios entre el hardware y las aplicaciones del usuario, coordinando el funcionamiento de todos los elementos del sistema." },
+    { "term": "Driver", "def": "Controlador mediante el cual el sistema operativo gestiona un componente físico concreto del ordenador." },
+    { "term": "Virtualización", "def": "Técnica que permite ejecutar uno o varios sistemas operativos de manera aislada dentro de otro sistema operativo anfitrión." },
+    { "term": "Máquina virtual", "def": "Sistema operativo que se ejecuta de forma aislada dentro de otro sistema operativo anfitrión, creado mediante un software de virtualización como VirtualBox." },
+    { "term": "VirtualBox", "def": "Software de virtualización totalmente gratuito y de código abierto, desarrollado por Oracle, que permite crear máquinas virtuales." },
+    { "term": "Imagen ISO", "def": "Fichero .iso que contiene la imagen de instalación de un sistema operativo, con los ficheros necesarios para instalarlo." },
+    { "term": "BIOS", "def": "Sistema al que hay que acceder antes de que arranque el equipo para, entre otras cosas, activar la virtualización: AMD-V en procesadores AMD, VT-X en procesadores Intel." }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué tres elementos componen principalmente un sistema informático, según el temario?",
+      "options": ["Software, red y almacenamiento", "Hardware, software y usuarios", "CPU, memoria RAM y disco duro", "Sistema operativo, aplicaciones y drivers"],
+      "correct": 1,
+      "explanation": "El temario indica que un sistema informático se compone principalmente de tres elementos: hardware, software y los usuarios que hacen uso de estos."
+    },
+    {
+      "question": "Según el temario, ¿cómo se define el software?",
+      "options": ["La parte física del sistema, como el procesador o la memoria RAM", "El conjunto de personas que interactúan con el sistema", "La parte intangible del ordenador, un puente entre la máquina y el usuario", "El conjunto de periféricos como teclado, ratón o impresora"],
+      "correct": 2,
+      "explanation": "El temario define el software como la parte intangible del ordenador, formada por programas y sistemas operativos, y lo describe como un puente entre la máquina y el usuario."
+    },
+    {
+      "question": "¿Con qué figura compara el temario al sistema operativo para explicar su función coordinadora?",
+      "options": ["Un director de orquesta", "Un traductor simultáneo", "Un bibliotecario", "Un árbitro deportivo"],
+      "correct": 0,
+      "explanation": "El temario dice que hablar del sistema operativo es similar a hablar de un director de orquesta, encargado de coordinar el funcionamiento de todos los elementos del sistema."
+    },
+    {
+      "question": "¿Cuál de las siguientes NO aparece en el temario como una de las funciones de gestión de un sistema operativo?",
+      "options": ["Gestión de procesos", "Gestión de la memoria", "Gestión de dispositivos", "Gestión de copias de seguridad en la nube"],
+      "correct": 3,
+      "explanation": "El temario agrupa las funciones del sistema operativo en gestión de procesos, de la memoria, de archivos y almacenamiento, de dispositivos, y de usuarios y seguridad. No menciona una gestión de copias de seguridad en la nube."
+    },
+    {
+      "question": "¿Qué características tiene VirtualBox, el software que se va a usar de manera casi única durante el curso?",
+      "options": ["Es de pago y exclusivo para Windows", "Es propietario de Microsoft y solo virtualiza Linux", "Es gratuito, de código abierto y fue desarrollado por Oracle", "Es un sistema operativo móvil"],
+      "correct": 2,
+      "explanation": "El temario describe VirtualBox como un software de virtualización totalmente gratuito y de código abierto, desarrollado por Oracle."
+    },
+    {
+      "question": "Para activar la virtualización en un equipo con procesador Intel, ¿qué opción hay que habilitar en la BIOS?",
+      "options": ["AMD-V", "VT-X", "Secure Boot", "Fast Boot"],
+      "correct": 1,
+      "explanation": "El temario indica que hay que activar AMD-V si el procesador es AMD, o VT-X si el procesador es Intel."
+    },
+    {
+      "question": "¿Qué es, según el temario, una imagen ISO?",
+      "options": ["Un fichero .iso que contiene la imagen de instalación de un sistema operativo", "El controlador que gestiona los dispositivos de almacenamiento", "El nombre que recibe una máquina virtual sin sistema operativo", "Un paquete de extensiones de VirtualBox"],
+      "correct": 0,
+      "explanation": "El temario define la imagen ISO como un fichero .iso que contiene la imagen de instalación de un sistema operativo, es decir, los ficheros necesarios para su instalación."
+    },
+    {
+      "question": "¿Qué sistemas operativos se va a pedir a los alumnos instalar dentro de las máquinas virtuales durante el curso?",
+      "options": ["Ubuntu y macOS", "Windows 11 y Fedora", "Red Hat y Windows Server", "Windows 10 y Debian (u otro sistema basado en este)"],
+      "correct": 3,
+      "explanation": "El temario indica que durante el curso se va a pedir a los alumnos que instalen dentro de las máquinas virtuales tanto Windows 10 como Debian u otro sistema basado en el mismo."
+    },
+    {
+      "question": "Según la nota del temario, ¿cuáles son las teclas más comunes para acceder a la BIOS al arrancar el equipo?",
+      "options": ["Ctrl, Alt y Supr", "Tab, Esc y Enter", "F2, F11 y Supr", "F5, F8 y F12"],
+      "correct": 2,
+      "explanation": "La nota del temario señala que muchos ordenadores indican en la pantalla inicial la secuencia de teclas para acceder a la BIOS, siendo las más comunes F2, F11 y Supr."
+    }
+  ],
+  "_sources": {
+    "s1": "U0 Introducción a la asignatura.pdf pp. 3",
+    "s2": "U0 Introducción a la asignatura.pdf pp. 4",
+    "s3": "U0 Introducción a la asignatura.pdf pp. 5-7"
+  }
+}

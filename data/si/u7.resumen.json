@@ -1,0 +1,449 @@
+{
+  "subject": "si",
+  "unit": 7,
+  "title": "Explotación de aplicaciones informáticas de propósito general",
+  "intro": "Un sistema informático se usa principalmente para hacer funcionar las distintas aplicaciones que contiene, como las hojas de cálculo o el software base del sistema, como la calculadora. Las aplicaciones especifican unos requisitos necesarios para su funcionamiento mínimo en cuanto a hardware y sistema operativo, y se pueden clasificar según su licencia o según su propósito. Las aplicaciones más usadas y conocidas son las ofimáticas, destinadas a la elaboración de textos, los cálculos en tablas, la creación y gestión de bases de datos y las presentaciones. Cuando los sistemas están en red, también se emplean habitualmente herramientas que usan los servicios de Internet más conocidos, como la mensajería instantánea, el almacenamiento en la nube, la transferencia de ficheros y el correo electrónico. En los sistemas operativos existe además un software de base que, por lo general, se usa para la optimización y administración del sistema. Por último, en esta unidad se tratan también la clonación de equipos y las copias de seguridad como tareas necesarias para un correcto mantenimiento del sistema.",
+  "objectives": [
+    "Sabremos clasificar el software en función de su licencia y propósito.",
+    "Podremos diferenciar entre requisitos de software mínimos y recomendados.",
+    "Seremos capaces de elaborar documentación haciendo uso y valorando diferentes aplicaciones ofimáticas de propósito general.",
+    "Podremos utilizar diferentes herramientas de Internet.",
+    "Sabremos hacer uso de diferentes utilidades de propósito general."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "7.1. Tipos de software",
+      "short": "Tipos de software",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Desde los inicios de la informática había muchos problemas con la autoría, el uso y la distribución de software, por lo que se fue desarrollando un sistema de licencias. Hoy en día hay empresas específicas dedicadas al correcto cumplimiento de las normas establecidas. Los diferentes tipos de software y licencias se verán de manera más profunda en el módulo dedicado a sistemas de esta misma asignatura."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "7.1.1. Clasificación por licencia",
+      "short": "Por licencia",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El uso de contenidos digitales en Internet está regulado por las leyes de propiedad intelectual. Estas normas establecen los derechos de los autores sobre sus obras y las condiciones en las que pueden ser utilizadas por otros usuarios. A continuación, las diferencias entre los tres tipos de derechos de autor:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Copyright", "content": "Se define como un conjunto de normas donde todos los derechos de la obra son del propietario de esta. No puede ser utilizada ni modificada sin permiso. Este modelo reserva todos los derechos de explotación de la obra a su autor o propietario. Con el paso del tiempo los derechos de dicha obra pueden pasar a ser de dominio público. Hay que tener en cuenta dos aspectos: registrar una obra no es obligatorio, ya que los derechos de autor se adquieren automáticamente en el momento de su creación; e incluso si una obra no incluye un aviso legal o el símbolo propio, sigue estando protegida por derechos de autor." },
+            { "title": "Copyleft", "content": "Es el tipo de licencia que garantiza el derecho a cualquier usuario de utilizar, modificar y redistribuir una obra. Deben mantenerse siempre las mismas condiciones de utilización y difusión. Puede ser desde un programa informático a una obra de arte." },
+            { "title": "Creative Commons", "content": "Constituyen un conjunto de licencias que permite a los autores decidir qué derechos desean ceder a otros usuarios y cuáles desean mantener. Estas licencias son gratuitas. Al igual que el Copyright, su registro no es obligatorio." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "7.1.2. Clasificación por propósito",
+      "short": "Por propósito",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Como indica su nombre, son aplicaciones que ofrecen funciones de uso general y muy extendidas entre los usuarios. Estas aplicaciones se diferencian de otras diseñadas para realizar tareas específicas en determinados ámbitos o entornos profesionales. Las aplicaciones más comunes de este tipo de software son:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Aplicaciones ofimáticas", "content": "Hojas de cálculo, editores de presentaciones, gestores de bases de datos y procesadores de texto." },
+            { "title": "Productividad y negocios", "content": "Agendas de contactos, calculadoras y utilidades de contabilidad." },
+            { "title": "Educación", "content": "Enciclopedias y diccionarios." },
+            { "title": "Multimedia", "content": "Reproductores y creación de vídeo." }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": ["Juegos", "Navegadores", "Aplicaciones P2P", "Antimalware", "Imagen y diseño", "Programación"]
+        },
+        {
+          "type": "text",
+          "content": "También existen gran cantidad de aplicaciones específicas diseñadas para ámbitos profesionales, como las aplicaciones de contabilidad y facturación, las aplicaciones para la gestión de almacén, las aplicaciones médicas, las aplicaciones para el desarrollo de programas informáticos, las aplicaciones de dibujo técnico y las aplicaciones dedicadas a la ingeniería."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "7.2. Requisitos mínimos y recomendados",
+      "short": "Requisitos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando queremos usar una aplicación informática, debemos tener en cuenta que existen una serie de requisitos mínimos imprescindibles para que una aplicación pueda ejecutarse. Estos requisitos son una serie de dispositivos hardware mínimos y de características del sistema que el ordenador debe tener para que se pueda ejecutar mínimamente el aplicativo. Luego de esto, existen los requisitos recomendados, que establecen los dispositivos y características necesarios para un óptimo funcionamiento de la aplicación. Por ejemplo, si vamos a la página oficial de Microsoft, los requisitos de Windows 11 son los siguientes:"
+        },
+        {
+          "type": "table",
+          "headers": ["Requisito", "Especificación"],
+          "rows": [
+            ["Procesador", "1 giga Hertz (GHz) o más rápido con 2 o más núcleos en un procesador de 64 bits compatible o sistema en un chip (SoC)."],
+            ["RAM", "4 gigabytes (GB)."],
+            ["Almacenamiento", "Dispositivo de almacenamiento de 64 GB o más."],
+            ["Firmware del sistema", "UEFI, compatible con Arranque seguro."],
+            ["TPM", "Módulo de plataforma segura (TPM) versión 2.0."],
+            ["Tarjeta gráfica", "Compatible con DirectX 12 o posterior con controlador WDDM 2.0."],
+            ["Pantalla", "Pantalla de alta definición (720p) de más de 9 pulgadas en diagonal, con canal de 8 bits por color."],
+            ["Conexión a Internet y cuenta de Microsoft", "Windows 11 Home requiere conexión a Internet y una cuenta de Microsoft."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Por otro lado, los requisitos de una aplicación de redes como Cisco Packet Tracer, según su página oficial, son los siguientes:"
+        },
+        {
+          "type": "code",
+          "content": "R. Para instalar y ejecutar correctamente Cisco Packet Tracer 7.2.2, deben cumplirse los siguientes requisitos del sistema:\n\nCisco Packet Tracer 7.2.2 (64 bits):\no Computadora con uno de los siguientes sistemas operativos: Microsoft Windows 7, 8.1, 10 (64 bits), MacOS 10.11 a 10.15 y Ubuntu 16.04 LTS (64 bits)\no CPU x86 compatible\no 4 GB de RAM libre\no 1,4 GB de espacio en disco libre\n\nCisco Packet Tracer 7.2.2 (32 bits):\no Computadora con uno de los siguientes sistemas operativos: Microsoft Windows 8.1, 10 (32 bits)\no CPU x86 compatible\no 2 GB de RAM libre\no 1,4 GB de espacio en disco libre"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "7.3. Herramientas ofimáticas",
+      "short": "Ofimática",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Hoy en día existen infinidad de tipos de aplicaciones dedicadas a funciones más generales que están presentes en ordenadores de entorno doméstico. Las más relevantes son las siguientes:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Procesadores de texto", "desc": "Permiten crear y manipular documentos de texto, ajustando el formato del texto e incorporando gráficos u otros elementos. Utilizan el sistema WYSIWYG (What You See Is What You Get), de forma que el documento se muestra en pantalla de forma muy similar a como se verá al imprimirlo. Un ejemplo es Microsoft Word." },
+            { "title": "Hojas de cálculo", "desc": "Permiten realizar cálculos más o menos complejos. Una de sus características más importantes es la actualización automática de los cálculos cuando se modifican los datos de partida. El claro ejemplo es Microsoft Excel." },
+            { "title": "Bases de datos", "desc": "Son herramientas para almacenar, ordenar y consultar información de forma muy eficiente. Un ejemplo de aplicación para gestionar bases de datos en entornos ofimáticos es Microsoft Access." },
+            { "title": "Manipulación de gráficos e imágenes", "desc": "Permiten editar y retocar imágenes y gráficos aplicando diferentes modificaciones sobre ellos. Un ejemplo de este tipo de aplicación sería Photoshop." },
+            { "title": "Presentaciones gráficas", "desc": "Es un conjunto de gráficos, imágenes y textos destinados a presentar de forma esquemática una cuestión en concreto. Por ejemplo, Microsfot PowerPoint." },
+            { "title": "Clientes de correo", "desc": "Permiten redactar mensajes de correo electrónico para su envío y recepción, así como almacenar los correos electrónicos entrantes junto a sus archivos. Uno de los más utilizados es Microsoft Outlook." },
+            { "title": "Agendas electrónicas", "desc": "Son útiles para gestionar citas, reuniones y tareas. La mayoría de las veces viene integrada en el propio cliente de correo o en el sistema operativo." },
+            { "title": "Otras aplicaciones ofimáticas", "desc": "Son menos usadas y de menor relevancia, como las calculadoras, las herramientas de reconocimiento facial y del habla, etc." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: en la tarjeta de Presentaciones gráficas el temario escribe \"Microsfot PowerPoint\" como ejemplo; el nombre correcto del programa es Microsoft PowerPoint."
+        },
+        {
+          "type": "text",
+          "content": "También existen gran cantidad de aplicaciones específicas diseñadas para ámbitos profesionales, como aplicaciones de contabilidad y facturación, aplicaciones para la gestión de almacén, aplicaciones médicas, aplicaciones para el desarrollo de programas informáticos, aplicaciones de dibujo técnico y aplicaciones dedicadas a la ingeniería."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "7.4. Herramientas de Internet",
+      "short": "Internet",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Internet está estrechamente relacionado con el uso de diferentes servicios digitales, como se ha mencionado en la introducción del tema. A continuación se repasan los servicios más usados."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "7.4.1. Correo electrónico",
+      "short": "Correo electrónico",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Uno de los servicios más utilizados de Internet, el correo electrónico, también conocido como e-mail, permite enviar y recibir mensajes a través de servidores de correo electrónico. Los protocolos que usan estos servidores son los siguientes:"
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "SMTP (Simple Mail Transfer Protocol)", "def": "Protocolo utilizado para enviar correos electrónicos desde el cliente al servidor o entre diferentes servidores de correo. Su función principal es el envío de mensajes entre servidores de correo electrónico." },
+            { "term": "POP3", "def": "Protocolo usado para acceder a los servidores de correo y descargar en el cliente los correos que se almacenan en dicho servidor." },
+            { "term": "IMAP4", "def": "Protocolo que también permite acceder al correo almacenado en el servidor, pero que permite gestionar los mensajes directamente en el servidor, manteniendo los correos sincronizados entre el servidor y el cliente, mientras que en POP3 normalmente se eliminan del servidor tras su descarga." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Dependiendo de su acceso, los tipos de gestores de correo son los siguientes:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Basados en aplicación", "desc": "Son programas instalados en el sistema que permiten gestionar el correo electrónico. Un ejemplo sería Microsoft Outlook." },
+            { "title": "Basados en web", "desc": "Es el llamado webmail. Son las páginas web que dan acceso al correo electrónico para verlo desde una interfaz web. Un ejemplo sería Outlook.com o Gmail." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "7.4.2. Mensajería instantánea",
+      "short": "Mensajería instant.",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las aplicaciones de mensajería instantánea permiten que se envíe distinta información, como pueden ser imágenes, vídeo o texto, en tiempo real a través de una red de comunicación. Este tipo de tecnología, que está en constante crecimiento, utiliza diferentes protocolos de comunicación para gestionar el envío y recepción de mensajes y se suele usar también a través de aplicaciones que funcionan como clientes del servicio. Cuando el usuario se conecta al servidor mediante la aplicación en cuestión, el sistema suele mostrar una lista de contactos desde la que se puede seleccionar a quién se desea enviar el mensaje o la información."
+        },
+        {
+          "type": "chips",
+          "items": ["Teams", "Telegram", "WhatsApp", "WeChat", "Skype", "Messenger", "Snapchat"]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Según el tipo de comunicación", "content": "Síncronos: la comunicación se produce en tiempo real cuando ambos usuarios están conectados simultáneamente. Asíncronos: cuando accedemos al sistema recibimos los mensajes que se han quedado almacenados cuando no hemos estado conectados al sistema." },
+            { "title": "Dependiendo del tipo de información transmitida", "content": "Por texto, por voz, por vídeo o mixtos." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "7.4.3. Transferencia de ficheros",
+      "short": "Transf. de ficheros",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para transferir archivos entre sistemas se utilizan diferentes protocolos, entre los que destaca el protocolo FTP (File Transfer Protocol). También existen servicios de almacenamiento y transferencia de archivos en la nube, como MEGA, Google Drive o Dropbox. En este ámbito también nos encontramos con las redes P2P, Peer to Peer, que trabajan con la compartición de ficheros de un equipo a otro, sin necesidad de un servidor central que almacene los archivos. Las principales características de este tipo de redes son:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Escalabilidad", "desc": "Se pueden incorporar de manera sencilla más nodos en una de estas redes, lo que mejora el rendimiento y la eficiencia del sistema." },
+            { "title": "Anonimato", "desc": "En algunos casos los sistemas pueden ofrecer cierto grado de anonimato o privacidad entre los usuarios, ya que la información se encuentra restringida para mostrar solo lo necesario para establecer la comunicación." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Descentralización: casi todas estas redes se encuentran descentralizadas, pero tenemos distintos tipos de descentralización:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Descentralizada", "content": "Los recursos se encuentran distribuidos a todos los nodos de la red." },
+            { "title": "Centralizada", "content": "Todo el tráfico de estas redes pasa por un único servidor central que almacenará los contenidos y gestionará la red y sus recursos." },
+            { "title": "Híbrida", "content": "Es una mezcla de las dos anteriores: hay ciertos nodos que actúan como servidores que se encargan de controlar la red, pero no almacenan ni distribuyen los contenidos." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Estas redes, por sus características, también son usadas en otros ámbitos, como puede ser la investigación científica, la telefonía VoIP, para la compartición de recursos, etc."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "7.5. Software antimalware",
+      "short": "Antimalware",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Muchos usuarios no tienen conocimientos suficientes de informática como para detectar un malware hasta que el daño ya está hecho. Por esto es importante que se tenga instalado un antimalware o antivirus medianamente eficiente en los equipos. Hay tres cosas que cualquier antivirus debe cumplir para que lo dejemos instalado en un equipo:"
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Que consuma la mínima memoria posible", "desc": "Si el antivirus consume una elevada carga de memoria nos ralentizará el equipo, por lo que su efecto será contraproducente." },
+            { "title": "Que consuma el mínimo de CPU", "desc": "Nos sucede lo mismo que con la memoria." },
+            { "title": "Que se actualice de manera frecuente", "desc": "Con esto no nos referimos a una subida de versión, que también, sino a actualizaciones en sus bases de datos frente a posibles ataques o infecciones." }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": ["Prevención de la infección", "Análisis del equipo", "Detección de virus", "Eliminación/cuarentena de amenazas"]
+        },
+        {
+          "type": "text",
+          "content": "Dependiendo del nivel de seguridad que necesitemos elegiremos un tipo u otro de antivirus. Lógicamente, no necesitará un antivirus igual de potente un equipo doméstico que una organización entera."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "7.6.1. Clonaciones",
+      "short": "Clonaciones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La clonación de un equipo consiste en crear una copia exacta de la información almacenada en sus discos duros o unidades de almacenamiento. Cada unidad puede estar formada por distintas particiones, entre las que estarán las de arranque y las del sistema. Cuando usemos una herramienta de clonación, esta se puede usar para clonar el disco al completo o para clonar solo una o algunas particiones del disco: si clonamos un disco completo en otro, los discos serán exactamente iguales, mientras que si se hace la clonación por particiones puede que no se copie el cargador de arranque ni las particiones necesarias para iniciar el sistema. Además, existen otros dos tipos de clonación: la clonación directa, donde la información se copia de un disco duro a otro de forma directa, y la clonación mediante la creación de una imagen del sistema, que contiene una copia exacta del contenido del disco o de sus particiones y que es una réplica exacta de nuestro sistema; esto se traduce en que, cuando se restaura la imagen en otro equipo, el nuevo sistema será idéntico al anterior."
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: si queremos clonar un equipo con un sistema no instalado, se puede copiar el disco o las particiones. Si el disco sí tiene un sistema instalado, deberíamos clonar el disco al completo."
+        },
+        {
+          "type": "text",
+          "content": "Existen diferentes herramientas y métodos para realizar la clonación de discos. Muchas utilidades muy buenas son de pago; en este caso se estudia Clonezilla, una herramienta de código abierto ampliamente utilizada."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Secure Boot", "content": "Con el nacimiento de Windows 8, los sistemas de Microsoft decidieron apostar por la seguridad intentando deshabilitar la opción de instalar software sin firmar o que no esté certificado por el fabricante, dado que podrían ejecutarse programas maliciosos durante el proceso de arranque del sistema. Para mejorar la seguridad del arranque se introdujo Secure Boot, que es una característica de seguridad del firmware UEFI que impide arrancar sistemas operativos o software que no estén firmados digitalmente. Para desactivar Secure Boot hay que hacerlo desde el panel de control de la BIOS, con dos opciones que dependerán del fabricante de la BIOS: desactivar solamente Secure Boot, o activar el modo Legacy Boot o CSM (dependiendo del firmware). Desactivando Secure Boot conseguimos que se pueda instalar cualquier otro sistema en el mismo equipo." },
+            { "title": "Fast Boot", "content": "En casi todos los sistemas Windows modernos suele estar activada la opción de Fast Boot o Inicio rápido para mejorar el tiempo de inicio del sistema. Esta implementación es bastante buena, pero al iniciarse el sistema tan rápido se puede dificultar el acceso al firmware o al gestor de arranque. Para desactivarlo: nos dirigimos al Panel de Control; dentro de él buscamos Opciones de energía; en el margen derecho de Opciones de energía seleccionamos Elegir el comportamiento de los botones de inicio/apagado; en la pantalla de Configuración del sistema aparecerá la opción de Fast Boot habilitada (bajo el nombre Activar inicio rápido, dentro de Configuración de apagado), que deshabilitamos; hecho esto, ya podríamos iniciar la BIOS sin problema u otro sistema operativo." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Creación de un USB arrancable con Rufus: para poder hacer que un USB sea booteable, es decir, pueda funcionar como arranque de un equipo, debemos insertar en él una imagen de un sistema o de un inicio con alguna aplicación externa especial para este cometido; en este caso se usa Rufus."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Instalación de Rufus", "content": "Se descarga la última versión de Rufus desde su web (en el ejemplo del temario, la versión 3.17). Una vez descargado es un ejecutable que se inicia al momento y puede solicitar permisos de administrador." },
+            { "title": "Creación de la imagen con Rufus", "content": "Una vez que tenemos Rufus instalado, tendremos que seleccionar la imagen y el dispositivo donde se va a grabar. Cuando esto haya terminado se nos marcará como completado y se podrá usar el USB arrancable (en el ejemplo del temario, se graba una imagen de Clonezilla)." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Arrancar Clonezilla desde el USB: una vez que tenemos ya el USB preparado, se procede a ejecutarlo con Clonezilla, un software usado para realizar clonaciones de unidades de almacenamiento. Al iniciar Clonezilla se muestra una pantalla en la que se puede seleccionar el entorno que se desea utilizar. En las siguientes pantallas se pide el idioma y la distribución de teclado que se quiere usar (normalmente se elige el teclado por defecto asociado al idioma), y a continuación se presenta la opción de iniciar Clonezilla o de ejecutar un shell de comandos, debiendo elegirse la primera."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Device-image (Dispositivo-imagen)", "content": "Se crea una imagen del disco. Conviene elegir esta opción si se desea almacenar la copia para utilizarla en varios equipos, conservando la imagen creada." },
+            { "title": "Device-device (Dispositivo-dispositivo)", "content": "Se clona la información de un disco a otro. Conviene elegir esta opción si lo que se quiere es realizar una clonación puntual." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Si queremos hacer una imagen del sistema, Clonezilla da las siguientes opciones de almacenamiento: en un disco local, en un servidor externo al que se conectará por SSH, en un servidor Samba o algún recurso compartido de Windows, en un servidor NFS, u otras opciones."
+        },
+        {
+          "type": "text",
+          "content": "Si seleccionamos la opción de crear una clonación de disco a disco, el proceso sería el siguiente: 1) seleccionar el modo de ejecución de Clonezilla (en el ejemplo del temario, el modo experto); 2) seleccionar si se hace de un disco local a otro o de una partición en concreto a otra (en el ejemplo, los discos completos); 3) seleccionar el disco de origen del que queremos que se haga la copia e, inmediatamente después, el disco donde se copiarán los datos, teniendo en cuenta que los discos siguen la nomenclatura de Unix (sda, sdb, etc.) y que el disco de destino debe tener suficiente espacio para almacenar todos los datos del disco de origen; 4) las opciones relacionadas con el arranque y el sistema de archivos pueden dejarse con la configuración predeterminada; 5) por último, elegir si revisar o no el sistema de ficheros antes de la clonación (y, en caso afirmativo, repararlo si se muestra error, de manera interactiva o automática), y seleccionar qué hacer una vez completada la clonación (por ejemplo, reiniciar o apagar el equipo)."
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: Clonezilla permite el cifrado de las imágenes del disco para que sean protegidas contra cualquier acceso no deseado."
+        },
+        {
+          "type": "text",
+          "content": "Una vez terminada la configuración previa, empezará la clonación, cuya duración dependerá del tamaño de los datos, de los discos, de la velocidad de transmisión, etc. Los nombres que se asocian a imágenes o particiones que se crean con Clonezilla normalmente siguen un modelo basado en la fecha en la que se realiza la clonación, aunque esta opción se podría cambiar. Asimismo, deberíamos comprobar después que todo ha salido bien, ya sea con el disco o con las imágenes."
+        },
+        {
+          "type": "text",
+          "content": "Importante, según el temario: debemos tener en cuenta que, a la hora de elegir el disco, es importante prestar especial atención a esto, pues una equivocación podría llevar a la pérdida de todos los datos de dichos discos."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "7.6.2. Copias de seguridad",
+      "short": "Copias de seguridad",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las copias de seguridad o backups son procedimientos que se usan en la informática para respaldar la información de modo que, si ocurre un incidente que provoque la pérdida de información, esta pueda recuperarse a partir de una copia almacenada en otro lugar. Cuando se realiza una restauración de una copia de seguridad, se recupera la información almacenada en dicha copia, ya sea de forma completa o parcial."
+        },
+        {
+          "type": "text",
+          "content": "Hay veces en las que no es posible realizar copias de seguridad completas de toda la información almacenada, ya sea por falta de recursos o porque no es lo deseado, y por eso tenemos tres tipos de copias de seguridad:"
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Completas o totales", "content": "Este tipo de copias almacenan en el backup toda la información que albergamos. Además, tras realizarse, se establece el atributo de archivo indicando que los archivos han sido respaldados." },
+            { "title": "Incrementales", "content": "En este tipo de copias solo se copia lo que ha sido cambiado o modificado, y desactivan el flag de modificar de los archivos que se copian." },
+            { "title": "Diferenciales", "content": "Copian los archivos que han sido modificados desde la última copia de seguridad completa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "7.6.3. Recuperación de datos",
+      "short": "Recuperación de datos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para restaurar una copia de seguridad solo tenemos que seguir los siguientes tres pasos:"
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "Paso 1", "label": "Restaurar la copia total", "detail": "Se restaura la última copia de seguridad total." },
+            { "year": "Paso 2", "label": "Restaurar las incrementales", "detail": "Si tenemos copias de seguridad incrementales, se restauran de la más antigua a la más moderna, siempre que sean posteriores a la copia de seguridad total." },
+            { "year": "Paso 3", "label": "Restaurar la diferencial", "detail": "Si se utilizan copias de seguridad diferenciales, basta con restaurar la última copia diferencial realizada después de la copia completa." }
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Copyright", "def": "Conjunto de normas donde todos los derechos de una obra son del propietario de esta, que no puede ser utilizada ni modificada sin permiso; reserva todos los derechos de explotación de la obra a su autor o propietario." },
+    { "term": "Copyleft", "def": "Tipo de licencia que garantiza el derecho a cualquier usuario de utilizar, modificar y redistribuir una obra, manteniendo siempre las mismas condiciones de utilización y difusión." },
+    { "term": "Creative Commons", "def": "Conjunto de licencias gratuitas que permiten a los autores decidir qué derechos desean ceder a otros usuarios y cuáles desean mantener." },
+    { "term": "SMTP (Simple Mail Transfer Protocol)", "def": "Protocolo utilizado para enviar correos electrónicos desde el cliente al servidor o entre diferentes servidores de correo." },
+    { "term": "IMAP4", "def": "Protocolo que permite acceder al correo almacenado en el servidor gestionando los mensajes directamente en él, manteniendo los correos sincronizados entre el servidor y el cliente." },
+    { "term": "FTP (File Transfer Protocol)", "def": "Protocolo que destaca entre los utilizados para transferir archivos entre sistemas." },
+    { "term": "Secure Boot", "def": "Característica de seguridad del firmware UEFI que impide arrancar sistemas operativos o software que no estén firmados digitalmente." },
+    { "term": "Clonezilla", "def": "Software de código abierto ampliamente utilizado para realizar clonaciones de unidades de almacenamiento." },
+    { "term": "Copia de seguridad incremental", "def": "Tipo de copia de seguridad que solo copia lo que ha sido cambiado o modificado, y desactiva el flag de modificar de los archivos que copia." },
+    { "term": "Copia de seguridad diferencial", "def": "Tipo de copia de seguridad que copia los archivos que han sido modificados desde la última copia de seguridad completa." }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué protocolo se usa para acceder a los servidores de correo y descargar los mensajes al cliente, eliminándolos habitualmente del servidor tras la descarga?",
+      "options": ["POP3", "IMAP4", "SMTP", "FTP"],
+      "correct": 0,
+      "explanation": "El temario define POP3 como el protocolo usado para acceder a los servidores de correo y descargar en el cliente los correos almacenados, que normalmente se eliminan del servidor tras la descarga, a diferencia de IMAP4."
+    },
+    {
+      "question": "¿Qué tipo de licencia garantiza el derecho de cualquier usuario a utilizar, modificar y redistribuir una obra, manteniendo siempre las mismas condiciones de utilización y difusión?",
+      "options": ["Copyright", "Copyleft", "Creative Commons", "Dominio público"],
+      "correct": 1,
+      "explanation": "El Copyleft es el tipo de licencia que garantiza el derecho a cualquier usuario de utilizar, modificar y redistribuir una obra, manteniendo siempre las mismas condiciones de utilización y difusión."
+    },
+    {
+      "question": "Según el temario, ¿qué protocolo se encarga del envío de mensajes entre servidores de correo electrónico?",
+      "options": ["POP3", "IMAP4", "SMTP", "FTP"],
+      "correct": 2,
+      "explanation": "El protocolo SMTP (Simple Mail Transfer Protocol) es el utilizado para enviar correos electrónicos desde el cliente al servidor o entre diferentes servidores de correo."
+    },
+    {
+      "question": "¿Qué tipo de red P2P tiene un único servidor central por el que pasa todo el tráfico y que almacena los contenidos y gestiona la red?",
+      "options": ["Descentralizada", "Híbrida", "Anónima", "Centralizada"],
+      "correct": 3,
+      "explanation": "En la descentralización centralizada, todo el tráfico de la red pasa por un único servidor central que almacenará los contenidos y gestionará la red y sus recursos."
+    },
+    {
+      "question": "¿Qué herramienta de código abierto estudia el temario para realizar la clonación de discos?",
+      "options": ["Rufus", "Clonezilla", "Acronis True Image", "Macrium Reflect"],
+      "correct": 1,
+      "explanation": "El temario señala que, aunque existen muchas utilidades de pago, en esta unidad se estudia Clonezilla, una herramienta de código abierto ampliamente utilizada para la clonación de discos."
+    },
+    {
+      "question": "¿Qué característica de seguridad del firmware UEFI impide arrancar sistemas operativos o software que no estén firmados digitalmente?",
+      "options": ["Secure Boot", "Fast Boot", "TPM", "BitLocker"],
+      "correct": 0,
+      "explanation": "Secure Boot es la característica de seguridad del firmware UEFI que impide arrancar sistemas operativos o software que no estén firmados digitalmente."
+    },
+    {
+      "question": "Según el temario, ¿qué tipo de copia de seguridad copia únicamente los archivos modificados desde la última copia de seguridad completa?",
+      "options": ["Completa", "Incremental", "Total", "Diferencial"],
+      "correct": 3,
+      "explanation": "Las copias diferenciales copian los archivos que han sido modificados desde la última copia de seguridad completa, a diferencia de las incrementales, que copian lo cambiado desde la última copia (de cualquier tipo)."
+    },
+    {
+      "question": "A la hora de restaurar una copia de seguridad total junto con copias incrementales, ¿en qué orden deben restaurarse estas últimas?",
+      "options": ["De la más reciente a la más antigua", "Solo hay que restaurar la última copia incremental", "De la más antigua a la más moderna", "No es necesario restaurarlas si hay copia total"],
+      "correct": 2,
+      "explanation": "El temario indica que, tras restaurar la última copia de seguridad total, las copias incrementales se restauran de la más antigua a la más moderna, siempre que sean posteriores a la copia total."
+    }
+  ],
+  "_sources": {
+    "s1": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 4",
+    "s2": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 4",
+    "s3": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 5",
+    "s4": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 6",
+    "s5": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 7",
+    "s6": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 8",
+    "s7": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 8",
+    "s8": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 8",
+    "s9": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 9",
+    "s10": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 10",
+    "s11": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 11-18",
+    "s12": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 19",
+    "s13": "U7 Explotación de aplicaciones informáticas de propósito general.pdf, p. 19"
+  }
+}

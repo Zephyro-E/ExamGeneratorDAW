@@ -1,0 +1,516 @@
+{
+  "subject": "si",
+  "unit": 6,
+  "title": "Gestión de recursos en una red",
+  "intro": "En esta unidad se estudian las condiciones de seguridad bajo las cuales los usuarios se conectan a un sistema en red. Primero se ven los permisos y los derechos en Windows, y en qué se basan las ACL. Para poder establecer estos permisos también hay que saber cómo compartir los recursos en Windows. Después se tratan las directivas de seguridad y en qué se basan, y se estudian los servidores de ficheros y de impresión, además de las herramientas de conexión remota. Por último se ven las herramientas de seguridad existentes en los sistemas, como la administración remota, la criptografía y los cortafuegos.",
+  "objectives": [
+    "Sabremos configurar el acceso a recursos locales y en red aplicando permisos locales y en red, herencia y listas de control de acceso.",
+    "Seremos capaces de diferenciar los derechos de usuarios sobre los permisos sobre los recursos.",
+    "Podremos establecer directivas de seguridad sobre usuarios y equipos.",
+    "Conoceremos lo que son derechos de usuario y directivas de seguridad.",
+    "Sabremos implementar y hacer uso de servidores de ficheros, servidores de impresión y servidores de aplicaciones.",
+    "Seremos capaces de acceder a equipos en red o servidores utilizando técnicas de conexión remota.",
+    "Podremos estudiar los requisitos de seguridad del sistema, usuarios y de los datos mediante la instalación y evaluación de utilidades de seguridad básicas."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "6.1. Permisos",
+      "short": "Permisos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los derechos de usuario son atributos asociados a una cuenta de usuario o a un grupo que permiten realizar determinadas acciones sobre el sistema operativo en su conjunto, y no únicamente sobre un recurso concreto. Por otra parte, los permisos son características propias de cada recurso en concreto (o de conjuntos de recursos aglomerados en otro), en el que se dirá qué usuarios o grupos pueden trabajar con estos recursos y qué acciones pueden realizar sobre ellos."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "6.1.1. La acreditación de los usuarios",
+      "short": "Acreditación usuarios",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cada vez que un usuario inicia sesión en un sistema Windows, el sistema genera una acreditación única denominada Security Access Token. Esta es la identificación que realmente usa el sistema para saber quién está generando cada proceso en cada momento, y así poder determinar si tiene permisos para realizar determinadas acciones sobre un recurso."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "El SID, que se usa para que el usuario esté identificado de manera única",
+            "La lista de los SID de cada uno de los grupos en los que está incluido el usuario",
+            "La lista de derechos y privilegios que posee el usuario, ya sea por sí mismo o por los grupos a los que pertenece"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: en la primera mención de este término (al describir la acreditación que genera Windows al iniciar sesión) el temario lo escribe como \"Security Access Toke\", sin la ene final; más adelante, en el apartado 6.2, el propio temario vuelve a nombrarlo y esta vez lo escribe correctamente como \"Security Access Token\". El nombre correcto del término es Security Access Token."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "6.1.2. Permisos de red y permisos locales",
+      "short": "Permisos red/locales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los permisos que se establecen para un recurso compartido solo tienen validez para los usuarios que acceden a través de la red. Si también se desea controlar el acceso local al recurso, será necesario configurar permisos NTFS. Cuando se concede acceso a un recurso compartido (por ejemplo, una carpeta), los usuarios pueden acceder también a los archivos y subcarpetas contenidos en ella, siempre que los permisos NTFS lo permitan."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Permisos de recursos compartidos", "desc": "Son relativamente sencillos de aplicar y administrar." },
+            { "title": "Permisos NTFS", "desc": "Tienen algo más de control sobre los recursos compartidos." },
+            { "title": "Combinación de ambos", "desc": "Suele ser la opción más recomendada. Si se usa una combinación de permisos de recursos y NTFS, siempre primará el permiso más restrictivo." }
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Permisos NTFS especiales", "content": "Controlan qué acciones se pueden llevar a cabo sobre las carpetas y archivos." },
+            { "title": "Permisos NTFS estándar", "content": "Son combinaciones de permisos NTFS especiales que vienen predefinidos en el sistema. Estos permisos predefinidos facilitan la administración inicial del sistema, aunque en algunos casos pueden modificarse mediante permisos especiales para ajustarse a necesidades concretas." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Al cambiar los permisos de las carpetas o archivos en Windows debemos seguir, en la medida de lo posible, una serie de reglas."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Permisos necesarios en cada recurso", "content": "A veces un único proceso puede conllevar ejecutar acciones sobre distintas carpetas o archivos. Si ese proceso necesita permisos específicos en esas carpetas o archivos, debe tenerlos concedidos; en caso contrario el sistema denegará el acceso por falta de permisos." },
+            { "title": "Permisos acumulativos", "content": "Los permisos de Windows son acumulativos: un usuario puede ejecutar todos los permisos que tenga disponibles como cuenta de usuario, pero también todos los que tengan los grupos a los que pertenezca." },
+            { "title": "La denegación no es obligatoria", "content": "No es necesario que haya una denegación de permisos (que también se puede hacer), porque su ausencia ya implica que no se pueden ejecutar esas acciones." },
+            { "title": "Conflicto de permisos", "content": "Si se han denegado permisos, pero a la vez también están activados los mismos, se produce un conflicto de permisos. En este caso siempre priman los permisos de denegación o negativos." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "6.1.3. Compartir archivos o carpetas",
+      "short": "Compartir archivos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para compartir un directorio hay dos maneras de actuar: compartir el directorio desde las propiedades de la carpeta, o compartir el directorio desde Administración de equipos."
+        },
+        {
+          "type": "text",
+          "content": "Desde las propiedades de la carpeta: se crea la carpeta, se hace clic derecho sobre ella y se selecciona Propiedades; dentro de las propiedades se va a la pestaña Compartir y se elige Uso compartido de carpetas y archivos de red → Compartir. Aparece entonces un cuadro de diálogo para seleccionar qué usuarios tienen acceso a la carpeta (en el ejemplo del temario se selecciona a Alumno1), y en la parte derecha se pueden editar sus permisos. El sistema avisa de que la carpeta ha sido creada e indica su nombre y ruta de acceso; si se vuelve a las propiedades, la carpeta aparece ya como compartida, con su ruta de acceso de red (en el ejemplo, \\\\SERVIDOR1\\Users\\Administrador\\Desktop\\Prueba)."
+        },
+        {
+          "type": "text",
+          "content": "El temario también muestra la alternativa de Uso compartido avanzado desde esa misma pestaña Propiedades, que permite establecer permisos personalizados, crear múltiples recursos compartidos para la misma carpeta y definir otras opciones avanzadas, aunque no se desarrolla porque es similar al procedimiento de Administración de equipos."
+        },
+        {
+          "type": "text",
+          "content": "Para comprobar el recurso compartido desde un equipo cliente, se va a la pestaña Red del explorador de archivos: allí aparecen las máquinas visibles, pero no el recurso compartido, por lo que hay que buscarlo escribiendo la ruta del equipo servidor."
+        },
+        {
+          "type": "code",
+          "content": "\\\\SERVIDOR1"
+        },
+        {
+          "type": "text",
+          "content": "Al escribir esa ruta se muestran los recursos que se comparten de manera automática; si se escribe la ruta completa del recurso creado, se comprueba que se ha compartido correctamente."
+        },
+        {
+          "type": "text",
+          "content": "Para tener en cuenta: aunque no se hayan compartido los directorios padres del recurso creado, estos se crean de manera automática y se comparten para poder llegar hasta el recurso deseado. Además, para poder realizar esta tarea es necesario que el usuario tenga el permiso requerido o sea administrador del sistema."
+        },
+        {
+          "type": "text",
+          "content": "Desde Administración de equipos: se crea la carpeta que se quiere compartir, se abre Administración de equipos y, en Recursos compartidos, se hace clic derecho y se selecciona Recurso compartido nuevo. El asistente pide la ruta de la carpeta (normalmente mediante la opción Examinar) y, tras seleccionarla, muestra un cuadro con el nombre, la ruta y la configuración sin conexión del recurso, que en el ejemplo del temario se dejan por defecto. A continuación pide definir los permisos iniciales del recurso; en el ejemplo del temario se deja la opción de que solo los administradores tengan acceso total y ningún otro usuario tenga acceso. Al finalizar, el nuevo recurso aparece en la lista de recursos compartidos del servidor."
+        },
+        {
+          "type": "text",
+          "content": "El propio temario señala en una nota que las capturas o imágenes que no se muestran, pero que aparecerán al realizar el proceso, se dejan con su configuración por defecto."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "6.1.4. Herencia",
+      "short": "Herencia",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los permisos NTFS se basan en la herencia de permisos para aplicar los mismos a todos los archivos y directorios que comprenda el objeto editado."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Cambios en la carpeta principal", "desc": "Realizar los cambios en la carpeta principal para que se modifiquen también los permisos heredados." },
+            { "title": "Denegar permisos heredados", "desc": "Seleccionar la denegación de los permisos heredados en los archivos que así se desee." },
+            { "title": "Permisos explícitos", "desc": "Usar permisos explícitos que se contrapongan a los heredados." },
+            { "title": "Deshabilitar la herencia", "desc": "Dejar de heredar los permisos del objeto superior y decidir qué hacer con los permisos que ya se tenían heredados." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Para deshabilitar la herencia: se abren de nuevo las propiedades del recurso, se va a la pestaña Seguridad y se seleccionan Opciones avanzadas; en la ventana de configuración de seguridad avanzada se selecciona Deshabilitar herencia. El sistema pregunta entonces qué se quiere hacer con los permisos heredados actuales, ofreciendo convertir los permisos heredados en permisos explícitos sobre ese objeto, o bien quitar todos los permisos heredados del objeto; se elige la opción que más interese y se aplican y registran los cambios."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "6.1.5. ACL",
+      "short": "ACL",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En los sistemas Windows que utilizan el sistema de archivos NTFS, cada archivo o directorio dispone de una serie de atributos de seguridad, entre los que se encuentran el SID del propietario (identifica al usuario o grupo propietario del recurso; por defecto suele ser quien creó el archivo o carpeta, aunque puede modificarse posteriormente) y la lista de Control de Acceso o ACL (Access Control List), que contiene los permisos que regulan qué usuarios o grupos pueden acceder al recurso y qué acciones pueden realizar sobre él. No existe un número fijo de entradas en esta lista."
+        },
+        {
+          "type": "text",
+          "content": "La ACL se compone de diferentes Entradas de Control de Acceso o ACE (Access Control Entry), donde cada entrada asocia un SID con un conjunto de permisos."
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "Permisos explícitos", "def": "Definidos directamente sobre el archivo o carpeta." },
+            { "term": "Permisos heredados", "def": "Provienen de carpetas superiores y, por defecto, se aplican a los recursos contenidos en ellas." },
+            { "term": "SACL (System Access Control List)", "def": "Lista de Control de Acceso de Seguridad. Define qué acciones deben ser auditadas o registradas por el sistema, permitiendo controlar los accesos o los intentos de acceso a archivos y carpetas." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "6.2. Derechos de usuarios",
+      "short": "Derechos usuarios",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los derechos o privilegios indican qué acciones pueden o no realizar los usuarios que se encuentren iniciados en el sistema. Esta lista de derechos viene dada en el Security Access Token, como se vio en el apartado anterior. Los derechos tienen prioridad sobre los permisos, es decir, si hay un conflicto, siempre se tendrán en cuenta los primeros."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "6.2.1. Directivas de seguridad. Objetos y ámbito de directivas",
+      "short": "Directivas seguridad",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las directivas de seguridad en Windows son una serie de normas donde se refleja el comportamiento que debe tener el equipo en lo referente a la seguridad. Existen dos tipos principales."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Directiva de seguridad local", "desc": "Se usa cuando el equipo no pertenece a un dominio de Active Directory. El número de opciones de configuración es menor que en las directivas aplicadas en un dominio. Se configura desde Panel de control → Herramientas administrativas → Directiva de seguridad local." },
+            { "title": "Directivas de grupo de dominio", "desc": "Son las directivas que se usan en un sistema Windows Server que tiene un Active Directory instalado, para modificar la configuración de seguridad de usuarios y equipos dentro del dominio. Se configuran accediendo a Administración de directivas de grupo." }
+          ]
+        },
+        {
+          "type": "code",
+          "content": "gpmc.msc"
+        },
+        {
+          "type": "text",
+          "content": "Dentro de las directivas de grupo de dominio también se encuentran las directivas de seguridad de los controladores de dominio, que se aplican específicamente a todos los controladores de dominio del dominio. También es posible aplicar directivas a diferentes objetos de Active Directory, como las Unidades organizativas."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Derechos de conexión", "content": "Determinan de qué forma puede un usuario iniciar sesión en el sistema. Destacan: denegar el acceso desde la red a este equipo (si este derecho está configurado, el usuario no podrá conectarse al equipo a través de la red), y permitir el inicio de sesión local (permite que el usuario inicie sesión localmente en el equipo)." },
+            { "title": "Los privilegios", "content": "Son derechos de usuario que permiten realizar determinadas acciones administrativas dentro del sistema. Destacan, por ejemplo: añadir equipos a un dominio, realizar copias de seguridad de archivos y directorios, restaurar dichas copias de seguridad, cambiar la configuración del sistema, y apagar el sistema." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "6.3. Servidores",
+      "short": "Servidores",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para compartir recursos dentro de una red, estos suelen alojarse en servidores configurados para ofrecer dichos servicios. Lógicamente, estos servidores deben contar con suficientes recursos como para poder funcionar fluidamente con todas las peticiones de acceso que van a recibir por parte de los clientes."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Disponibilidad", "desc": "El servidor debe estar encendido y accesible prácticamente todo el tiempo, pudiendo detenerse únicamente para tareas de mantenimiento preventivo." },
+            { "title": "Escalabilidad", "desc": "El sistema debe estar posibilitado para su crecimiento si aumenta la carga de trabajo." },
+            { "title": "Mantenimiento", "desc": "Es necesario llevar un mantenimiento preventivo del sistema para evitar futuros problemas." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Dependiendo del tipo de recurso que se ofrezca a los clientes se pueden utilizar distintos tipos de servidores. Hay multitud de tipos, pero el temario se centra en estos tres:"
+        },
+        {
+          "type": "chips",
+          "items": ["Servidor de ficheros", "Servidor de impresión", "Servidor de aplicaciones"]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "6.3.1. Servidor de ficheros",
+      "short": "Servidor ficheros",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Un servidor de ficheros se instala con la intención de almacenar de manera segura y controlada los ficheros que se van a compartir con varios usuarios dentro de una red. Este tipo de servidor ayuda a tener centralizada la gestión de los permisos, de las copias de seguridad y de las demás propiedades de los ficheros almacenados. En entornos Windows, el protocolo más utilizado para compartir archivos en red es SMB (Server Message Block), que permite acceder a carpetas y archivos compartidos desde otros equipos de la red."
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "FTP (File Transfer Protocol)", "def": "Protocolo utilizado para transferir archivos entre sistemas." },
+            { "term": "FTPS", "def": "Añade cifrado mediante SSL/TLS al protocolo FTP." },
+            { "term": "SFTP (SSH File Transfer Protocol)", "def": "Permite la transferencia segura de archivos a través del protocolo SSH." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Configuración de un servidor FTP en Windows: partiendo de un servidor con un directorio activo previamente montado y funcionando, se abre el Administrador del servidor y, desde Administrar, se selecciona Agregar roles y características. En el asistente se elige una instalación basada en características o en roles, se selecciona el servidor de destino y, en la selección de roles, se marca Servidor web (IIS), aceptando agregar también sus características asociadas. Al llegar a Servicios de rol se selecciona el servicio Servidor FTP (con su primera subopción también marcada) y se confirma la instalación."
+        },
+        {
+          "type": "text",
+          "content": "A continuación se crea, desde el Centro de administración de Active Directory, un grupo nuevo para que los usuarios accedan al servidor de FTP, y se crea también el directorio al que se quiere que accedan. Después, desde Herramientas se abre el Administrador de Internet Information Services (IIS); en el panel del servidor, sobre la carpeta Sitios, se hace clic derecho y se selecciona Agregar sitio FTP. En el asistente se indican el nombre del sitio y la ruta del directorio de contenido; a continuación se configuran la dirección IP y el puerto de conexión (por defecto el 21), así como si la conexión usará certificado SSL (en el ejemplo del temario se marca que no, al no disponer de certificados instalados). Por último se indica el tipo de autenticación (normalmente Básica), los usuarios que pueden conectarse y los permisos que se les conceden, de lectura o de escritura."
+        },
+        {
+          "type": "text",
+          "content": "Hay varios clientes de FTP, pero el temario señala como el más famoso a FileCilla."
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el nombre correcto de ese cliente FTP es FileZilla; \"FileCilla\", tal y como aparece en el temario, no es un programa real."
+        },
+        {
+          "type": "text",
+          "content": "Para poder conectarse a un equipo remoto es necesario permitir en el firewall el tráfico correspondiente al servicio FTP (generalmente el puerto 21 para el canal de control), aunque su configuración detallada no se desarrolla en este apartado. Por último, desde el propio explorador de archivos también sería posible conectarse al servidor usando la siguiente dirección:"
+        },
+        {
+          "type": "code",
+          "content": "ftp://Dirección_IP"
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "6.3.2. Servidor de impresión",
+      "short": "Servidor impresión",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Normalmente, en una empresa, una impresora es uno de los servicios más demandados y usados, y es para esto para lo que se usan los servidores de impresión, para gestionar estas peticiones. En estos servidores se alojan todas las conexiones con las impresoras y se distribuyen las cargas de trabajo entre las distintas impresoras, siempre que el usuario lo permita. El funcionamiento siempre es con las impresoras conectadas por red, igual que los clientes con el servidor."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Servidor externo", "desc": "El servidor se encuentra alojado fuera de las impresoras, conectándose por puertos a todas ellas." },
+            { "title": "Servidor interno", "desc": "Algunas impresoras llevan incorporado un servidor de impresión." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Hay servidores de impresión hardware propios que ya vienen montados y llevan su propia guía de instalación, pero los sistemas Microsoft Windows Server también pueden implementar el servicio de impresión. Para ello se abre el Administrador del servidor, se selecciona agregar roles y características, se avanza hasta Roles de servidor y allí se marca Servicios de impresión y documentos, agregando sus características; el resto de opciones se deja por defecto hasta terminar el asistente."
+        },
+        {
+          "type": "text",
+          "content": "Después, desde Herramientas se selecciona Administración de impresión. En el panel izquierdo se navega por Administración de impresión → Servidores de impresión → (el servidor) → Impresoras; haciendo clic derecho sobre Impresoras se elige Agregar impresora, se agrega por el medio que se desee y se seleccionan los controladores correspondientes para dejarla funcionando."
+        },
+        {
+          "type": "text",
+          "content": "Clientes de impresión: la configuración desde el cliente es siempre la misma en Microsoft Windows. Se abre el Panel de control, se selecciona Hardware y sonido → Ver dispositivos e impresoras, y se elige Agregar una impresora. Si la impresora aparece de primeras, se selecciona y se instalan sus controladores si no los lleva ya. Si no aparece, se elige la opción La impresora que quiero no está en la lista, y entonces se puede seleccionar una impresora compartida por su nombre (indicando el servidor y el nombre de la impresora) o agregarla por su dirección IP, siguiendo en ambos casos el asistente de instalación hasta que quede funcionando."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "6.4. Conexión remota. Herramientas",
+      "short": "Conexión remota",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El término administración remota hace referencia a la realización de acciones desde un equipo que nosotros manejamos, pero que realmente se ejecutan en otro equipo al que no se tiene acceso físico."
+        },
+        {
+          "type": "text",
+          "content": "Existe una gran variedad de programas para la administración remota, como TeamViewer, AnyDesk o VNC. Con respecto a estos, Windows Server incorpora algunas herramientas nativas o utilidades propias que permiten las conexiones remotas."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Servicios de escritorio remoto", "content": "Permiten que los usuarios se puedan conectar al servidor que se encuentra con este servicio activado." },
+            { "title": "Conexión a escritorio remoto", "content": "Es el cliente que se usa para la conexión a los servidores que tienen activos los servicios de escritorio remoto. Es necesario introducir credenciales válidas de un usuario autorizado en el servidor para poder conectarse. Todas las acciones realizadas se ejecutan en el servidor remoto, pues en el equipo local solo se ejecuta el asistente de conexión." },
+            { "title": "Asistencia remota", "content": "Permite visualizar o controlar el escritorio de otro usuario en tiempo real, con el objetivo de solucionar problemas técnicos que hayan podido suceder." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "6.5.1. Cifrado",
+      "short": "Cifrado",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Algoritmos simétricos o de clave privada: reciben ese nombre porque utilizan la misma clave tanto para el cifrado como para el descifrado del mensaje. Tanto el emisor como el receptor deben conocer la clave, motivo por el cual se la conoce como clave privada. Este tipo de algoritmo tiene la ventaja de la rapidez de su cálculo, ya que los ordenadores actuales pueden cifrar y descifrar información con gran rapidez. Su principal inconveniente es la distribución segura de la clave, ya que debe compartirse previamente entre emisor y receptor de forma segura, lo que puede suponer un riesgo si la clave se intercepta durante el intercambio."
+        },
+        {
+          "type": "text",
+          "content": "Algoritmos asimétricos o de clave pública: utilizan un par de claves, formado por una clave pública y una clave privada. Tanto el emisor como el receptor disponen de ambas claves; la clave pública puede compartirse libremente, mientras que la clave privada debe mantenerse en secreto. Cuando un usuario desea enviar un mensaje seguro a otro, el emisor cifra el mensaje utilizando la clave pública del receptor, y el receptor lo descifra utilizando su propia clave privada."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Generación del par de claves", "detail": "La pareja de claves (pública y privada) se genera mediante complejos algoritmos matemáticos. Aunque las dos claves tengan relación entre sí, es imposible averiguar la clave privada a partir de la clave pública; cuanto mayores sean esos números, mayor seguridad." },
+            { "year": "2", "label": "Intercambio de claves públicas", "detail": "Emisor y receptor intercambian sus claves públicas, con la tranquilidad de que alguien pueda interceptar esa clave sin comprometer la seguridad, por lo explicado en el paso anterior." },
+            { "year": "3", "label": "Cifrado y descifrado", "detail": "El emisor cifra el mensaje utilizando la clave pública del receptor, y el receptor lo descifra utilizando su clave privada." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Este es el algoritmo que suele utilizarse para intercambiar claves de forma segura, aunque presenta un inconveniente: el cifrado asimétrico es lento."
+        },
+        {
+          "type": "text",
+          "content": "Principales algoritmos de cifrado: la robustez o fortaleza de estos algoritmos, ya sean simétricos o asimétricos, se basa en la longitud de la clave, expresada en bits."
+        },
+        {
+          "type": "table",
+          "headers": ["Tipo", "Algoritmo", "Longitud de clave"],
+          "rows": [
+            ["Simétrico", "DES", "56 bits. Es vulnerable y actualmente puede romperse con relativa facilidad mediante ataques de fuerza bruta."],
+            ["Simétrico", "TDES", "192 bits. Equivale a aplicar 3 veces el algoritmo DES."],
+            ["Simétrico", "RC2", "Entre 40 y 128 bits. Hasta 3 veces más rápido que DES y mucho más seguro."],
+            ["Simétrico", "ICE", "Longitud basada en un múltiplo de 64."],
+            ["Simétrico", "IDEA", "128 bits. Fue muy utilizado en el pasado."],
+            ["Simétrico", "AES", "128, 192 o 256 bits. Es el más utilizado actualmente."],
+            ["Simétrico", "Blowfish", "Entre 32 y 448 bits. Fue ampliamente utilizado, aunque hoy se prefieren algoritmos más modernos como AES."],
+            ["Asimétrico", "RSA", "1024, 2048, 3072 o 4096 bits. Ampliamente utilizado."],
+            ["Asimétrico", "DSA", "Entre 1024 y 3072 bits. Creado para firmas digitales; actualmente se está reemplazando en muchos sistemas por variantes basadas en criptografía de curva elíptica."],
+            ["Asimétrico", "ECC", "Ofrece el mismo rendimiento que los anteriores con claves equivalentes, pero más cortas."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Cifrado híbrido: consiste en utilizar un algoritmo asimétrico para intercambiar una clave de cifrado simétrico. En este caso, si un atacante intercepta el mensaje, únicamente podría descifrar los datos asociados a esa clave de sesión, ya que cada sesión utiliza una clave de sesión diferente y, en este caso, aleatoria."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "6.5.2. Cortafuegos",
+      "short": "Cortafuegos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Un cortafuegos es una de las medidas de seguridad más importantes a la hora de configurar una red LAN conectada a Internet. Analiza todos los paquetes de datos que entran y salen por sus interfaces y, apoyándose en un conjunto de reglas, determina de qué manera actuar con cada uno de ellos, aceptando o rechazando el mensaje."
+        },
+        {
+          "type": "text",
+          "content": "Muchos routers incorporan funciones básicas de filtrado de paquetes que pueden actuar como cortafuegos, por lo que podrían considerarse cortafuegos hardware; la diferencia depende del firmware del dispositivo, que puede permitir al administrador definir reglas de filtrado de tráfico. Por ejemplo, los routers domésticos proporcionan un conjunto de reglas muy reducido, preestablecido por el cortafuegos, además de la redirección de puertos. Los cortafuegos de este tipo de dispositivos deben preocuparse de los paquetes de datos que reciben (INPUT), de los que generan ellos mismos (OUTPUT) y, sobre todo, de los que pasan a través de ellos (FORWARD)."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Cortafuegos en Windows", "desc": "Todos los sistemas operativos incorporan su propio cortafuegos software, que controla las conexiones entrantes y salientes. Desde versiones modernas de Windows (como Windows Vista y posteriores) se permite definir reglas según el puerto, las aplicaciones que van a recibir las conexiones, etc." },
+            { "title": "Cortafuegos en Linux", "desc": "Los sistemas Linux incorporan un cortafuegos que permite controlar el tráfico por las interfaces de red. Es muy potente, pero difícil de configurar, ya que se debe hacer mediante líneas de comandos." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En el caso de los cortafuegos hardware, existen sistemas operativos especializados que permiten convertir un equipo en un cortafuegos, brindando la posibilidad de tener un cortafuegos software, como es el caso de MikroTik RouterOS. Al igual que este, existen también cortafuegos open source basados en Linux/UNIX, como pfSense, basado en FreeBSD."
+        },
+        {
+          "type": "text",
+          "content": "Un cortafuegos sirve para controlar y filtrar el tráfico de red no autorizado, pero no se debe pensar que protege contra todas las amenazas por varios motivos: si se abre un puerto específico ya hay un canal por el cual recibir ataques, lo que implica tomar medidas adicionales para proteger ese puerto en concreto; además, contiene un conjunto de reglas que determinan qué tráfico se permite o se bloquea, por lo que puede no ser eficaz frente a ataques que no estén contemplados en esas reglas, de ahí que la administración sea la encargada de actualizarlas. Algunos ataques, como los DoS, pueden mitigarse mediante un cortafuegos, aunque no siempre pueden evitarse completamente."
+        },
+        {
+          "type": "text",
+          "content": "Para terminar, un cortafuegos es una medida de protección más, aunque se puede afirmar que es una de las medidas más importantes porque reduce la superficie de ataque de la red local."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Security Access Token", "def": "Acreditación única que Windows genera cada vez que un usuario inicia sesión, y que el sistema usa para saber quién genera cada proceso y si tiene permisos para actuar sobre un recurso." },
+    { "term": "SID", "def": "Identificador que se usa para que un usuario, o un grupo, esté identificado de manera única dentro del sistema." },
+    { "term": "ACL (Access Control List)", "def": "Lista de Control de Acceso que contiene los permisos que regulan qué usuarios o grupos pueden acceder a un recurso y qué acciones pueden realizar sobre él." },
+    { "term": "ACE (Access Control Entry)", "def": "Entrada de Control de Acceso: cada una de las entradas de una ACL, que asocia un SID con un conjunto de permisos." },
+    { "term": "SACL (System Access Control List)", "def": "Lista de Control de Acceso de Seguridad que define qué acciones deben ser auditadas o registradas por el sistema." },
+    { "term": "SMB (Server Message Block)", "def": "Protocolo más utilizado en entornos Windows para compartir archivos y carpetas en red." },
+    { "term": "SFTP (SSH File Transfer Protocol)", "def": "Protocolo que permite la transferencia segura de archivos a través de SSH." },
+    { "term": "Servidor de ficheros", "def": "Servidor que almacena de manera segura y controlada los ficheros que se comparten con varios usuarios dentro de una red, centralizando la gestión de permisos y copias de seguridad." },
+    { "term": "Directiva de seguridad", "def": "Conjunto de normas de Windows donde se refleja el comportamiento que debe tener un equipo en lo referente a la seguridad; puede ser local o de grupo de dominio." },
+    { "term": "Cortafuegos", "def": "Medida de seguridad que analiza los paquetes de datos que entran y salen por sus interfaces y, apoyándose en un conjunto de reglas, decide si aceptarlos o rechazarlos." }
+  ],
+  "quiz": [
+    {
+      "question": "Dentro del Security Access Token, ¿qué elemento identifica al usuario de manera única?",
+      "options": ["El SID", "La lista de derechos y privilegios", "El GUID del equipo", "El hash de la contraseña"],
+      "correct": 0,
+      "explanation": "El Security Access Token incluye el SID, que se usa para que el usuario esté identificado de manera única, además de la lista de SID de sus grupos y la lista de derechos y privilegios que posee."
+    },
+    {
+      "question": "Si sobre una misma carpeta se combinan permisos de recurso compartido y permisos NTFS, ¿qué permiso prevalece?",
+      "options": ["El permiso NTFS, siempre", "El permiso de recurso compartido, siempre", "El permiso más restrictivo de los dos", "El permiso más permisivo de los dos"],
+      "correct": 2,
+      "explanation": "El temario indica que si se usa una combinación de permisos de recursos y NTFS, siempre primará el permiso más restrictivo."
+    },
+    {
+      "question": "Si sobre un recurso un usuario tiene un permiso concedido y, a la vez, ese mismo permiso denegado, ¿qué ocurre según el temario?",
+      "options": ["Prevalece el permiso concedido", "Prevalece el permiso de denegación", "Se aplica el permiso del grupo con más miembros", "El sistema pide confirmación al administrador"],
+      "correct": 1,
+      "explanation": "Si se han denegado permisos pero a la vez están activados los mismos, se produce un conflicto de permisos en el que siempre priman los permisos de denegación o negativos."
+    },
+    {
+      "question": "En Windows existen principalmente dos tipos de derechos de usuario. ¿Cuáles son, según el temario?",
+      "options": ["Derechos de conexión y privilegios", "Derechos locales y derechos remotos", "Derechos de lectura y derechos de escritura", "Derechos estándar y derechos especiales"],
+      "correct": 0,
+      "explanation": "El temario distingue los derechos de conexión (que determinan cómo puede iniciar sesión un usuario) y los privilegios (derechos que permiten realizar acciones administrativas en el sistema)."
+    },
+    {
+      "question": "¿Cuál es el protocolo más utilizado en entornos Windows para compartir archivos y carpetas en red?",
+      "options": ["FTP", "SMB", "SFTP", "HTTP"],
+      "correct": 1,
+      "explanation": "El temario señala que, en entornos Windows, el protocolo más utilizado para compartir archivos en red es SMB (Server Message Block)."
+    },
+    {
+      "question": "¿Qué protocolo de transferencia de archivos permite una transferencia segura a través de SSH?",
+      "options": ["FTPS", "SMB", "SFTP", "FTP"],
+      "correct": 2,
+      "explanation": "El temario define SFTP (SSH File Transfer Protocol) como el protocolo que permite la transferencia segura de archivos a través del protocolo SSH."
+    },
+    {
+      "question": "¿Qué tipo de algoritmo de cifrado utiliza la misma clave tanto para cifrar como para descifrar el mensaje?",
+      "options": ["Asimétrico", "Simétrico", "Híbrido", "De curva elíptica"],
+      "correct": 1,
+      "explanation": "Los algoritmos simétricos o de clave privada reciben ese nombre porque utilizan la misma clave tanto para el cifrado como para el descifrado del mensaje."
+    },
+    {
+      "question": "Según el temario, ¿cuál de estos es un cortafuegos open source basado en FreeBSD?",
+      "options": ["MikroTik RouterOS", "IPTables", "Windows Defender", "pfSense"],
+      "correct": 3,
+      "explanation": "El temario cita pfSense como ejemplo de cortafuegos open source basado en Linux/UNIX, en concreto basado en FreeBSD, junto a MikroTik RouterOS como sistema operativo especializado en convertir un equipo en cortafuegos."
+    },
+    {
+      "question": "¿Qué herramienta de Windows Server permite visualizar o controlar el escritorio de otro usuario en tiempo real para solucionar problemas técnicos?",
+      "options": ["Servicios de escritorio remoto", "Conexión a escritorio remoto", "Asistencia remota", "TeamViewer"],
+      "correct": 2,
+      "explanation": "La Asistencia remota permite visualizar o controlar el escritorio de otro usuario en tiempo real con el objetivo de solucionar problemas técnicos, a diferencia de la Conexión a escritorio remoto, que requiere credenciales para operar el servidor directamente."
+    }
+  ],
+  "_sources": {
+    "s1": "U6 Gestión de recursos en una red.pdf, p. 4",
+    "s2": "U6 Gestión de recursos en una red.pdf, p. 4",
+    "s3": "U6 Gestión de recursos en una red.pdf, p. 4-5",
+    "s4": "U6 Gestión de recursos en una red.pdf, p. 6-11",
+    "s5": "U6 Gestión de recursos en una red.pdf, p. 12",
+    "s6": "U6 Gestión de recursos en una red.pdf, p. 13",
+    "s7": "U6 Gestión de recursos en una red.pdf, p. 14",
+    "s8": "U6 Gestión de recursos en una red.pdf, p. 14-15",
+    "s9": "U6 Gestión de recursos en una red.pdf, p. 16",
+    "s10": "U6 Gestión de recursos en una red.pdf, p. 16-22",
+    "s11": "U6 Gestión de recursos en una red.pdf, p. 23-26",
+    "s12": "U6 Gestión de recursos en una red.pdf, p. 27",
+    "s13": "U6 Gestión de recursos en una red.pdf, p. 28-29",
+    "s14": "U6 Gestión de recursos en una red.pdf, p. 30"
+  }
+}

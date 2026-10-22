@@ -1,0 +1,1069 @@
+{
+  "subject": "si",
+  "unit": 3,
+  "title": "Gestión de la información",
+  "intro": "La gestión de archivos es fundamental en cualquier sistema operativo. Gracias a los sistemas de archivos, los sistemas operativos pueden gestionar la información que se almacena en los medios de almacenamiento. Existen gran cantidad de sistemas de archivos que poseen características diferentes e influyen en la seguridad de los datos, el rendimiento o la gestión del espacio de almacenamiento; los más utilizados son ext4 y NTFS. La Unidad 3 recorre los principales sistemas de archivos, la estructura de directorios de GNU/Linux y Microsoft Windows, la gestión de archivos y de almacenamiento por línea de comandos en Linux y por interfaz gráfica en Windows, y las herramientas de búsqueda de información disponibles en ambos sistemas.",
+  "objectives": [
+    "Conocer y comparar los diferentes tipos de archivos.",
+    "Reconocer la estructura y utilidades de los directorios de los sistemas operativos.",
+    "Crear y saber identificar diferentes tipos de particiones y unidades lógicas.",
+    "Instalar y evaluar las diferentes utilidades de gestión del almacenamiento y de la información.",
+    "Utilizar distintas herramientas para localizar archivos e información en el sistema de archivos."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "3.1. Sistemas de archivos",
+      "short": "Sistemas de archivos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En los sistemas de archivos se emplea el fichero como herramienta principal para aislar la información. Un archivo es una unidad lógica de información identificada por un nombre y almacenada de forma permanente en un dispositivo de almacenamiento. Internamente el sistema operativo lo guarda en bloques físicos del disco, pero ese detalle queda oculto al usuario y a los programas: el sistema de archivos ofrece una abstracción del almacenamiento físico, de forma que los programas trabajan con nombres de archivo y rutas sin preocuparse de cómo están organizados realmente los datos en el disco. En los sistemas de archivos también se emplean directorios (carpetas), que actúan como contenedores de ficheros."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Acceder a la información de los ficheros",
+            "Crear, modificar y eliminar ficheros",
+            "Facilitar el acceso multiusuario",
+            "Controlar quién puede acceder a cada archivo mediante permisos",
+            "Permitir el acceso simultáneo de varios programas o usuarios",
+            "Mantener la integridad de los datos ante fallos del sistema"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "3.1.1. FAT (File Allocation Table)",
+      "short": "FAT (File Allocation)",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "FAT (File Allocation Table) es el sistema de archivos creado para el sistema operativo MS-DOS. Es un sistema de archivos muy extendido a la mayoría de los sistemas operativos debido a que la administración del espacio de almacenamiento es muy fácil. Se suele utilizar en equipos empleados para el intercambio de información en ordenadores con varios sistemas operativos, televisiones, tablets, etc."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Tamaño de archivo y volumen", "desc": "FAT32 no puede almacenar archivos de más de 4GB y su tamaño de volumen está limitado: Windows solo permite formatearlo hasta 32GB, aunque el límite teórico es mayor." },
+            { "title": "Rendimiento", "desc": "FAT32 tiene bajo rendimiento." },
+            { "title": "Permisos y journaling", "desc": "FAT32 no dispone de sistema de permisos, usuarios ni registro de cambios (journaling), por lo que no es adecuado para sistemas operativos modernos." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "3.1.2. exFAT",
+      "short": "exFAT",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "exFAT es un sistema de archivos basado en FAT, pero rediseñado para dispositivos de almacenamiento flash de gran capacidad. Como su antecesor, fue diseñado para dispositivos portátiles y extraíbles. Aunque funciona perfectamente con datos pequeños, exFAT puede trabajar con mayores rangos de memoria que exceden por mucho los 4GB que podía usar FAT32. Es un sistema de archivos nativo en Windows, macOS y Linux."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "3.1.3. NTFS",
+      "short": "NTFS",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "NTFS es considerado el sistema de archivos estándar de Microsoft Windows. Posee mejoras respecto a FAT32, priorizando la seguridad."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Cifrado y compresión", "desc": "Permite cifrado y compresión." },
+            { "title": "Fragmentación y búsqueda", "desc": "Reduce la fragmentación y aumenta la velocidad de búsqueda de archivos." },
+            { "title": "Capacidad", "desc": "Puede llegar a gestionar volúmenes de alta capacidad y archivos de hasta 16 TB." },
+            { "title": "Nombres de archivo", "desc": "Utiliza Unicode para nombrar sus archivos, con hasta 255 caracteres." },
+            { "title": "Journaling", "desc": "Implementa journaling, que favorece a que la recuperación ante posibles errores sea más rápida." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "3.1.4. APFS",
+      "short": "APFS",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "APFS es un sistema solamente lanzado por Apple para sus dispositivos en 2017 que cumple con todos los requisitos de las unidades SSD modernas. Es un sistema de 64 bits que además soporta sin problemas el cifrado de archivos y de información. Todos los sistemas operativos macOS vienen ya con este sistema por defecto, aunque puede haber algún problema de compatibilidad en algún caso específico, ya que este sistema no trabaja en otros sistemas operativos."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "3.1.5. ext4",
+      "short": "ext4",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "ext4 es la cuarta versión del sistema de archivos de Linux. Posee journaling, maneja archivos de hasta 16 TB y volúmenes de alta capacidad. Es una versión mejorada respecto a sus antecesores, ya que tiene un mejor rendimiento, permite trabajar con ficheros de mayor tamaño utilizando extents y reduce la fragmentación."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "Estructura de directorios en Linux y Microsoft Windows",
+      "short": "Estructura directorios",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando instalamos los sistemas operativos GNU/Linux y Microsoft Windows, se crea un conjunto de directorios que contienen los archivos y subdirectorios del sistema operativo en una estructura en forma de árbol invertido del sistema de archivos. Para referenciar la localización de un directorio dentro de una estructura empleamos el término ruta o camino."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Linux", "desc": "Se puede referenciar la ruta de un directorio como \"/home/usuario 5/\": el símbolo '/' es el directorio raíz, 'home' es un subdirectorio del directorio principal y 'usuario 5' es un subdirectorio del directorio 'home'." },
+            { "title": "Windows", "desc": "Se puede especificar un directorio como \"C:\\system32\". El directorio raíz está antecedido por una letra que representa una unidad o volumen: \"C:\\\" indica el directorio raíz de la unidad y \"system32\" es un subdirectorio del directorio raíz." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El directorio de trabajo actual es el directorio donde nos encontramos situados en ese momento, al navegar por los directorios y subdirectorios de una unidad dentro del árbol de directorios; se simboliza siempre con el carácter ASCII \".\". En Linux se puede usar el comando pwd para mostrar cuál es el directorio de trabajo actual. El directorio padre es el que se encuentra por encima del directorio de trabajo actual y se simboliza con \"..\"; el directorio hijo es el que se encuentra por debajo en la estructura jerárquica. La ruta de un archivo o directorio se puede indicar de dos maneras: ruta relativa, desde el directorio de trabajo actual, o ruta absoluta, desde el directorio raíz."
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: la manera de cambiar entre directorios en una ruta difiere entre sistemas operativos. En Linux se usa el símbolo ASCII \"/\", mientras que en Windows se usa el símbolo ASCII \"\\\". La principal diferencia es la dirección de la barra."
+        },
+        {
+          "type": "code",
+          "content": "cd directorio"
+        },
+        {
+          "type": "text",
+          "content": "Para cambiar entre directorios, en ambos sistemas se puede usar el comando cd. Si en el comando cd no se expresa ningún directorio, este se desplaza automáticamente al directorio \"home\" del usuario que ejecute el comando."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "3.2.1. Estructura de directorios en GNU/Linux",
+      "short": "Directorios en Linux",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En la mayoría de las distribuciones Linux el sistema de archivos habitual es ext4, aunque el sistema soporta otros muchos como XFS o Btrfs. Todo en Linux se puede expresar como un archivo, por lo que hay que diferenciar entre las distintas formas que puede tener un archivo. Los archivos llevan un identificador que ayuda a que Linux diferencie los tipos de archivos, y que se muestra a la izquierda del fichero cuando se lanza el comando ls -l."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Archivo regular (-)", "desc": "Puede contener texto, datos, o ser un ejecutable." },
+            { "title": "Directorio (d)", "desc": "Es un archivo donde se almacenan o listan otros archivos distintos." },
+            { "title": "Vínculo (l)", "desc": "Es un enlace simbólico." },
+            { "title": "Dispositivo de bloque (b) o de carácter (c)", "desc": "Se usan para los dispositivos de entrada y salida que interactúan directamente con el sistema operativo y el hardware." },
+            { "title": "Socket (s)", "desc": "Este archivo se encarga de facilitar la comunicación entre distintos procesos locales." },
+            { "title": "Tubería (p)", "desc": "Este archivo ayuda a comunicar de manera unidireccional los procesos." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Diferente a lo que pasaba con Windows, donde los directorios colgaban de una unidad lógica, en Linux cuelgan de un directorio raíz. A partir de este directorio raíz o root se extiende el árbol de directorios donde destacan los siguientes."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "/ : directorio raíz, del que parten todos los directorios y subdirectorios",
+            "/bin : archivos que los usuarios pueden ejecutar (en distribuciones modernas, /usr/bin)",
+            "/boot : archivos ejecutables y de configuración que necesita el sistema para arrancar",
+            "/dev : componentes del sistema y dispositivos de almacenamiento representados por archivos",
+            "/etc : archivos de configuración globales del sistema que afectan a los usuarios",
+            "/home : directorios de los diferentes usuarios del sistema, a excepción del usuario root"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "Estructura de directorios en Microsoft Windows",
+      "short": "Directorios en Windows",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El directorio raíz de una partición en Windows contiene una estructura de directorios propia."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "\\Windows", "desc": "Contiene el sistema operativo, librerías y herramientas internas." },
+            { "title": "\\Archivos de programa (Program Files)", "desc": "En los sistemas de 32 bits se encuentran todos los programas instalados; en los sistemas de 64 bits se almacenan las aplicaciones de 64 bits. Algunos programas modernos pueden ir en \\AppData." },
+            { "title": "\\Archivos de programa (x86)", "desc": "Se encuentra en sistemas de 64 bits y lo forman las aplicaciones instaladas de 32 bits." },
+            { "title": "\\PerfLogs", "desc": "De forma general, esta carpeta está vacía, pero puede contener registros de rendimiento del sistema." },
+            { "title": "\\ProgramData", "desc": "Es una carpeta oculta que contiene datos de programas genéricos para todos los usuarios." },
+            { "title": "\\Usuarios (Users)", "desc": "Carpeta que contiene subcarpetas por cada usuario del sistema; dentro de cada una existe la carpeta AppData, que contiene configuraciones, cachés y datos internos de aplicaciones, y que muchos entornos de desarrollo usan para almacenar su información." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "3.3. Gestión de archivos por la línea de comandos en Linux",
+      "short": "Gestión archivos CLI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Debido a la potencia de uso de la interfaz por la línea de comandos, se ha convertido en la herramienta más utilizada por los administradores de sistemas. Cada comando cambia según el tipo de opciones y argumentos que podamos utilizar; las opciones pueden ser cortas (una sola letra) o más largas."
+        },
+        {
+          "type": "code",
+          "content": "Comando [opciones] [argumentos]"
+        },
+        {
+          "type": "text",
+          "content": "Uno de los comandos que más se emplean es ls (list), que permite listar el contenido de un directorio e información de los archivos."
+        },
+        {
+          "type": "code",
+          "content": "ls [opciones] [ficheros]"
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["l", "Muestra el contenido en formato largo."],
+            ["t", "Ordena el contenido por fecha de modificación."],
+            ["r", "Invierte el orden de la salida."],
+            ["R", "Lista el contenido de cada directorio recursivamente."],
+            ["i", "Muestra el número del i-nodo."],
+            ["a", "Muestra el contenido oculto."],
+            ["h", "Indica el tamaño de cada fichero en formato legible para los humanos."],
+            ["s", "Muestra el tamaño de cada fichero en bloques."],
+            ["S", "Ordena los archivos por tamaño."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Si se utiliza el comando sin argumentos, listará el contenido por orden alfabético; si se indica más de uno, listará el contenido de cada uno de los especificados. Cuando se emplea la opción -l, aparece el contenido clasificado en columnas: los bits de permisos POSIX, el número de enlaces duros asociados al archivo, el propietario y el grupo, el tamaño en bytes, la fecha de última modificación y, por último, el nombre del propio fichero."
+        },
+        {
+          "type": "text",
+          "content": "Dentro de un mismo directorio no puede haber dos directorios con el mismo nombre, porque se necesitan las rutas enteras para poder localizar un archivo. Todos los directorios tienen, además, dos archivos ocultos mínimo, \".\" y \"..\", que hacen referencia al directorio actual y al directorio padre respectivamente, y que se crean siempre al crear un nuevo directorio."
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: los nombres de un fichero en Linux pueden tener una extensión de 1 a 255 caracteres, y tienen las siguientes restricciones: no se puede usar el carácter \"/\"; no deberían usarse los caracteres que se pueden emplear para operaciones aritméticas; si se quiere que haya algún espacio en el nombre del fichero, debe entrecomillarse para que tome efecto; no es necesario indicar la extensión a no ser que sea necesario por la naturaleza del fichero; y si se quiere que el archivo esté oculto, debe empezar por un punto \".\"."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "3.3.1. Tipos de ficheros",
+      "short": "Tipos de ficheros",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cualquier elemento físico o lógico se representa en Linux con un archivo, lo que facilita su gestión. Se diferencian cuatro tipos de ficheros de manera general, aunque realmente existen más."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Regulares", "content": "Se definen como ficheros normales que contienen información de diversa naturaleza. Dentro de estos se encuentran los ficheros ejecutables." },
+            { "title": "Directorios", "content": "Estructura que almacena asociaciones entre nombres de archivo y sus identificadores internos (inodos)." },
+            { "title": "Enlaces duros", "content": "Es otro nombre que apunta al mismo archivo real; varios nombres pueden referirse exactamente al mismo contenido." },
+            { "title": "Enlaces simbólicos o blandos", "content": "Es un acceso directo que guarda la ruta hacia otro archivo; puede quedar roto si el archivo destino se elimina." },
+            { "title": "Dispositivos por caracteres", "content": "Son aquellos que no tienen sistema de archivos, como teclados o impresoras; nos transmiten los datos carácter a carácter." },
+            { "title": "Dispositivos por bloques", "content": "Nos permiten almacenar la información en bloques de datos, como hacen los discos duros." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El comando ls tiene la opción --color, que viene activada por defecto en Ubuntu y permite distinguir los archivos por su tipo según un registro de colores: blanco para archivo regular, verde para archivo ejecutable, azul para directorio, cian para enlace simbólico y rojo para enlace roto."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "3.3.2. Eliminación de ficheros",
+      "short": "Eliminación ficheros",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Podemos eliminar archivos con el comando rm."
+        },
+        {
+          "type": "code",
+          "content": "rm [-opciones] lista_de_ficheros"
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["i", "Nos solicita confirmación antes de realizar la acción."],
+            ["R o r", "Elimina recursivamente directorios."],
+            ["f", "Fuerza la eliminación sin mostrar avisos ni errores."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Para seleccionar los archivos a eliminar también se pueden usar los llamados comodines (globbing), como \"*\" y \"?\". El asterisco sustituye a una cadena de caracteres cualquiera, mientras que el símbolo de interrogación sustituye a un único carácter; se usan para referirse a varios archivos a la vez que tengan una estructura de nombre similar."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "3.3.3. Creación y eliminación de directorios",
+      "short": "Crear/eliminar dirs",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Podemos crear un directorio con el comando mkdir."
+        },
+        {
+          "type": "code",
+          "content": "mkdir lista_de_directorios"
+        },
+        {
+          "type": "text",
+          "content": "También podemos eliminar directorios mediante el comando rm -r, si tienen contenido, o utilizando la orden rmdir, si el directorio está vacío."
+        },
+        {
+          "type": "code",
+          "content": "rm -r lista_de_directorios"
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "3.3.4. Copia de archivos",
+      "short": "Copia de archivos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Si queremos copiar archivos debemos usar el comando cp."
+        },
+        {
+          "type": "code",
+          "content": "cp [-irR] archivos_que_copiar destino"
+        },
+        {
+          "type": "text",
+          "content": "Si en el destino tenemos archivos de igual nombre, por defecto se sobrescribirá su información al copiar los nuevos."
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["i", "Pedirá confirmación para la copia si se tiene que sobrescribir un archivo."],
+            ["r o R", "Se copia de manera recursiva cuando se usen directorios."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Si no se usa la opción -r, no nos dejará copiar un directorio."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "3.3.5. Renombrado o movimiento de archivos",
+      "short": "Mover/renombrar",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para mover archivos de ubicación o renombrarlos se usa el mismo comando, mv."
+        },
+        {
+          "type": "code",
+          "content": "mv [-iu] archivos_origen destino"
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["i", "Se usa para solicitar confirmación frente a la sobrescritura de los archivos del destino."],
+            ["u", "Solo se mueven los archivos o directorios que tengan el mismo nombre entre origen y destino si los del origen son más modernos que los del destino."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: copiar archivos o directorios no los elimina del origen, sino que simplemente plasma una copia."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "3.3.6. Impresión de archivos",
+      "short": "Impresión archivos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Con impresión de archivos nos referimos a la impresión por pantalla, no en papel, es decir, a la visualización del contenido de un archivo. Siempre que queramos que su contenido se pueda ver correctamente, todos sus caracteres deben encontrarse en formato texto; si no, no será legible."
+        },
+        {
+          "type": "code",
+          "content": "cat [archivos]"
+        },
+        {
+          "type": "code",
+          "content": "[ { > | >> | < | << } archivo ]"
+        },
+        {
+          "type": "text",
+          "content": "Se muestra la información de todos los archivos concatenada de manera secuencial. La salida puede redireccionarse a un archivo: > sobrescribe en caso de que el archivo exista, y si no existe lo crea; >> añade el contenido a un fichero existente justo después del que ya almacena, y si no existe lo crea. Estas redirecciones se usan para crear archivos de una extensión corta rápidamente."
+        },
+        {
+          "type": "text",
+          "content": "Para la visualización paginada del contenido se usan los comandos more [ficheros] y less [ficheros]; de los dos se suele usar más el segundo, puesto que es más potente y versátil que el primero. También existen head [-número], que muestra las primeras líneas del contenido (si no se indica ningún número, por defecto muestra las 10 primeras), y tail [-número], que muestra las diez últimas líneas del contenido a no ser que se le indique otro número."
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: al trabajar con more y less se navega por la impresión en pantalla del siguiente modo: la barra espaciadora salta de página, Enter salta de línea, q sale de la visualización, /texto busca el texto que se inserte (se pueden usar expresiones regulares), n busca la siguiente coincidencia o expresión regular del texto, :n salta de fichero y :p retrocede al fichero anterior."
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "3.3.7. Conteo de un fichero",
+      "short": "Conteo de fichero",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El comando wc nos permite que se cuenten las líneas, palabras y bytes que tiene un fichero."
+        },
+        {
+          "type": "code",
+          "content": "wc [-lwcL] ficheros"
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["l", "Número de líneas."],
+            ["w", "Número de palabras."],
+            ["c", "Número de bytes."],
+            ["L", "Longitud de la línea más larga."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Estas opciones se pueden usar de manera aislada o conjunta. En el ejemplo del temario, el fichero redireccion2.txt tiene 2 líneas, 2 palabras, 18 bytes, y su línea más larga tiene 8 caracteres."
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "3.3.8. Ordenación de un fichero",
+      "short": "Ordenación fichero",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para mostrar el contenido de un fichero con cierta ordenación, sin que nos salgan todos los parámetros como cuando ordenamos con ls, se usa el comando sort, que, aunque tiene varias opciones, por defecto muestra el contenido ordenado por caracteres ASCII siguiendo el orden alfabético según la configuración regional."
+        },
+        {
+          "type": "code",
+          "content": "sort [-fnru] [-t delimitador] [-k número_campo] archivos"
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["f", "No distingue entre minúsculas y mayúsculas."],
+            ["r", "Se muestra el orden invertido."],
+            ["n", "Se ordena de manera numérica y no alfabética."],
+            ["u", "No muestra las entradas repetidas."],
+            ["t delimitador", "Se indica un delimitador o separador para los campos."],
+            ["k", "Indica por qué campo se va a empezar con la ordenación."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En el ejemplo del temario, al aplicar sort -n sobre un fichero cuyas líneas no empiezan por un número, el orden no cambia respecto al alfabético, porque la comparación numérica no tiene efecto si el contenido no empieza por una cifra."
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "label": "3.3.9. Entrada y salida estándar. Redirecciones",
+      "short": "Entrada/salida std",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Por lo general, la gran mayoría de comandos de una terminal reciben la información que procesar mediante un flujo de entrada, y los datos se envían o muestran mediante otro flujo de salida. Por defecto en el sistema existen tres flujos de datos identificados por descriptores: entrada estándar (stdin), salida estándar (stdout) y salida de errores estándar (stderr), con los números 0, 1 y 2 respectivamente. Suele asociarse la entrada estándar al teclado y las salidas a la pantalla, pero esto no es siempre así, porque las entradas o salidas también se pueden nutrir de otros ficheros del sistema."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Redirecciones de la salida estándar", "content": "Con el operador > la salida de un comando se redirige a un fichero: si el fichero no existe lo crea, y si existe sobrescribe su contenido (la expresión 1> da el mismo resultado, al llevar el descriptor de la salida estándar). Con el operador >>, si el fichero existe el contenido se anexa al que ya tiene sin sobrescribirlo, y si no existe lo crea." },
+            { "title": "Redirecciones de la entrada estándar", "content": "También se puede redireccionar la entrada, con el operador <. También existe un tipo de redirección que permite escribir tantas líneas como queramos hasta encontrar el delimitador que establezcamos." },
+            { "title": "Redirección de la salida de error estándar", "content": "Para almacenar los errores y llevar un registro se usa el operador 2>. También se puede usar el operador 2>> para que el fichero no se sobrescriba, igual que ocurre con la salida estándar." },
+            { "title": "Redirección de la salida estándar y la salida de error estándar al mismo destino", "content": "También podemos realizar una redirección de ambas a la vez al mismo fichero, usando el operador &>." },
+            { "title": "Redirección de la salida de error a la salida estándar", "content": "Podemos usar el operador 2>&1 si queremos que la salida de error salga por el mismo sitio que la salida estándar; este operador es muy utilizado en scripts, registros de ejecución y tareas automatizadas." }
+          ]
+        },
+        {
+          "type": "code",
+          "content": "Comando > fichero\nComando < fichero\ncat <<delimitador\ncomando 2> fichero\nComando1 | comando2"
+        },
+        {
+          "type": "text",
+          "content": "Tuberías (pipes): Linux permite concatenar la salida de varios comandos para que sirvan de entrada a otros, mediante tuberías o pipes, representadas con el símbolo ASCII \"|\". Para redireccionar ambas salidas, estándar y de error estándar, se usa el símbolo |&, siguiendo la misma sintaxis que la salida estándar. Además, entre comandos se puede usar el comando tee para duplicar la salida de un comando."
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "label": "3.3.10. Procesamiento de textos",
+      "short": "Procesamiento textos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Linux tiene multitud de comandos que se pueden usar para el procesamiento de textos, pero los dos principales y más usados son cut y grep. El primero se usa para seleccionar qué columnas, caracteres o grupos de caracteres de un fichero se van a mostrar; el segundo se usa para el filtrado del propio archivo por palabras clave o expresiones regulares."
+        },
+        {
+          "type": "code",
+          "content": "cut -c caracteres -f columnas [-d delimitador] fichero"
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["-c caracteres", "Se corta el fichero por los caracteres que se especifiquen."],
+            ["-f lista de columnas", "Se seleccionan los campos que se hayan establecido; por defecto se delimitan las columnas por tabuladores, aunque existe la opción -d para establecer un delimitador propio."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El comando cut siempre debe ir con una de estas dos opciones, pero nunca con las dos juntas, no porque esté prohibido, sino porque no tiene sentido."
+        },
+        {
+          "type": "code",
+          "content": "grep [-nvlicw] patrón ficheros"
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["l", "Solo se van a mostrar los ficheros que contengan el patrón que hemos seleccionado."],
+            ["i", "No distingue entre mayúsculas y minúsculas."],
+            ["c", "Nos muestra el número total de las líneas que contienen el patrón que se ha especificado."],
+            ["w", "Busca el patrón en una palabra completa y no como parte de una cadena de caracteres."],
+            ["n", "Se muestra el número de línea de cada una de las que tengan el patrón especificado."],
+            ["v", "Busca las líneas que no contengan el patrón que se ha pasado."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Para el comando grep también podemos usar expresiones regulares."
+        },
+        {
+          "type": "table",
+          "headers": ["Símbolo", "Significado", "Ejemplo"],
+          "rows": [
+            [".", "Cualquier carácter, excepto el fin de línea.", "o."],
+            ["*", "Cero o más repeticiones del carácter que le precede.", "T*"],
+            ["[lista]", "Coincide con uno de los caracteres que se encuentran en la lista.", "[kjd]"],
+            ["[^lista]", "Se indica la negación de las coincidencias con un patrón.", "[^kjd]"],
+            ["[a-d]", "Se indican rango de caracteres, de mayor a menor, incluyendo los guiones.", "[a-d]"],
+            ["^", "Comienzo de una línea.", "^T"],
+            ["$", "Final de una línea.", "o$"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Estos símbolos, si se quieren usar como parte del patrón en sí y no como expresión regular, deberán ir antecedidos de \"\\\". Existe la opción -E o el comando egrep, que permite el uso de las expresiones regulares extendidas para patrones más complejos. También existe la opción --color para marcar de color los resultados de coincidencia del patrón."
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: todos los comandos vistos en este apartado, y los que se verán más adelante, tienen la opción man, que muestra un manual de uso del comando; un resumen de este manual sería la opción --help."
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "label": "Gestión de archivos por interfaz gráfica en Microsoft Windows",
+      "short": "Gestión archivos GUI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Mediante el 'Explorador de archivos' de Microsoft Windows podemos gestionar los archivos sin tener conocimientos sobre la administración interna del sistema. Posee accesos rápidos a carpetas que utilizamos mucho, como 'Escritorio', 'Descargas' o 'Imágenes', y también nos especifica las unidades conectadas a nuestro equipo."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Barra de herramientas de acceso rápido",
+            "Botones de navegación",
+            "Barra de direcciones",
+            "Caja de búsqueda",
+            "Panel de navegación",
+            "Ventana de archivos",
+            "Barra de estado"
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Atajo", "Acción"],
+          "rows": [
+            ["Ctrl + x", "Corta el elemento que hayamos seleccionado."],
+            ["Ctrl + c", "Copia el elemento seleccionado."],
+            ["Ctrl + v", "Pega el elemento seleccionado."],
+            ["Ctrl + z", "Deshace una acción."],
+            ["F2", "Modifica el nombre del elemento."],
+            ["Ctrl + e", "Selecciona todos los elementos del archivo."],
+            ["Ctrl + d", "Elimina el elemento seleccionado y lo envía a la papelera de reciclaje."],
+            ["Ctrl + click sobre los elementos", "Selecciona distintos elementos."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Podemos configurar el explorador de archivos mediante la 'Barra de herramientas' de acceso rápido, habilitando o deshabilitando algunas de las opciones."
+        }
+      ]
+    },
+    {
+      "id": "s22",
+      "label": "3.5. Gestión de almacenamiento por la línea de comandos en Linux",
+      "short": "Almacenamiento CLI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Linux posee una estructura de directorios que incluye los discos y las particiones que el sistema es capaz de gestionar. Linux trata una partición de disco cuando dicha partición contiene un sistema de archivos y se junta con el árbol de directorios utilizando un directorio común, que denominamos punto de montaje. Los dispositivos de almacenamiento del sistema se gestionan a través del directorio del sistema /dev, que contiene archivos que se agrupan por tipos, fijándose el comienzo del nombre."
+        },
+        {
+          "type": "table",
+          "headers": ["Interfaz", "Uso"],
+          "rows": [
+            ["/dev/hd*", "Interfaz para unidades de disco IDE (aunque en desuso y se espera su desaparición próxima)."],
+            ["/dev/sd*", "Interfaz para discos SCSI, SATA y unidades con conexión USB."],
+            ["/dev/tty*", "Interfaz dedicada a consolas o terminales físicos."],
+            ["/dev/ttyS*", "Interfaz para puertos serie."],
+            ["/dev/sr* y /dev/scd*", "Interfaz dedicada a unidades CD o DVD."],
+            ["/dev/nvme0n*", "Interfaz para discos duros SSD actuales."]
+          ]
+        },
+        {
+          "type": "code",
+          "content": "/dev/<id_dispositivo><letra_orden><numero_particion>."
+        },
+        {
+          "type": "text",
+          "content": "Esta sintaxis era universal hasta la aparición de los discos duros NVMe. Algunos ejemplos: /dev/hda es el primer disco duro IDE; /dev/sdb es el segundo disco duro SCSI, SATA o con conexión USB; /dev/sdc2 es la segunda partición del tercer disco duro SCSI, SATA o con conexión USB; y /dev/ttyS0 es el primer puerto serie. En los discos duros con particiones MBR, se asigna un número del 1 al 4 a las particiones primarias, y a las lógicas desde el 5 en adelante."
+        }
+      ]
+    },
+    {
+      "id": "s23",
+      "label": "3.5.1. Montaje y desmontaje",
+      "short": "Montaje y desmontaje",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Ejecutamos mount para realizar el montaje de un sistema de archivos. Con ella podemos montar cualquier sistema de archivos reconocible por el núcleo de Linux en un punto de montaje del sistema."
+        },
+        {
+          "type": "code",
+          "content": "mount [opciones] dispositivo punto_de_montaje"
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["-a", "Monta los sistemas de archivos de /etc/fstab."],
+            ["-v", "Nos muestra información del proceso de montaje."],
+            ["-r", "Monta el sistema de archivos con permisos de solo lectura."],
+            ["-t <tipo>", "Con esta opción se indica el tipo de sistema de archivos a montar."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Para dejar de utilizar o desmontar un dispositivo que posee sistema de archivos, utilizamos el comando umount."
+        },
+        {
+          "type": "code",
+          "content": "umount <dispositivo> o umount <punto_de_montaje>"
+        },
+        {
+          "type": "code",
+          "content": "umount /dev/sdb1\numount /home/David/documentos"
+        },
+        {
+          "type": "text",
+          "content": "Los sistemas operativos Linux son capaces de realizar el proceso de montaje y desmontaje de una partición sin necesidad de la interacción del usuario, poniendo la sintaxis del comando en la consola de comandos."
+        }
+      ]
+    },
+    {
+      "id": "s24",
+      "label": "3.5.2. Particionar",
+      "short": "Particionar",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Linux trae de manera general una herramienta para la creación y administración de particiones llamada fdisk."
+        },
+        {
+          "type": "table",
+          "headers": ["Paso", "Acción"],
+          "rows": [
+            ["1", "Abrir un terminal y conectarse como root."],
+            ["2", "Comprobar los discos disponibles en el sistema, que se hace con el comando sudo fdisk -l."],
+            ["3", "Entrar en la consola de fdisk específica para el disco, con el comando sudo fdisk /dev/sda."],
+            ["4", "Pulsar la opción m, que muestra la ayuda del programa."],
+            ["5", "Pulsar la opción n, ya que queremos crear una partición nueva."],
+            ["6", "Elegir el tipo de partición, primaria (p) o extendida (e)."],
+            ["7", "Dar a intro para dejar los valores por defecto."],
+            ["8", "Ejecutar el comando sudo partprobe para que el kernel de Linux relea la estructura de la tabla de particiones."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En el ejemplo del temario, el disco /dev/sda tiene 8 GiB y ya cuenta con una estructura de tres particiones creada automáticamente por Linux: la del sistema, la Extendida y la de swap."
+        }
+      ]
+    },
+    {
+      "id": "s25",
+      "label": "3.5.3. Formatear",
+      "short": "Formatear",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Conocemos algunas herramientas de particionamiento en modo gráfico que permiten formatear las particiones creadas, pero también existen algunas en modo texto que se encargan exclusivamente de llevar a cabo esta función. El comando mkfs posee la sintaxis siguiente."
+        },
+        {
+          "type": "code",
+          "content": "mkfs [-t tipo_sistema_archivos] [opciones] dispositivo"
+        },
+        {
+          "type": "text",
+          "content": "En la sintaxis, dispositivo casi siempre es una partición. La opción -t tipo_sistema_archivos define el tipo de sistema de archivo que deseamos implantar, como ext2, ext3, vfat, etc., y las opciones permiten especificar muchas opciones del sistema de archivos. Solo se puede formatear una partición si el dispositivo se encuentra desmontado, y hay que ser superusuario para poder ejecutar este comando. Si queremos que se usen sistemas de archivos que no se encuentran en el núcleo del sistema, como exFAT, tendremos que instalar estas ampliaciones en el sistema."
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: el comando lsblk nos muestra la relación de discos y particiones que hay en el sistema y el tamaño que ocupan."
+        }
+      ]
+    },
+    {
+      "id": "s26",
+      "label": "3.5.4. Desfragmentación",
+      "short": "Desfragmentación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Podemos entender que la fragmentación de un medio de almacenamiento es el esparcimiento o separación de sus datos. Este fenómeno genera problemas sobre todo en los discos duros mecánicos, ya que deteriora los tiempos de lectura y escritura. Cuando un disco está muy fragmentado, se generan bloques de archivos distintos; el proceso de unión de dichos bloques de datos se denomina desfragmentación. La fragmentación y sus características son diferentes en cada sistema de archivos: en sistemas como NTFS y FAT la desfragmentación es común para mejorar el rendimiento, mientras que, de forma general, los sistemas de archivos Linux no necesitan desfragmentarse, ya que utilizan sistemas inteligentes de asignación de bloques a ficheros."
+        },
+        {
+          "type": "code",
+          "content": "e4defrag [-cv] objetivo"
+        },
+        {
+          "type": "text",
+          "content": "En sistemas de archivos ext4 se emplea la herramienta e4defrag. El objetivo puede ser un archivo, un directorio o un dispositivo con sistema de archivos ext4 que emplee extents. La opción c nos muestra un recuento de la fragmentación actual con respecto a la fragmentación inicial, y la opción v nos muestra el recuento para cada archivo antes y después de la desfragmentación."
+        }
+      ]
+    },
+    {
+      "id": "s27",
+      "label": "3.5.5. Chequeo",
+      "short": "Chequeo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La función final de todos los sistemas operativos es la del manejo de información. Es por esto por lo que los datos son lo más importante y debemos tener un especial cuidado sobre ellos. Los medios de almacenamiento pueden tener multitud de problemas a lo largo de su vida útil."
+        },
+        {
+          "type": "chips",
+          "items": ["Malware", "Fallo físico del disco", "Fallo eléctrico", "Error de drivers o de firmware"]
+        },
+        {
+          "type": "text",
+          "content": "La mayoría de los discos duros modernos usan una tecnología llamada S.M.A.R.T (Self-Monitoring, Analysys and Reporting Technology), que tiene la capacidad de detectar e informar cuando haya algún fallo o error en el mismo. Si esta tecnología se combina con algún software compatible, la información que nos pueden dar es de vital importancia para conocer el estado del disco; en Linux se puede usar la herramienta smartctl, que viene añadida en el paquete smartmontools. En Linux tenemos dos utilidades básicas para realizar chequeos: fsck y e2fsck."
+        },
+        {
+          "type": "code",
+          "content": "fsck [-A] [-V] [-t sistema_archivos] [-a] [-r] [sistema_archivos]"
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["A", "Se revisan todos los sistemas de archivos que se encuentran almacenados en /etc/fstab. Esta opción siempre es lanzada automáticamente por el sistema siempre que se detecta necesidad; si se usa, no se puede usar el argumento sistema_archivos."],
+            ["V (verbose)", "Nos muestra las acciones que realiza el comando."],
+            ["t sistema_archivos", "Especifica el sistema de archivos que deseamos que se revise."],
+            ["a", "Repara el sistema sin pedir confirmación."],
+            ["r", "Pide confirmación en caso de tener que reparar el sistema."]
+          ]
+        },
+        {
+          "type": "code",
+          "content": "e2fsck [-pcnyvD] sistema_archivos"
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["p", "El sistema de archivos es reparado automáticamente. No es compatible con las opciones -n o -y."],
+            ["c", "Usa el programa badblocks para buscar bloques defectuosos y, si los localiza, se añaden a una lista de bloques defectuosos con la intención de evitar su uso."],
+            ["y", "Si el comando plantea preguntas o confirmaciones, responde automáticamente que sí."],
+            ["n", "Si el comando nos plantea preguntas o confirmaciones, responde automáticamente que no."],
+            ["v", "Nos detalla las acciones que el comando realiza."],
+            ["D", "Optimiza los directorios para que haya un mejor acceso a los datos."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s28",
+      "label": "3.5.6. RAID",
+      "short": "RAID",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "RAID significa Redundant Array of Independent Disks o conjunto redundante de discos independientes. Esto quiere decir que cogeremos dos o más discos duros, por lo general de manera redundante, para que el proceso de almacenamiento en disco sea más eficiente al mismo tiempo que protegemos al sistema frente a los posibles fallos de alguno de los discos. Al implementar casi todos los tipos de RAID, menos el RAID 0, tenemos una garantía de que, si un disco cae, otro hará su labor para que nuestro sistema siga en funcionamiento; si no tenemos un RAID implementado y el disco contiene el sistema, la caída de un disco significa casi siempre la caída del sistema."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Por software", "desc": "Es el tipo más económico. Una ventaja es que hay varios sistemas, como Windows Server, que llevan implementada una opción de soporte RAID." },
+            { "title": "Por hardware", "desc": "Es la opción más cara. Para crearlos se usa una controladora RAID, ya que son fáciles de configurar y gestionar." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: un RAID no es un sustituto de una copia de seguridad, sino otra herramienta más para dotar de mayor seguridad a nuestro sistema. Aunque haya un RAID implementado, si uno de los discos está defectuoso o falla, habrá que cambiarlo por otro en buen estado."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "RAID 0 (striping)", "content": "No usa ningún mecanismo de seguridad. La información almacenada en los discos se divide en bloques y se reparte entre los discos que forman el RAID, generalmente 2. Se usa para que aumente la lectura y la escritura de un sistema, porque la información está repartida en varios discos; sin embargo, la probabilidad de fallo aumenta, porque si falla un solo disco, se pierde el volumen." },
+            { "title": "RAID 1 (mirroring)", "content": "Se suele componer de dos discos donde la información se encuentra replicada, es decir, ambos discos tienen la misma información. Previene de un fallo de hardware, porque si uno de los discos falla, la información se encuentra alojada en el otro. Sufre reducción de capacidad útil, porque solo se aprovecha la mitad de espacio del sistema, ya que se ocupa el doble por cada archivo debido a la replicación. La velocidad de lectura aumenta, porque se puede leer la información de ambos discos de manera simultánea; por otro lado, la escritura permanece constante." },
+            { "title": "RAID 5", "content": "Se trata de un sistema redundante en el que la duplicación se reparte por todos los discos del stripe. Para poder conseguir este tipo de RAID es necesario un mínimo de 3 discos. La sobrecarga es menor porque se reduce debido a la repartición de la información. El RAID 5 previene del fallo de un disco, pero en cuanto falla otro ya habría otra pérdida de memoria, aunque no de manera completa." },
+            { "title": "RAID 6", "content": "Funciona del mismo modo que el RAID 5, distribuyendo la información entre todos los discos, pero en este tipo se añade otro bloque de paridad. La capacidad útil es de N-2 discos, lo que hace necesario que haya más discos que en el RAID 5, ya que la sobrecarga es mayor. Se aconseja para los sistemas que tienen varios discos, porque si tenemos pocos se vuelve muy ineficiente. Como el cálculo de paridad es el doble, pierde tasa de escritura con respecto al RAID 5, pero sí que sobreviviría sin problema al fallo de dos discos." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["RAID", "Ventajas", "Desventajas", "Mínimo de discos"],
+          "rows": [
+            ["RAID 0", "Excelente rendimiento.", "No ofrece ninguna protección.", "2"],
+            ["RAID 1", "Buena protección y rendimiento alto.", "Sobrecarga alta, del 50%.", "2"],
+            ["RAID 5", "Económico y rápido.", "No hay protección frente a un fallo múltiple en los discos.", "3"],
+            ["RAID 6", "Puede sobrevivir al fallo de hasta dos discos al mismo tiempo.", "Ineficiente si hay pocos discos, su tasa de escritura disminuye.", "4"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Hay veces en las que, por necesidades del sistema, se deben implementar dos tipos distintos de RAID al mismo tiempo: son los llamados sistemas RAID anidados, que combinan las características de los RAID para aumentar la seguridad frente a fallos."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "RAID 0+1", "content": "Primero se implementa un RAID 0 y después se le aplica un RAID 1, es decir, se duplica en espejo el RAID 0 que se ha creado primero. Se necesitan mínimo 4 discos, dos por cada RAID 0 y mínimo dos RAID 0 conjuntamente para formar el RAID 1; la sobrecarga es la misma que en el RAID 1, del 50%." },
+            { "title": "RAID 10 o 1+0", "content": "Funciona al contrario que el anterior: primero se crean dos RAID 1 y juntos se implementa un stripe con ellos. Se necesitan al menos cuatro discos, y su sobrecarga sigue siendo del 50%. El temario señala que suele implementarse en mayor medida un RAID 1+0 en vez de un RAID 0+1, porque supuestamente será más tolerante a fallos, ya que si fallan dos discos que no se encuentran en el mismo espejo, se podría seguir funcionando." },
+            { "title": "RAID 50", "content": "Se basa en crear mínimo dos RAID 5 e implementarlos en un stripe. Su sobrecarga es mucho menor que la de los dos anteriores, mientras que mantiene una alta protección frente a fallos de hardware." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: hay algunas placas base muy baratas que implementan RAID por software con un rendimiento muy malo, ralentizando el funcionamiento en gran medida. Estos son los llamados fake RAID, y no está recomendado que se usen en entornos profesionales."
+        }
+      ]
+    },
+    {
+      "id": "s29",
+      "label": "Gestión de almacenamiento por interfaz gráfica de Microsoft Windows",
+      "short": "Almacenamiento GUI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En los sistemas operativos Windows la administración del almacenamiento se lleva a cabo en el 'Administrador de discos'. Podemos acceder al administrador de discos haciendo clic derecho en el inicio o ejecutando diskmgmt.msc. El administrador de discos nos detalla cada disco que esté instalado en nuestro sistema y sus particiones; con él podemos hacer un estudio sobre el tamaño total, capacidad, espacio libre y usado, y también podemos efectuar diferentes acciones con los discos y las particiones, como crear particiones, formatear o eliminar particiones."
+        },
+        {
+          "type": "text",
+          "content": "Para particionar un disco en Windows debemos dirigirnos a 'Administrador de discos' y seleccionar el espacio que no esté particionado con el botón derecho del ratón y seleccionar la opción 'Nuevo volumen simple'. Después de esto, debemos introducir el tamaño de la partición, la letra de la unidad y, si queremos formatearla, especificamos el sistema de archivos, el tamaño del clúster de información y su etiqueta identificativa."
+        },
+        {
+          "type": "text",
+          "content": "Con el Administrador de discos también podemos realizar otras acciones, como convertir los discos duros en discos duros dinámicos con el fin de agregarle diferentes funcionalidades y características. La conversión de discos básicos a dinámicos no implica perder datos, pero de dinámicos a básicos sí. Clicando con el botón derecho del ratón sobre uno de los discos, podremos elegir entre distintas posibilidades de discos dinámicos, y después empezará el asistente para crear un volumen del tipo seleccionado."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Volumen simple", "desc": "Es una única unidad de disco." },
+            { "title": "Volumen distribuido", "desc": "Une los espacios de diversos discos en una misma unidad lógica." },
+            { "title": "Volumen reflejado", "desc": "Genera redundancia en los datos. Se conoce como RAID-1." },
+            { "title": "Volumen seccionado", "desc": "Posee un gran rendimiento, pero cualquier fallo en sus discos hace que todo el volumen falle. Se denomina también RAID-0." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s30",
+      "label": "3.7. Búsqueda de información por la línea de comandos en Linux",
+      "short": "Búsqueda CLI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los sistemas de archivos nos ofrecen distintas herramientas para poder localizar archivos por diferentes características y búsqueda de información en estos. Uno de los comandos que más se utilizan es find, que nos proporciona gran cantidad de opciones para localizar cualquier fichero en el sistema de archivos."
+        },
+        {
+          "type": "code",
+          "content": "find [ruta] [criterio] [acción]"
+        },
+        {
+          "type": "text",
+          "content": "Este comando realiza una búsqueda sobre la ruta especificada. Si no concretamos una ruta, la búsqueda se hará sobre el directorio actual. El resultado y los posibles errores se transfieren a las salidas estándares por defecto."
+        }
+      ]
+    },
+    {
+      "id": "s31",
+      "label": "3.7.1. Criterios de búsqueda",
+      "short": "Criterios de búsqueda",
+      "blocks": [
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Por nombre de fichero", "content": "Existen dos opciones: name patrón, que nos permite buscar ficheros permitiendo la búsqueda con patrones, e iname patrón, que procede de la misma manera que name, pero no distingue entre mayúsculas y minúsculas." },
+            { "title": "Nivel de profundidad en subdirectorios", "content": "El comando find hace una búsqueda recursiva en directorios a partir de la ruta que hayamos especificado, pero se puede limitar el nivel de profundidad: -maxdepth n define hasta qué subdirectorios se debe realizar la búsqueda, y -mindepth n define desde qué subdirectorio se inicia la búsqueda." },
+            { "title": "Tiempos de acceso, modificación y cambio", "content": "Podemos también realizar búsquedas que dependan de la última modificación del i-nodo del fichero, de la última modificación del contenido del fichero y del último acceso a su contenido; estas opciones son c, m y a respectivamente. Se puede especificar el tiempo máximo en minutos (min) o en días (time): +n o -n indica más o menos del tiempo especificado, mientras que el número sin ningún signo indica la igualdad." },
+            { "title": "Comparación de ficheros", "content": "-newer fichero busca ficheros que se hayan modificado más recientemente que fichero; -anewer fichero busca los ficheros a los que se haya accedido más recientemente que fichero; -cnewer fichero busca los ficheros en los que el i-nodo haya sido modificado de manera más reciente que la modificación de fichero." },
+            { "title": "Tamaños", "content": "La opción -size [+-]n[bckMG] permite buscar por tamaño: +n quiere decir que sea mayor que n, -n indica menor que n, y n será la igualdad numérica. Los parámetros son: b, bloques de 512 bytes; c, bytes; k, kilobytes; M, megabytes; G, gigabytes." },
+            { "title": "Tipo de fichero", "content": "La opción -type permite orientar las búsquedas dependiendo del tipo de fichero, usando los modificadores: l, enlace simbólico; d, directorio; f, fichero regular; b, dispositivo de tipo bloque; c, dispositivo de tipo carácter." },
+            { "title": "Permisos", "content": "La opción -perm [-/] permisos nos permite realizar la búsqueda filtrando por los permisos del fichero. El símbolo - quiere decir que el fichero debe tener mínimo los permisos pasados, el símbolo / indica que al menos tenga alguno de los permisos solicitados, y si no se indica ninguno de los símbolos, los permisos deben ser idénticos." },
+            { "title": "Otras opciones de búsqueda", "content": "user usuario busca por el usuario que se le pase como argumento; inum inodo realiza la búsqueda por el número de inodo; uid UID busca los ficheros por el UID de un usuario; gid GID realiza la búsqueda atendiendo al GID de un grupo. Además, las opciones de búsqueda se pueden agrupar entre sí con operadores lógicos." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: no todos los comandos de búsqueda deben tener un resultado. No se muestra error porque el comando se haya ejecutado correctamente, pero no haya encontrado un candidato a la búsqueda."
+        }
+      ]
+    },
+    {
+      "id": "s32",
+      "label": "Búsqueda de información por interfaz gráfica en Microsoft Windows",
+      "short": "Búsqueda GUI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Windows permite realizar búsquedas de archivos y carpetas mediante el Explorador de archivos. La búsqueda se realiza desde el cuadro situado en la esquina superior derecha de la ventana. El sistema permite, además, aplicar filtros automáticos o escribir criterios específicos."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "name: nombre del archivo",
+            "ext: extensión",
+            "size: tamaño",
+            "date: fecha de modificación",
+            "type: tipo de archivo"
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Sistema de archivos", "def": "Conjunto de reglas y estructuras que permiten al sistema operativo gestionar la información que se almacena en un dispositivo, ofreciendo una abstracción del almacenamiento físico mediante nombres de archivo y rutas." },
+    { "term": "FAT32", "def": "Sistema de archivos creado para MS-DOS; no puede almacenar archivos de más de 4GB, tiene bajo rendimiento y no dispone de sistema de permisos, usuarios ni journaling." },
+    { "term": "Journaling", "def": "Registro de cambios que favorece que la recuperación de un sistema de archivos ante posibles errores sea más rápida." },
+    { "term": "Ruta absoluta", "def": "Ruta completa de un archivo o directorio, indicada desde el directorio raíz hasta su ubicación." },
+    { "term": "Ruta relativa", "def": "Ruta de un archivo o directorio indicada desde el directorio de trabajo actual." },
+    { "term": "Punto de montaje", "def": "Directorio común con el que se une una partición que contiene un sistema de archivos al árbol de directorios de Linux." },
+    { "term": "Enlace simbólico", "def": "Acceso directo que guarda la ruta hacia otro archivo; puede quedar roto si el archivo destino se elimina." },
+    { "term": "Enlace duro", "def": "Otro nombre que apunta al mismo archivo real; varios nombres pueden referirse exactamente al mismo contenido." },
+    { "term": "Tubería (pipe)", "def": "Mecanismo, representado con el símbolo \"|\", que permite concatenar la salida de un comando como entrada de otro." },
+    { "term": "RAID", "def": "Redundant Array of Independent Disks o conjunto redundante de discos independientes; combina dos o más discos para hacer más eficiente el almacenamiento y proteger el sistema frente a fallos." },
+    { "term": "S.M.A.R.T", "def": "Self-Monitoring, Analysys and Reporting Technology; tecnología de los discos duros modernos que detecta e informa de fallos o errores en el disco." },
+    { "term": "fdisk", "def": "Herramienta que trae Linux de manera general para la creación y administración de particiones." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿para qué sistema operativo se creó originalmente el sistema de archivos FAT?",
+      "options": ["MS-DOS", "Windows NT", "GNU/Linux", "macOS"],
+      "correct": 0,
+      "explanation": "El temario define FAT (File Allocation Table) como el sistema de archivos creado para el sistema operativo MS-DOS."
+    },
+    {
+      "question": "¿Hasta qué tamaño, según el temario, permite Windows formatear un volumen FAT32, aunque el límite teórico sea mayor?",
+      "options": ["16GB", "64GB", "4GB", "32GB"],
+      "correct": 3,
+      "explanation": "El temario indica que FAT32 no puede almacenar archivos de más de 4GB y que Windows solo permite formatear un volumen FAT32 hasta 32GB, aunque el límite teórico es mayor."
+    },
+    {
+      "question": "¿En qué año, según el temario, lanzó Apple el sistema de archivos APFS?",
+      "options": ["2015", "2017", "2019", "2012"],
+      "correct": 1,
+      "explanation": "El temario señala que APFS es un sistema solamente lanzado por Apple para sus dispositivos en 2017."
+    },
+    {
+      "question": "En la salida del comando ls -l en Linux, ¿qué identificador aparece a la izquierda de un directorio?",
+      "options": ["l", "b", "d", "s"],
+      "correct": 2,
+      "explanation": "El temario indica que 'd' es el identificador de directorio: un archivo donde se almacenan o listan otros archivos distintos."
+    },
+    {
+      "question": "¿Qué operador se debe usar para que el contenido se añada a un fichero existente sin sobrescribirlo?",
+      "options": [">>", ">", "<", "2>"],
+      "correct": 0,
+      "explanation": "Según el temario, el operador >> hace que, si el fichero existe, el contenido se añada al que ya almacena sin sobrescribirlo; si no existe, lo crea."
+    },
+    {
+      "question": "¿Cuál es el número mínimo de discos que necesita un RAID 5, según el temario?",
+      "options": ["2", "4", "5", "3"],
+      "correct": 3,
+      "explanation": "El temario indica que para poder conseguir un RAID 5 es necesario un mínimo de 3 discos."
+    },
+    {
+      "question": "Según el temario, ¿qué herramienta trae Linux de manera general para la creación y administración de particiones?",
+      "options": ["mkfs", "fdisk", "fsck", "e4defrag"],
+      "correct": 1,
+      "explanation": "El temario explica que Linux trae de manera general una herramienta para la creación y administración de particiones llamada fdisk."
+    },
+    {
+      "question": "¿Qué opción del comando find permite buscar ficheros por patrón sin distinguir entre mayúsculas y minúsculas?",
+      "options": ["-name", "-type", "-iname", "-perm"],
+      "correct": 2,
+      "explanation": "El temario indica que iname patrón procede de la misma manera que name, pero no distingue entre mayúsculas y minúsculas."
+    },
+    {
+      "question": "¿Qué opción del comando grep muestra las líneas que no contienen el patrón especificado?",
+      "options": ["-v", "-c", "-w", "-i"],
+      "correct": 0,
+      "explanation": "El temario indica que la opción v de grep busca las líneas que no contengan el patrón que se ha pasado."
+    },
+    {
+      "question": "Según el resumen de tipos de RAID del temario, ¿qué desventaja tiene el RAID 1?",
+      "options": ["No ofrece ninguna protección", "Sobrecarga alta, del 50%", "No hay protección frente a un fallo múltiple", "Es ineficiente si hay pocos discos"],
+      "correct": 1,
+      "explanation": "El temario resume que la desventaja del RAID 1 es una sobrecarga alta, del 50%, aunque ofrece buena protección y rendimiento alto."
+    }
+  ],
+  "_sources": {
+    "s1": "U3 Gestión de la Información.pdf p. 4",
+    "s2": "U3 Gestión de la Información.pdf p. 4",
+    "s3": "U3 Gestión de la Información.pdf p. 5",
+    "s4": "U3 Gestión de la Información.pdf p. 5",
+    "s5": "U3 Gestión de la Información.pdf p. 5",
+    "s6": "U3 Gestión de la Información.pdf p. 5",
+    "s7": "U3 Gestión de la Información.pdf pp. 6-7",
+    "s8": "U3 Gestión de la Información.pdf pp. 7-8",
+    "s9": "U3 Gestión de la Información.pdf p. 8",
+    "s10": "U3 Gestión de la Información.pdf p. 9",
+    "s11": "U3 Gestión de la Información.pdf p. 10",
+    "s12": "U3 Gestión de la Información.pdf p. 11",
+    "s13": "U3 Gestión de la Información.pdf p. 11",
+    "s14": "U3 Gestión de la Información.pdf p. 12",
+    "s15": "U3 Gestión de la Información.pdf p. 12",
+    "s16": "U3 Gestión de la Información.pdf p. 13",
+    "s17": "U3 Gestión de la Información.pdf p. 14",
+    "s18": "U3 Gestión de la Información.pdf pp. 14-15",
+    "s19": "U3 Gestión de la Información.pdf pp. 15-18",
+    "s20": "U3 Gestión de la Información.pdf pp. 18-20",
+    "s21": "U3 Gestión de la Información.pdf p. 21",
+    "s22": "U3 Gestión de la Información.pdf p. 22",
+    "s23": "U3 Gestión de la Información.pdf p. 23",
+    "s24": "U3 Gestión de la Información.pdf pp. 23-25",
+    "s25": "U3 Gestión de la Información.pdf p. 25",
+    "s26": "U3 Gestión de la Información.pdf p. 26",
+    "s27": "U3 Gestión de la Información.pdf pp. 27-28",
+    "s28": "U3 Gestión de la Información.pdf pp. 29-32",
+    "s29": "U3 Gestión de la Información.pdf p. 33",
+    "s30": "U3 Gestión de la Información.pdf p. 34",
+    "s31": "U3 Gestión de la Información.pdf pp. 34-37",
+    "s32": "U3 Gestión de la Información.pdf p. 38"
+  }
+}

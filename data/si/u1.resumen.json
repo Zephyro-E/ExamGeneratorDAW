@@ -1,0 +1,614 @@
+{
+  "subject": "si",
+  "unit": 1,
+  "title": "Explotación de sistemas microinformáticos",
+  "intro": "La Unidad 1 ofrece una descripción general de los sistemas informáticos. Primero se estudian los componentes fundamentales de cualquier sistema a partir de sus dos ejes base, el hardware y el software, comenzando por los modelos que originaron la computación y centrándose después en los componentes físicos presentes en cualquier ordenador actual, tomando como referencia los sistemas de escritorio porque sus características se pueden extender a cualquier sistema informático. A continuación se analizan los distintos tipos de software, con especial atención al sistema operativo, y los controladores o drivers que permiten que el sistema operativo reconozca el hardware. Por último, la unidad explica el proceso de arranque de un equipo (POST), el concepto de máquina virtual y las herramientas de virtualización que se usarán durante el curso, y cierra con las normas de seguridad y prevención de riesgos laborales propias del puesto de técnico en desarrollo de aplicaciones.",
+  "objectives": [
+    "Aprender cuáles son y cómo actúan las unidades funcionales de un sistema informático.",
+    "Conocer las funciones de los principales componentes físicos de un sistema informático.",
+    "Reconocer los componentes físicos de un sistema informático y sus mecanismos de interconexión.",
+    "Verificar el proceso de puesta en marcha de un equipo.",
+    "Clasificar, instalar y configurar diferentes dispositivos periféricos.",
+    "Conocer el concepto de máquina virtual y sus ventajas.",
+    "Operar las máquinas respetando las normas de seguridad y las recomendaciones ergonómicas."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "1.1. Arquitectura de un sistema informático. Modelos Van Neumann y Harvard",
+      "short": "Arquitectura y modelos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Un sistema informático es el conjunto formado por hardware, software, datos, procedimientos y usuarios que permite almacenar, procesar y transmitir información. En todo sistema informático se distinguen dos partes necesarias: el hardware, conjunto de elementos físicamente accesibles de un ordenador, y el software, conjunto de programas e instrucciones que indican al hardware cómo debe operar. Los sistemas actuales no implementan estrictamente los modelos Von Neumann ni Harvard, sino una arquitectura híbrida denominada Harvard modificada."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Modelo Von Neumann", "title": "Unidad central de procesamiento (CPU)", "desc": "Formada por la Unidad de control (UC), la Unidad Aritmético-Lógica (ALU) y los registros internos." },
+            { "kicker": "Modelo Von Neumann", "title": "Periféricos de entrada/salida", "desc": "Dispositivos que permiten la comunicación entre el ordenador y el exterior." },
+            { "kicker": "Modelo Von Neumann", "title": "Memoria", "desc": "Se encarga de almacenar datos e instrucciones." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En el modelo de Von Neumann, las distintas unidades funcionales se interconectan mediante buses del sistema o buses de comunicación, que pueden ser de tres tipos: bus de datos, línea de comunicación que solo transmite datos; bus de direcciones, línea de comunicación que permite el acceso a diferentes memorias indicando una dirección de acceso de lectura o escritura; y bus de control."
+        },
+        {
+          "type": "text",
+          "content": "El modelo Harvard es una arquitectura alternativa en la que datos e instrucciones se almacenan en memorias físicas separadas, y el acceso a los datos y a las instrucciones se realiza simultáneamente por caminos diferentes; en el modelo de Von Neumann, en cambio, los datos y las instrucciones se memorizan juntos, lo que da lugar al llamado cuello de botella de Von Neumann: la CPU no puede leer datos e instrucciones simultáneamente al compartir el mismo bus."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "1.2. Componentes hardware de un sistema informático",
+      "short": "Componentes hardware",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El hardware de un equipo lo componen gran cantidad de elementos, entre los que destacan el microprocesador, la placa base, la memoria principal, los dispositivos de almacenamiento, la fuente de alimentación y los periféricos."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "1.2.1. Microprocesador",
+      "short": "Microprocesador",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Un microprocesador es la implementación física de la CPU en un circuito integrado."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Elemento de la CPU", "title": "Núcleo", "desc": "Estructura que aloja las unidades funcionales de una CPU. Hoy en día es común que los microprocesadores tengan más de un núcleo; cada núcleo puede ejecutar un hilo de programa independiente y se sincroniza con el resto para realizar varias tareas simultáneamente." },
+            { "kicker": "Elemento de la CPU", "title": "Memorias caché", "desc": "Tipo de memoria temporal, muy rápida y cercana al núcleo." },
+            { "kicker": "Elemento de la CPU", "title": "Controlador de memoria", "desc": "Gestiona la memoria RAM." },
+            { "kicker": "Elemento de la CPU", "title": "GPU integrada", "desc": "Unidad especializada en procesamiento gráfico y cálculo paralelo." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Característica", "Qué indica"],
+          "rows": [
+            ["Velocidad o frecuencia", "Se mide en gigahercios (GHz) y referencia el número de ciclos de reloj por segundo del procesador; cuanto mayor es la frecuencia, mayor es la velocidad de procesamiento de datos."],
+            ["Número de hilos", "Número de hilos con los que el núcleo del procesador es capaz de trabajar en paralelo."],
+            ["Nivel de integración", "Medida en nanómetros (nm) empleada en la fabricación del procesador mediante técnicas litográficas; cuanto menor es la cifra, mayor es el nivel de integración, al poder incluir más componentes en el mismo espacio."],
+            ["Consumo", "Se mide en watios (W) y depende del voltaje y la intensidad que necesite el procesador."],
+            ["Potencia de disipación térmica (TDP)", "Potencia térmica máxima que debe poder disipar el sistema de refrigeración en condiciones normales de uso."]
+          ]
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Parte de la CPU", "title": "Unidad de control (UC)", "desc": "Coordina el funcionamiento del procesador y dirige la ejecución de las instrucciones. Envía señales de control, estado o situación para que la automatización de las funciones del sistema se realice de forma correcta." },
+            { "kicker": "Parte de la CPU", "title": "Unidad aritmeticológica (UAL)", "desc": "Componente encargado de realizar cálculos aritméticos y lógicos." },
+            { "kicker": "Parte de la CPU", "title": "Registros", "desc": "Memorias temporales de poca capacidad y alta velocidad." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "1.2.2. Memoria principal",
+      "short": "Memoria principal",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La memoria principal es la memoria de trabajo del sistema, accesible por la CPU a través del controlador de memoria. Su función es abastecer a la CPU mientras almacena los datos de forma volátil: cuando tiene energía, almacena; cuando no, la información desaparece."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Registros", "content": "Las estructuras de almacenamiento más pequeñas del sistema, ubicadas en el núcleo de la CPU. Su capacidad es mínima, lo que favorece que su proceso de información sea extremadamente rápido. El tamaño de estos registros es lo que determina el tamaño de palabra y el espacio de direccionamiento." },
+            { "title": "Memoria caché", "content": "Ubicada en el microprocesador o en los núcleos, está a medio camino entre la memoria RAM y los registros. Va directamente ligada al microprocesador porque reduce los accesos a RAM y mejora el rendimiento." },
+            { "title": "Memoria RAM", "content": "Está anclada a la placa base en forma de módulos insertados en ranuras específicas. Sus características principales son la capacidad (tamaño en GB), la velocidad (frecuencia interna del módulo, en GHz), las latencias (tiempo que tarda la memoria desde que se le indica la información que debe obtener hasta que la tiene, medido en ciclos de reloj o CL; cuanto más baja, más velocidad supone), el tipo de módulo (DIMM para sobremesa o SO-DIMM para portátiles) y la tecnología (cantidad de información que puede procesar simultáneamente la memoria). Actualmente la tecnología más usada es DDR5, que muestra mejoras sobre su predecesora DDR4: menos voltaje y una frecuencia más alta." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "1.2.3. Placa base",
+      "short": "Placa base",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La placa base es el circuito impreso principal de todo sistema informático, que conecta todos los componentes de hardware. Se considera una pieza fundamental junto con la CPU, ya que determina la compatibilidad, la conectividad y la capacidad de expansión del sistema, el almacenamiento, el tipo de alimentación o el tipo de caja. Las placas base se guían por los llamados factores de forma, que determinan sus medidas, la disposición de sus componentes y la potencia, entre otros aspectos; gracias a estos estándares, los fabricantes de hardware pueden trabajar de manera independiente ante unas especificaciones definidas."
+        },
+        {
+          "type": "chips",
+          "items": ["ATX", "Micro-ATX", "Mini-ITX"]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Chipset", "content": "Circuito auxiliar que amplía la conectividad del sistema." },
+            { "title": "Zócalo del microprocesador", "content": "Lugar donde se instala el microprocesador. Existen varios tipos: PGA, LGA y BGA (este último muy común en portátiles)." },
+            { "title": "Ranuras de memoria RAM", "content": "Espacios destinados a albergar los módulos de memoria RAM. Actualmente las más utilizadas son ranuras para módulos DIMM SDRAM-DDR5." },
+            { "title": "Ranuras de expansión", "content": "Módulos encargados de alojar las tarjetas de expansión para ampliar las características del equipo. El bus más empleado es el PCI Express o PCIe. Las ranuras más utilizadas son: PCIe x1 v4.0 (2 GB/s), PCIe x4 v4.0 (16 GB/s) y PCIe x16 v4.0 (32 GB/s)." },
+            { "title": "Firmware UEFI almacenado en memoria flash", "content": "Chip de la placa base que comprueba el sistema y comienza su arranque, realiza funciones básicas de entrada/salida con el sistema en funcionamiento y permite configurar el equipo mediante una aplicación llamada BIOS Setup Utility." },
+            { "title": "Conectores internos", "content": "Conectan los componentes y dispositivos que quedan en el interior del chasis: conectores SATA, conector M.2, conectores de ventiladores, conectores USB, conectores del panel frontal y conectores de alimentación." },
+            { "title": "Conectores externos", "content": "Permiten la conexión con los periféricos del sistema: thunderbolt, USB, conectores de vídeo, conector Ethernet, conectores de audio Jack y conectores PS/2." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el temario indica 16 GB/s para la ranura PCIe x4 v4.0. Aplicando la misma relación que usa para las otras dos ranuras citadas (velocidad de línea de PCIe 4.0, 16 GT/s, por el número de líneas, dividido entre 8): x1 da 2 GB/s y x16 da 32 GB/s, ambos coherentes con el temario, pero x4 debería dar unos 8 GB/s, no 16 GB/s. Parece una errata del temario, que no se ha corregido aquí."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "1.2.4. Dispositivos de almacenamiento no volátil",
+      "short": "Almacenamiento no volátil",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El principal propósito de estos dispositivos es almacenar la información incluso sin suministro eléctrico. Hay que distinguir entre dispositivos y medios: los primeros alojan a los segundos, que son los que contienen la información."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Medios de almacenamiento Flash", "content": "La memoria Flash almacena información mediante transistores de puerta flotante organizados en arquitectura NAND (o NOR). Los dos tipos más comunes son la unidad de estado sólido (SSD, acrónimo de Solid State Drive, que recibe su nombre por una estructura que difiere de los discos duros magnéticos convencionales) y las tarjetas de memoria, que suelen encontrarse en dispositivos portables como una cámara de fotos." },
+            { "title": "Dispositivos de almacenamiento magnético", "content": "El disco duro mecánico consiste en un conjunto de discos apilados en el mismo eje de rotación; cada disco está formado por dos caras con pistas concéntricas susceptibles de magnetizarse para representar información binaria (sus partes principales son el disco, el eje, el cabezal, el brazo del actuador, el eje del actuador y el actuador). Las cintas son medios de almacenamiento consistentes en bandas de plástico flexibles con pistas que pueden magnetizarse, muy usadas como backup de centros de proceso de datos." },
+            { "title": "Medios de almacenamiento óptico", "content": "Los medios ópticos más utilizados son CD, DVD y Blu-ray, que usan distintas tecnologías láser para grabar o leer información en la superficie de los discos. Capacidad máxima: CD hasta 700 MB, DVD hasta 17 GB y Blu-ray hasta 128 GB. Para grabar, regrabar o leer la información se necesitan unidades ópticas a una determinada velocidad. Estos dispositivos están en decadencia por el crecimiento del almacenamiento en la nube, los discos duros externos y el almacenamiento flash, aunque siguen siendo útiles para el archivado a largo plazo en casos específicos por ser muy económicos." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "1.2.5. Fuente de alimentación",
+      "short": "Fuente de alimentación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La fuente de alimentación es el dispositivo capaz de suministrar energía eléctrica al equipo informático."
+        },
+        {
+          "type": "chips",
+          "items": ["Suministrar energía a todos los componentes", "Estabilizar y filtrar la corriente eléctrica", "Disipar el calor generado durante su funcionamiento"]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "1.2.6. Periféricos",
+      "short": "Periféricos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los periféricos son dispositivos que permiten al sistema informático intercambiar información con el exterior (usuarios u otros sistemas). Su clasificación clásica distingue dispositivos de entrada, de salida y de entrada y salida."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Clasificación", "title": "Dispositivos de entrada", "desc": "Se usan para que el usuario transmita información al sistema. Ejemplo: un teclado." },
+            { "kicker": "Clasificación", "title": "Dispositivos de salida", "desc": "El sistema transmite información al usuario a través de ellos. Ejemplo: un altavoz." },
+            { "kicker": "Clasificación", "title": "Dispositivos de almacenamiento (E/S)", "desc": "Ayudan a almacenar información. Ejemplo: un disco duro externo." },
+            { "kicker": "Clasificación", "title": "Dispositivos de comunicación (E/S)", "desc": "Permiten la comunicación entre varios equipos mediante red; a diferencia de los que van acoplados a la placa base, estos son externos. Ejemplo: un adaptador USB-Ethernet." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Los adaptadores son elementos que ayudan a intercambiar conectores para poder conectar a un equipo un conector que en principio no tenía cabida en el sistema; en algunos casos muy específicos necesitan una pequeña configuración."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "1.3. Componentes software en un sistema operativo",
+      "short": "Componentes software",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Denominamos software o programa al conjunto de programas que indican al hardware qué tareas debe realizar; algunos ejemplos son los procesadores de textos, las hojas de cálculo, los juegos o las aplicaciones. La relación entre hardware y software es tan importante que el software necesita hardware para ejecutarse y el hardware necesita software para realizar tareas útiles. Cuando se ejecuta un programa, el procesador decodifica e interpreta las instrucciones siguiendo un proceso cíclico y repetitivo."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Almacenamiento secundario", "detail": "La información necesaria para lanzar un software se almacena en un dispositivo de almacenamiento secundario." },
+            { "year": "2", "label": "Carga en memoria RAM", "detail": "Antes de que se ejecute cualquier instrucción, el sistema operativo carga el programa en memoria RAM y la CPU va obteniendo las instrucciones progresivamente." },
+            { "year": "3", "label": "Ciclo de instrucción", "detail": "La CPU interpreta y ejecuta las instrucciones mediante el ciclo de instrucción: captación, decodificación y ejecución." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "1.3.1. Tipos de software",
+      "short": "Tipos de software",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El software y las aplicaciones se pueden clasificar según su uso."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Tipo de software", "title": "Software de sistema", "desc": "Cualquier programa que gestione recursos del sistema y proporcione servicios básicos a otros programas. El más conocido es el sistema operativo." },
+            { "kicker": "Tipo de software", "title": "Software de programación/desarrollo", "desc": "Incluye editores, compiladores, depuradores de código y entornos de desarrollo integrados (IDE)." },
+            { "kicker": "Tipo de software", "title": "Software de aplicación", "desc": "Orientado a realizar tareas concretas del usuario o de otros sistemas, como aplicaciones ofimáticas o juegos." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "1.3.2. El sistema operativo.",
+      "short": "Sistema operativo",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El sistema operativo es un software fundamental que administra los recursos del sistema y proporciona servicios a los programas. Se encuentra en continua evolución, ya que se actualiza para corregir problemas de seguridad y adaptarse a la evolución de los recursos hardware y software."
+        },
+        {
+          "type": "chips",
+          "items": ["Proporciona una capa de abstracción entre las aplicaciones y el hardware", "Gestiona los recursos de hardware y software del sistema", "Facilita la interacción del usuario con la máquina, aprovechando todos los recursos del equipo"]
+        },
+        {
+          "type": "text",
+          "content": "Existe una gran variedad de sistemas operativos, cada uno con características especiales y orientado a necesidades diferentes. Algunos ejemplos son Windows de Microsoft, macOS de Apple o Android de Google."
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "1.4. Controladores de dispositivos. Instalación de drivers",
+      "short": "Controladores y drivers",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Todos los dispositivos hardware del sistema informático necesitan ser reconocidos por el sistema operativo para poder operar con total funcionalidad. El controlador o driver es un módulo software del sistema operativo que permite comunicarse con un dispositivo hardware: el sistema operativo le indica al dispositivo un conjunto de acciones o tareas y este las reconoce, y el dispositivo le indica al sistema operativo la finalización de una tarea, así como cualquier información de estado, monitorización o error."
+        },
+        {
+          "type": "text",
+          "content": "Los sistemas operativos actuales disponen de una gran variedad de drivers preinstalados, por lo que no siempre es necesario instalarlos al conectar el dispositivo, aunque es recomendable hacerlo cuando el dispositivo no es muy común o tiene características avanzadas, como una tarjeta gráfica. Hoy en día, instalar un componente o periférico es muy simple: el usuario lo conecta mediante la interfaz o el puerto correspondiente, y el sistema operativo lo reconoce y configura oportunamente; esto es el concepto llamado Plug & Play. Sin embargo, para aprovechar todo el rendimiento, conviene instalar los drivers más importantes: chipset, adaptadores gráficos, adaptadores de red y adaptadores de audio."
+        },
+        {
+          "type": "text",
+          "content": "La instalación puede hacerse exprofeso o a través del administrador de dispositivos que provea el sistema operativo."
+        },
+        {
+          "type": "table",
+          "headers": ["Paso", "Acción"],
+          "rows": [
+            ["1", "Leer el manual de instalación del fabricante; es el paso más importante y el que resuelve la mayoría de los problemas, prestando atención a las características del periférico y a los pasos descritos."],
+            ["2", "Antes de comenzar, conocer las especificaciones del equipo: arquitectura y modelo del procesador (x64 o x86, aunque hoy en día prácticamente todo es x64), sistema operativo y su versión, espacio libre en disco duro y cantidad de memoria RAM instalada."],
+            ["3", "Conectar el componente o periférico al conector correspondiente; en algunos casos el fabricante indica que se conecte después de instalar su controlador."],
+            ["4", "Comprobar que los requerimientos del controlador se ajustan a las especificaciones del equipo e instalarlo ejecutando el archivo o el asistente de instalación; si no se dispone del software, descargarlo de la página oficial del fabricante con la última versión para el equipo."],
+            ["5", "Una vez termine la instalación, es recomendable reiniciar el equipo, aunque cada vez es menos necesario."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "1.4.1. Administración de dispositivos en Microsoft Windows",
+      "short": "Dispositivos en Windows",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En Microsoft Windows los dispositivos se administran desde el Administrador de dispositivos, al que se accede con el botón secundario del ratón sobre el botón de inicio. El Administrador de dispositivos señala, mediante un icono de advertencia, los dispositivos que no están bien configurados, sin drivers, con conflictos de recursos, deshabilitados, con fallos en el driver o con hardware defectuoso; en tal caso hay que instalar o actualizar su controlador."
+        },
+        {
+          "type": "text",
+          "content": "Para instalar, desinstalar, actualizar o ver los detalles de un driver se accede al dispositivo y, en la pestaña Controlador, aparecen distintas acciones. Al pulsar Actualizar controlador, se puede elegir entre Buscar el software de controlador actualizado automáticamente (busca una versión actualizada en Windows Update) o Buscar software de controlador en el equipo (hay que indicar la ruta del controlador o elegirlo de una lista de drivers preinstalados)."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "1.4.2. Administración de dispositivos en Ubuntu Desktop",
+      "short": "Dispositivos en Ubuntu",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En los sistemas Linux se suele incluir la mayoría de los controladores, pero en las distribuciones basadas en Debian, como Ubuntu Desktop, existe también la opción de ejecutar el comando lshw, una herramienta que consulta al kernel para mostrar información detallada del hardware. Las distros de Linux como Ubuntu suelen instalar todos los componentes con drivers libres para sus sistemas, pero permiten actualizarlos, deshabilitarlos o instalar otros nuevos en algunos casos; esta opción se encuentra en la aplicación gráfica 'software y actualizaciones'."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "1.5. Proceso de arranque de un sistema informático. POST",
+      "short": "Arranque y POST",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cualquier equipo se inicia de la misma manera, pulsando el botón de encendido, que activa la fuente de alimentación. Una vez activa, la fuente va pasando la corriente a los distintos dispositivos, filtrándola y adaptándola para cada uno."
+        },
+        {
+          "type": "table",
+          "headers": ["Voltaje", "Uso"],
+          "rows": [
+            ["3,3 V", "Componentes electrónicos de potencia más baja; una vez en la placa base se transforma a voltajes aún inferiores."],
+            ["5 V", "Algunos componentes que necesitan poca potencia."],
+            ["12 V", "Dispositivos que se ayudan de motores o necesitan ir disminuyendo su potencia."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Lo primero que realiza el firmware cada vez que se inicia un sistema informático es comprobar el funcionamiento de todos sus elementos, para proceder después a cargar el software en funcionamiento; este proceso se denomina POST (Power on self test). Si durante este testeo la BIOS encuentra algún fallo o error, es tarea suya detectar de qué tipo de error se trata, su gravedad, advertir del fallo y decidir si continúa o no con el arranque del sistema."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Señal de la BIOS", "title": "Sonoras", "desc": "Suenan directamente por el micro altavoz que lleva la placa base; se caracterizan por pitidos de mayor o menor duración que distinguen de qué error se trata." },
+            { "kicker": "Señal de la BIOS", "title": "Visuales", "desc": "Luces en los displays de la placa que, según su combinación, indican cuál es el error." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Estos errores se distinguen siguiendo el manual del fabricante de la BIOS, pues cada uno usa un código de error distinto."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "1.6. Máquinas virtuales",
+      "short": "Máquinas virtuales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Hay ocasiones en las que es necesario ejecutar un software específico, ya sea un sistema operativo o una aplicación, que podría no ser compatible con el sistema físico o simplemente resultar perjudicial. La virtualización, gracias a un determinado software, permite crear un entorno hardware virtual utilizando recursos reales compartidos. Esto es posible gracias a un mecanismo llamado hipervisor o monitor de máquina virtual (VMM)."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Tipo de hipervisor", "title": "Tipo 1 (nativo, unhosted o bare metal)", "desc": "Se ejecuta directamente sobre el hardware." },
+            { "kicker": "Tipo de hipervisor", "title": "Tipo 2 (hosted)", "desc": "Se ejecuta sobre el sistema operativo anfitrión." },
+            { "kicker": "Concepto de virtualización", "title": "Anfitrión (host)", "desc": "La máquina real donde se instala el programa que ayuda a virtualizar." },
+            { "kicker": "Concepto de virtualización", "title": "Invitado o huésped (guest)", "desc": "La propia máquina virtual creada en el programa de virtualización." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Hoy en día la virtualización no solo se usa para pruebas o ensayos de desarrollo: se ha convertido en una de las opciones más solicitadas para albergar servidores, existiendo empresas dedicadas exclusivamente a montar infraestructuras físicas con varios entornos de virtualización que a su vez albergan distintos servidores de otras empresas. Esta técnica permite una mayor seguridad de los datos, al ser muy fácil tener la información replicada."
+        },
+        {
+          "type": "chips",
+          "items": ["Varios sistemas operativos aislados en una misma máquina física", "Los sistemas pueden comunicarse entre sí", "Se puede guardar el estado de la máquina mediante snapshots o instantáneas", "Se puede emular un hardware distinto al del sistema físico", "Es muy sencillo modificar los recursos de hardware asignados", "Consumo de costes y recursos reducido", "Menor consumo energético que con varias máquinas físicas"]
+        },
+        {
+          "type": "text",
+          "content": "El principal inconveniente es que tanto el sistema invitado como el anfitrión pueden sufrir ralentizaciones debido a la complejidad de la virtualización."
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "1.6.1. Software de virtualización",
+      "short": "Software virtualización",
+      "blocks": [
+        {
+          "type": "chips",
+          "items": ["VirtualBox", "VMware Workstation", "Parallels Desktop (solo para MAC)", "Citrix XenServer", "Xen Hypervisor (similar a Citrix)", "Microsoft Hyper-V Server (específico de Microsoft)", "KVM"]
+        },
+        {
+          "type": "text",
+          "content": "La unidad se centra en dos de ellos, VMware Workstation y VirtualBox. A la hora de virtualizar hay que tener en cuenta principalmente dos aspectos: cómo va a afectar el hardware de la máquina física a la virtualización (por ejemplo, si se tienen 4 GB de RAM, no se pueden asignar los 4 a una máquina porque no quedarían recursos), y la necesidad de cumplir los requisitos de sistema a nivel de hardware y software que imponga el fabricante."
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "1.6.2. VMWare Workstation",
+      "short": "VMware Workstation",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "VMware Workstation es un software privativo de virtualización desarrollado por VMware, actualmente propiedad de Broadcom."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Versión", "title": "VMware Workstation Pro", "desc": "La principal versión, la más usada. Es de pago, aunque cuenta con una versión de prueba de 30 días. Funciona tanto en Windows como en Linux." },
+            { "kicker": "Versión", "title": "VMware Workstation Player", "desc": "Versión totalmente gratuita siempre que se use para uso personal y no comercial, aunque con características muy limitadas. Funciona tanto en Windows como en Linux." },
+            { "kicker": "Versión", "title": "VMware Fusion", "desc": "Versión específica para MAC." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "La instalación de VMware es como la de cualquier otra aplicación, cumpliendo los requisitos específicos y teniendo en cuenta que debe estar activada la virtualización en la BIOS/UEFI. La información necesaria para cualquier versión se encuentra en la página oficial de VMware."
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "label": "1.6.3. VirtualBox",
+      "short": "VirtualBox",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "VirtualBox es un software cuyo núcleo es software libre (GPLv2), pero cuyo paquete de extensiones tiene licencia propietaria. La empresa encargada de su desarrollo es Oracle. Está disponible en Windows, Linux y macOS."
+        },
+        {
+          "type": "text",
+          "content": "Aunque la interfaz más usada, y la que se emplea a lo largo de la unidad, es la gráfica, VirtualBox también puede ejecutarse mediante línea de comandos. Su instalación viene condicionada por las instrucciones de Oracle, disponibles en https://www.virtualbox.org/. Una vez instalado, es aconsejable instalar también el paquete de extensiones, que da acceso a funciones de hardware adicionales que mejoran la experiencia con el software de virtualización. Al igual que VMware, requiere que la virtualización del sistema esté activa."
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "label": "1.6.4. Creación de una máquina virtual desde cero",
+      "short": "Crear máquina virtual",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Aunque cada software de virtualización tiene un modo característico de crear una nueva máquina virtual, hay puntos comunes: asignar un nombre a la máquina (preferiblemente descriptivo), elegir el tipo de sistema operativo que se va a instalar (el software de virtualización prepara el entorno por defecto según unas condiciones de hardware) e indicar el hardware básico necesario (procesador, memoria y disco duro), teniendo en cuenta que la RAM asignada queda reservada principalmente para la máquina virtual mientras está en ejecución."
+        },
+        {
+          "type": "text",
+          "content": "El sistema operativo que se instala en la máquina virtual puede proceder de una versión live del propio sistema que permite instalarlo, o de un archivo .iso o archivo de imagen; estos, a su vez, pueden proceder de un archivo oficial descargado de internet o de un USB, CD/DVD u otro medio de instalación físico."
+        },
+        {
+          "type": "table",
+          "headers": ["Paso", "Acción (ejemplo: creación de una máquina Windows 11 en VirtualBox)"],
+          "rows": [
+            ["1", "Configurar la máquina virtual dándole el nombre Windows 11, seleccionando el fichero ISO del sistema y marcando la opción 'Omitir instalación desatendida'."],
+            ["2", "En la sección Hardware, dejar los recursos por defecto, ya que VirtualBox detecta automáticamente los necesarios para ese tipo de máquina, y pulsar Terminar."],
+            ["3", "La instalación de Windows 11 comienza en el mismo momento; se configuran los pasos básicos que se piden y se deja que instale."],
+            ["4", "Una vez completada la configuración, el sistema queda instalado y listo para funcionar."],
+            ["5", "En el menú Dispositivos de la máquina virtual, pulsar en insertar imagen de CD de Guest Additions; se añade automáticamente como si fuera una unidad insertada, por lo que se puede localizar en el Explorador de archivos para proceder a su instalación."],
+            ["6", "Tras instalar las Guest Additions, la máquina queda en pantalla completa y lista para funcionar."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "label": "1.6.5. Creación de instantáneas",
+      "short": "Instantáneas (snapshots)",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las máquinas virtuales permiten crear instantáneas o snapshots: capturas del estado de la máquina virtual en un momento concreto, basadas en los cambios respecto al disco original (incluyen toda la configuración, los programas y los datos de la máquina). Esta técnica es útil para pruebas y para una reversión rápida, pero no sustituye a una copia de seguridad."
+        },
+        {
+          "type": "text",
+          "content": "Hoy en día es una técnica indispensable en la administración de servidores críticos mediante máquinas virtuales: antes de lanzar cualquier configuración o actualización nueva se crean snapshots por si el servicio falla debido a los cambios, para poder restaurar la información; hay que tener en cuenta que, si son muchos, pueden degradar el rendimiento o fragmentar el disco. Además, las instantáneas se pueden lanzar con la máquina encendida o apagada y se agrupan una tras otra por si se quiere volver a un momento concreto, aunque esto también puede causar un peor rendimiento. Este procedimiento de vuelta atrás se llama restaurar, recuperar o revertir."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "En VMware Workstation", "content": "Para sacar un snapshot: VM, Snapshot, Take a snapshot. La utilidad Snapshot Manager ayuda a gestionar las instantáneas tomadas, y si la función Autoprotect está habilitada, permite programarlas de manera periódica. Además, hay varias opciones para configurar los snapshots a la hora de apagar la máquina." },
+            { "title": "En VirtualBox", "content": "Hay dos maneras de tomarlas: desde 'Herramientas de máquina, Instantáneas, Propiedades', o desde 'Máquina, Tomar Instantánea' (esta última función solo funciona con la máquina iniciada)." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s22",
+      "label": "1.7. Normas de seguridad y prevención de riesgos laborales",
+      "short": "Seguridad y PRL",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Siempre que se trabaje con sistemas informáticos, al igual que con cualquier otro tipo de trabajo, hay que llevar a cabo recomendaciones de seguridad y ergonomía para no sufrir enfermedades laborales o, en caso de sufrirlas, que su efecto sea menor. Tanto en España como en la Unión Europea hay leyes específicas que regulan la prevención de riesgos laborales para cada sector. En España, esta ley es la Ley 31/1995, de 8 de noviembre, que regula los medios para que el trabajador esté seguro en su actividad laboral; también es clave el RD 488/1997, que regula las pantallas de visualización de datos. La ley indica que los trabajadores tienen derecho a una protección en materia de seguridad y salud en sus puestos de trabajo y a ser informados de todas las medidas tomadas con respecto a la prevención de riesgos laborales."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Adoptar un plan de prevención de riesgos laborales" },
+            { "year": "2", "label": "Evaluar los diferentes puestos de trabajo" },
+            { "year": "3", "label": "Planificar y ejecutar todas las prevenciones mencionadas" }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": ["Dar un uso adecuado a los aparatos y máquinas del puesto de trabajo", "Usar de manera adecuada los EPI (equipos de protección individual) cuyo uso sea obligatorio", "Cuidar los dispositivos de seguridad y no deshabilitarlos bajo ningún concepto", "Cumplir las medidas que las autoridades vean efectivas para el puesto de trabajo", "Cooperar con la empresa para facilitar un entorno de trabajo seguro"]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Pantalla", "content": "Los caracteres mostrados deben estar bien definidos y configurados para verse con claridad. La pantalla debe poder ajustarse en luminosidad y contraste según las necesidades del usuario. El monitor debe poder orientarse e inclinarse. No deben verse reflejos de luz que puedan causar problemas oculares." },
+            { "title": "Teclado", "content": "Debe ser inclinable a petición e independiente de la pantalla, para una postura cómoda y sin problemas posicionales en brazos o muñecas. Debe haber espacio suficiente en la mesa para apoyar brazos y manos al escribir." },
+            { "title": "Mesa o superficie de trabajo", "content": "Debe tener espacio suficiente para colocar correctamente todo lo referente al sistema informático y facilitar una cómoda gestión de la postura." },
+            { "title": "Asiento del trabajo", "content": "Debe ser ajustable en altura e inclinación, contar con apoyo lumbar y tener una base estable de 5 apoyos." },
+            { "title": "Entorno", "content": "Las dimensiones del espacio de trabajo deben permitir cambios posturales. Debe haber una correcta iluminación que no incida ni de frente ni por detrás, un nivel de ruido que no altere al trabajador, y una temperatura y humedad estándar que no perturben el entorno." },
+            { "title": "Descansos", "content": "Hay que descansar la vista de la pantalla cada 5 o 10 minutos, cada 60 o 90 minutos de uso." }
+          ]
+        },
+        {
+          "type": "chips",
+          "items": ["Leer los manuales de los componentes que alberguen electricidad", "Mantener los dispositivos en buen estado", "Desconectar los dispositivos eléctricos que no se vayan a usar", "Contar con una buena instalación eléctrica frente a subidas de tensión", "Tener cuidado al manejar dispositivos con carga eléctrica desprendible", "No tocar componentes eléctricos con las manos mojadas o húmedas", "Si hay que mirar el interior de un dispositivo, hacerlo siempre desconectado de la red y apagado", "No mover nunca un equipo enchufado"]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Sistema informático", "def": "Conjunto formado por hardware, software, datos, procedimientos y usuarios que permite almacenar, procesar y transmitir información." },
+    { "term": "Microprocesador", "def": "Implementación física de la CPU en un circuito integrado." },
+    { "term": "Memoria RAM", "def": "Memoria principal anclada a la placa base en forma de módulos, que almacena los datos de forma volátil mientras el equipo tiene energía." },
+    { "term": "Placa base", "def": "Circuito impreso principal de todo sistema informático, que conecta todos los componentes de hardware." },
+    { "term": "SSD", "def": "Unidad de estado sólido (Solid State Drive), medio de almacenamiento Flash cuya estructura difiere de los discos duros magnéticos convencionales." },
+    { "term": "Driver (controlador)", "def": "Módulo software del sistema operativo que permite comunicarse con un dispositivo hardware." },
+    { "term": "Plug & Play", "def": "Concepto por el que, al conectar un componente o periférico, el sistema operativo lo reconoce y configura automáticamente para su correcto uso." },
+    { "term": "POST (Power on self test)", "def": "Proceso mediante el cual el firmware comprueba el funcionamiento de todos los elementos del sistema cada vez que se inicia, antes de cargar el software." },
+    { "term": "Hipervisor (VMM)", "def": "Mecanismo o monitor de máquina virtual que permite crear un entorno hardware virtual utilizando recursos reales compartidos." },
+    { "term": "Instantánea (snapshot)", "def": "Captura del estado de una máquina virtual en un momento concreto, basada en los cambios respecto al disco original; útil para pruebas y reversión rápida, pero no sustituye a una copia de seguridad." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿qué arquitectura implementan realmente los sistemas actuales, en lugar de los modelos Von Neumann o Harvard puros?",
+      "options": ["Von Neumann puro", "Harvard puro", "Harvard modificada", "Arquitectura RISC"],
+      "correct": 2,
+      "explanation": "El temario indica que los sistemas actuales no implementan estrictamente los modelos Von Neumann ni Harvard, sino una arquitectura híbrida denominada Harvard modificada."
+    },
+    {
+      "question": "En el modelo de Von Neumann, ¿qué bus es la línea de comunicación que permite el acceso a diferentes memorias indicando una dirección de lectura o escritura?",
+      "options": ["Bus de direcciones", "Bus de datos", "Bus de control", "Bus de expansión"],
+      "correct": 0,
+      "explanation": "El temario define el bus de direcciones como la línea de comunicación que permite el acceso a diferentes memorias, indicando una dirección de acceso de lectura o escritura."
+    },
+    {
+      "question": "¿Qué parte de la CPU coordina su funcionamiento y dirige la ejecución de las instrucciones, enviando señales de control o estado?",
+      "options": ["Unidad aritmeticológica (UAL)", "Unidad de control (UC)", "Registros", "Memoria caché"],
+      "correct": 1,
+      "explanation": "Según el temario, la Unidad de control (UC) coordina el funcionamiento del procesador y dirige la ejecución de las instrucciones, enviando señales de control, estado o situación."
+    },
+    {
+      "question": "¿Cuál es la capacidad máxima que el temario atribuye a un disco Blu-ray?",
+      "options": ["17 GB", "700 MB", "4,7 GB", "128 GB"],
+      "correct": 3,
+      "explanation": "El temario indica que el CD alcanza hasta 700 MB, el DVD hasta 17 GB y el Blu-ray hasta 128 GB."
+    },
+    {
+      "question": "¿Qué concepto permite que el sistema operativo reconozca y configure automáticamente un periférico al conectarlo?",
+      "options": ["Plug & Play", "POST", "BIOS Setup Utility", "Snapshot"],
+      "correct": 0,
+      "explanation": "El temario llama Plug & Play al hecho de que, al conectar un componente al conector correspondiente, el sistema operativo lo reconoce y configura oportunamente para su correcto uso."
+    },
+    {
+      "question": "Según el temario, ¿qué tipo de hipervisor se ejecuta directamente sobre el hardware, sin un sistema operativo anfitrión de por medio?",
+      "options": ["Tipo 2 o hosted", "Tipo 1, nativo o bare metal", "VMware Fusion", "VirtualBox Player"],
+      "correct": 1,
+      "explanation": "El temario distingue dos tipos de hipervisor según dónde se ejecutan: los que se ejecutan sobre el hardware son de tipo 1, nativo, unhosted o bare metal; los que se ejecutan sobre el sistema operativo anfitrión son de tipo 2 o hosted."
+    },
+    {
+      "question": "¿Qué licencia tiene, según el temario, el núcleo de VirtualBox?",
+      "options": ["Privativa de Oracle", "Licencia comercial de Broadcom", "Freeware sin código fuente disponible", "GPLv2 (núcleo libre, paquete de extensiones propietario)"],
+      "correct": 3,
+      "explanation": "El temario dice que VirtualBox es un software con el núcleo como software libre (GPLv2), pero con el paquete de extensiones con licencia propietaria, y que su desarrollo corre a cargo de Oracle."
+    },
+    {
+      "question": "Según el temario, ¿cada cuánto tiempo conviene descansar la vista de la pantalla?",
+      "options": ["Cada 30 minutos sin excepción", "Solo al final de la jornada", "Cada 5 o 10 minutos, cada 60 o 90 minutos de uso de pantalla", "Cada hora exacta, sin importar el uso"],
+      "correct": 2,
+      "explanation": "El temario indica que hay que descansar la vista de la pantalla cada 5 o 10 minutos, cada 60 o 90 minutos de fijar la vista en ella."
+    },
+    {
+      "question": "¿Qué ley española regula, según el temario, los medios para que el trabajador esté seguro en su actividad laboral?",
+      "options": ["RD 488/1997", "Ley 31/1995, de 8 de noviembre", "Ley Orgánica 3/2018", "RD 1215/1997"],
+      "correct": 1,
+      "explanation": "El temario cita la Ley 31/1995, de 8 de noviembre, como la ley que regula los medios para que el trabajador esté seguro en su actividad laboral, junto con el RD 488/1997 sobre pantallas de visualización de datos."
+    }
+  ],
+  "_sources": {
+    "s1": "U1 Explotación de sistemas microinformáticos.pdf p. 4",
+    "s2": "U1 Explotación de sistemas microinformáticos.pdf p. 5",
+    "s3": "U1 Explotación de sistemas microinformáticos.pdf p. 5",
+    "s4": "U1 Explotación de sistemas microinformáticos.pdf p. 6",
+    "s5": "U1 Explotación de sistemas microinformáticos.pdf p. 7",
+    "s6": "U1 Explotación de sistemas microinformáticos.pdf pp. 8-9",
+    "s7": "U1 Explotación de sistemas microinformáticos.pdf p. 9",
+    "s8": "U1 Explotación de sistemas microinformáticos.pdf p. 10",
+    "s9": "U1 Explotación de sistemas microinformáticos.pdf p. 11",
+    "s10": "U1 Explotación de sistemas microinformáticos.pdf p. 11",
+    "s11": "U1 Explotación de sistemas microinformáticos.pdf p. 11",
+    "s12": "U1 Explotación de sistemas microinformáticos.pdf pp. 12-13",
+    "s13": "U1 Explotación de sistemas microinformáticos.pdf p. 13",
+    "s14": "U1 Explotación de sistemas microinformáticos.pdf p. 14",
+    "s15": "U1 Explotación de sistemas microinformáticos.pdf p. 15",
+    "s16": "U1 Explotación de sistemas microinformáticos.pdf pp. 16-17",
+    "s17": "U1 Explotación de sistemas microinformáticos.pdf p. 17",
+    "s18": "U1 Explotación de sistemas microinformáticos.pdf p. 18",
+    "s19": "U1 Explotación de sistemas microinformáticos.pdf p. 18",
+    "s20": "U1 Explotación de sistemas microinformáticos.pdf pp. 19-22",
+    "s21": "U1 Explotación de sistemas microinformáticos.pdf pp. 22-23",
+    "s22": "U1 Explotación de sistemas microinformáticos.pdf pp. 24-26"
+  }
+}

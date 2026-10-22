@@ -1,0 +1,1028 @@
+{
+  "subject": "si",
+  "unit": 5,
+  "title": "Conexión de Sistemas en Red",
+  "intro": "Para que los distintos sistemas informáticos puedan comunicarse existen los sistemas en red. Para establecer la comunicación entre varios sistemas y formar un sistema de red nos basamos en los dos modelos de referencia más usados, el modelo OSI y el modelo TCP/IP, que se dividen en varios niveles donde se agrupan distintas funciones para definir protocolos y estándares con la intención de reducir la complejidad y facilitar la gestión de la red. El modelo OSI cuenta con las capas de aplicación, presentación, sesión, transporte, red, enlace y física, mientras que el modelo TCP/IP establece sus términos en el estándar abierto de Internet, siendo sus protocolos más usados IP, Ethernet, Wi-Fi, TCP y UDP. En esta unidad se ven los tipos de redes dependiendo de su tamaño, centrándose en las redes WAN, y para el final de la unidad se tratan los mecanismos de seguridad en las redes que ayudan a que no haya fallos y que no se lleven a cabo ataques en el sistema.",
+  "objectives": [
+    "Seremos capaces de identificar los tipos de redes, sus componentes y sistemas de interconexión.",
+    "Podremos interpretar mapas físicos y lógicos de una red informática.",
+    "Conoceremos los modelos de referencia OSI y TCP/IP y su descomposición en varios niveles para entender su aplicación en los protocolos de red más importantes.",
+    "Sabremos cuales son los protocolos de red más importantes.",
+    "Seremos capaces de emplear comandos y herramientas para monitorizar y verificar el funcionamiento de la red.",
+    "Podremos aplicar distintas configuraciones para establecer redes de área local cableadas e inalámbricas.",
+    "Podremos gestionar puertos de comunicaciones.",
+    "Sabremos como proteger la transmisión de datos mediante protocolos seguros de comunicación."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "5.1. Cuadro eléctrico",
+      "short": "Cuadro eléctrico",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando dos máquinas quieren comunicarse necesitan de un protocolo, que funciona como un idioma entre ellas. Es por esto que, aunque una máquina tenga varios protocolos, no los usará todos, sino el que necesite para la comunicación con la máquina de destino. Por ejemplo, hoy en día Microsoft incorpora de serie en todos sus equipos el protocolo TCP/IP."
+        },
+        {
+          "type": "table",
+          "headers": ["Nivel del modelo OSI", "Protocolos principales"],
+          "rows": [
+            ["Nivel físico", "DSL, ISDN"],
+            ["Nivel de enlace de datos", "PPP, Ethernet"],
+            ["Nivel de red", "IP, ICMP, OSPF"],
+            ["Nivel de transporte", "TCP, UDP"],
+            ["Nivel de sesión", "NetBIOS"],
+            ["Nivel de presentación", "SSL/TLS"],
+            ["Nivel de aplicación", "SMTP, DNS, SSH, FTP"]
+          ]
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Protocolos abiertos", "desc": "Son los protocolos diseñados según los estándares internacionales. Son los protocolos más utilizados." },
+            { "title": "Protocolos cerrados o propietarios", "desc": "Son protocolos diseñados por una empresa privada. Si un fabricante quiere utilizar el protocolo, debe pagar una licencia de uso a la empresa que lo ha diseñado." }
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Protocolos orientados a la conexión", "content": "Necesitan que, antes de que la comunicación llegue a producirse, se establezca un medio de comunicación entre emisor y receptor, especificando los detalles de la transmisión. Esto hace que la comunicación sea más segura, pero más lenta, porque se realizan los envíos de solicitud, respuesta a la solicitud y confirmación o negación de que la información ha sido recibida con éxito. Un ejemplo de protocolo orientado a la conexión es TCP." },
+            { "title": "Protocolos no orientados a la conexión", "content": "Se caracterizan por la no necesidad de un canal para establecer la comunicación, por lo que se usan cuando se requiere menos seguridad pero más velocidad de transmisión. Algunos de estos protocolos son UDP e ICMP. Un ejemplo para comprenderlos es el correo electrónico: enviamos un correo a un amigo, pero no necesitamos que él esté delante del ordenador porque cuando llegue y abra su gestor de correo lo verá; esto es un uso no orientado a conexión." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el título de este apartado en el índice y en el propio temario es \"5.1. Cuadro eléctrico\", pero su contenido no trata sobre cuadros eléctricos, sino que desarrolla la clasificación de los protocolos de red (por niveles del modelo OSI, orientados o no a conexión, y abiertos o cerrados). Es probable que el título no se corresponda con el contenido real del apartado."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "5.1.1. Protocolo Ethernet",
+      "short": "Protocolo Ethernet",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La familia Ethernet, referida en el estándar IEEE 802.3, fue desarrollada en primera instancia por el grupo formado por Digital, Intel y Xerox, que se hacían llamar grupo DIX; fue ya en 1985 cuando el IEEE decidió estandarizarlo con el objetivo de crear una compatibilidad con el modelo OSI. Ethernet es un conjunto de redes de área local donde se definen protocolos a nivel de enlace y tecnologías a nivel físico, por lo que podemos decir que Ethernet engloba la capa física del modelo OSI y el subnivel MAC (Control de Acceso al Medio) del nivel de enlace, junto con el subnivel LLC (Control de Enlace Lógico)."
+        },
+        {
+          "type": "text",
+          "content": "Características físicas: las redes LAN usan señales digitales con varias codificaciones, como 4B5B, 8B6T o PAM-5. También usan comunicación full dúplex, en ambas direcciones, aunque al mismo tiempo no existe multiplexación porque hay un único canal de datos (las versiones modernas de Ethernet ya lo permiten). También se usan hubs y switches con la intención de reconstruir la señal. La topología usada actualmente es en estrella y los costes de implementación son relativamente bajos."
+        },
+        {
+          "type": "text",
+          "content": "Método de acceso al medio: CSMA/CD. En las LAN existe un mecanismo propio de Ethernet que regula el envío de información o de señales con el fin de que no haya colisiones cuando se intenta enviar mucha información desde muchos sitios al mismo tiempo: CSMA/CD (Acceso Múltiple con Detección de Portadora y Detección de Colisiones)."
+        },
+        {
+          "type": "text",
+          "content": "Direccionamiento físico: cada conector de red por Ethernet existe porque hay una tarjeta o adaptador de red, también llamados NIC. Estas tarjetas van ligadas a una dirección física llamada MAC, que consiste en 12 dígitos hexadecimales."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "ipconfig /all — comando del CMD o PowerShell de Windows para conocer la dirección MAC",
+            "ip a s — comando del terminal de Linux para conocer la dirección MAC"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El temario incluye una captura de ejemplo de la salida de ipconfig /all en la que se observa, entre otros datos del adaptador Ethernet, la dirección física 04-42-1A-26-FC-47, la dirección IPv4 10.10.30.151 obtenida por DHCP y la máscara de subred 255.255.0.0."
+        },
+        {
+          "type": "text",
+          "content": "Implementaciones: con las implementaciones se hace referencia a las distintas versiones de Ethernet que coexisten. La implementación se representa de este modo: un número al principio que hace referencia a la tasa de transferencia en Mbps; en segunda posición el tipo de transmisión, que puede ser Base (lo más común) o Broad; y por último la longitud del segmento (máxima longitud del cable sin regeneración de señal) o el tipo de cable, incluso ambos. El temario ilustra este esquema con el ejemplo 100BaseT, descomponiéndolo en tasa de transferencia, tipo de transmisión y tipo de cable."
+        },
+        {
+          "type": "table",
+          "headers": ["Familia", "Implementaciones más conocidas"],
+          "rows": [
+            ["Ethernet (IEEE 802.3)", "10Base5 (10 Mbps, coaxial, 500 m); 10Base2 (10 Mbps, coaxial, 185 m); 10BaseT (10 Mbps, par trenzado, 100 m); 10BaseF (10 Mbps, fibra óptica, 2000 m)"],
+            ["Fast Ethernet (IEEE 802.3u)", "100BaseTX (100 Mbps, par trenzado de 2 pares, 100 m); 100BaseT4 (100 Mbps, par trenzado de 4 pares, 100 m); 100BaseFX (100 Mbps, fibra óptica, 2000 m)"],
+            ["Gigabit Ethernet (IEEE 802.3ab)", "1000BaseX (1 Gbps, fibra óptica); 1000BaseT (1 Gbps, par trenzado, 100 m)"],
+            ["10 Gigabit Ethernet (IEEE 802.3ae)", "10GBaseSR, 10GBaseLR, 10GBaseCX4 (10 Gbps, fibra óptica); 10GBaseT (10 Gbps, par trenzado, 100 m)"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "5.1.2. Protocolo Wi-Fi",
+      "short": "Protocolo Wi-Fi",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se define como tecnología Wi-Fi a aquella en la que se aglomeran una serie de especificaciones referentes a redes inalámbricas de área local y que están asociadas a la capa física del modelo OSI. La familia de protocolos Wi-Fi se basa en el empleo del mecanismo CSMA/CA, que primero envía una notificación con la intención de transmitir y, una vez recibida la autorización, procede con la transmisión."
+        },
+        {
+          "type": "text",
+          "content": "La principal ventaja de la red Wi-Fi es que tiene una muy sencilla instalación y movilidad, pero, por otro lado, al ser un medio abierto, es menos segura y más propensa a saturaciones con otros canales inalámbricos."
+        },
+        {
+          "type": "table",
+          "headers": ["Estándar", "Banda", "Ancho de banda máximo"],
+          "rows": [
+            ["802.11a", "5 GHz", "54 Mbps"],
+            ["802.11b", "2,4 GHz", "11 Mbps"],
+            ["802.11g", "2,4 GHz", "54 Mbps"],
+            ["802.11n (Wi-Fi 4)", "2,4 GHz y 5 GHz", "600 Mbps"],
+            ["802.11ac (Wi-Fi 5)", "5 GHz", "7 Gbps"],
+            ["802.11ax (Wi-Fi 6)", "2,4 GHz y 5 GHz", "11 Gbps"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "5.1.3. Protocolo IPv4 e IPv6",
+      "short": "Protocolo IPv4/IPv6",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las principales características del protocolo IP son: no está orientado a la conexión (cada paquete puede tomar distintas rutas) y no es fiable (puede que en el camino los paquetes lleguen desordenados, no lleguen o lleguen dañados). El funcionamiento del protocolo IP es el siguiente: un paquete IP es enviado en el campo de datos de la trama en cada una de las redes que atraviese hasta llegar al destino, y cada vez que sufra un cambio de red el datagrama o paquete sufrirá cambios de encapsulación, volviéndose a encapsular en cada nueva red que entre."
+        },
+        {
+          "type": "text",
+          "content": "Formato del datagrama IPv4: un datagrama en IPv4 consta de dos partes fundamentales, la cabecera (que ocupa de 20 a 60 Bytes) y el área de datos que contiene la información transportada. La cabecera puede aumentar de tamaño si se incluyen opciones adicionales, lo que obliga a los routers a realizar un procesamiento más complejo del paquete y puede afectar al rendimiento; por ello, en la práctica, la mayoría de los datagramas IPv4 utilizan la cabecera mínima."
+        },
+        {
+          "type": "table",
+          "headers": ["Campo(s) del datagrama IPv4", "Longitud acumulada"],
+          "rows": [
+            ["Versión, HLEN, Tipo de servicio, Longitud Total", "4 Bytes"],
+            ["Identificador, Flags, Desplazamiento de la fragmentación", "8 Bytes"],
+            ["Tiempo de Vida (TTL), Protocolo Superior, Suma de comprobación (Checksum)", "12 Bytes"],
+            ["Dirección IP origen (4 bytes)", "16 Bytes"],
+            ["Dirección IP origen (4 bytes)", "20 Bytes"],
+            ["Opciones, Relleno", "Variable"],
+            ["DATOS", "Variable (0-64 KB)"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: en el temario (Imagen 5, datagrama IPv4), la fila de 20 Bytes repite la etiqueta \"Dirección IP origen\"; dado que un datagrama IP necesita tanto la dirección de origen como la de destino, esa segunda fila debería decir \"Dirección IP destino\"."
+        },
+        {
+          "type": "text",
+          "content": "Formato del datagrama IPv6: al contrario de lo que pasaba con IPv4, el datagrama IPv6 consta de dos partes principales y una opcional: la cabecera, con una longitud fija de 40 Bytes; la cabecera de extensión, que es opcional (con una carga útil de 0 a 65535 Bytes); y el área de datos, de longitud variable (también de 0 a 65535 Bytes). Como la cabecera siempre tiene una extensión de 40 bytes, el router no necesita leer nada más para reenviar, aunque puede necesitar examinar cabeceras de extensión dependiendo del caso."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Versión", "content": "Se define la versión del protocolo, que es IPv6, por lo que su valor es 6." },
+            { "title": "Clase de tráfico", "content": "Expresa cuál es la prioridad del datagrama en el tráfico de la red. Este campo tiene 8 bits." },
+            { "title": "Etiqueta de flujo", "content": "Se usa para el tratamiento de la calidad del servicio (Quality of Service, QoS)." },
+            { "title": "Cabecera siguiente", "content": "Indica de qué tipo de cabecera se trata la que sigue a la fija de IPv6, es decir, la cabecera de extensión, o si no existe, la cabecera de transporte en TCP o UDP. Existen varios tipos de cabeceras de extensión." },
+            { "title": "Límite de saltos", "content": "Comprende el número de saltos que puede dar el datagrama antes de que sea desechado, es decir, el tiempo de vida o Hop Limit, cuyo valor inicial depende del sistema operativo." },
+            { "title": "Dirección IP de origen o de destino", "content": "Es la dirección IP en formato IPv6, con 8 grupos de 4 cifras hexadecimales separados por dos puntos." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Campo(s) del datagrama IPv6", "Longitud acumulada"],
+          "rows": [
+            ["Versión, Clase de tráfico, Etiqueta de flujo", "4 Bytes"],
+            ["Longitud de carga útil, Siguiente cabecera, Límite de saltos", "8 Bytes"],
+            ["Dirección IP origen (16 bytes)", "24 Bytes"],
+            ["Dirección IP origen (16 bytes)", "40 Bytes"],
+            ["Cabecera de extensión (Opcional)", "Variable"],
+            ["DATOS", "Variable (0-64 KB)"]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: igual que en el datagrama IPv4, en la Imagen 6 (datagrama IPv6) la fila de 40 Bytes repite \"Dirección IP origen\"; según la propia descripción de campos del temario (\"Dirección IP de origen o de destino\"), esa segunda fila debería decir \"Dirección IP destino\"."
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "5.1.4. Protocolo TCP y UDP",
+      "short": "Protocolo TCP y UDP",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Protocolo TCP (Transmission Control Protocol): se encontró definido en el estándar RFC 793, pero se ha ido actualizando y se trata de uno de los protocolos más fiables y robustos, funcionando sobre una red que no corrige errores mediante el protocolo IP. TCP es un protocolo orientado a la conexión, pero como es tan fiable, su diseño es bastante complejo. Los segmentos que realiza TCP cuando recibe los datos tienen un máximo del tamaño del datagrama IP enviado, y este se encarga de que queden insertados en el área de datos de un datagrama de red."
+        },
+        {
+          "type": "text",
+          "content": "Protocolo UDP (User Datagram Protocol): funciona a nivel de transporte y está basado en el intercambio de datagramas."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "No está orientado a la conexión", "content": "Este protocolo permite que los datagramas se envíen a través de la red sin la necesidad de establecer previamente una conexión, porque es en el mismo datagrama donde está la información necesaria para el direccionamiento por parte del protocolo IP y de los puertos por parte del protocolo UDP. Dicha incorporación se encuentra en la cabecera." },
+            { "title": "No es fiable", "content": "Como no hay conexión, tampoco hay confirmación de entrega o de rechazo, por lo que no se puede saber si los paquetes han llegado en buen estado o si ni siquiera han llegado. Sin embargo, sí que tiene un control de errores básico, pero no garantiza corrección, lo que hace que también puedan llegar los paquetes desordenados causando un caos en la comunicación." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "5.2. Configuración del protocolo TCP/IP",
+      "short": "Config. TCP/IP",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Hay tres tipos de configuración de direcciones IP de manera normal."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Estática", "desc": "La dirección IP es asignada de manera manual, ya sea por un administrador de toda la red o del equipo local." },
+            { "title": "Dinámica", "desc": "La dirección IP viene designada por un servidor DHCP nada más haya conexión a red." },
+            { "title": "Alternativa", "desc": "Si no se cumple ninguna de las anteriores, se asigna una por el equipo; estas son las denominadas APIPA." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "5.2.1. Configuración en Windows",
+      "short": "Config. en Windows",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Windows instala por defecto los protocolos TCP/IP del tipo IPv4 e IPv6 la primera vez que detecte una interfaz de red activa, creando una conexión local configurable en cada adaptador de red disponible en el equipo. Para configurarla: se va a Configuración → Red e Internet → Configuración de red avanzada; se selecciona la interfaz sobre la que se quiere cambiar la configuración; se despliegan varias opciones y se selecciona \"Editar\" en más opciones del adaptador; aparece entonces un listado con todos los protocolos de red que registra ese adaptador (los marcados están desinstalados)."
+        },
+        {
+          "type": "text",
+          "content": "El protocolo que interesa es \"Protocolo de Internet versión 4 (TCP/IPv4)\". Al seleccionarlo tiene dos secciones principales, una para la IP y otra para la dirección DNS. Por defecto Windows tiene activada de manera general la opción de DHCP, es decir, obtener tanto la dirección IP como los servidores DNS de manera automática. Para una configuración manual habría que seleccionar \"Usar la siguiente dirección IP\" y \"Usar las siguientes direcciones de servidor DNS\", pero para ello se requiere conocimiento previo de las IP y su funcionamiento. La pestaña de \"Opciones avanzadas\" permite tener más de una dirección IP a la vez, una configuración más específica del DNS y habilitar dominios de Windows."
+        },
+        {
+          "type": "code",
+          "content": "Ipconfig /all"
+        },
+        {
+          "type": "text",
+          "content": "Para comprobar la configuración de red se va a Inicio → Símbolo del Sistema y se ejecuta el comando anterior. El temario muestra una captura de ejemplo con el resultado de este comando en un equipo con IP 10.0.2.15, máscara 255.255.255.0 y puerta de enlace predeterminada 10.0.2.2, donde se observa también la dirección MAC, el servidor DHCP y los servidores DNS."
+        },
+        {
+          "type": "text",
+          "content": "Ping es una herramienta, provista por el 90% de los equipos con sistema operativo y red, que lanza una serie de paquetes a una dirección en concreto (IP o DNS) y avisa de la pérdida que hay, el tiempo que tarda y si está disponible dicha dirección. El temario muestra una captura con el resultado de hacer ping a 10.0.2.15 desde otro equipo, con 4 paquetes enviados, 4 recibidos y un 0% de pérdidas, confirmando que hay conexión."
+        },
+        {
+          "type": "table",
+          "headers": ["Comando", "Función"],
+          "rows": [
+            ["ipconfig", "Muestra información acerca de la configuración del protocolo TCP/IP."],
+            ["ipconfig /all", "Muestra una información más detallada."],
+            ["ipconfig /displaydns", "Muestra la caché de resolución de DNS."],
+            ["ipconfig /flushdns", "Vacía y reinicia la caché de DNS."],
+            ["ipconfig /release", "Libera la IP concedida por el DHCP."],
+            ["ipconfig /renew", "Renueva la concesión de IP por DHCP."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "5.2.2. Configuración en Linux",
+      "short": "Config. en Linux",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para la configuración de la red TCP/IP en Linux y del DNS hay varias opciones: una gráfica y otra por línea de comandos o terminal. En el ejemplo del temario, con Debian, por la vía gráfica se accede al icono de red de la esquina superior derecha y a sus preferencias, donde aparecen las opciones de conexión cableada (con su velocidad), VPN y Proxy de red. Al abrir la conexión cableada hay varias pestañas: Detalles, Identidad, IPv4, IPv6 y Seguridad. En Detalles se muestran la dirección IPv4 e IPv6, la MAC, la ruta predeterminada (Gateway) y el DNS, además de poder eliminar el perfil de conexión (aunque esto deja al equipo sin red). En la pestaña IPv4 se puede ver y cambiar el método entre Automático (DHCP), Manual, Sólo enlace local, Compartida con otros equipos o Desactivar; también hay opciones para el DNS y las rutas, que de momento no interesan."
+        },
+        {
+          "type": "code",
+          "content": "su root"
+        },
+        {
+          "type": "text",
+          "content": "Para configurar la red por línea de comandos: se abre el terminal (Actividades → Terminal) y hay que loguearse como root, el usuario administrador por excelencia de los sistemas Linux, con el comando anterior; se pide la contraseña y, tras introducirla, queda logueado como root para realizar tareas administrativas."
+        },
+        {
+          "type": "code",
+          "content": "ip a"
+        },
+        {
+          "type": "text",
+          "content": "Para conocer cómo se llama la tarjeta de red se ejecuta el comando anterior, que muestra las interfaces de red disponibles en el equipo. En el ejemplo del temario la interfaz de red activa se llama enp0s3, con dirección física 08:00:27:51:a9:48 e IP 10.0.2.15/24."
+        },
+        {
+          "type": "code",
+          "content": "cd /etc/network/interfaces.d/"
+        },
+        {
+          "type": "text",
+          "content": "A continuación se accede a la ruta anterior con el comando cd. Si se lanza ls, en el ejemplo del temario no hay ningún fichero, pero si se quisiera realizar una configuración específica, habría que crear un fichero con el nombre de la interfaz y la configuración correspondiente."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "5.3. Interconexión de redes. Componentes",
+      "short": "Interconexión redes",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando se establece un sistema informático en red, estos tienen distintos dispositivos que ayudan en su conexión y que en muchos casos son necesarios por la propia necesidad de la red. Estos componentes se clasifican dependiendo de la capa del modelo OSI en la que trabajen."
+        },
+        {
+          "type": "table",
+          "headers": ["Capa", "Dispositivo", "Función"],
+          "rows": [
+            ["Física", "Repetidor", "Regenera la señal entre dos puntos de una red."],
+            ["Física", "Hub", "Replica la información entrante por uno de sus puertos al resto de puertos."],
+            ["Enlace de datos", "Switch", "Conecta la información entrante por uno de sus puertos al puerto de destino únicamente."],
+            ["Enlace de datos", "Punto de acceso", "Extiende la red cableada mediante un medio inalámbrico."],
+            ["Red", "Router", "Conecta diferentes redes."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "5.3.1. Switch",
+      "short": "Switch",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Rendimiento de la red: cuando el switch ya conoce la situación de cada uno de los equipos, envía las tramas solo a su correspondiente destinatario (reenvío selectivo), lo que reduce en gran medida el tráfico innecesario y mantiene estable el ancho de banda de cada puerto. Su capacidad de procesamiento de tramas es muy alta, pudiendo procesar millones por segundo gracias a la conmutación por circuitos integrados de aplicación específica (ASIC), con una tasa de reenvío muy alta. Consta de comunicación full-dúplex (si se le conecta un hub también podría funcionar en modo half-dúplex). Si solo se usan switches para la comunicación entre equipos, el entorno queda libre de colisiones porque, aunque varios equipos intenten transmitir a la vez, el switch secuenciará las tramas."
+        },
+        {
+          "type": "text",
+          "content": "Seguridad en la red: el reenvío selectivo hace que baje ampliamente el número de tramas sensibles de ser interceptadas, y la seguridad establecida en los puertos anula que un equipo no autorizado se conecte a la red."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Auto-sensing", "content": "Detecta la velocidad de cada uno de los equipos conectados y permite que cada puerto trabaje a velocidad distinta." },
+            { "title": "Auto-MDI/MDI-X", "content": "Se pueden usar tanto cables cruzados como paralelos para la interconexión de equipos y switches." },
+            { "title": "Gestión remota", "content": "La gestión del switch se puede hacer de manera remota, facilitando el trabajo del administrador de la red." },
+            { "title": "VLAN", "content": "Casi todos los switches modernos permiten la creación de algunas VLAN para la segmentación de la red." },
+            { "title": "Power over Ethernet (PoE)", "content": "Permite que el switch, además de transmitir datos, transmita electricidad, de modo que un dispositivo conectado no necesite dobles conexiones a red y a luz." },
+            { "title": "QoS", "content": "Se da prioridad a ciertas aplicaciones para garantizar el ancho de banda." },
+            { "title": "Densidad de puerto", "content": "Número de puertos del que dispone el switch; por lo general un máximo de 48 puertos Ethernet, aunque algunos switches también tienen hasta 4 puertos SFP para fibra óptica." },
+            { "title": "Agregación de enlaces", "content": "Se pueden agrupar varios puertos en una misma interfaz que gestione el mismo tráfico." },
+            { "title": "ACL (listas de control de acceso)", "content": "Limitan el tráfico no deseado." },
+            { "title": "Funciones multicapa", "content": "Aunque casi todos los switches pertenecen al nivel de enlace, hay algunos que pueden desencapsular las tramas a diferentes niveles para el filtrado del tráfico: son los llamados switches multicapa." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "5.3.2. Router",
+      "short": "Router",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Arquitectura del router: aunque un router tiene muchos componentes que encontramos en un ordenador, realiza operaciones mucho más específicas y restringidas. Para establecer su rendimiento hay que fijarse en la capacidad de proceso, el almacenamiento que posee y el ancho de banda de cada uno de sus buses."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Puertos de entrada y de salida", "desc": "Dependiendo de su uso los hay de varios tipos, desde los usados para redes LAN hasta los usados para conexiones telefónicas." },
+            { "title": "Memoria", "desc": "Tiene diferentes tipos de memoria, volátil y no volátil, dependiendo de la información que se vaya a almacenar. En el router se almacenan los paquetes mientras se procesan y también las tablas de enrutamiento." },
+            { "title": "CPU", "desc": "Ejerce de cerebro del router, procesando toda la información referida a los paquetes guiándose por las tablas de enrutamiento; también aplica algoritmos de enrutamiento para recalcular la tabla." },
+            { "title": "El sistema operativo", "desc": "Es el software que administra el dispositivo para permitir el enrutamiento. Se carga en memoria y a veces tiene una interfaz web que permite su administración remota." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Nivel de operación: los routers trabajan en el nivel 3 del modelo OSI y se encargan de interconectar varias LAN o enlaces WAN. Al operar en la capa 3, el router debe analizar las direcciones IP de los paquetes antes de reenviarlos, lo que puede implicar un mayor procesamiento que en dispositivos de capas inferiores."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Recepción", "detail": "El router recibe el paquete en su puerto de entrada." },
+            { "year": "2", "label": "Análisis de la cabecera IP", "detail": "Analiza la cabecera IP del paquete para determinar la dirección de destino." },
+            { "year": "3", "label": "Consulta de la tabla de enrutamiento", "detail": "A partir de la dirección IP de destino, consulta la tabla de enrutamiento para determinar la interfaz de salida adecuada: si la red está directamente conectada, reenvía el paquete por esa interfaz; si no lo está pero es accesible pasando por otro router, lo envía por la interfaz que conecta con él; y si la red no es accesible, descarta el paquete y envía un mensaje de error ICMP al host de origen." }
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Router LAN/WAN o SOHO (Small Office/Home Office)", "content": "Ejerce de frontera entre la red interna de una organización o un domicilio e Internet. Suele tener unos cuantos puertos LAN (generalmente 4), un punto de acceso inalámbrico y un puerto WAN para la conexión a Internet. Sus funciones principales son: enrutamiento entre la LAN local y la WAN (Internet); función de switch entre los dispositivos de los puertos Ethernet de la red local; en algunos modelos con módem integrado, modulación y demodulación de la señal; realiza NAT al tener varias interfaces privadas y una sola pública; y sirve para varios servicios en red como DHCP o DNS." },
+            { "title": "Router WAN", "content": "Se utiliza principalmente en redes de mayor tamaño. En entornos empresariales puede situarse en zonas perimetrales de la red, como la DMZ, o en el núcleo de la infraestructura, y también se usa en redes de proveedores de servicios para interconectar redes a gran escala. Tienen unas prestaciones muy altas, lo que hace que su precio también sea bastante alto." },
+            { "title": "Otros dispositivos que pueden funcionar como router", "content": "Además de los dos tipos anteriores, dispositivos cuya función final es el enrutamiento, hay equipos con varias tarjetas de red que también podrían ejercer de router si su sistema operativo se lo permite; esto se da a veces en LAN pequeñas." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "5.3.3. Topología física y lógica. Mapas",
+      "short": "Topología red. Mapas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Se denomina topología de red a la forma en la que se organizan y conectan los dispositivos dentro de una red, tanto desde el punto de vista físico como lógico. Para que la comunicación entre los equipos se establezca, estos deben usar el mismo protocolo, es decir, seguir las mismas reglas, como un protocolo de vestuario en una celebración en la que no se puede entrar si no se lleva el vestuario solicitado. Además de la topología física, también existe la topología lógica, que describe cómo circulan los datos dentro de la red, independientemente de la disposición física de los dispositivos."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "En estrella", "content": "Todos los dispositivos de la red se conectan a un dispositivo central, normalmente un switch o, en redes más antiguas, un hub. Si un elemento quiere enviar información a otro, se envía al dispositivo central y este lo manda al destinatario. Ventajas: facilita la gestión de la red, un fallo en un elemento distinto del central no la altera, y es sencilla de instalar y ampliar. Inconvenientes: requiere mucho cableado hacia el elemento central, si este falla se cae toda la red, y el rendimiento depende de él." },
+            { "title": "En bus", "content": "Un único canal de comunicaciones (un cable largo o red troncal) es común para todos los equipos; cuando un dispositivo transmite, la señal se propaga por todo el cable y cada tarjeta de red examina si la información es para ese equipo. Ventajas: necesita poco cableado, es económica, fácil de instalar, si un ordenador se estropea la red sigue funcionando y es fácil localizar el equipo averiado. Inconvenientes: si falla el bus la red deja de funcionar, hay muchos problemas de tráfico, y la detección de fallos en el cable principal puede ser complicada." },
+            { "title": "En anillo", "content": "Cada dispositivo está conectado a otros dos, formando una estructura circular; los mensajes se envían de manera unidireccional, pasando de equipo en equipo hasta el destino. Para evitar colisiones se usa un testigo o token que circula por el anillo; un equipo debe esperar a recibirlo para poder transmitir (técnica de paso de testigo). Ventajas: no hay problemas de congestión de tráfico, es fácil de instalar y reconfigurar, y los errores son fáciles de detectar. Inconvenientes: si un ordenador o un cable se estropea, toda la red deja de funcionar; la información solo va en un sentido, lo que puede hacerla algo lenta; y debe pasar por muchos ordenadores." },
+            { "title": "En árbol (estrella jerárquica)", "content": "Estructura jerárquica formada por varias redes en estrella conectadas entre sí; los datos se transmiten a través de los distintos dispositivos intermedios siguiendo la jerarquía hasta el destinatario. Ventajas: fácil de instalar y de ampliar, y se pueden aislar las comunicaciones en una rama del árbol. Inconvenientes: se pueden generar cuellos de botella y los mensajes tienen que recorrer mucho camino." },
+            { "title": "En malla", "content": "Todos los equipos están interconectados entre sí, de modo que si una ruta falla siempre hay un camino distinto; los datos se transmiten por diferentes rutas posibles, normalmente seleccionadas mediante algoritmos de enrutamiento. Ventajas: si falla un camino o un equipo la red sigue funcionando, y es la mejor topología para el envío de información porque siempre hay canales disponibles. Inconvenientes: es cara, necesita mucho cableado y suele limitarse a pocos equipos." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "5.4. Tipos de redes",
+      "short": "Tipos de redes",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Según el espacio que ocupan, las redes se clasifican en los siguientes tipos."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "PAN (personal area network)", "desc": "Redes de área personal, las de tamaño más pequeño. Se utilizan normalmente para conectar el móvil al ordenador y sincronizar datos, o la impresora al ordenador, etc." },
+            { "title": "LAN (local area network)", "desc": "Redes de área local, que cubren un área limitada, como una vivienda, un edificio o una oficina; se utilizan para conectar algunos equipos entre sí y aprovechar los recursos de la red." },
+            { "title": "MAN (metropolitan area network)", "desc": "Redes de área metropolitana, de tamaño mediano, con un radio de cobertura muy extenso, por ejemplo una ciudad. Son las más utilizadas para distribuir el servicio de televisión por cable." },
+            { "title": "WAN (wide area network)", "desc": "Redes de área amplia, con el tamaño más grande que existe, capaces de dar cobertura a espacios que engloban países. El ejemplo más conocido de red WAN es Internet." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "5.5. Acceso a redes WAN. Tecnologías",
+      "short": "Acceso redes WAN",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para interconectar redes LAN situadas en diferentes ubicaciones geográficas se utilizan redes WAN. Las redes LAN suelen conectarse a otras redes distantes mediante redes WAN, normalmente a través de un proveedor de servicios de Internet (ISP). Las redes WAN se configuran de manera diferente a las LAN y requieren otros estándares y tecnologías, que suelen estar agrupadas en las capas de red, enlace y física del modelo OSI."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "5.5.1. Conexiones WAN privadas",
+      "short": "WAN privadas",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Conmutación de circuitos", "desc": "Es necesario establecer previamente un canal dedicado entre los dos nodos antes de iniciar la comunicación." },
+            { "title": "Conmutación de paquetes", "desc": "Los datos se dividen en paquetes que se transmiten a través de una red compartida. No es necesario un canal preestablecido, lo que facilita la comunicación de muchos pares de nodos de manera simultánea y resulta más eficiente y económico en redes con muchos usuarios." },
+            { "title": "Dedicada", "desc": "Se usa para una conexión directa y permanente entre dos nodos de la red WAN. Tiene un coste elevado, pero ofrece menor latencia y mayor estabilidad, por lo que es adecuada para aplicaciones como voz o vídeo sobre IP." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "5.5.2. Conexiones WAN públicas",
+      "short": "WAN públicas",
+      "blocks": [
+        {
+          "type": "cards",
+          "items": [
+            { "title": "DSL (Digital Subscriber Line)", "desc": "Se accede a Internet a través de los cables de cobre de par trenzado que tengan un buen ancho de banda." },
+            { "title": "FITH o fibra hasta el hogar (Fiber To The Home)", "desc": "Fibra óptica que se instala hoy en día, con velocidades muy superiores a las anteriores; se emplea el cable de fibra desde la red troncal hasta que llega al cliente." },
+            { "title": "HFC o híbrido fibra-coaxial", "desc": "Se emplea fibra para la red troncal, pero para su distribución se utilizan cables coaxiales." },
+            { "title": "Inalámbricas", "desc": "Tecnologías que se basan en ondas electromagnéticas para la conexión de datos, sin necesidad de cables para el intercambio de información." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el temario nombra esta tecnología como \"FITH\"; por su propia descripción (Fiber To The Home) y al ser el acrónimo estándar del sector, lo habitual es \"FTTH\"."
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "5.6.1. Tipos y características",
+      "short": "Redes cableadas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cableado de pares: el cableado de par trenzado es el más usado para las redes hoy en día y está formado por parejas de hilos de cobre en su interior. Se llaman de par trenzado porque cada par de conductores está trenzado para reducir interferencias electromagnéticas; cada hilo lleva una cubierta de plástico y todos juntos están recubiertos por una funda del mismo material."
+        },
+        {
+          "type": "flipcards",
+          "items": [
+            { "term": "UTP (unshielded twisted pair)", "def": "Cable no apantallado. No tiene malla protectora en su interior para las interferencias electromagnéticas; debajo de la cobertura están los hilos de cobre directamente. Es muy flexible y el más usado de este tipo de cableado." },
+            { "term": "STP (shielded twisted pair)", "def": "Cable apantallado. Tiene en su interior una malla metálica, con malla para cada par o con malla global para todos los pares. Es menos flexible." },
+            { "term": "FTP (foiled twisted pair)", "def": "Cable con pantalla global. Tiene una malla metálica que recubre todos los pares y además una estructura de plástico en el interior que separa los cables, lo que lo hace el menos flexible de los tres." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El UTP es el más usado por ser el más flexible y sencillo de manejar; aunque más caros y menos flexibles, STP y FTP son mejores en cuanto a conectividad porque sus mallas aíslan de interferencias electromagnéticas, por lo que solo es común usarlos cuando se sabe que va a haber interferencias. Los cables de pares también se clasifican por categoría (numeradas del 1 al 8, indicando las características eléctricas del cable; por ejemplo, la categoría 1 solo transmite voz y se usa para telefonía, mientras que para redes de datos se usan sobre todo las categorías 5 y 6, existiendo además las categorías 5e, 6a y 7a con mejoras) y por clases (de la A a la I, usadas para determinar el ancho de banda y la distancia física que se puede cubrir; esta clasificación es mucho menos usada)."
+        },
+        {
+          "type": "text",
+          "content": "Cableado coaxial: está formado por un conductor central de cobre rodeado por un aislante, una malla metálica de apantallamiento y una cubierta exterior protectora."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Conductor o vivo", "content": "Es el hilo de cobre por el que pasa la información." },
+            { "title": "Aislante o dieléctrico", "content": "Recubre el cobre; de manera común es de material rígido o duro para aislar el conductor del exterior." },
+            { "title": "Malla", "content": "Recubre al aislante y evita interferencias electromagnéticas; en el cable coaxial también puede actuar como conductor de referencia para la señal. A veces hay además una pantalla de aluminio muy fina, lo que se llama doble apantallamiento." },
+            { "title": "Cubierta exterior", "content": "Es la capa de plástico exterior que protege el cable frente a daños mecánicos y agentes externos." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En redes Ethernet antiguas se utilizaba cable coaxial para interconectar dispositivos porque ofrece mayor inmunidad al ruido que el cable de par trenzado, aunque ocupa más espacio y es más caro."
+        },
+        {
+          "type": "text",
+          "content": "Cableado de fibra óptica: a diferencia de los dos tipos anteriores, que transmiten la información mediante señales eléctricas, la fibra óptica la transmite a través de luz. Estos cables se forman con un hilo muy fino de vidrio o plástico (sílice), lo que los hace el cableado más delicado de trabajar, aunque es el tipo de cable más rápido para transmitir información. Algunos de los conectores más utilizados en fibra óptica son SC, ST, LC y FC."
+        },
+        {
+          "type": "chips",
+          "items": ["Monomodo: permite la propagación de un único modo de luz", "Multimodo: permite la propagación de varios modos de luz simultáneamente"]
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "5.6.2. Espacios de cableado estructurado",
+      "short": "Cableado estructurado",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En una red con cableado estructurado se pueden distinguir varios espacios importantes. Al conjunto de todos los cables, conectores, canalizaciones, etiquetas, dispositivos y espacios necesarios para montar la red se le denomina cableado estructurado."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Salas donde se encuentran los ordenadores", "desc": "Todo el cableado necesario para que se conecten los equipos de la misma sala se denomina cableado horizontal; incluye las rosetas y los latiguillos de conexión." },
+            { "title": "Armarios o cuartillos", "desc": "Almacenan los dispositivos de red, como switches o routers; el cableado presente en ellos se denomina cableado vertical o backbone." },
+            { "title": "CPD (Centro de Procesamiento de Datos)", "desc": "Sala donde se almacenan los servidores y otros elementos de la red; debe mantener una temperatura baja debido al riesgo de incendio." },
+            { "title": "Cuarto de entrada de servicios", "desc": "Es donde se da entrada a los servicios externos contratados de internet o electricidad; en grandes empresas se aconseja mantenerlos separados para no perder ambas conexiones a la vez." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Cuartos de comunicaciones: en algunas ocasiones un armario no es suficiente para albergar todos los dispositivos de red, por lo que se usa un cuarto específico llamado cuarto de comunicaciones; cuando esta instalación alberga servidores y equipos críticos se denomina CPD. Debido a la importancia de los elementos que aloja un CPD, existen una serie de medidas de seguridad a la hora de elegir esta sala."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Control de acceso estricto, a menudo biométrico",
+            "Temperatura controlada mediante sistemas de climatización",
+            "Humedad nunca excesiva",
+            "Puertas que se abren hacia fuera y solo se restringe su apertura desde fuera",
+            "Ubicación no pública",
+            "Pasillos anchos para manejar maquinaria grande",
+            "Mobiliario y pintura ignífugos",
+            "Sistema antiincendios con extintores, detectores de humo y alarmas",
+            "Sin riesgo de inundación, paredes gruesas y sin ventanas al exterior",
+            "Alejado de fuentes de interferencias electromagnéticas",
+            "SAI para que los dispositivos sigan funcionando ante un fallo eléctrico"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Armarios de comunicaciones y paneles de parcheo: los armarios de comunicaciones se utilizan para alojar los dispositivos de red, pueden encontrarse en el CPD o en cuartos de telecomunicaciones, y también se llaman racks de comunicaciones. Su tamaño suele estar entre 12U y 42U; una U equivale a 1,75 pulgadas (4,445 cm), y muchos dispositivos (patch panels, servidores, SAI, etc.) ocupan 1U o 2U. Los paneles de parcheo (patch panels) son una estructura, generalmente metálica, que conecta distintos cables y facilita cambiar o alterar las conexiones sin mover los equipos; existen para todo tipo de cables, desde UTP hasta fibra óptica, con un número de puertos muy variado (12, 24 o 48)."
+        },
+        {
+          "type": "text",
+          "content": "Canalizaciones: es el espacio por donde circulan los cables. En entornos domésticos es común usar canaletas de plástico adhesivas a la pared o al suelo, mucho más inseguras. Hay varios materiales y tamaños de canalización (desde 2 cm hasta más de 30 cm), con un largo estandarizado en 2 m."
+        },
+        {
+          "type": "table",
+          "headers": ["Tipo de canaleta", "Descripción"],
+          "rows": [
+            ["Escalera", "Fáciles de instalar, se suelen usar en techo por su flexibilidad; el material más común es el acero galvanizado."],
+            ["Cerrada", "Con forma de U y sin necesidad de tapa; se usan en falso techo o en pared."],
+            ["Especiales", "Las más comunes para fijar a la pared; cuentan con agujeros para fijar las rosetas."],
+            ["Plásticas", "Las más versátiles, con uso en cualquier sitio."],
+            ["Salvacables", "Las más decorativas y estéticas, se suelen usar en el suelo."]
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Por pared", "content": "Debido a la facilidad de montaje y a su precio reducido suelen ser las más utilizadas; son pequeñas canaletas o tuberías de plástico que se sujetan a la pared mediante tornillos. Hay que evitar que los cables queden por el suelo, ya que podría ocasionar caídas o deterioro de los conectores." },
+            { "title": "Por techo", "content": "Menos problemática que la anterior, ya que es muy complicado que un usuario tenga contacto con ella; se ponen por encima de un falso techo, lo que las hace también muy estéticas." },
+            { "title": "Por suelo", "content": "El inverso al anterior; necesita un falso suelo y es poco problemática, pero requiere canaletas metálicas o de material resistente, lo que la hace menos estética y algo más propensa al deterioro, aunque es más barata." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Al instalar una canaleta en la pared se siguen, entre otras, estas recomendaciones: usar guantes y gafas protectoras; medir la pared y cortar la canaleta al tamaño adecuado; marcar con lápiz y nivel los agujeros para los tornillos; comprobar que no pase ninguna tubería por donde se va a taladrar; taladrar con la broca del tamaño preciso para los tacos de fijación; colocar los tacos y fijar la canaleta; pasar el cableado de red por dentro sin pinzar los cables (agrupándolos con bridas si hay varios); cerrar la tapa hasta oír un clic; usar elementos esquineros en esquinas y obstáculos; colocar una caja con rosetas al final si es necesario; y recoger el espacio de trabajo al terminar."
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "label": "5.6.3. Adaptadores",
+      "short": "Adaptadores cableados",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los adaptadores de red, también llamados tarjetas de red o NIC, son una de las partes más importantes de un sistema informático, ya que se encargan de hacer el traspaso de información de la red al equipo y viceversa; sin ellos no sería posible que un equipo se conectara a la red cableada. Las tarjetas de red operan principalmente en las capas física y de enlace de datos del modelo OSI."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Indicadores de actividad o leds", "desc": "Luces pequeñas que describen el funcionamiento de la red: un led verde encendido de manera fija indica que la red está conectada, y otro naranja parpadea cuando hay actividad de red." },
+            { "title": "Conexión para cable de red", "desc": "El conector donde se ancla el cable de red; dependiendo del tipo de tarjeta será de un tipo u otro, por ejemplo RJ45 (lo más común) o coaxial." },
+            { "title": "Conexión a la placa base", "desc": "Enlace entre la tarjeta y la placa base, normalmente mediante un conector de expansión como PCI o PCI Express; sus pines son muy delicados y no deben tocarse al manipular la tarjeta." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Hoy en día es común que la tarjeta de red venga integrada en la placa base junto con la de red inalámbrica. Si el equipo no lleva una tarjeta de red por defecto, hay que instalarla físicamente: abrir la carcasa, desatornillar una de las placas que tapan los huecos de expansión, introducir la tarjeta en la ranura libre y fijarla, y volver a cerrar la carcasa. A la hora de configurar la tarjeta, básicamente el procedimiento es instalar los drivers, que se pueden encontrar en un CD del fabricante o en su página web, y que suelen instalarse con un asistente; también existen tarjetas plug and play que funcionan automáticamente al conectarlas. En todo caso, nada de esto funcionará si el propio sistema operativo no tiene los controladores de red o la configuración previa necesaria."
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "label": "5.7.1. Tipos y características",
+      "short": "Redes inalámbricas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "WLAN significa Wireless Local Area Network, es decir, red de área local inalámbrica, siendo esta la principal diferencia con una LAN: el intercambio de datos entre ordenadores se realiza mediante ondas electromagnéticas a través del aire, sin utilizar un medio físico cableado. La esencia de una WLAN es crear una red de área local con un determinado número de dispositivos que se conectan directamente a un enrutador o a un punto de acceso; no debe confundirse con la conexión entre teléfonos inteligentes y la red de cobertura GSM, 3G, 4G o 5G, que sería más bien una WWAN. Una WLAN puede proporcionar acceso a Internet mediante un router conectado a la red externa a través de una puerta de enlace protegida con un cortafuegos que aísla la red interna de Internet. También se puede crear una WLAN con un smartphone gracias a la función de punto de acceso o hotspot Wi-Fi, que suministra cobertura Wi-Fi a otros equipos, incluso asignándoles una dirección IP de forma automática."
+        },
+        {
+          "type": "table",
+          "headers": ["Estándar (IEEE 802.11)", "Año", "Banda", "Velocidad"],
+          "rows": [
+            ["802.11a", "1999", "5 GHz", "Máxima teórica de 54 Mbps, real de aproximadamente 20 Mbps; alcanza hasta 200 m. No interopera con 802.11b."],
+            ["802.11b", "1999", "2,4 GHz", "Real de aproximadamente 5,5 Mbps sobre TCP y 7 Mbps sobre UDP; alcance de 50 m en interior (hasta 10 km con antenas especiales)."],
+            ["802.11g", "2003", "2,4 GHz", "Teórica máxima de 54 Mbps, real de unos 22 Mbps; compatible con 802.11b; alcanza hasta 50 km con antenas parabólicas (variante 802.11g+ hasta 108 Mbps)."],
+            ["802.11n (Wi-Fi 4)", "2009", "2,4 GHz y 5 GHz", "Máxima de 600 Mbps, real en torno a 300 Mbps; añade mejora de modulación OFDM, técnica MIMO y channel bonding con dos canales de 20 MHz."],
+            ["802.11ac (Wi-Fi 5)", "2014", "5 GHz", "Máxima de 1,3 Gbps, con ancho de banda de 160 MHz y modulación 256-QAM; consume menos energía."]
+          ]
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1999", "label": "WEP", "detail": "Wired Equivalent Privacy, sistema de cifrado inicial para redes 802.11 basado en el algoritmo RC4 con claves de 64 o 128 bits; hoy puede descifrarse en varios minutos mediante ataques estadísticos, por lo que ya no se utiliza." },
+            { "year": "2003", "label": "WPA", "detail": "Wi-Fi Protected Access, anunciado por la Alianza Wi-Fi como sustituto de WEP; diseñado para usar un servidor de autenticación (normalmente RADIUS). También puede usarse en modo menos seguro con clave precompartida (WPA-PSK). Cifra con RC4, implementa el protocolo TKIP, el código de integridad MIC (\"Michael\") y protección contra ataques de repetición." },
+            { "year": "2004", "label": "WPA2", "detail": "Ratificación del estándar completo; usa el algoritmo de cifrado AES con CCMP. En 2017 se descubrió el exploit KRACK (Key Reinstallation Attack), que se puede solucionar instalando un parche." },
+            { "year": "2018", "label": "WPA3", "detail": "Anunciado en enero de 2018; aporta soporte para cifrado más robusto y autenticación mejorada, sustituye la clave precompartida por SAE (Simultaneous Authentication of Equals) y facilita la configuración de dispositivos sin pantalla." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "label": "5.7.2. Dispositivos de interconexión",
+      "short": "Disp. interconexión",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Dependiendo del tipo de red inalámbrica, los dispositivos de interconexión serán diferentes, con características definidas por el adecuado estándar de red; esto es lo que se llama montaje de la estructura de la red. Cuando se usa la tecnología Wi-Fi como medio de conexión se utilizan de manera general puntos de acceso Wi-Fi para conectar distintos dispositivos. Existen varias topologías de red para las redes inalámbricas."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Modo ad hoc (IBSS)", "content": "Los dispositivos se conectan directamente entre sí sin necesidad de un punto de acceso." },
+            { "title": "Modo infraestructura - BSS (conjunto de servicios básicos)", "content": "Hay un único punto de acceso desde el que se ofrecen los servicios básicos para la conexión de los clientes mientras estos estén dentro de la zona de cobertura; si salen de ella se pierde la comunicación." },
+            { "title": "Modo infraestructura - ESS (conjunto de servicios extendidos)", "content": "Se cuenta con varios puntos de acceso interconectados mediante un sistema de distribución, lo que amplía la zona de cobertura y mantiene a los usuarios conectados aunque pasen de un punto de acceso a otro." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s22",
+      "label": "5.7.3. Adaptadores",
+      "short": "Adapt. inalámbricos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los adaptadores inalámbricos son tarjetas de red que permiten conectar un dispositivo a una red Wi-Fi."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Tarjeta de red inalámbrica", "desc": "Funciona de forma similar a una tarjeta de red cableada; su principal diferencia es que incorpora una antena para recibir y transmitir la señal inalámbrica, que en muchos dispositivos modernos está integrada dentro del propio adaptador o del equipo." },
+            { "title": "Tarjeta USB", "desc": "Se conecta al puerto USB del equipo, lleva una antena integrada (visible o no) y dota al equipo de conexión inalámbrica." },
+            { "title": "Tarjetas inalámbricas AC", "desc": "Se basan en el estándar Wi-Fi 802.11ac (Wi-Fi 5) y permiten alcanzar velocidades muy altas, con anchos de banda de 80 a 160 MHz; son compatibles con los estándares anteriores de 2,4 GHz y usan tecnología MIMO para transmitir datos mediante múltiples antenas." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s23",
+      "label": "5.8. Monitorización y verificación de una red mediante comandos",
+      "short": "Monitorización red",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Como se ha visto anteriormente, en Linux se puede configurar un adaptador de red para que su configuración perdure en el tiempo, pero hay otra serie de comandos para modificar los parámetros de red. El principal comando para la monitorización y configuración de la red en Linux es ip; es recomendable consultar su manual con man ip."
+        },
+        {
+          "type": "code",
+          "content": "ip a\nip link set interfaz down\nip link set dev interfaz up\nip addr add dirección_IP/máscara dev interfaz\nip addr del dirección_IP/máscara dev interfaz\nip route show\nip neighbour show"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "ip a — listar las interfaces activas e inactivas",
+            "ip link set interfaz down — deshabilitar una interfaz",
+            "ip link set dev interfaz up — habilitar una interfaz",
+            "ip addr add dirección_IP/máscara dev interfaz — configurar una interfaz",
+            "ip addr del dirección_IP/máscara dev interfaz — eliminar una dirección IP",
+            "ip route show — mostrar la tabla de enrutamiento",
+            "ip neighbour show — mostrar la tabla ARP"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El temario muestra un ejemplo en el que se consultan las interfaces de red con ip a (apareciendo entre otras la interfaz enp0s3), se añade con ip addr add la dirección 10.0.2.16/24 a esa interfaz y después se elimina con ip addr del, comprobando en cada paso el resultado con ip a de nuevo."
+        },
+        {
+          "type": "code",
+          "content": "lshw"
+        },
+        {
+          "type": "text",
+          "content": "Otro comando que se usa para comprobar la red en Linux es lshw. El temario muestra un ejemplo de su salida para la interfaz de red, donde se detallan datos como el producto (82540EM Gigabit Ethernet Controller), el fabricante (Intel Corporation), el nombre lógico de la interfaz (enp0s3), la capacidad (1 Gbit/s) y la configuración del controlador (driver e1000, duplex full, velocidad 1 Gbit/s)."
+        },
+        {
+          "type": "code",
+          "content": "nmap"
+        },
+        {
+          "type": "text",
+          "content": "Otra de las herramientas más usadas en Linux es nmap, también disponible en Windows por tratarse de software libre; ayuda en la auditoría de la red y en la gestión de la seguridad, y no viene instalada de serie. El temario muestra un extracto de su ayuda de uso (nmap [Scan Type(s)] [Options] {target specification}), con secciones como la especificación del objetivo (hostnames, direcciones IP, redes), el descubrimiento de hosts (por ejemplo -sL para listar objetivos o -sn para deshabilitar el escaneo de puertos) y las técnicas de escaneo (como -sS/-sT/-sA/-sW/-sM para TCP o -sU para UDP)."
+        }
+      ]
+    },
+    {
+      "id": "s24",
+      "label": "5.8.1. Gestión de puertos",
+      "short": "Gestión de puertos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para hacer una distinción entre todos los procesos que ocurren en una red a la hora de enviar y recibir información, el nivel de transporte añade a las direcciones IP del nivel de red los llamados puertos. Un puerto es un número de 16 bits que identifica un proceso o servicio en un equipo; como 2 elevado a 16 es 65 536, el rango de puertos de un equipo va desde 0 hasta 65 535."
+        },
+        {
+          "type": "table",
+          "headers": ["Tipo de puerto", "Rango", "Utilidad"],
+          "rows": [
+            ["Bien conocidos", "0 al 1023", "Servicios de red registrados por el IANA (por ejemplo SSH puerto 22, DNS puerto 53, POP3 puerto 110, LDAP 389, SMB 445). Suelen necesitar privilegios y los usan aplicaciones que trabajan como servicios, siempre a la escucha de conexiones."],
+            ["Registrados", "1024 al 49151", "Servicios de red registrados por otras entidades (por ejemplo NFS puerto 2049, Blizzard, que usa varios) y aplicaciones de usuario que no se encuentran trabajando en todo momento."],
+            ["Dinámicos o privados", "49152 al 65535", "Aplicaciones de usuario de carácter temporal; no tienen significado si no existe una conexión TCP o UDP que los use, y se liberan al terminar la conexión."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el temario indica en el texto que a los puertos registrados \"se les asigna el rango 124-49151\", pero la propia tabla de clasificación de puertos de esta misma página sitúa los puertos registrados en el rango 1024-49151; este segundo rango es el correcto, ya que los puertos bien conocidos van de 0 a 1023 y los registrados comienzan justo después, en el 1024."
+        }
+      ]
+    },
+    {
+      "id": "s25",
+      "label": "5.9. Resolución de problemas",
+      "short": "Resolución problemas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando se establece un sistema en red, hay que crear una arquitectura lo más resistente a fallos posible, pero aun así debe haber un control y un mantenimiento sobre esta para su protección."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Predictivo", "desc": "Se intenta visualizar los futuros fallos que pueda haber con herramientas de diagnóstico del sistema." },
+            { "title": "Preventivo", "desc": "Engloba todas las acciones que se realizan para que no ocurra ningún fallo, y la frecuencia con la que se realizarán." },
+            { "title": "Correctivo", "desc": "Una vez que el fallo ocurre, se plantea el plan de mantenimiento correctivo para detectar el problema y solucionarlo." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Estos ámbitos se pueden abordar con las herramientas vistas en esta unidad o en unidades anteriores, aunque muchas veces es recomendable recurrir a aplicaciones de terceros, como Cisco Packet Tracer, para simular redes y analizar su funcionamiento."
+        },
+        {
+          "type": "table",
+          "headers": ["Fallo", "Comprobación"],
+          "rows": [
+            ["Tarjeta de red averiada", "Probar otra tarjeta de red en el equipo."],
+            ["Tarjeta de red mal instalada", "Comprobar que todo lo referente a hardware y software esté correcto, con sus correspondientes controladores."],
+            ["Configuración TCP/IP inadecuada", "Revisar los valores."],
+            ["Configuración Wi-Fi inadecuada y baja señal", "Comprobar la autenticación y la cobertura de la señal."],
+            ["Fallos en el cableado", "Comprobar que no se ha sobrepasado el radio de curvatura máximo, que el cable está en buen estado y que la instalación se ha hecho de manera adecuada."],
+            ["Fallos en conectores", "Revisar el estado de los conectores y que su instalación cumple los estándares."],
+            ["Configuración inadecuada de puntos de acceso Wi-Fi", "Revisar sus configuraciones y las del sistema distribuidor."],
+            ["Problemas en switches y routers", "Comprobar que los aparatos están funcionando correctamente."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s26",
+      "label": "5.10. Seguridad en las comunicaciones",
+      "short": "Seguridad comunic.",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La seguridad es uno de los aspectos que más hay que proteger en un sistema informático en red, ya que un fallo de esta podría ocasionar la pérdida de todos los datos. Para lograr estos propósitos debe haber establecidos ciertos planes de seguridad y contingencia."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Confidencialidad: los accesos a los datos y recursos del sistema deben concederse solo a personas autorizadas",
+            "Disponibilidad: la información del sistema y los recursos deben estar disponibles para usuarios o procesos autorizados",
+            "Integridad: las modificaciones de los datos solo pueden realizarlas usuarios autorizados",
+            "Autenticidad: siempre debe conocerse y confirmarse la identidad de emisor y receptor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s27",
+      "label": "5.10.1. Políticas de seguridad",
+      "short": "Políticas seguridad",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En todo sistema informático deben estar establecidas unas políticas o planes de seguridad que protejan los elementos del sistema y de la red, para lo que cada cierto tiempo se realizan análisis de riesgos. En estos análisis se evalúa el estado del sistema para saber cuáles son los puntos débiles y, una vez identificados, desarrollar los planes de seguridad y contingencia que permitan abordar los cuatro principios de confidencialidad, disponibilidad, integridad y autenticidad. Es común que en entornos de empresa se definan una serie de políticas de seguridad que ayuden a mantener el sistema seguro frente a ataques o vulnerabilidades."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Políticas de contraseñas",
+            "Políticas de actualizaciones",
+            "Políticas de uso de correo electrónico",
+            "Políticas de uso de portátiles corporativos",
+            "Políticas de aplicaciones permitidas",
+            "Políticas de almacenamiento y copias de seguridad",
+            "Políticas de uso de conexiones externas",
+            "Políticas de dispositivos personales"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s28",
+      "label": "5.10.2. Tipos de ataques",
+      "short": "Tipos de ataques",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A continuación se describen los tipos más conocidos de malware, cómo funciona cada uno y el daño que pueden causar, con la intención de poder identificarlos y detenerlos de manera más sencilla. El temario advierte de que puede haber algún malware que forme parte de dos tipos a la vez."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Virus", "content": "Programa malicioso que va infectando distintos archivos del sistema para después pasar a otros sistemas; muchas veces ataca al cargador de arranque para asegurarse de estar siempre cargado en memoria. Su objetivo puede ser alterar el funcionamiento del sistema, robar información o propagarse. Los dos virus que más daño han causado según el temario son ILOVEYOU (año 2000, propagado por correo electrónico) y Melissa (1999, atacó a grandes compañías como Intel). Casi todos los virus se han introducido históricamente por correo electrónico o mensajería." },
+            { "title": "Troyanos", "content": "Su función no es destruir el equipo infectado, sino robar datos valiosos (como contraseñas) u obtener el control de la máquina. Muchas veces se parametrizan, con librerías que indican qué acción concreta deben llevar a cabo, y desde el origen el cracker puede manejarlos a su antojo; se usan a menudo para tomar el control de la máquina e instalar después otro tipo de malware." },
+            { "title": "Botnets", "content": "Red de robots informáticos (bots) autónomos que siguen las órdenes de un administrador. Se usan para ataques DDoS de denegación de servicio distribuida y para enviar spam, ya que al estar dispersos son difíciles de identificar. Señales de infección: el equipo no se deja actualizar, va lento aunque el test de velocidad indique lo contrario, se ralentiza o trabaja cuando no debería, aparecen ejecuciones desconocidas en el administrador de tareas o hay picos de internet. Un bot en sí no es malware, sino que puede usarse también para automatizar tareas beneficiosas." },
+            { "title": "Keyloggers", "content": "Dispositivos o programas que registran las pulsaciones realizadas en un teclado, con el objetivo de robar usuarios o contraseñas. Los keylogger hardware pueden registrar las pulsaciones en el propio dispositivo o transmitirlas a otro para que, si son descubiertos, no se puedan borrar sus datos; los implementados por software a veces pueden ser detectados por antivirus o herramientas de seguridad." },
+            { "title": "Spyware", "content": "Malware que recopila información de interés del usuario o del equipo, afectando también a la conexión a internet por el ancho de banda que ocupa el envío de esa información. Señales: cambia la página de inicio o el motor de búsqueda, aparecen anuncios o botones nuevos en el navegador, hay procesos sospechosos que reaparecen al eliminarlos, o un programa eliminado se reinstala solo. Suele ir muy asociado a los troyanos, que a menudo lo instalan." },
+            { "title": "Adware", "content": "También llamado advertising software; se basa en mostrar anuncios publicitarios sin que el usuario lo solicite. Se considera malware porque puede molestar al usuario, aunque hoy muchas aplicaciones piden aceptar anuncios a cambio de su uso, por lo que suele ser menos dañino que otros tipos, aunque puede afectar al rendimiento o a la privacidad." },
+            { "title": "Cookies", "content": "Pequeños archivos de datos que almacenan información sobre la actividad del usuario en un sitio web. Es normal aceptarlas para recibir un entorno más personalizado; el problema surge cuando esa información se usa con fines lucrativos, como vender datos de navegación a terceros o crear perfiles de comportamiento." },
+            { "title": "Backdoors", "content": "Puertas traseras: agujeros de seguridad en el sistema que permiten a un atacante entrar sin identificación previa y sin que el sistema detecte el acceso. Pueden crearse por vulnerabilidades o por otro malware, generalmente un troyano." },
+            { "title": "Ransomware", "content": "Posiblemente el más dañino de los tipos de malware; cifra los archivos o datos del sistema e impide el acceso de los usuarios al no poseer la clave correspondiente, con el fin de pedir a cambio una recompensa económica de alto precio. La solución pasa por llevar un sistema de copias de seguridad al día y poder restablecer el sistema desde cero. El temario cita como ejemplo el ataque de Ryuk en noviembre de 2019, con consecuencias devastadoras." },
+            { "title": "Web bugs, tracking pixels, pixel tags o web beacons", "content": "Distintos nombres para la misma técnica de seguimiento, que monitoriza la actividad del usuario en páginas web o correos electrónicos. Son difíciles de detectar porque suelen ser pequeñas imágenes invisibles (de 1x1 píxel) que se cargan al acceder a una web o abrir un correo." },
+            { "title": "Exploits", "content": "Malware que se basa en explotar los fallos o vulnerabilidades de seguridad de un sistema; también se usan en ciberseguridad para detectar fallos y poder corregirlos. Una buena práctica de protección es mantener instaladas todas las actualizaciones y parches de seguridad disponibles." },
+            { "title": "Rootkits", "content": "Herramientas o programas maliciosos que ocultan la presencia de un atacante dentro de un sistema, con el objetivo de mantener acceso privilegiado sin ser detectados por el usuario ni por las herramientas de seguridad; normalmente se instalan tras conseguir acceso mediante una vulnerabilidad o un exploit." },
+            { "title": "Gusanos (worms)", "content": "Malware que se replica automáticamente y se propaga de un dispositivo a otro, aprovechando vulnerabilidades del sistema, enviándose por correo electrónico o difundiéndose a través de redes y dispositivos conectados." },
+            { "title": "Bulos o hoaxes", "content": "Programa malicioso que pretende engañar al usuario para que realice alguna acción sobre el equipo, generalmente instalar algún software con la intención de recopilar información o introducirse en el equipo." },
+            { "title": "Basura, escoria o scumware", "content": "Malware que no permite ser desinstalado de manera normal, ya que se reinstala solo; su intención no es tan dañina, ya que suele afectar solo en temas de publicidad vía navegador web. El temario señala que mucho software libre instalado desde páginas no fiables suele llevar este tipo de malware." },
+            { "title": "Spam", "content": "Tipo de malware muy común en el correo electrónico cuya función es lanzar publicidad innecesaria y no deseada con el fin de obtener alguna ganancia comercial; hoy casi todos los servicios de correo tienen un sistema automático de antispam." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s29",
+      "label": "5.10.3. Mecanismos de seguridad en las comunicaciones",
+      "short": "Mecanismos seguridad",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Muchos usuarios no tienen conocimientos suficientes de informática para detectar un malware hasta que el daño ya está hecho, por lo que es importante tener instalado un antimalware o antivirus medianamente eficiente."
+        },
+        {
+          "type": "chips",
+          "items": [
+            "Que consuma la mínima memoria posible, o ralentizará el equipo",
+            "Que consuma el mínimo de CPU, por el mismo motivo",
+            "Que se actualice de manera frecuente, tanto en versión como en bases de datos frente a nuevos ataques"
+          ]
+        },
+        {
+          "type": "chips",
+          "items": ["Prevención de la infección", "Análisis del equipo", "Detección de malware", "Si se detecta contagio, eliminar la infección"]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "De forma pasiva (técnica de scanning)", "content": "Es la forma más clásica de actuación de un antivirus: tiene una base de datos que recopila información sobre distintos tipos de malware y sus formas de actuar, actualizada constantemente a través de Internet. Cada vez que identifica un software con un patrón similar al de un virus intenta eliminarlo, o si no puede, lo pone en cuarentena y avisa al usuario. Su mayor problema es que no evita el contagio previo a la detección." },
+            { "title": "De forma activa o técnicas heurísticas", "content": "Es la forma más moderna de trabajar: intenta prevenir la entrada de malware monitorizando constantemente los procesos del sistema en busca de movimientos sospechosos. Su mayor problema es que esa monitorización debe ser muy eficiente para no confundir otros procesos o archivos legítimos con malware." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Dependiendo del nivel de seguridad que se necesite se elegirá un tipo u otro de antivirus; lógicamente, no necesita un antivirus igual de potente un equipo doméstico que una organización entera."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "MAC", "def": "Dirección física de 12 dígitos hexadecimales que identifica la tarjeta de red (NIC) de un equipo; se puede consultar con ipconfig /all en Windows o ip a s en Linux." },
+    { "term": "CSMA/CD", "def": "Acceso Múltiple con Detección de Portadora y Detección de Colisiones; mecanismo propio de Ethernet que regula el envío de información para evitar colisiones en la red." },
+    { "term": "CSMA/CA", "def": "Mecanismo empleado por la familia de protocolos Wi-Fi: envía primero una notificación con la intención de transmitir y, una vez recibida la autorización, procede con la transmisión." },
+    { "term": "APIPA", "def": "Dirección IP alternativa que se asigna el propio equipo cuando no hay configuración estática ni servidor DHCP disponible." },
+    { "term": "PoE (Power over Ethernet)", "def": "Funcionalidad de algunos switches que permite transmitir datos y electricidad por el mismo cable, evitando que el dispositivo conectado necesite una conexión eléctrica aparte." },
+    { "term": "UTP (unshielded twisted pair)", "def": "Cable de par trenzado no apantallado, sin malla protectora frente a interferencias electromagnéticas; es el más flexible y el más usado de los cables de pares." },
+    { "term": "CPD (Centro de Procesamiento de Datos)", "def": "Sala donde se almacenan los servidores y otros elementos críticos de la red, sujeta a medidas de seguridad específicas como control de acceso, climatización, sistema antiincendios y SAI." },
+    { "term": "WPA3", "def": "Estándar de seguridad Wi-Fi anunciado en enero de 2018 que sustituye la clave precompartida por SAE (Simultaneous Authentication of Equals) y facilita la configuración de dispositivos sin pantalla." },
+    { "term": "Router SOHO", "def": "Router LAN/WAN (Small Office/Home Office) que ejerce de frontera entre la red interna de un domicilio u organización pequeña e Internet; suele tener varios puertos LAN, un punto de acceso inalámbrico y un puerto WAN." },
+    { "term": "NAT", "def": "Función que realiza un router SOHO al tener varias interfaces privadas y una sola interfaz pública hacia Internet." },
+    { "term": "Puerto", "def": "Número de 16 bits (rango 0-65535) que el nivel de transporte añade a las direcciones IP para identificar un proceso o servicio en un equipo." },
+    { "term": "Rootkit", "def": "Herramienta o programa malicioso que oculta la presencia de un atacante dentro de un sistema para mantener acceso privilegiado sin ser detectado por el usuario ni por las herramientas de seguridad." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿cuál de los siguientes es un ejemplo de protocolo orientado a la conexión?",
+      "options": ["TCP", "UDP", "ICMP", "IP"],
+      "correct": 0,
+      "explanation": "El temario indica que un ejemplo de protocolo orientado a la conexión es TCP, mientras que UDP e ICMP son protocolos no orientados a la conexión."
+    },
+    {
+      "question": "¿En qué año decidió el IEEE estandarizar la familia Ethernet, referida en el estándar IEEE 802.3?",
+      "options": ["1983", "1985", "1990", "1999"],
+      "correct": 1,
+      "explanation": "El temario indica que fue ya en 1985 cuando el IEEE decidió estandarizar Ethernet, con el objetivo de crear compatibilidad con el modelo OSI."
+    },
+    {
+      "question": "¿Cuántos dígitos hexadecimales componen una dirección MAC según el temario?",
+      "options": ["8", "16", "12", "6"],
+      "correct": 2,
+      "explanation": "El temario señala que las tarjetas de red van ligadas a una dirección física llamada MAC, que consiste en 12 dígitos hexadecimales."
+    },
+    {
+      "question": "¿Qué comando se usa en el CMD o PowerShell de Windows para conocer la dirección MAC de las tarjetas de red?",
+      "options": ["ipconfig /all", "ip a", "ifconfig", "netstat"],
+      "correct": 0,
+      "explanation": "El temario indica que en Windows se usa ipconfig /all para conocer las direcciones MAC, mientras que en Linux se usa ip a s."
+    },
+    {
+      "question": "¿Cuál es la longitud fija de la cabecera de un datagrama IPv6 según el temario?",
+      "options": ["20 Bytes", "40 Bytes", "60 Bytes", "32 Bytes"],
+      "correct": 1,
+      "explanation": "El temario explica que, al contrario que en IPv4, la cabecera del datagrama IPv6 tiene una longitud fija de 40 Bytes."
+    },
+    {
+      "question": "¿Qué mecanismo emplea la familia de protocolos Wi-Fi para gestionar el acceso al medio?",
+      "options": ["CSMA/CD", "CSMA/CA", "TKIP", "ARP"],
+      "correct": 1,
+      "explanation": "El temario indica que la familia de protocolos Wi-Fi se basa en el empleo del mecanismo CSMA/CA, que envía una notificación con la intención de transmitir antes de hacerlo."
+    },
+    {
+      "question": "Según el temario, ¿a cuántas pulgadas equivale una U, la unidad con la que se mide la altura de los armarios de comunicaciones?",
+      "options": ["Rack", "Slot", "1,75 pulgadas (U)", "Bay"],
+      "correct": 2,
+      "explanation": "El temario indica que la altura de los armarios suele medirse en U, y que una U equivale a 1,75 pulgadas (4,445 cm)."
+    },
+    {
+      "question": "¿Qué estándar de seguridad Wi-Fi sustituye la clave precompartida por SAE (Simultaneous Authentication of Equals)?",
+      "options": ["WEP", "WPA", "WPA2", "WPA3"],
+      "correct": 3,
+      "explanation": "El temario indica que entre las mejoras de WPA3, anunciado en enero de 2018, está la sustitución de la clave precompartida por SAE."
+    },
+    {
+      "question": "¿Qué tipo de malware tiene como objetivo ocultar la presencia de un atacante dentro de un sistema para mantener acceso privilegiado sin ser detectado?",
+      "options": ["Troyano", "Rootkit", "Adware", "Gusano"],
+      "correct": 1,
+      "explanation": "El temario define el rootkit como una herramienta o programa malicioso que oculta la presencia de un atacante dentro de un sistema para mantener acceso privilegiado sin ser detectado."
+    },
+    {
+      "question": "Según la tabla de clasificación de puertos del temario, ¿qué rango corresponde a los puertos bien conocidos, asignados por el IANA?",
+      "options": ["49152 al 65535", "1024 al 49151", "0 al 65535", "0 al 1023"],
+      "correct": 3,
+      "explanation": "El temario indica que los puertos bien conocidos están asignados en el rango 0-1023 por el IANA, como SSH (puerto 22) o DNS (puerto 53)."
+    }
+  ],
+  "_sources": {
+    "s1": "U5 Conexión de Sistemas en Red.pdf p. 4",
+    "s2": "U5 Conexión de Sistemas en Red.pdf pp. 5-7",
+    "s3": "U5 Conexión de Sistemas en Red.pdf pp. 7-8",
+    "s4": "U5 Conexión de Sistemas en Red.pdf pp. 8-9",
+    "s5": "U5 Conexión de Sistemas en Red.pdf p. 10",
+    "s6": "U5 Conexión de Sistemas en Red.pdf p. 11",
+    "s7": "U5 Conexión de Sistemas en Red.pdf pp. 11-15",
+    "s8": "U5 Conexión de Sistemas en Red.pdf pp. 15-18",
+    "s9": "U5 Conexión de Sistemas en Red.pdf p. 19",
+    "s10": "U5 Conexión de Sistemas en Red.pdf pp. 19-20",
+    "s11": "U5 Conexión de Sistemas en Red.pdf pp. 21-22",
+    "s12": "U5 Conexión de Sistemas en Red.pdf pp. 23-26",
+    "s13": "U5 Conexión de Sistemas en Red.pdf p. 27",
+    "s14": "U5 Conexión de Sistemas en Red.pdf p. 28",
+    "s15": "U5 Conexión de Sistemas en Red.pdf p. 28",
+    "s16": "U5 Conexión de Sistemas en Red.pdf p. 28",
+    "s17": "U5 Conexión de Sistemas en Red.pdf pp. 29-31",
+    "s18": "U5 Conexión de Sistemas en Red.pdf pp. 31-35",
+    "s19": "U5 Conexión de Sistemas en Red.pdf pp. 36-37",
+    "s20": "U5 Conexión de Sistemas en Red.pdf pp. 38-40",
+    "s21": "U5 Conexión de Sistemas en Red.pdf p. 41",
+    "s22": "U5 Conexión de Sistemas en Red.pdf pp. 41-42",
+    "s23": "U5 Conexión de Sistemas en Red.pdf pp. 43-44",
+    "s24": "U5 Conexión de Sistemas en Red.pdf p. 45",
+    "s25": "U5 Conexión de Sistemas en Red.pdf p. 46",
+    "s26": "U5 Conexión de Sistemas en Red.pdf p. 47",
+    "s27": "U5 Conexión de Sistemas en Red.pdf p. 47",
+    "s28": "U5 Conexión de Sistemas en Red.pdf pp. 48-53",
+    "s29": "U5 Conexión de Sistemas en Red.pdf pp. 53-54"
+  }
+}

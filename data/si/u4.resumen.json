@@ -1,0 +1,824 @@
+{
+  "subject": "si",
+  "unit": 4,
+  "title": "Configuración de sistemas operativos",
+  "intro": "En cualquier sistema operativo, la función básica que ha de ejecutar este es la de ofrecer al usuario una gestión eficiente y amigable de los recursos. Para que el usuario se sienta cómodo operando en el sistema y con sus aplicaciones, debe establecerse un entorno seguro y que haya dos tipos de usuarios con diferentes niveles de privilegios: el usuario estándar y el usuario administrador. El usuario estándar no tiene por qué conocer todos los entresijos de la configuración del sistema, pero sí es recomendable que conozca ciertas configuraciones de su propia cuenta o algo relativo a la administración de sus procesos y dispositivos. En cambio, el usuario administrador debería conocer todo el manejo del sistema y las herramientas que este aporta para su administración, ocupándose además de la gestión de todos los procesos del sistema. En temas de seguridad, el administrador debe velar también por ella administrando lo más eficientemente posible los usuarios y grupos que se pueden conectar al sistema. En esta unidad se tratan la gestión de usuarios y de procesos en sistemas Linux y Windows, trabajando con herramientas diferentes dependiendo del sistema en el que nos encontremos, y para finalizar se revisan una serie de aplicaciones que ayudan a que el sistema se mantenga de manera adecuada y lo más eficiente posible.",
+  "objectives": [
+    "Sabremos cuales son los fundamentos de gestión de usuarios y gestión de procesos.",
+    "Seremos capaces de crear cuentas de usuario locales y grupos.",
+    "Podremos asegurar el acceso al sistema mediante directivas de cuenta y de contraseñas.",
+    "Protegeremos el acceso a la información mediante permisos locales.",
+    "Conoceremos diferentes mecanismos para la gestión de procesos.",
+    "Emplearemos comandos para realizar tareas básicas de configuración y monitorización del sistema.",
+    "Conoceremos diferentes herramientas para el mantenimiento y optimización del sistema.",
+    "Sabremos operar con software de automatización de tareas."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "4.1. Gestión de usuarios por la línea de comandos en Linux",
+      "short": "Gestión usuarios CLI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En Linux, como se ha indicado en otras ocasiones, muchos recursos del sistema se representan como archivos dentro del sistema de archivos. Estos ficheros de configuración no pueden ser cambiados por usuarios comunes del sistema, ya que solo el usuario root o usuarios con privilegios elevados mediante sudo pueden efectuar cambios en estas configuraciones. Aunque se podría tratar con el archivo de manera directa, lo recomendable y lo que se va a tratar en este punto de la unidad es efectuar los cambios mediante la ejecución de una serie de comandos."
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "4.1.1. Configuración de usuarios y grupos",
+      "short": "Config usuarios/grupos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para la configuración de usuarios y grupos en Linux usaremos los archivos de configuración del sistema /etc/passwd y /etc/group respectivamente. Hay otros archivos de configuración que también se tratarán de manera más indirecta, como el archivo /etc/shadow, que almacena las contraseñas de los usuarios encriptadas. Para poder trabajar con los archivos, aunque sea mediante comandos, debemos de conocer su estructura interna."
+        },
+        {
+          "type": "table",
+          "headers": ["Campo", "Nombre", "Descripción"],
+          "rows": [
+            ["1", "Login", "Almacena el nombre de usuario que se usa para el acceso al sistema."],
+            ["2", "Password", "Almacena la contraseña necesaria para que el usuario entre al sistema; vendrá marcada con \"x\" ya que se encuentra ubicada en el fichero /etc/shadow."],
+            ["3", "UID", "El número de identificador de usuario único. El 0 corresponde al superusuario del sistema, del 1 al 99 son las cuentas predeterminadas del sistema, del 100 al 999 son las cuentas administrativas del sistema y los nuevos usuarios se asociarán con un identificador a partir del 1000, aunque esto se puede cambiar dependiendo de la distribución."],
+            ["4", "GID", "El número de identificador de grupo identifica el grupo principal del usuario."],
+            ["5", "Información personal del usuario", "Cualquier información que se haya añadido, como podría ser su nombre completo."],
+            ["6", "Home o directorio de trabajo del usuario", "Es el directorio principal del usuario y donde se almacena por defecto toda su información; además, es el directorio por defecto cuando el usuario accede al sistema."],
+            ["7", "Shell", "Para identificar qué intérprete de comandos usará el usuario del sistema."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Según el temario, en el usuario alumno del ejemplo, la línea del fichero /etc/passwd se estructura así: alumno:x:1000:1000:alumno,,,:/home/alumno:/bin/bash, correspondiendo cada campo al nombre de usuario, la contraseña, el UID, el GID, la información de usuario, el directorio home y el shell."
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: en el diagrama de la Imagen 1 del temario (p. 4), la llamada del campo 7 aparece etiquetada como \"Login\" en lugar de \"Shell\"; la tabla de estructura de la página 5 del mismo temario sí etiqueta correctamente ese mismo campo como \"Shell\"."
+        },
+        {
+          "type": "text",
+          "content": "Un usuario administrador del sistema en Linux es el que tiene privilegios sobre la gestión de este, pero no tiene necesariamente por qué ser el usuario root. Para poder otorgar privilegios se puede usar el comando sudo (hay que habilitar su uso) o añadir el usuario a un grupo que tenga privilegios sobre configuraciones concretas asignados. Para administrar los privilegios en Linux son muy usados los grupos, que permiten centralizar de manera más eficiente todos estos permisos hacia usuarios. Para configurar los grupos se usa el fichero /etc/group, en el que cada fila hace referencia a un grupo distinto con cuatro campos separados por \":\"."
+        },
+        {
+          "type": "table",
+          "headers": ["Campo", "Descripción"],
+          "rows": [
+            ["Nombre del grupo", "Es el nombre del grupo asociado a su identificador."],
+            ["Contraseña", "Aunque no se suele usar, como en los usuarios, se encuentra marcada con \"x\", que hace referencia a que se encuentran almacenadas en el fichero /etc/gshadow."],
+            ["Identificador de grupo", "GID o número de identificación de grupo único."],
+            ["Lista de usuarios", "Se listan los usuarios que pertenecen a dicho grupo como grupo secundario."]
+          ]
+        },
+        {
+          "type": "code",
+          "content": "su root"
+        },
+        {
+          "type": "text",
+          "content": "Para identificarnos como usuario root del sistema ejecutaríamos el comando anterior en Debian. Una vez establecida la contraseña, estaremos logueados como superusuario y podremos ejecutar tareas administrativas; para salir de la sesión se usa el comando exit."
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "4.1.2. Comandos de gestión de usuarios",
+      "short": "Comandos gestión users",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Si queremos añadir en Linux un usuario nuevo por la línea de comandos, como superusuario ejecutaremos el comando useradd."
+        },
+        {
+          "type": "code",
+          "content": "useradd [-g grupo] [-G grupo[, grupo …]] [-d directorio_home [-m]] [-p contraseña_encriptada] [-s shell] login"
+        },
+        {
+          "type": "text",
+          "content": "Este comando añadirá una línea nueva al fichero /etc/passwd con los datos aportados y además copiará los archivos del directorio /etc/skel, que es el que almacena por defecto los archivos de configuración del directorio de trabajo de un usuario común."
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["-g grupo", "Se usa para asignar el grupo principal del usuario. Todos los usuarios tienen por lo menos un grupo principal al que pertenecen, y todos los demás serán grupos secundarios; si no se especifica esta opción, habrá un grupo por defecto con el mismo nombre que el del usuario."],
+            ["-G grupo", "Se listan todos los grupos secundarios, separados por comas y sin espacios."],
+            ["-d directorio_home", "Se establece el directorio home del usuario; si no se especifica nada, se usará el directorio /home/nombre_usuario."],
+            ["-p contraseña_encriptada", "Se especifica la contraseña de usuario; si no se especifica, no se podría loguear con este usuario al sistema."],
+            ["-m", "Si no existe o no se especifica el directorio, lo crea y se copian los archivos de /etc/skel."],
+            ["-s shell", "Indica cuál será el shell por defecto del usuario a la hora de la ejecución de los comandos."]
+          ]
+        },
+        {
+          "type": "code",
+          "content": "sudo useradd pepe"
+        },
+        {
+          "type": "text",
+          "content": "En el ejemplo del temario se crea un usuario pepe sin especificar opciones; se añade una línea al fichero /etc/passwd y su directorio home se sitúa en /home/pepe. Nota del temario: aunque se esté logueado como superusuario, es necesario indicar la opción sudo para poder ejecutar este comando."
+        },
+        {
+          "type": "text",
+          "content": "También se pueden modificar usuarios usando el comando usermod."
+        },
+        {
+          "type": "code",
+          "content": "usermod [-c comentario] [-g grupo] [-G grupo[, grupo …]] [-d directorio_home [-m]] [-p contraseña_encriptada] [-e fecha] [-f días] [-l nuevologin] [-L] [-U] [-s shell] login"
+        },
+        {
+          "type": "chips",
+          "items": [
+            "-c comentario: establece los valores asociados al quinto campo de la línea añadida al fichero /etc/passwd",
+            "-e fecha",
+            "-f días",
+            "-l nuevologin: se cambia el login anterior por uno nuevo que se aporte",
+            "-L",
+            "-U"
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: para las opciones -e, -f, -L y -U, el temario no detalla una descripción más allá de su nombre, a diferencia de -c y -l. En el ejemplo se asigna al usuario pepe el directorio de trabajo /home/probando con sudo usermod pepe -d /home/probando -m, y el fichero /etc/passwd queda modificado con ese nuevo directorio."
+        },
+        {
+          "type": "text",
+          "content": "Si queremos eliminar a un usuario lo haremos con el comando userdel."
+        },
+        {
+          "type": "code",
+          "content": "userdel [-r] login"
+        },
+        {
+          "type": "text",
+          "content": "La opción -r hace que también se borre el directorio home del usuario; en el ejemplo del temario se borra el usuario pepe con sudo userdel pepe y este deja de aparecer en /etc/passwd."
+        },
+        {
+          "type": "text",
+          "content": "Los sistemas Linux, y Debian en concreto, son sistemas multiusuario: puede que haya más de un usuario trabajando al mismo tiempo en el mismo equipo. Para comprobar qué usuarios se encuentran trabajando en el sistema se usa el comando who."
+        },
+        {
+          "type": "code",
+          "content": "who [am i] [-u] [-H] [-q]"
+        },
+        {
+          "type": "table",
+          "headers": ["Opción", "Función"],
+          "rows": [
+            ["am i", "Muestra cuál es el usuario actual que está trabajando en dicha terminal."],
+            ["-u", "Muestra la información más relevante de los usuarios que están conectados al equipo."],
+            ["-H", "Imprime las cabeceras."],
+            ["-q", "Solo muestra el login de los usuarios y el número de usuarios conectados."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Para añadir un grupo nuevo se usa el comando groupadd."
+        },
+        {
+          "type": "code",
+          "content": "groupadd [-g GID] nombre_grupo"
+        },
+        {
+          "type": "text",
+          "content": "La opción -g se usa para darle nosotros mismos un identificador de grupo. Si lo que queremos es modificar las características de los grupos usaremos el comando groupmod."
+        },
+        {
+          "type": "code",
+          "content": "groupmod [-g GID] [-n nuevo_nombre] nombre_grupo."
+        },
+        {
+          "type": "text",
+          "content": "La única opción nueva que se incorpora es -n, que permite cambiar el nombre del grupo por uno nuevo. Para añadir usuarios a un grupo se usa el comando adduser [login_usuario] grupo; el temario señala que, en realidad, son scripts propios de Debian, por lo que puede que en otras distribuciones no exista esta opción. Para ver a qué grupos pertenecen los usuarios hay dos comandos: groups [usuario] e id [usuario], siendo el segundo el que aporta más información."
+        },
+        {
+          "type": "text",
+          "content": "Si queremos eliminar a un usuario de un grupo se usa el comando deluser [login_usuario] nombre_grupo, que, igual que adduser, no es un comando como tal, sino un script de Debian. Por último, la opción de eliminar un grupo viene estipulada por el comando groupdel nombre_grupo."
+        },
+        {
+          "type": "code",
+          "content": "groupdel nombre_grupo"
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: si se intenta eliminar con groupdel el grupo principal de un usuario que reside en el sistema, el comando dará error, porque primero habría que borrar su usuario."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "4.1.3. Usuarios y grupos predeterminados",
+      "short": "Usuarios/grupos predet.",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En Linux no solo existen las cuentas de usuario predeterminadas de superusuario, sino que además existen algunos grupos del sistema que se pueden ver en /etc/group y que también se crean cuando se instala el sistema. Estas cuentas surgen para que el sistema envíe una serie de permisos a estas y que sirvan para la gestión de este."
+        },
+        {
+          "type": "table",
+          "headers": ["Grupo", "Descripción"],
+          "rows": [
+            ["adm", "Permite acceso a logs en /var/logs."],
+            ["users", "Grupo de todos los usuarios estándar en algunas versiones Debian."],
+            ["nobody", "Sin privilegios, concreto de Debian."],
+            ["root", "Administración del sistema."],
+            ["tty", "Privilegios sobre dispositivos."],
+            ["lpadmin", "Contiene los privilegios sobre las impresoras conectadas vía CUPS."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Para cambiar los accesos sin tener que tocar permisos, se puede cambiar tanto el propietario como el grupo propietario de un archivo. En el ejemplo del temario se cambia el archivo prueba para que su propietario y grupo sea el de todos los demás en los dos contextos: se abre una terminal logueados como root, se usa el comando chown nuevo_propietario archivo para cambiar el propietario (comprobando con ls -l), y el comando chgrp grupo archivo para cambiar el grupo propietario."
+        },
+        {
+          "type": "code",
+          "content": "chown miguel prueba\nchgrp miguel prueba"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "4.1.4. Seguridad de cuentas de usuarios y contraseñas",
+      "short": "Seguridad cuentas/pass",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando se intenta acceder al sistema o a ciertas aplicaciones, Linux usa el llamado sistema centralizado de autenticación o Linux-PAM. Este sistema ayuda a que haya una mayor seguridad del sistema y que sea correspondiente para cada aplicación, y dependiendo del comando empleado variará el método de autenticación. Para que haya una mayor seguridad en las cuentas de usuario se establecen contraseñas para los distintos usuarios, y estas se configuran en el fichero de administración /etc/shadow del sistema, al que recurre Linux-PAM cuando registra autenticaciones en el sistema siempre que no haya otro sistema de autenticación implementado."
+        },
+        {
+          "type": "text",
+          "content": "En cada fila se almacena un usuario, y cada una de estas filas se compone de nueve campos separados por el carácter \":\", aunque el último suele estar vacío: login del usuario; password encriptada; días transcurridos desde el 1/1/1970 en que se cambió por última vez la contraseña; número de días hasta que se pueda cambiar la contraseña; número máximo de días de validez de la contraseña; número de días de aviso de caducidad de contraseña; días que deben pasar para deshabilitar la cuenta tras la caducidad; días desde el 1/1/1970 para que la cuenta sea deshabilitada; y un campo reservado."
+        },
+        {
+          "type": "chips",
+          "items": ["$y$ → yescrypt", "$5$ → SHA-256", "$6$ → SHA-512"]
+        },
+        {
+          "type": "text",
+          "content": "Según el algoritmo con el que se encripte la contraseña, el campo correspondiente del fichero /etc/shadow comenzará con uno de estos prefijos. Si cogemos la línea del usuario alumno como ejemplo, la estructura del fichero /etc/shadow sería: alumno, contraseña encriptada, último cambio (19060), mínimo (0), máximo (99999) y aviso (7), quedando vacíos los campos de inactivo y caducidad."
+        },
+        {
+          "type": "text",
+          "content": "Si creamos un usuario sin contraseña, el sistema no le asigna ninguna por defecto, por lo que este usuario realmente no podrá iniciar sesión. Pero el usuario root, como superusuario del sistema, puede cambiar las contraseñas de usuario (o un usuario con privilegios de sudo)."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "passwd", "content": "Este comando modifica una contraseña de usuario o la crea en caso de no tenerla. Una vez creada, el sistema la encripta y la almacena en el fichero /etc/shadow. El usuario root puede modificar todas las contraseñas usando passwd [usuario], pero un usuario común solo puede modificar su propia contraseña." },
+            { "title": "openssl passwd", "content": "Es un comando criptográfico que permite generar la contraseña en formato hash, con la sintaxis openssl passwd [opciones] \"contraseña_encriptar\". Al igual que pasaba antes, un usuario solo puede modificar la suya propia. Las opciones más empleadas son -1 (MD5), -5 (SHA-256) y -6 (SHA-512)." }
+          ]
+        },
+        {
+          "type": "code",
+          "content": "openssl passwd -6 Universae123\npasswd alumno"
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: si un usuario no ha iniciado sesión en el sistema aún, su directorio home, en caso de no existir, tampoco habrá sido creado; este se crea cuando el usuario realiza el primer inicio de sesión."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "4.1.5. Acceso a recursos y permisos locales",
+      "short": "Permisos locales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En Linux tenemos tres niveles de permisos de manera principal: permisos del propietario, permisos del grupo y permisos del resto de usuarios. Los permisos del propietario son los que tiene el creador del archivo o directorio en primera instancia cuando se crean, aunque también pueden cambiar si se cambia el propietario o los permisos de este. En Linux es común que los usuarios pertenezcan a distintos grupos de trabajo, ya que por defecto se añade un nuevo usuario a ciertos grupos; estos permisos se aplican a todos los usuarios de un grupo predefinido para el archivo, y si no se pone nada, el grupo por defecto es el del usuario propietario. Los permisos del resto afectan a los usuarios que no forman parte del grupo en cuestión ni son el propietario."
+        },
+        {
+          "type": "code",
+          "content": "ls -l"
+        },
+        {
+          "type": "text",
+          "content": "Para ver los permisos, por ejemplo de los directorios del home de un usuario, se lanza el comando anterior. Los permisos se dividen en grupos de tres en el mismo orden establecido al principio: propietario, grupo, otros."
+        },
+        {
+          "type": "table",
+          "headers": ["Letra", "Permiso", "Descripción"],
+          "rows": [
+            ["r", "Lectura", "Permite que se lea el contenido del archivo en cuestión; no es suficiente para que se pueda ver el contenido de un directorio."],
+            ["w", "Escritura", "Permite hacer cambios dentro de un directorio o de un archivo en concreto."],
+            ["x", "Ejecución", "Permite ejecutar programas o scripts de Linux; en directorios es necesario que se acompañe del permiso de lectura para ver el contenido completo del directorio (atravesarlo)."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Después de los permisos salen dos nombres: el primero hace referencia al usuario propietario y el segundo al grupo propietario."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "4.1.6. Modificación de permisos",
+      "short": "Modificar permisos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para cambiar los permisos de usuario en Linux se usa el comando chmod, que tiene dos vertientes: una usando letras y otra con dotación numérica. Con letras, los permisos que se cambian son los de los tres grupos nombrados anteriormente; para ello se identifican como u (dueño), g (grupo) y o (otros)."
+        },
+        {
+          "type": "code",
+          "content": "chmod go+w prueba"
+        },
+        {
+          "type": "text",
+          "content": "En el ejemplo del temario se cambian los permisos del archivo prueba para que el grupo y otros usuarios también puedan modificarlo: se pone todo de manera consecutiva, usando go para el grupo y otros usuarios, y +w para añadir el permiso de escritura. Si quisiéramos quitar de nuevo estos permisos, el comando sería chmod go-w prueba."
+        },
+        {
+          "type": "text",
+          "content": "Para el método numérico, cada permiso se asocia con un número: r → 4, w → 2, x → 1. El comando total queda del siguiente modo: chmod n1n2n3 archivo, donde n1 son los permisos para el propietario, n2 para el grupo y n3 para los otros usuarios. Cada número se obtiene de la suma de los números de los permisos, por lo que el máximo permiso que se puede otorgar es el 777, salvo algunos casos especiales que el temario no menciona en esta asignatura."
+        },
+        {
+          "type": "code",
+          "content": "chmod 666 prueba"
+        },
+        {
+          "type": "text",
+          "content": "El ejemplo anterior (añadir escritura al grupo y a otros con chmod go+w) en esta numeración sería el comando mostrado."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "4.1.7. Permisos por defecto",
+      "short": "Permisos por defecto",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los permisos 0666 y 0777 son los permisos originales y por defecto de un archivo y un directorio respectivamente cuando se crean. Esto se puede cambiar, porque sobre estos permisos viene aplicada una máscara de permisos que determina cuáles son los permisos que deben tener los archivos y directorios al ser creados. Dependiendo del usuario y de la distribución de Linux en la que se trabaje, la máscara tendrá una u otra cantidad de permisos, pero por defecto suele ser 0022 o 0002."
+        },
+        {
+          "type": "code",
+          "content": "umask"
+        },
+        {
+          "type": "text",
+          "content": "Si queremos ver o modificar la máscara de permisos por defecto, debemos usar el comando umask [máscara]; a este comando se le pasarán los permisos en octal, pero si se emplea la opción -S se puede usar la notación simbólica. La máscara del usuario root en el sistema de ejemplo del temario es 0022. La modificación de la máscara es temporal, y si quisiéramos que tomara efecto en el tiempo y cuando se cierre el sistema, deberíamos hacerlo en ficheros de configuración específicos que el temario no trata en esta asignatura."
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "4.1.8. Configuración de perfiles",
+      "short": "Configuración perfiles",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los perfiles de usuario contienen una información que es común para todos los usuarios de un mismo perfil. Gracias a los archivos globales o locales, el perfil toma función cuando el usuario inicia sesión y finaliza cuando este se desconecta. La principal diferencia entre perfiles es que los archivos de configuración global afectan a todos los usuarios y además necesitan permisos de root para ser modificados, mientras que los archivos de configuración locales, que se almacenan en el home de cada usuario, solo afectan a ese mismo usuario y además pueden ser modificados por él mismo."
+        },
+        {
+          "type": "table",
+          "headers": ["Tipo", "Archivo", "Descripción"],
+          "rows": [
+            ["Global", "/etc/skel/*", "Directorio que contiene la plantilla para la creación de perfiles de usuarios."],
+            ["Global", "/etc/profile", "Contiene la configuración genérica de perfiles cuando se inicia sesión en el sistema como login shell."],
+            ["Global", "/etc/bash.bashrc", "Configuración genérica de los perfiles cuando se inicia sesión con Shell Bash interactivo."],
+            ["Local", "~/.bashrc", "Configuración local de usuario cuando este inicia sesión con Shell Bash como non-login shell."],
+            ["Local", "~/.bash_logout", "Configuración local de usuario que se ejecuta cuando se finaliza la sesión con Shell Bash."],
+            ["Local", "~/.profile", "Configuración local de usuario cuando este inicia sesión en el sistema con un shell de inicio de sesión como login shell."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El configurar estos archivos requiere de una gran destreza por parte del administrador en cuanto a shell scripting y funcionamiento a nivel profundo del sistema operativo; de manera principal esta configuración se usa para asignar o personalizar variables, ejecutar comandos al entrar o salir del sistema o del terminal, asignar el PATH que indica las rutas de búsqueda para ejecutar ciertos archivos, y personalizar el prompt. El shell de Linux puede ser configurado con la ayuda de las variables, los alias y las opciones."
+        },
+        {
+          "type": "text",
+          "content": "Las variables son identificadores que almacenan cadenas de caracteres con la intención de usar dichos valores más tarde en tareas de configuración, gestión, etc. Una variable se define del modo VARIABLE=VALOR. Algunas variables, como PATH, utilizan el carácter \":\" como separador interno para representar múltiples rutas dentro de una misma cadena; además, si alguno de los valores contiene espacios, debe ir entrecomillado. Si queremos ver el contenido de una variable usaremos $VARIABLE."
+        },
+        {
+          "type": "code",
+          "content": "echo $HOME"
+        },
+        {
+          "type": "table",
+          "headers": ["Variable global", "Descripción"],
+          "rows": [
+            ["SHELL", "Shell por defecto."],
+            ["USER", "Usuario actual."],
+            ["PWD", "Directorio de trabajo actual."],
+            ["OLDPWD", "Directorio de trabajo previo."],
+            ["PATH", "Conjunto de rutas de directorios que contienen ejecutables, para que el usuario no tenga que ejecutar la ruta completa de los comandos."],
+            ["HOME", "Directorio home del usuario que esté trabajando en la terminal."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Las variables globales o de entorno son las que se exportan y heredan por procesos hijos; para verlas se pueden usar los comandos env y printenv. Las variables locales o de shell solo pueden ser interpretadas por el shell en el que se han definido, por lo que un programa ejecutado en el shell no las detectará; si se ejecuta el comando set aparecen tanto las globales como las de entorno."
+        },
+        {
+          "type": "table",
+          "headers": ["Variable local", "Descripción"],
+          "rows": [
+            ["HOSTNAME", "Nombre del equipo (a veces puede actuar como variable de entorno)."],
+            ["IFS", "Valores de separación en la línea de comandos."],
+            ["PS1", "Valor del prompt."],
+            ["UID", "UID del usuario actual; se engloba en estas variables, pero realmente es una variable especial interna."]
+          ]
+        },
+        {
+          "type": "chips",
+          "items": ["export VARIABLE: establece una variable global", "export -n VARIABLE: quita el valor a una variable de entorno", "unset VARIABLE: elimina una variable de manera total"]
+        },
+        {
+          "type": "text",
+          "content": "Si queremos que las variables asignadas permanezcan en el tiempo, habrá que definirlas en el fichero ~/.bashrc."
+        },
+        {
+          "type": "text",
+          "content": "Los alias permiten que en un terminal los comandos se ejecuten de manera personalizada, asignando un \"nombre\" a un comando específico para facilitar su ejecución ya sea por sintaxis compleja, longitud, etc. Los alias solo existen en la sesión actual del shell y desaparecen al cerrarla si no se definen en un archivo de configuración como ~/.bashrc. Para crear un alias se usa alias nombre_alias='comandos', y para eliminarlo, unalias nombre_alias."
+        },
+        {
+          "type": "code",
+          "content": "alias listar='ls -l'\nunalias listar"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "4.2. Gestión de usuarios por interfaz gráfica en Windows",
+      "short": "Gestión usuarios GUI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los usuarios son los ejecutores de las aplicaciones informáticas de un equipo en última instancia y necesitan de cuentas de acceso para poder identificarse en los equipos y poder trabajar en el sistema operativo en cuestión. Existen dos grandes grupos de usuarios: los usuarios locales, que son cuentas que se crean en el mismo equipo y sin acceso a un dominio de red (se suele dar en equipos domésticos), y los usuarios de dominio, que son cuentas que se crean en dominios o servidores y permiten conectarse al dominio e iniciar sesión en distintos equipos unidos a este mismo dominio, siendo los más usados en grandes empresas. Sea un usuario local o un usuario de dominio, siempre se guarda un registro de este usuario en el equipo de manera local."
+        },
+        {
+          "type": "text",
+          "content": "En cada perfil de usuario de Windows se almacena: la configuración inicial (datos de los programas instalados solo por el usuario, su historial y sus archivos temporales); información sobre preferencias de usuario; datos de programa (específicos de un programa, tanto de 32 como de 64 bits, que se suelen almacenar en sitios distintos); el entorno de red (accesos directos de red del usuario); los elementos del escritorio; el acceso directo a las impresoras configuradas; el menú de Inicio (acceso directo a las aplicaciones o programas definidos en el inicio); y Mis documentos (documentos de sonido, vídeo o texto propios del usuario)."
+        },
+        {
+          "type": "text",
+          "content": "Un grupo consiste en un conjunto de usuarios categorizados en una misma clase para facilitar su gestión; un mismo usuario podrá pertenecer a varios grupos, pero siempre a uno como mínimo, y en un grupo puede haber varios usuarios, uno solo o incluso ninguno. Normalmente los grupos se usan para gestionar permisos y accesos a las distintas funciones de los sistemas. Existen dos tipos principales de grupos: los grupos de seguridad, usados principalmente para asignar privilegios y permisos (los más comunes), y los grupos de distribución, que se suelen usar en entornos cloud o aplicaciones de correo para que la información llegue a varios usuarios al mismo tiempo, sin llevar consigo permisos ni privilegios especiales."
+        },
+        {
+          "type": "text",
+          "content": "Dentro de los grupos de seguridad están los grupos locales, que al igual que los usuarios se crean en un equipo sin conexión al dominio y solo gestionan ese equipo en concreto, por lo que se añadirán a ellos usuarios locales de manera general. De manera principal, en Windows se crean 4 grupos locales principales."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Administradores", "desc": "Pertenecen a este grupo los usuarios que tienen el control sobre el sistema y se encargan de su gestión; cuentan con todo tipo de permisos." },
+            { "title": "Invitados", "desc": "Grupo para usuarios que iniciarán sesión en el equipo de manera ocasional y cuentan con los permisos justos para poder trabajar en el equipo de manera temporal." },
+            { "title": "Usuarios", "desc": "El principal de los grupos y donde suelen encontrarse la mayoría de los usuarios; pueden hacer un uso completo del equipo a falta de funciones de instalación de aplicaciones o de gestión de permisos y recursos, que están a cargo del administrador." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Nota: el temario indica que en Windows se crean 4 grupos locales principales, pero solo describe de manera explícita tres de ellos: Administradores, Invitados y Usuarios."
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "4.2.1. Crear, modificar y editar usuarios y grupos",
+      "short": "Crear/editar usuarios",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para crear una cuenta de usuario local en Windows 11: Inicio → Configuración → Cuentas → Otros usuarios → Agregar cuenta; dentro de Otros usuarios se selecciona 'Agregar otra persona para este equipo'. A continuación pedirá iniciar con una cuenta de Microsoft, por lo que hay que seleccionar que no se dispone de inicio de sesión de Microsoft; después pedirá crear una cuenta Microsoft, y se selecciona la opción de crear cuenta sin cuenta de Microsoft. Aparecerá una ventana donde rellenar los datos del nuevo usuario y, si se baja, también preguntas de seguridad por si no se recuerda la contraseña; una vez completado, el usuario queda creado y visible en Otros usuarios."
+        },
+        {
+          "type": "text",
+          "content": "Para editar los datos de una cuenta de usuario en Windows 11: Inicio → Panel de control → Cuentas de Usuario → Cuentas de usuario, y una vez aquí se selecciona la opción 'Cambiar el tipo de cuenta', con la que se elige si se trata de un usuario estándar o de un usuario administrador. El temario aclara que este es solo uno de los métodos para crear y editar cuentas en Windows, ya que hay numerosos."
+        },
+        {
+          "type": "text",
+          "content": "Windows ofrece también una herramienta llamada lusrmgr.msc o Administración local de usuarios y grupos, que ayuda a gestionar de una manera más eficiente los usuarios y grupos locales; esta función solo está disponible en Windows 11 Pro. Además, para administrar los usuarios desde comandos, Windows ofrece dos comandos adicionales: Net User, para crear usuarios, y Net LocalGroup, para crear grupos locales. Ambos comandos deben usarse como usuario administrador."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Net User", "content": "net user usuario contraseña /add crea un usuario; net user muestra los usuarios de la máquina local; net user usuario nueva_contraseña modifica la contraseña; net user usuario /delete (o /del) elimina un usuario; net user usuario /active:no desactiva un usuario; net user usuario /active:yes lo activa." },
+            { "title": "Net LocalGroup", "content": "net localgroup nombre_grupo /add agrega un grupo local; net localgroup muestra los grupos del equipo; net localgroup nombre_grupo /del elimina un grupo; net localgroup nombre_grupo /comment: \"texto\" añade un comentario a un grupo; net localgroup nombre_grupo usuario /add añade un usuario a un grupo; net localgroup nombre_grupo usuario /delete elimina un usuario de un grupo." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "4.2.2. Cambiar la ruta del perfil del usuario",
+      "short": "Ruta perfil usuario",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Windows 11 da por defecto acceso a una serie de carpetas personalizadas para el usuario que ayudan a un mejor manejo de la información; estas carpetas (Descargas, Documentos, Música, etc.) se crean en la unidad C:, lo que hace que de manera común se vaya acumulando ahí todo el rastro de estos archivos. Para solucionar esto se propone modificar la ruta de dichas carpetas."
+        },
+        {
+          "type": "text",
+          "content": "Para cambiar la ubicación de las carpetas de usuario en Windows 11: se abre el Explorador de Archivos y se va a la ruta que se quiere como nueva ubicación de la carpeta; en esa ubicación, con \"Nuevo\" se selecciona \"Carpeta\" (o se usa Ctrl+Shift+N) y se le da el nombre deseado. Después se busca en Inicio la opción Ejecutar y se escribe %HOMEPATH%, lo que lleva a la carpeta raíz de usuario donde se almacenan todas las carpetas personales."
+        },
+        {
+          "type": "text",
+          "content": "Una vez en la carpeta raíz de usuario, se hace clic derecho sobre la carpeta que se desea mover y se elige \"Propiedades\"; en la ventana emergente se va a la pestaña \"Ubicación\" y se selecciona \"Mover\". Se abre otra ventana en la que hay que dirigirse a la ruta donde está la nueva carpeta de destino, se selecciona y se pulsa \"Seleccionar carpeta\"; al retroceder se verá que la ruta ha cambiado. Al dar en \"Aplicar\" se mostrará un mensaje advirtiendo de que se van a mover todos los archivos, y habrá que confirmar que sí; entonces se gestionará el cambio de todos los documentos de la carpeta y quedará modificada la ruta para futuros objetos."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "4.2.3. Seguridad de cuentas de usuario",
+      "short": "Seguridad cuentas Win",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para administrar la seguridad en las distintas cuentas de usuario, Windows cuenta con la herramienta Control de cuentas de usuario (UAC), que ayuda a que haya una mayor protección frente a distintos malware y ataques de usuarios maliciosos. Un ejemplo de lo que puede hacer UAC es bloquear la instalación automática de aplicaciones que no estén autorizadas por el administrador, además de bloquear cambios no autorizados en la configuración del sistema."
+        },
+        {
+          "type": "text",
+          "content": "UAC permite que los usuarios se puedan loguear en el equipo como usuarios estándar a no ser que se definan también como administrador; esta acción impide que durante la sesión se pueda ejecutar nada que necesite de las credenciales del administrador sin solicitar previamente elevación de permisos. Hay ciertas aplicaciones que requerirán de permisos específicos para su ejecución, sobre todo las que no son nativas del sistema operativo y se denominan aplicaciones heredadas. Para cualquier acción que requiera el permiso expreso del administrador, UAC da la opción de añadir las credenciales de administrador, pero solo para esa acción, teniendo que volver a solicitarlas si se necesita realizar cualquier otra función de administrador. Esto lleva a plantear que, salvo casos específicos, incluso el administrador debería iniciar sesión en una cuenta estándar para no causar problemas en el equipo."
+        },
+        {
+          "type": "text",
+          "content": "Para administrar la seguridad de las contraseñas, hay que dirigirse a Inicio → Configuración → Cuentas → Opciones de inicio de sesión; una vez ahí se tienen las distintas opciones de configuración de inicio de sesión en el equipo, que se pueden cambiar tanto para uno mismo como para los demás usuarios."
+        },
+        {
+          "type": "text",
+          "content": "Las cuentas de usuario pueden deshabilitarse y volver a habilitarse según las necesidades, pero esta es una tarea que solo pueden ejecutar los administradores o, en su defecto, los usuarios avanzados con los usuarios que ellos mismos hayan creado. Deshabilitar una cuenta significa que, por mucho que se introduzcan credenciales, no se podrá acceder a la sesión. Para deshabilitar una cuenta de usuario, además de por comandos, se puede volver a entrar en lusrmgr.msc, seleccionar el usuario en cuestión, seleccionar \"Propiedades\" y, dentro de propiedades, marcar la opción \"La cuenta está deshabilitada\"."
+        },
+        {
+          "type": "text",
+          "content": "Nota del temario: esto tomará efecto para el próximo inicio de sesión, y para volver a habilitar dicha cuenta solo habrá que desmarcar esa misma opción."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "4.3. Gestión de procesos por la línea de comandos en Linux",
+      "short": "Gestión procesos CLI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando un sistema multiusuario o multitarea trabaja con varios procesos en varios usuarios a la vez, realmente lo que está haciendo es asignar pequeños espacios de tiempo para cada tarea, para dar la sensación de que lo aglomera todo de una vez. Un propio programa en ejecución se convierte, cuando empieza su función, en algo conocido como tareas o procesos, que el sistema operativo administra como si de otro recurso se tratase. Algunos usuarios con ciertos privilegios en Linux podrán hacer uso de comandos para cambiar la ejecución y planificación de los procesos."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "4.3.1. Procesos y servicios",
+      "short": "Procesos y servicios",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para gestionar todos los procesos, el sistema operativo recurre a ciertas operaciones de creación, comunicación, compartición y finalización de estos. El kernel de Linux gestiona la creación y finalización de los procesos, mientras que el planificador decide qué proceso utiliza la CPU en cada momento. Los procesos pasan por distintos estados antes de finalizar, y es el planificador de procesos el que se encarga de la gestión de estos y de que se modifique su estado mediante un algoritmo de planificación."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            { "year": "1", "label": "Nuevo", "detail": "Es el primer estado que puede tener un proceso, recién creado porque se ha abierto un programa o un fichero." },
+            { "year": "2", "label": "Listo o preparado (ready)", "detail": "El proceso ya está listo, a falta de que el procesador comience su ejecución; puede pasar a ejecución o terminar directamente, aunque para esto pasa mínimamente por el estado de ejecución." },
+            { "year": "3", "label": "Ejecución (run)", "detail": "El proceso trabaja en la CPU ejecutando instrucciones; puede terminar, bloquearse por necesidades del usuario o del sistema, o volver a preparado si se excede su tiempo de ejecución." },
+            { "year": "4", "label": "Espera o bloqueado (wait)", "detail": "El proceso está a la espera de que suceda un cambio que lo haga volver a preparado, entrar en ejecución directamente o incluso finalizar." },
+            { "year": "5", "label": "Terminado", "detail": "Estado en el que se encuentra el proceso una vez que ha pasado por los demás estados; ya no tiene retorno." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El sistema operativo gestiona los procesos mediante colas, pero cada una es diferente, porque puede haber una, por ejemplo, para los procesos nuevos y otra para los que están en espera; es tarea del planificador del procesador revisar estas colas y decidir qué proceso se ejecuta, cuándo, cómo, con qué recursos y dónde."
+        },
+        {
+          "type": "text",
+          "content": "El sistema operativo debe encargarse de decidir qué procesos entran en la CPU, cuáles se ejecutan una vez en ella y cuándo sale el proceso, y para ello cuenta con una política de planificación de procesos. Hay muchísimas maneras de definir estas políticas, desde por orden de llegada hasta por orden de prioridad (la más usada, dada por el propio sistema operativo); su función es establecer un orden lógico a la hora de ejecutar procesos para que no haya problemas de rendimiento, funcionamiento, control o seguridad."
+        },
+        {
+          "type": "text",
+          "content": "Existen diferentes planificadores: el planificador a largo plazo controla los procesos múltiples del sistema buscando un equilibrio entre trabajos de CPU y de E/S, y suministra procesos a la cola de planificación a corto plazo; el planificador a medio plazo suspende o reactiva procesos de menor importancia, pasándolos de la memoria principal a memorias secundarias o dispositivos de almacenamiento externo (el swapping), y solo se ejecuta si hay escasez de recursos; y el planificador a corto plazo asigna y desasigna procesos con la CPU, cogiendo un proceso en estado preparado, asignándole la CPU y, después, sacándolo para que entre el siguiente. Hay dos tipos de planificadores a corto plazo: el no expulsivo, en el que el proceso abandona la CPU al terminar o si lo motiva otro proceso externo, y el expulsivo, en el que los procesos pueden pasar al estado listo por una orden del sistema operativo sin ningún problema."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "FIFO (primero en llegar, primero en salir)", "content": "El proceso que llegue antes a la cola de preparados será el primero en ser planificado y ejecutado; es no expulsiva, lo que no la hace una política usable en sistemas de tiempo compartido como Debian o Windows." },
+            { "title": "SJF (primero el proceso más corto)", "content": "Cada vez que un proceso termina su ejecución en la CPU, se coge el siguiente por ser el que menor tiempo de ejecución tenga; vuelve a ser no expulsiva en su mayoría, aunque hay casos con procesos muy pequeños en los que se usa SRTF, que sí es expulsiva." },
+            { "title": "Prioridades", "content": "Los procesos están divididos en colas según su prioridad, asignada por el sistema operativo o por el propio usuario, y el planificador elige los procesos de la primera cola siguiendo también el método FIFO; cuando esta se acaba pasa a la siguiente. Puede ser expulsiva o no expulsiva, y la solución a que un proceso no se ejecute por los cambios pasa por aumentar de manera progresiva su prioridad." },
+            { "title": "Turno rotatorio (Round-Robin)", "content": "Es la mejor técnica para un sistema de tiempo compartido. Cada cierto tiempo se genera una interrupción de reloj periódica, y cada proceso cuenta con un cuanto de tiempo máximo llamado quantum; cuando este tiempo termina, el proceso en ejecución pasa a estar listo y se sigue la técnica FIFO para que entre el siguiente." },
+            { "title": "Retroalimentación", "content": "Consiste en el trabajo de diferentes colas de procesos en estado de listo o preparado, pero con distintas políticas, de modo que los procesos van pasando por las colas según el estado u otra política hasta que llegan a la última cola y terminan." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "En cuestión de sistemas operativos los procesos también se pueden dividir o agrupar; en Windows, por ejemplo, la planificación de los procesos usa colas múltiples ordenadas por prioridades."
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "4.3.2. Identificación y administración",
+      "short": "Identif. y admin.",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los procesos se identifican gracias a un identificador único denominado PID (identificador de proceso). El PCB de cada proceso almacena información acerca de este: el PID del proceso, la identificación del proceso padre (PPID), el usuario propietario, el contexto del proceso, el estado, los valores de referencia de memoria RAM, los ficheros abiertos y los buffers de memoria usados."
+        },
+        {
+          "type": "text",
+          "content": "Para obtener información acerca de los procesos del sistema se usa el comando ps [modificadores], que tiene un sinfín de opciones, por lo que para verlas todas hay que acceder a su manual de ayuda con man ps."
+        },
+        {
+          "type": "code",
+          "content": "ps aux\nps -ef\nps axjf"
+        },
+        {
+          "type": "text",
+          "content": "Los principales modificadores son ps aux y ps -ef para obtener información de todos los procesos del sistema, y ps axjf para imprimir información junto a un árbol de procesos. El comando ps aux muestra, en su cabecera: el usuario propietario del proceso, el PID, la CPU consumida en porcentaje, la memoria RAM consumida en porcentaje, el tamaño del proceso en memoria virtual (KB), el tamaño de la memoria residente del proceso (KB), el terminal de lanzamiento, el estado del proceso, el tiempo de inicio, el tiempo de CPU consumido y el comando que lo ejecuta."
+        },
+        {
+          "type": "table",
+          "headers": ["Letra", "Estado"],
+          "rows": [
+            ["R", "Ejecutándose o listo para ser ejecutado (Runnable)."],
+            ["S", "Bloqueado o durmiendo (Sleeping)."],
+            ["T", "Parado (Trace)."],
+            ["Z", "Zombi (proceso muerto pero el proceso padre no ha detectado su final)."],
+            ["I", "Inactivo en kernel (idle)."]
+          ]
+        },
+        {
+          "type": "code",
+          "content": "top"
+        },
+        {
+          "type": "text",
+          "content": "Si en cambio lo que queremos es ver una actualización constante de cómo evolucionan los procesos del sistema, el comando a ejecutar es top, y para salir se pulsa la tecla \"q\". Antes de listar los procesos, top muestra varias líneas de información sobre el sistema: la hora actual, el tiempo del sistema encendido, el número de usuarios y la carga media en intervalos de 1, 5 y 15 minutos; el número de tareas y de procesos en cada estado (ejecutándose o listos, bloqueados o hibernando, parados y zombis); los tiempos de CPU (de usuario, kernel, etc.); el tamaño en MB de la memoria física total, libre, usada y utilizada por buffer; y el tamaño en MB de la memoria virtual total, libre, usada y disponible. Nota del temario: si se usan estos comandos con el usuario root, su salida será más amplia."
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "4.4. Gestión de procesos por Interfaz gráfica en Windows",
+      "short": "Gestión procesos GUI",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En Windows, para ver los procesos en ejecución, que se actualizan de manera constante, se recurre al 'Administrador de tareas', que contiene una ventana 'Procesos'. En esta ventana se pueden ver todos los procesos en ejecución con distintas agrupaciones, y en este mismo administrador también se puede ver el rendimiento del sistema."
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "4.5. Automatización de tareas en Linux",
+      "short": "Automatización tareas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los sistemas Linux permiten almacenar y planificar tareas a lo largo del tiempo, o para que se ejecuten de manera recurrente, gracias a cron. La utilidad cron, que cuenta con comandos asociados al terminal, se basa en un demonio que, fijándose en ficheros de configuración del sistema preestablecidos, ejecuta ciertas acciones sobre el mismo en periodos de tiempo previamente dictaminados. Hay varios archivos en los que se fija cron, pero el principal es /etc/crontab."
+        },
+        {
+          "type": "text",
+          "content": "Para trabajar con cron: primero se revisa si está instalado en el sistema (algunas distribuciones no lo llevan por defecto, aunque se encuentra disponible en todas), lo que en Debian se comprueba con dpkg -l cron; si no está instalado, se instala; si está instalado, se comprueba que se encuentra activo con systemctl status cron; si no está activo se activa con systemctl start cron; y si ya está activo, se puede reiniciar para empezar de cero con systemctl restart cron (no es obligatorio, pero sí recomendable)."
+        },
+        {
+          "type": "code",
+          "content": "dpkg -l cron\nsystemctl status cron\nsystemctl start cron\nsystemctl restart cron"
+        },
+        {
+          "type": "text",
+          "content": "El fichero /etc/crontab es leído por el demonio cron y normalmente solo puede ser modificado por el usuario root. La estructura que se sigue para que se ejecute una orden es: minutos (0-59), hora (0-23), día del mes (1-31), mes (1-12), día de la semana (0-6 o nombre del día), usuario y comando. Si no se especifica nada, y se pone en su lugar \"*\", esto quiere decir que se recogen todos los valores."
+        },
+        {
+          "type": "code",
+          "content": "Minutos(0 – 59) Hora(0 – 23) Día del mes(1 – 31) Mes(1 – 12) Día de la semana(0 – 6 | día) usuario comando"
+        },
+        {
+          "type": "text",
+          "content": "Si queremos editar este fichero, lo mejor es usar el comando crontab -e, que abrirá un editor que permitirá añadir opciones siguiendo la sintaxis de los ficheros. Si queremos ver el crontab del usuario en cuestión usaremos crontab -l, y si queremos eliminarlo usaremos crontab -r."
+        },
+        {
+          "type": "code",
+          "content": "crontab -e\ncrontab -l\ncrontab -r"
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "label": "4.6. Monitorización y gestión del sistema. Evaluación de prestaciones",
+      "short": "Monitorización sistema",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando se desempeña el trabajo de administrador de sistemas, una de las tareas que se deben llevar a cabo, entre otras, es la de gestionar el rendimiento del sistema para saber cuál es su estado actual y así poder estar preparados de cara a fallos futuros. Los propios sistemas operativos dan una visión sobre el rendimiento del sistema y el máximo de recursos que se pueden usar."
+        },
+        {
+          "type": "text",
+          "content": "En Linux, el comando uptime permite ver la hora actual, cuánto tiempo lleva encendido el sistema, el número de usuarios y la carga media del sistema. Para ver información acerca de la memoria RAM hay dos comandos disponibles, free y vmstat, siendo el segundo más completo que el primero. Por último, si se quiere ver el uso del almacenamiento del sistema en Linux, se usa el comando df."
+        },
+        {
+          "type": "code",
+          "content": "uptime\nfree\nvmstat\ndf"
+        },
+        {
+          "type": "text",
+          "content": "Para Microsoft Windows, en cambio, se dispone de nuevo del Administrador de tareas, pero esta vez en la pestaña 'Rendimiento', donde se presentan los recursos que tiene el ordenador y cuál es el consumo actual de cada uno de ellos."
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "label": "4.7. Aplicaciones para el mantenimiento y optimización del sistema",
+      "short": "Apps mantenimiento",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Aunque hay aplicaciones nativas del sistema que ayudan a un correcto mantenimiento de este y a la optimización de sus recursos, también hay ciertas aplicaciones de terceros que dan una mayor seguridad o fiabilidad en algunos casos para que el sistema funcione mejor. En conjunto, las aplicaciones para estos requisitos se pueden agrupar en tres tipos."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "title": "Aplicaciones de actualización y control de drivers", "desc": "Los sistemas operativos incluyen en sus propias actualizaciones una serie de actualizaciones de drivers que aportan mejoras o cambios de firmware, aunque hay casos, como los de un procesador Intel, que sufren actualizaciones muy continuas que los sistemas aún no tienen disponibles.", "example": "Intel Driver and Support Assistant comprueba los mejores controladores y los descarga; los equipos Lenovo cuentan, por ejemplo, con Lenovo Vantage, que mantiene todo el sistema actualizado." },
+            { "title": "Aplicaciones de sincronización, copias de seguridad e imágenes del sistema", "desc": "El propio sistema puede crear imágenes y copias de seguridad de sí mismo, pero también se pueden usar aplicaciones de terceros para este cometido.", "example": "Bacula, para sistemas Linux, y VeeamBackup, que es multiplataforma y además es software propietario." },
+            { "title": "Antivirus", "desc": "Este tipo de software es esencial en un equipo si se quiere que no se infecte por ningún tipo de malware y que la información no esté en peligro.", "example": "Windows Defender, nativo de Windows, y Checkpoint, de PaloAlto." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "⚠ Ojo: el temario escribe el nombre de esta herramienta de copias de seguridad como \"VeemBakcup\"; por su descripción (multiplataforma y software propietario) se corresponde con el producto real VeeamBackup (Veeam Backup)."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "/etc/passwd", "def": "Fichero de configuración de Linux que almacena los usuarios del sistema en líneas con siete campos separados por \":\": login, contraseña (x), UID, GID, información de usuario, directorio home y shell." },
+    { "term": "/etc/shadow", "def": "Fichero de administración de Linux que almacena las contraseñas encriptadas de los usuarios y los datos de caducidad de estas, al que recurre Linux-PAM para la autenticación." },
+    { "term": "/etc/group", "def": "Fichero de configuración de Linux que almacena los grupos del sistema en líneas con cuatro campos: nombre del grupo, contraseña (x), GID y lista de usuarios pertenecientes al grupo." },
+    { "term": "UID", "def": "Identificador de usuario único; el 0 corresponde al superusuario, del 1 al 99 a las cuentas predeterminadas del sistema, del 100 al 999 a las cuentas administrativas, y a partir de 1000 a los nuevos usuarios, salvo que la distribución lo cambie." },
+    { "term": "Linux-PAM", "def": "Sistema centralizado de autenticación de Linux que ayuda a que haya una mayor seguridad del sistema y que esta sea correspondiente para cada aplicación." },
+    { "term": "umask", "def": "Comando que permite ver o modificar la máscara de permisos por defecto que se aplica a los archivos (0666) y directorios (0777) al crearse; su valor habitual es 0022 o 0002." },
+    { "term": "PID", "def": "Identificador único de proceso (identificador de proceso); el PCB de cada proceso almacena, entre otros datos, su PID, el PPID del proceso padre, el usuario propietario y su estado." },
+    { "term": "cron", "def": "Utilidad de Linux que permite almacenar y planificar tareas para que se ejecuten de manera recurrente, basada en un demonio que consulta ficheros de configuración como /etc/crontab." },
+    { "term": "UAC", "def": "Control de cuentas de usuario de Windows; herramienta que protege frente a malware y ataques bloqueando la instalación automática de aplicaciones no autorizadas y los cambios no autorizados en la configuración del sistema." },
+    { "term": "Round-Robin", "def": "Política de planificación de procesos considerada la mejor para un sistema de tiempo compartido; cada proceso cuenta con un cuanto de tiempo máximo (quantum), y al agotarse pasa a estar listo siguiendo la técnica FIFO." },
+    { "term": "Grupo local", "def": "Grupo que se crea en un equipo Windows sin conexión al dominio y que solo gestiona ese equipo en concreto; el temario destaca entre los principales los grupos Administradores, Invitados y Usuarios." },
+    { "term": "Net LocalGroup", "def": "Comando de Windows para administrar grupos locales desde la consola (crear, listar, eliminar grupos y añadir o quitar usuarios de ellos), que debe usarse como administrador." }
+  ],
+  "quiz": [
+    {
+      "question": "¿Qué opción del comando useradd hace que, si no existe o no se especifica el directorio home, se cree y se copien los archivos de /etc/skel?",
+      "options": ["-m", "-d", "-s", "-g"],
+      "correct": 0,
+      "explanation": "El temario indica que la opción -m de useradd hace que, si no existe o no se especifica el directorio, lo cree y se copien los archivos de /etc/skel."
+    },
+    {
+      "question": "¿Qué fichero de Linux almacena la contraseña encriptada de los usuarios?",
+      "options": ["/etc/group", "/etc/shadow", "/etc/passwd", "/etc/skel"],
+      "correct": 1,
+      "explanation": "El temario explica que las contraseñas de los usuarios se configuran en el fichero de administración /etc/shadow, al que recurre Linux-PAM para la autenticación."
+    },
+    {
+      "question": "En la notación numérica de chmod, ¿qué número representa el permiso de escritura (w)?",
+      "options": ["4", "1", "2", "7"],
+      "correct": 2,
+      "explanation": "El temario indica que cada permiso se asocia con un número: r → 4, w → 2 y x → 1."
+    },
+    {
+      "question": "Según el temario, ¿a partir de qué UID se asocian los nuevos usuarios creados en el sistema, salvo que la distribución lo cambie?",
+      "options": ["0", "99", "999", "1000"],
+      "correct": 3,
+      "explanation": "El temario señala que el UID 0 corresponde al superusuario, del 1 al 99 a las cuentas predeterminadas, del 100 al 999 a las cuentas administrativas, y que los nuevos usuarios se asocian con un identificador a partir del 1000, aunque esto puede cambiar dependiendo de la distribución."
+    },
+    {
+      "question": "¿Qué comando de Windows permite crear un usuario local desde la consola?",
+      "options": ["net user", "net localgroup", "lusrmgr.msc", "usermod"],
+      "correct": 0,
+      "explanation": "El temario indica que el comando net user usuario contraseña /add se usa para crear un usuario desde la consola en Windows."
+    },
+    {
+      "question": "¿Qué fichero lee el demonio cron para ejecutar las tareas programadas a nivel de sistema?",
+      "options": ["~/.bashrc", "/etc/crontab", "/etc/profile", "/etc/skel"],
+      "correct": 1,
+      "explanation": "El temario indica que hay varios archivos en los que se fija cron, pero el principal es /etc/crontab, que es leído por el demonio cron y normalmente solo puede ser modificado por el usuario root."
+    },
+    {
+      "question": "Según el temario, ¿qué letra representa en la salida del comando ps a un proceso zombi?",
+      "options": ["R", "S", "Z", "T"],
+      "correct": 2,
+      "explanation": "El temario indica que la letra Z representa un proceso zombi, es decir, un proceso muerto cuyo proceso padre no ha detectado su final."
+    },
+    {
+      "question": "Según el temario, ¿qué política de planificación de procesos se considera la mejor para un sistema de tiempo compartido?",
+      "options": ["FIFO", "SJF", "Prioridades", "Turno rotatorio (Round-Robin)"],
+      "correct": 3,
+      "explanation": "El temario señala que el turno rotatorio o Round-Robin es la mejor técnica a la hora de usar un sistema de tiempo compartido, ya que cada proceso cuenta con un cuanto de tiempo máximo (quantum)."
+    }
+  ],
+  "_sources": {
+    "s1": "U4 Configuración de sistemas operativos.pdf p. 4",
+    "s2": "U4 Configuración de sistemas operativos.pdf pp. 4-6",
+    "s3": "U4 Configuración de sistemas operativos.pdf pp. 6-10",
+    "s4": "U4 Configuración de sistemas operativos.pdf p. 11",
+    "s5": "U4 Configuración de sistemas operativos.pdf pp. 12-13",
+    "s6": "U4 Configuración de sistemas operativos.pdf p. 14",
+    "s7": "U4 Configuración de sistemas operativos.pdf p. 15",
+    "s8": "U4 Configuración de sistemas operativos.pdf p. 16",
+    "s9": "U4 Configuración de sistemas operativos.pdf pp. 16-18",
+    "s10": "U4 Configuración de sistemas operativos.pdf pp. 19-20",
+    "s11": "U4 Configuración de sistemas operativos.pdf pp. 21-24",
+    "s12": "U4 Configuración de sistemas operativos.pdf pp. 25-26",
+    "s13": "U4 Configuración de sistemas operativos.pdf pp. 27-28",
+    "s14": "U4 Configuración de sistemas operativos.pdf p. 29",
+    "s15": "U4 Configuración de sistemas operativos.pdf pp. 29-32",
+    "s16": "U4 Configuración de sistemas operativos.pdf pp. 32-34",
+    "s17": "U4 Configuración de sistemas operativos.pdf p. 35",
+    "s18": "U4 Configuración de sistemas operativos.pdf pp. 36-38",
+    "s19": "U4 Configuración de sistemas operativos.pdf pp. 39-40",
+    "s20": "U4 Configuración de sistemas operativos.pdf p. 41"
+  }
+}

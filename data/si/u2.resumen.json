@@ -1,0 +1,691 @@
+{
+  "subject": "si",
+  "unit": 2,
+  "title": "Instalación de sistemas operativos y máquinas virtuales",
+  "intro": "La Unidad 2 profundiza en el sistema operativo como software base del equipo informático. Se estudian primero sus funciones y características, los distintos tipos de sistemas operativos y las arquitecturas que puede adoptar su núcleo: por capas o anillos, monolítica, microkernel y kernel híbrido, además de las arquitecturas que siguen los sistemas actuales. A continuación se repasan las versiones de los sistemas operativos de Microsoft, GNU/Linux y Apple. La unidad explica después cómo planificar, instalar y actualizar un sistema operativo, tanto Windows como Debian, incluyendo las instalaciones desatendidas mediante archivos de respuestas. Por último, se aborda el proceso de arranque del sistema, el papel de los gestores de arranque y los estándares de particionado MBR y GPT, y se cierra con la identificación, instalación y desinstalación de aplicaciones en ambos sistemas.",
+  "objectives": [
+    "Analizar las características, funciones y diferentes arquitecturas de los sistemas operativos.",
+    "Comparar sistemas operativos según sus características, arquitecturas, requisitos y campos de aplicación.",
+    "Conocer el proceso de instalación y actualización de sistemas operativos libres y propietarios.",
+    "Entender y saber gestionar los procesos de arranque de sistemas operativos libres y propietarios.",
+    "Comprender los procedimientos asociados a la gestión de aplicaciones sobre sistemas operativos: instalación, desinstalación y actualización.",
+    "Utilizar máquinas virtuales para instalar y probar sistemas operativos."
+  ],
+  "sections": [
+    {
+      "id": "s1",
+      "label": "2.1. Funciones y características",
+      "short": "Funciones del SO",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El sistema operativo facilita la comunicación entre el hardware y los usuarios y programas a través de la interfaz para aplicaciones, que permite a los programas utilizar recursos hardware, y la interfaz de usuario, que proporciona un entorno gráfico o de comandos para comunicarse con el sistema. Hay una parte del sistema operativo que siempre se ubica en la memoria RAM, denominada kernel o núcleo: es un conjunto software que, debido a su gran importancia en la gestión del sistema, no puede abandonar la memoria principal."
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Gestor del SO", "title": "Procesos", "desc": "Controla el uso del procesador por parte de los procesos." },
+            { "kicker": "Gestor del SO", "title": "Memoria", "desc": "Asigna o libera los procesos de la memoria principal." },
+            { "kicker": "Gestor del SO", "title": "Comunicación", "desc": "Habilita la comunicación y sincronización entre procesos mediante mecanismos como señales, semáforos, memoria compartida o paso de mensajes." },
+            { "kicker": "Gestor del SO", "title": "Entrada/salida", "desc": "Vigila la entrada y salida de datos de los dispositivos periféricos." },
+            { "kicker": "Gestor del SO", "title": "Sistema de archivos", "desc": "Dirige el almacenamiento secundario mediante directorios y archivos." },
+            { "kicker": "Gestor del SO", "title": "Seguridad", "desc": "Inspecciona y monitorea el acceso de los usuarios y las aplicaciones al sistema." }
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Adaptabilidad", "content": "El sistema operativo debe adaptarse a dos conjuntos de elementos en constante evolución, el hardware y el software, ajustándose a las nuevas características o mejoras del sistema." },
+            { "title": "Facilidad de uso", "content": "Es uno de los principios de los sistemas operativos; de forma general, una mayor comodidad implica mayor gasto de recursos, por lo que algunos sistemas operativos prefieren mayor eficiencia a costa de disminuir su manejabilidad." },
+            { "title": "Eficiencia", "content": "Los recursos de un sistema informático son limitados. El sistema operativo debe atender todas las peticiones de usuarios y programas seleccionando el orden de importancia de cada solicitud, una tarea compleja y delicada porque repercute sobre todo el sistema." }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Recurso", "Por qué se administra"],
+          "rows": [
+            ["Memoria RAM", "El espacio en RAM debe gestionarse de manera eficiente para alojar el kernel, el resto del software y los datos que maneja."],
+            ["Procesador", "Posee varios núcleos con los que puede ejecutar varios procesos o hilos de forma concurrente, existiendo gran cantidad de software queriendo ejecutarse."],
+            ["Adaptadores de red", "Muchas aplicaciones hacen uso de la red a la vez, por lo que deben administrarse las conexiones entre aplicaciones, procesos y usuarios."],
+            ["Colas de impresión", "Puede existir más de una petición a una determinada impresora, por lo que hay que gestionar de manera adecuada los trabajos de impresión."]
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Gestión de procesos", "content": "El procesador debe repartir su tiempo entre los distintos procesos que deseen ejecutarse, gestionando la asignación a varios procesadores, la multiprogramación sobre procesadores individuales y sus núcleos, y la sincronización con otros procesos o hilos. Existen políticas de planificación orientadas a la interactividad, que priorizan el tiempo de respuesta al usuario, y políticas orientadas al sistema, centradas en la eficiencia y el rendimiento de procesamiento." },
+            { "title": "Gestión de memoria", "content": "Está íntimamente ligada a la gestión de procesos; planifica y gestiona globalmente la memoria principal con extensión a la memoria secundaria. Cuando se necesita más espacio, el sistema operativo amplía virtualmente la memoria RAM tomando prestado espacio del disco duro, concepto conocido como memoria virtual." },
+            { "title": "Gestión de entradas y salidas", "content": "Acciones como tocar una pantalla táctil, imprimir un documento, acceder a un fichero del disco duro o navegar por Internet requieren que el sistema operativo administre dichos recursos, ofreciendo soluciones rápidas y poco costosas, estableciendo un diálogo claro y fluido con cada dispositivo de E/S." },
+            { "title": "Gestión de almacenamiento secundario", "content": "Los discos duros son dispositivos de E/S por sí mismos, pero la gestión de los archivos y directorios como elementos atómicos en ellos es fundamental; su estructura organizativa viene determinada por los sistemas de archivos." },
+            { "title": "Gestión de la seguridad", "content": "Deben evitarse actuaciones originadas por errores software, errores hardware o actuaciones maliciosas de usuarios, garantizando el servicio y la disponibilidad de los recursos, la confidencialidad, protección e integridad del sistema y los datos, el control de accesos y la autenticidad de las acciones." },
+            { "title": "Gestión de los errores", "content": "El control de la totalidad de las acciones derivadas del software de terceros, el hardware y el propio sistema operativo es prácticamente imposible. El sistema operativo debe gestionar los errores de la manera más liviana posible, informando al usuario y salvaguardando con prioridad la seguridad del sistema y los datos." },
+            { "title": "Gestión de la interfaz de usuario", "content": "Todas las acciones encomendadas al sistema operativo no tendrían sentido sin una interfaz que permita una clara manejabilidad del sistema; los sistemas con interfaz gráfica o textual deben ofrecer un soporte que permita una fluida comunicación y la gestión, administración o explotación del sistema." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "label": "2.2. Tipos de sistemas operativos",
+      "short": "Tipos de SO",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los sistemas operativos marcan diferencias en su eficiencia dependiendo del uso que se les vaya a dar. Pueden diferenciarse tipologías con objetivos contrarios, aunque en la práctica existen versiones intermedias de muchos tipos."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Según el número de procesos que puede ejecutar a la vez", "content": "Monotarea o monoprogramado: solo puede ejecutarse un programa en memoria a la vez, además del propio sistema operativo. Multitarea o multiprogramado: pueden ejecutarse varios procesos de forma concurrente, existiendo varios programas en memoria." },
+            { "title": "Según el número de usuarios que puede atender a la vez", "content": "Monousuario: solo puede atender a un usuario, al que asigna todos los recursos. Multiusuario: puede atender a varios usuarios al mismo tiempo, gestionando los recursos para todos ellos." },
+            { "title": "Según el tipo de procesamiento", "content": "De tiempo real: requiere unos plazos en su ejecución y en su tiempo de respuesta. Interactivos: requieren la participación del usuario. Por lotes o no interactivos: el sistema operativo obtiene un conjunto de tareas de características similares y las ejecuta en serie sin necesidad de que el usuario intervenga; si se produce un error, puede detenerse el lote o continuar según la configuración del sistema." },
+            { "title": "Según el sistema de interfaz utilizado", "content": "Textuales: emplean comandos introducidos de forma escrita a través de un terminal de órdenes; requieren más conocimientos de sintaxis, pero las acciones tienen mayor potencia de explotación. Gráficos: forman un conjunto de ventanas, botones y desplegables donde se representan volúmenes, unidades y sistemas de ficheros de forma intuitiva, aunque consumen más recursos de procesador y memoria que los textuales." },
+            { "title": "Según la forma de ofrecer los servicios", "content": "Cliente o de escritorio: se encargan del procesamiento de la información y la gestión de procesos, memoria y E/S de un equipo, siendo el usuario el responsable de los accesos externos. En red: gestionan la red, los usuarios y los recursos de varios ordenadores mediante uno o varios servidores, centralizando el intercambio de información. Distribuidos: varios ordenadores actúan de manera invisible para el usuario, dando la sensación de interactuar solo con uno de ellos y permitiendo utilizar los recursos de varios ordenadores en paralelo." }
+          ]
+        },
+        {
+          "type": "cards",
+          "items": [
+            { "kicker": "Orientación por tipo de proceso", "title": "Sistemas operativos en tiempo real", "desc": "Deben cumplir los plazos de ejecución de los procesos y tener un comportamiento predecible. Ejemplo citado en el temario: un sistema de alarmas en una central nuclear." },
+            { "kicker": "Orientación por tipo de proceso", "title": "Sistemas operativos interactivos o de tiempo compartido", "desc": "Orientados a la continua participación del usuario, que hace uso de programas como un procesador de textos o una hoja de cálculo; priorizan el tiempo de respuesta percibido por el usuario frente al rendimiento bruto. Aquí se encuentran los sistemas más utilizados, como Windows, macOS y algunas distribuciones Linux, como Ubuntu." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "label": "2.3. Arquitecturas de los sistemas operativos",
+      "short": "Arquitecturas del SO",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La arquitectura de los sistemas operativos ha evolucionado mucho con el paso del tiempo junto con el hardware de los sistemas informáticos, ya que ambas partes se necesitan para poder funcionar. A lo largo de los años han ido surgiendo nuevas topologías de arquitecturas, cada una con sus ventajas e inconvenientes y orientada a propósitos diferentes; algunas han fusionado modelos anteriores para mejorar y hacer más eficiente el sistema operativo."
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "label": "2.3.1. Sistemas con capas o anillos",
+      "short": "Capas o anillos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Estos sistemas presentan una estructura jerárquica, en niveles o capas, formada por una serie de círculos concéntricos que representan servicios o funciones diferentes. En el modelo teórico, cada capa solo puede comunicarse con las capas adyacentes, lo que mejora la modularidad y el aislamiento. La principal ventaja de una estructura bien definida es que facilita la corrección de errores, aunque resulta muy lento y complejo definir las capas. Aunque ambos conceptos implican jerarquía, las capas hacen referencia a la organización funcional y los anillos a los niveles de privilegio hardware."
+        },
+        {
+          "type": "chips",
+          "items": ["Interfaz de Usuario", "Programas de usuario", "Gestión de E/S", "Gestión de procesos", "Gestión de Memoria", "HW"]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Núcleo o kernel", "content": "Es la capa que interactúa directamente con el hardware. Está formada por los elementos esenciales del sistema operativo debido a su importancia y frecuencia de uso. En algunos sistemas existe una capa denominada HAL (Hardware Abstraction Layer), que actúa como intermediaria entre el hardware y el núcleo, facilitando la portabilidad del sistema operativo." },
+            { "title": "Procesador", "content": "Esta capa está formada por un conjunto de funciones que dan soporte a la capa superior para que pueda interactuar con el núcleo." },
+            { "title": "Interfaz", "content": "Está formada por un intérprete de órdenes que traduce y traslada las acciones deseadas por el usuario a las capas inferiores." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "label": "2.3.2. Sistemas monolíticos",
+      "short": "Sistemas monolíticos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Su denominación proviene de los sistemas que tenían una única estructura, un gran programa dividido en rutinas en las que todas tenían los mismos privilegios y permisos y se podían comunicar entre sí. Se ejecutaba en un espacio de direcciones de memoria principal único y compartido por las diferentes rutinas, por lo que su diseño es sencillo y posee gran velocidad y rendimiento. Uno de los ejemplos más conocidos de este tipo de sistemas fue DOS."
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "label": "2.3.3. Microkernel",
+      "short": "Microkernel",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Su principal objetivo es minimizar el tamaño y las funciones del núcleo, dejando únicamente los mecanismos fundamentales del sistema operativo, con el fin de restringir el uso del modo núcleo y facilitar la evolución y el mantenimiento del sistema."
+        },
+        {
+          "type": "chips",
+          "items": ["Gestión de la memoria", "Gestiones prioritarias de procesos e hilos", "Control básico de la comunicación entre el resto de procesos o servicios"]
+        },
+        {
+          "type": "text",
+          "content": "Gracias a esta reducción, los controladores de dispositivos, los sistemas de archivos y los servicios de red se ejecutan como procesos en modo usuario."
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "label": "2.3.4. Kernel hibrido",
+      "short": "Kernel híbrido",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Es una evolución que intenta unificar las ventajas de las arquitecturas anteriores. Mantiene la estructura modular del microkernel, pero ejecuta muchos servicios en modo núcleo para reducir la sobrecarga de comunicación entre procesos, ofreciendo un buen compromiso entre rendimiento y estabilidad."
+        }
+      ]
+    },
+    {
+      "id": "s8",
+      "label": "2.3.5. Arquitecturas de sistemas operativos actuales",
+      "short": "Arquitecturas actuales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los sistemas operativos actuales no siguen de forma estricta un único modelo arquitectónico, sino que combinan características de diferentes enfoques."
+        },
+        {
+          "type": "table",
+          "headers": ["Sistema operativo", "Arquitectura"],
+          "rows": [
+            ["Mac OS", "Híbrido"],
+            ["Windows", "Híbrido"],
+            ["Debian", "Monolítico modular"]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "label": "2.4. Versiones de los sistemas operativos actuales",
+      "short": "Versiones de SO actuales",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Los sistemas operativos están asociados a diferentes tipos de licencia. Los sistemas operativos comerciales que más se utilizan disponen de versiones o distribuciones para equipos de escritorio, servidores y dispositivos móviles."
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "label": "2.4.1. Sistemas operativos de Microsoft",
+      "short": "SO de Microsoft",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En los sistemas operativos de Microsoft se distinguen dos nichos de mercado muy específicos: los equipos de escritorio, con Microsoft Windows (Windows 10 y Windows 11), y los equipos tipo servidor, con Microsoft Windows Server (2019, 2022…)."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Home", "content": "Para ordenadores de sobremesa; destinada a usuarios domésticos para uso personal, se instala para un uso básico del sistema." },
+            { "title": "Pro", "content": "Orientado a entornos con fines de negocio o profesionales." },
+            { "title": "Enterprise", "content": "También se orienta a fines de negocio, pero de mayor volumen." },
+            { "title": "IoT", "content": "Sistema ideado para dispositivos relacionados con Internet." },
+            { "title": "Education", "content": "Enfocado en un entorno académico." },
+            { "title": "Pro for Workstations", "content": "Destinado a equipos con gran potencia y grandes cargas de trabajo." }
+          ]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Datacenter", "content": "Se centra en entornos en la nube o centros de datos virtualizados." },
+            { "title": "Standard", "content": "Destinado a entornos poco virtualizados." },
+            { "title": "Essentials", "content": "Entornos de pequeños negocios con un número limitado de usuarios y dispositivos." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s11",
+      "label": "2.4.2. Sistemas operativos GNU/Linux",
+      "short": "SO GNU/Linux",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las distribuciones de este tipo de sistemas operativos son muy variadas y existe gran cantidad de versiones de cada una de ellas. Una distribución GNU/Linux es un conjunto de software que incluye el kernel Linux, herramientas GNU, sistema de paquetes y entorno gráfico, organizado para facilitar su instalación y uso."
+        },
+        {
+          "type": "chips",
+          "items": ["Red Hat Enterprise Linux", "Ubuntu Server", "Debian", "CentOS (actualmente CentOS Stream)", "SUSE Linux Enterprise Server"]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Ubuntu y Linux Mint", "content": "Distribuciones orientadas a usuarios domésticos y principiantes, fáciles de instalar y mantener." },
+            { "title": "Arch Linux", "content": "Distribución minimalista y altamente configurable, orientada a usuarios avanzados." },
+            { "title": "Kali Linux y Tails", "content": "Distribuciones orientadas a la seguridad y privacidad: Kali para auditoría y pentesting, y Tails para privacidad y anonimato." },
+            { "title": "Chromium OS", "content": "Proyecto open source en el que se basa Chrome OS." },
+            { "title": "Manjaro", "content": "Procede de Arch Linux y está en constante actualización." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s12",
+      "label": "2.4.3. Sistemas operativos de Apple",
+      "short": "SO de Apple",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Apple desarrolla sistemas operativos diseñados para funcionar exclusivamente sobre su propio hardware."
+        },
+        {
+          "type": "chips",
+          "items": ["macOS", "iOS", "iPadOS", "watchOS", "tvOS"]
+        },
+        {
+          "type": "text",
+          "content": "macOS es el sistema operativo para equipos de sobremesa y portátiles, iOS está destinado a los smartphones de la compañía, y iPadOS, watchOS y tvOS completan la gama. Todos estos sistemas comparten una base común derivada de Unix y utilizan el kernel híbrido XNU."
+        }
+      ]
+    },
+    {
+      "id": "s13",
+      "label": "2.5. Planificación de la instalación",
+      "short": "Planificación instalación",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "El sistema operativo constituye el software base sobre el que se ejecuta el resto de aplicaciones del equipo informático. Debido a su importancia, su instalación debe planificarse previamente para evitar pérdidas de datos, incompatibilidades de hardware o problemas en el arranque. Esta planificación implica analizar los requisitos del sistema, realizar copias de seguridad y decidir el tipo de instalación y la organización del almacenamiento."
+        }
+      ]
+    },
+    {
+      "id": "s14",
+      "label": "2.5.1. Selección del sistema operativo",
+      "short": "Selección del SO",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "A la hora de instalar un sistema operativo es necesario tener en cuenta una serie de características, como el precio, la eficiencia, la compatibilidad o el soporte. Dependiendo del entorno en el que se vaya a instalar se elegirá una versión u otra; si el software requerido solo está disponible para un sistema operativo concreto, como determinadas aplicaciones profesionales de CAD en Windows, será necesario elegir ese sistema. También debe tenerse en cuenta cómo funcionan los distintos tipos de licencia."
+        }
+      ]
+    },
+    {
+      "id": "s15",
+      "label": "2.5.2. Requisitos",
+      "short": "Requisitos",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "No todos los sistemas operativos pueden instalarse en cualquier equipo, ya que deben ser compatibles con su arquitectura hardware. Para ello, el equipo debe cumplir unos requisitos mínimos, definidos principalmente por el procesador, la memoria RAM y el almacenamiento disponible; estos requisitos pueden consultarse en las webs oficiales de los fabricantes."
+        },
+        {
+          "type": "table",
+          "headers": ["Sistema operativo", "Requisitos mínimos"],
+          "rows": [
+            ["Windows (versiones actuales)", "Procesador: 1 GHz o superior compatible de 64 bits. Memoria RAM: mínimo 4 GB (recomendado 8 GB). Almacenamiento: al menos 64 GB disponibles. Firmware: UEFI con arranque seguro. Otros: tarjeta gráfica compatible con DirectX y pantalla HD."],
+            ["Debian", "Procesador: compatible con la arquitectura soportada (x86_64 recomendado). RAM: sin interfaz gráfica 128 MB/512 MB, con interfaz gráfica 256 MB/1 GB. Disco duro: sin interfaz gráfica 2 GB, con interfaz gráfica 10 GB."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s16",
+      "label": "2.5.3. Copias de seguridad",
+      "short": "Copias de seguridad",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Antes de comenzar a instalar un sistema operativo hay que realizar una copia de seguridad de los datos que se deseen rescatar, frente a los problemas que pudieran surgir en el proceso de instalación y que hicieran que ciertos archivos se eliminasen o quedaran inaccesibles."
+        },
+        {
+          "type": "chips",
+          "items": ["CloneApp (para Windows)", "Aptik (para Debian)"]
+        }
+      ]
+    },
+    {
+      "id": "s17",
+      "label": "2.6. Instalación de un sistema operativo",
+      "short": "Instalación de un SO",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "La instalación de un sistema operativo consiste en el proceso mediante el cual el software base del equipo se copia al almacenamiento y se configura para permitir el funcionamiento del ordenador. Durante este proceso se definen parámetros como el idioma, los usuarios, las particiones del disco y las opciones básicas del sistema para adaptarlo al entorno de uso."
+        }
+      ]
+    },
+    {
+      "id": "s18",
+      "label": "2.6.1. Instalación de Windows",
+      "short": "Instalación Windows",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Antes de iniciar la instalación hay que saber con qué medio se va a instalar (USB, DVD/CD, etc.), acceder al firmware UEFI/BIOS y configurar el orden de arranque, poniendo como primera opción el medio que se vaya a utilizar."
+        },
+        {
+          "type": "table",
+          "headers": ["Paso", "Acción"],
+          "rows": [
+            ["1", "Elegir el idioma que se va a instalar, así como el formato de hora, moneda y teclado o método de entrada, y pulsar 'Siguiente' hasta llegar al botón 'Instalar ahora'."],
+            ["2", "Introducir la clave de producto de Windows, o pulsar 'No tengo clave de producto' si no se dispone de ella o se quiere hacer después."],
+            ["3", "Elegir la versión de Windows que se quiera instalar según las necesidades, y pulsar 'Siguiente'."],
+            ["4", "Seleccionar la partición en la que se desea instalar el sistema operativo; Windows crea automáticamente las particiones necesarias."],
+            ["5", "Iniciar el proceso de instalación, que puede tardar unos minutos, tras el cual solo quedan pequeñas configuraciones finales."],
+            ["6", "Elegir la región, en el ejemplo del temario, España."],
+            ["7", "Iniciar sesión en Microsoft y crear un PIN de seguridad para el sistema."],
+            ["8", "Configurar algunas opciones adicionales según las necesidades y pulsar 'Siguiente'; al finalizar ya puede utilizarse Windows."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s19",
+      "label": "2.6.2. Instalación de Debian.",
+      "short": "Instalación Debian",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Antes de instalar Debian hay que descargar la ISO del sistema operativo y grabarla en un CD/DVD o en una memoria USB; para ello puede utilizarse Rufus, un programa de Windows que permite crear un USB de arranque. Al iniciar el equipo desde el USB aparece un menú de opciones de Debian con diferentes modos de instalación."
+        },
+        {
+          "type": "table",
+          "headers": ["Paso", "Acción"],
+          "rows": [
+            ["1", "Elegir el idioma de la distribución, que se aplicará también al proceso de instalación."],
+            ["2", "Elegir la ubicación, lo que ayuda a Debian a configurar automáticamente la zona horaria y la localización."],
+            ["3", "Elegir el idioma del teclado."],
+            ["4", "Esperar mientras Debian vuelca los datos del medio de instalación al ordenador para un acceso más rápido; puede tardar varios minutos."],
+            ["5", "Asignar un nombre al equipo, para identificarlo en la red y, si fuera necesario, unirlo al dominio."],
+            ["6", "Definir, opcionalmente, la contraseña del superusuario (root); si no se define, el primer usuario tendrá privilegios sudo."],
+            ["7", "Poner nombre al primer usuario del sistema."],
+            ["8", "Crear la contraseña de dicho usuario."],
+            ["9", "Elegir el método de particionado de discos; la opción más sencilla es 'Utilizar todo el disco'."],
+            ["10", "Seleccionar el disco duro donde se va a instalar Debian."],
+            ["11", "Elegir la estructura de particiones a utilizar, por ejemplo 'Todos los ficheros en la misma partición'."],
+            ["12", "Revisar el resumen del particionado que ofrece Debian y confirmar para escribir los cambios en el disco."],
+            ["13", "Indicar si se dispone de otro medio de instalación que analizar; normalmente se responde que no."],
+            ["14", "Elegir el país de la réplica de Debian a la que conectarse, en el ejemplo del temario, España, y el servidor del que descargar los datos, por ejemplo deb.debian.org; si se usa proxy, se especifica en este punto."],
+            ["15", "Esperar a que el asistente se conecte a los repositorios, actualice la base de datos de software y descargue las dependencias necesarias."],
+            ["16", "Configurar si se quieren compartir datos anónimos de uso; la mayoría de las veces se marca que no."],
+            ["17", "Configurar el entorno de escritorio y los demás programas que se deseen instalar."],
+            ["18", "Elegir si se quiere instalar el gestor de arranque GRUB en el registro principal de arranque; lo habitual es que sí."]
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Una vez finalizado el proceso, se reinicia el equipo y el sistema operativo ya carga correctamente."
+        }
+      ]
+    },
+    {
+      "id": "s20",
+      "label": "2.7. Instalaciones desatendidas",
+      "short": "Instal. desatendidas",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En determinados entornos no resulta eficiente realizar instalaciones manuales del sistema operativo; esto ocurre, por ejemplo, cuando un administrador debe instalar el mismo sistema en múltiples equipos o cuando el usuario no posee conocimientos suficientes para configurarlo correctamente. Para estos casos existen las instalaciones desatendidas o automatizadas, que permiten instalar el sistema operativo sin intervención del usuario mediante un archivo de respuestas, que contiene las configuraciones necesarias (idioma, usuarios, particiones, red, etc.) y responde automáticamente a las preguntas del asistente de instalación."
+        }
+      ]
+    },
+    {
+      "id": "s21",
+      "label": "2.7.1. Instalación desatendida de Windows 10",
+      "short": "Desatendida Windows 10",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para realizar instalaciones desatendidas en Windows se utiliza el Windows System Image Manager (Windows SIM), herramienta incluida dentro del paquete Windows Assessment and Deployment Kit (Windows ADK), un conjunto de utilidades destinadas al despliegue y la personalización del sistema operativo. En concreto, Windows SIM permite crear un archivo de respuestas, autounattend.xml, que contiene la configuración de la instalación: idioma, particiones, usuarios, red y opciones del sistema. Durante la instalación, Windows lee este archivo y responde automáticamente a las preguntas del asistente, permitiendo instalar el sistema sin intervención del usuario."
+        }
+      ]
+    },
+    {
+      "id": "s22",
+      "label": "2.7.2. Instalación desatendida de Debian",
+      "short": "Desatendida Debian",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En Debian la instalación desatendida se realiza mediante un archivo de respuestas denominado preseed, equivalente al archivo autounattend.xml de Windows. Este archivo contiene las respuestas a las preguntas del instalador (usuarios, particiones, red, paquetes, etc.), permitiendo automatizar completamente el proceso."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "Edición manual del archivo preseed", "content": "Método oficial y más flexible, orientado a usuarios avanzados; la documentación se encuentra en la web oficial de Debian." },
+            { "title": "Uso de FAI (Fully Automatic Installation)", "content": "Herramienta que automatiza la generación y el despliegue de instalaciones desatendidas en múltiples equipos." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "El archivo de configuración puede proporcionarse al instalador desde un medio local o a través de la red."
+        }
+      ]
+    },
+    {
+      "id": "s23",
+      "label": "2.8. Proceso de arranque del sistema operativo. Gestores de arranque",
+      "short": "Arranque y gestores",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando se termina el proceso POST, inicialización y configuración de componentes, el firmware (BIOS/UEFI) busca un dispositivo de arranque configurado; cuando encuentra un gestor de arranque, comienza a cargar el sistema operativo."
+        }
+      ]
+    },
+    {
+      "id": "s24",
+      "label": "2.8.1. Almacenamiento y particiones",
+      "short": "Almacenamiento y part.",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Las unidades de almacenamiento pueden dividirse en particiones para darles diferentes usos: una partición de datos separa los datos personales del sistema operativo, permitiendo instalarlo sin arriesgar los datos; una partición de recuperación permite recuperar el sistema operativo en caso de fallo; y se pueden instalar varios sistemas operativos en el mismo disco, cada uno en su propia partición (arranque dual o múltiple). Tiene algunos inconvenientes: si falla el disco, la partición de recuperación también fallará, y el espacio reservado para la partición de datos reduce el espacio disponible para el sistema operativo. Para que el sistema operativo pueda utilizarse en una partición, esta debe estar formateada con un sistema de archivos reconocible por el sistema, como NTFS o EXT4."
+        },
+        {
+          "type": "chips",
+          "items": ["EaseUS Partition Master (Windows)", "GParted (Debian)"]
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "MBR (Master Boot Record)", "content": "Se utiliza principalmente en sistemas con BIOS; es el primer sector con información de la unidad de almacenamiento del disco. Solo permite tener cuatro particiones primarias, aunque puede aumentarse el número utilizando tres primarias y una extendida; la extendida no almacena datos directamente, sino que contiene otras particiones llamadas lógicas. Una de las particiones primarias se identifica como activa y contiene los archivos de arranque del sistema operativo, a los que el código de arranque del MBR transfiere el control." },
+            { "title": "GPT (GUID Partition Table)", "content": "Se utiliza en sistemas con UEFI; es una evolución del MBR que añade características como la redundancia y la posibilidad de crear hasta 128 particiones con una capacidad total de 8 ZB, sin necesidad de distinguir entre particiones primarias o lógicas." }
+          ]
+        },
+        {
+          "type": "text",
+          "content": "Los sistemas UEFI pueden establecer el modo heredado o Legacy BIOS, que ofrece compatibilidad hacia atrás con discos de esquema MBR sin aprovechar las ventajas de UEFI, o el modo UEFI, recomendado por la mayoría de los sistemas operativos, en el que se crean por defecto esquemas de particiones GPT. Coloquialmente, a veces se denomina BIOS al firmware del equipo, aunque técnicamente BIOS y UEFI son diferentes."
+        },
+        {
+          "type": "table",
+          "headers": ["Partición", "Función"],
+          "rows": [
+            ["Partición del sistema (System o ESP)", "Se encuentra en el disco duro de arranque y es la primera que inicia."],
+            ["Partición reservada de Microsoft (MSR)", "Partición reservada para la gestión de las particiones, que no puede almacenar datos de usuario."],
+            ["Partición de Windows (Windows)", "Partición que alojará el sistema operativo."],
+            ["Partición de recuperación (Recovery)", "Partición de herramientas de recuperación."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s25",
+      "label": "2.8.2. Gestor de arranque Windows",
+      "short": "Arranque en Windows",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En sistemas Windows el arranque se gestiona mediante el Windows Boot Manager, cuya función es seleccionar el sistema operativo instalado y cargar su núcleo en memoria. El gestor utiliza una base de datos denominada BCD (Boot Configuration Data), que almacena la configuración de arranque y las entradas de los sistemas operativos disponibles."
+        },
+        {
+          "type": "text",
+          "content": "En sistemas BIOS tradicionales el archivo implicado es bootmgr, mientras que en sistemas UEFI se utiliza bootmgfw.efi, ubicado en la partición EFI. La configuración del arranque puede modificarse mediante herramientas administrativas como bcdedit, utilidades gráficas o las opciones avanzadas de inicio del sistema, así como seleccionarse el sistema operativo mediante el comando msconfig.exe."
+        }
+      ]
+    },
+    {
+      "id": "s26",
+      "label": "2.8.3. Gestor de arranque Debian",
+      "short": "Arranque en Debian",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En Debian el gestor de arranque utilizado es GRUB 2 (Grand Unified Bootloader), un gestor multiarranque capaz de iniciar distintos sistemas operativos. Su función principal es localizar el núcleo del sistema operativo, cargarlo en memoria y transferirle el control de arranque."
+        },
+        {
+          "type": "chips",
+          "items": ["Soporte para múltiples sistemas de archivos (EXT4, FAT, NTFS, etc.)", "Posibilidad de arranque de varios sistemas operativos", "Compatibilidad con BIOS y UEFI"]
+        },
+        {
+          "type": "text",
+          "content": "La configuración se realiza principalmente mediante archivos del sistema y el comando update-grub, aunque existen herramientas gráficas, como Grub Customizer, para facilitar su administración."
+        }
+      ]
+    },
+    {
+      "id": "s27",
+      "label": "2.9. Actualización del sistema operativo",
+      "short": "Actualización del SO",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Cuando ya se dispone de un sistema operativo en uso, lo típico es que tenga alguna carencia o fallo determinado, ya que se desarrollan de forma continua nuevos dispositivos, amenazas o aplicaciones que no existían cuando se desarrolló el sistema. Para dar solución a estos problemas se recurre a las actualizaciones del sistema, que permiten optimizar el rendimiento, aumentar la compatibilidad con el software y el hardware, mejorar la seguridad del sistema y solucionar errores de funcionamiento. Generalmente están incluidas dentro del ciclo de soporte del producto y pueden instalarse de forma manual o automática; hay que administrarlas con cuidado, ante la posibilidad de que surjan problemas como actualizaciones con errores, un gran consumo de ancho de banda o incompatibilidades con el hardware y el software instalado."
+        },
+        {
+          "type": "accordion",
+          "items": [
+            { "title": "En Windows", "content": "La aplicación nativa que se encarga de administrar las actualizaciones del sistema se denomina Windows Update. Sigue el principio de las actualizaciones silenciosas, descargadas de forma general desde los servidores de Microsoft e instaladas sin la interacción del usuario." },
+            { "title": "En Debian", "content": "Pueden descargarse e instalarse las actualizaciones manualmente, aunque también puede automatizarse el proceso utilizando herramientas como cron, cron-apt o apt, esta última la más usada y principal." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s28",
+      "label": "2.10. Identificación, instalación y desinstalación de aplicaciones",
+      "short": "Gestión de aplicaciones",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "Para gestionar las aplicaciones, Windows utiliza el apartado 'Aplicaciones y características', que se encuentra en 'Aplicaciones' dentro de 'Configuración'. En Debian puede utilizarse la línea de comandos con el comando apt o, si se prefiere un entorno gráfico, la herramienta Synaptic."
+        }
+      ]
+    },
+    {
+      "id": "s29",
+      "label": "2.10.1. Aplicaciones y características de Windows",
+      "short": "Apps en Windows",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En 'Aplicaciones y características' aparece una lista con las aplicaciones instaladas en el sistema; existen aplicaciones que Windows instala por defecto que no pueden desinstalarse. Windows posee además un conjunto de opciones llamadas 'Características', algunas activadas y otras no; para acceder a ellas hay que ir a 'Aplicaciones y características', entrar en 'Programas y características' dentro de 'Opciones de configuración relacionadas' y pulsar en 'Activar o desactivar las características de Windows', donde se muestra la lista de características activadas o no."
+        },
+        {
+          "type": "text",
+          "content": "Microsoft Windows permite ejecutar cualquiera de los programas si se poseen los permisos necesarios para ello. La instalación se realiza pulsando dos veces sobre el ejecutable del programa, lo que muestra un asistente que guía el proceso de instalación y configuración. El proceso para desinstalar una aplicación es igual de sencillo: hay que pulsar sobre una de las aplicaciones del listado de 'Aplicaciones y características' y pulsar en 'Desinstalar'."
+        }
+      ]
+    },
+    {
+      "id": "s30",
+      "label": "2.10.2. Aplicaciones y características en Debian",
+      "short": "Apps en Debian",
+      "blocks": [
+        {
+          "type": "text",
+          "content": "En Debian la instalación y eliminación de aplicaciones se realiza mediante el sistema de gestión de paquetes APT, que permite instalar programas desde repositorios oficiales junto con todas sus dependencias necesarias. Desde la línea de comandos pueden utilizarse las siguientes herramientas, reproducidas tal como las nombra el temario:"
+        },
+        {
+          "type": "code",
+          "content": "apt install\napt remove\napt purge\ndpkg -i"
+        },
+        {
+          "type": "text",
+          "content": "En caso de disponer de un paquete local .deb, puede instalarse con dpkg -i y resolver posteriormente las dependencias con APT. En modo gráfico se emplean gestores de paquetes como Synaptic o el gestor de software del entorno de escritorio, que permiten buscar aplicaciones por categorías, consultar su descripción y dependencias, e instalarlas o eliminarlas de forma sencilla."
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    { "term": "Kernel o núcleo", "def": "Parte del sistema operativo que siempre se ubica en la memoria RAM por su gran importancia en la gestión del sistema." },
+    { "term": "Microkernel", "def": "Arquitectura que reduce el núcleo a los mecanismos fundamentales (gestión de memoria, gestiones prioritarias de procesos e hilos y control básico de comunicación), dejando controladores, sistemas de archivos y servicios de red en modo usuario." },
+    { "term": "Kernel híbrido", "def": "Arquitectura que combina la estructura modular del microkernel con la ejecución de muchos servicios en modo núcleo, ofreciendo un compromiso entre rendimiento y estabilidad." },
+    { "term": "Distribución GNU/Linux", "def": "Conjunto de software que incluye el kernel Linux, herramientas GNU, sistema de paquetes y entorno gráfico, organizado para facilitar su instalación y uso." },
+    { "term": "Archivo de respuestas", "def": "Fichero que contiene las configuraciones necesarias de una instalación (idioma, usuarios, particiones, red, etc.) y responde automáticamente a las preguntas del asistente, usado en las instalaciones desatendidas." },
+    { "term": "autounattend.xml", "def": "Archivo de respuestas creado con Windows SIM que automatiza la instalación de Windows." },
+    { "term": "preseed", "def": "Archivo de respuestas que automatiza la instalación de Debian, equivalente a autounattend.xml en Windows." },
+    { "term": "MBR (Master Boot Record)", "def": "Primer sector de la unidad de almacenamiento en sistemas con BIOS; admite hasta cuatro particiones primarias, o tres primarias más una extendida." },
+    { "term": "GPT (GUID Partition Table)", "def": "Estándar de particionado usado en sistemas UEFI, con redundancia y hasta 128 particiones, sin distinguir entre particiones primarias y lógicas." },
+    { "term": "BCD (Boot Configuration Data)", "def": "Base de datos que utiliza el Windows Boot Manager para almacenar la configuración de arranque y las entradas de los sistemas operativos disponibles." },
+    { "term": "GRUB 2", "def": "Gestor de arranque multiarranque de Debian (Grand Unified Bootloader) que localiza el núcleo del sistema operativo, lo carga en memoria y le transfiere el control." },
+    { "term": "APT", "def": "Sistema de gestión de paquetes de Debian que permite instalar programas desde repositorios oficiales junto con sus dependencias." }
+  ],
+  "quiz": [
+    {
+      "question": "Según el temario, ¿qué parte del sistema operativo se ubica siempre en la memoria RAM por su gran importancia en la gestión del sistema?",
+      "options": ["BCD", "Windows Boot Manager", "Kernel o núcleo", "GRUB 2"],
+      "correct": 2,
+      "explanation": "El temario indica que hay una parte del sistema operativo que siempre se ubica en la memoria RAM, denominada kernel o núcleo, por su gran importancia en la gestión del sistema."
+    },
+    {
+      "question": "¿Qué ejemplo pone el temario de sistema operativo en tiempo real?",
+      "options": ["Un procesador de textos", "Un sistema de alarmas en una central nuclear", "Una hoja de cálculo", "Un videojuego"],
+      "correct": 1,
+      "explanation": "El temario cita como ejemplo de sistema operativo en tiempo real, que debe cumplir plazos de ejecución y tener un comportamiento predecible, un sistema de alarmas en una central nuclear."
+    },
+    {
+      "question": "Según el temario, ¿qué arquitectura caracteriza al sistema operativo Debian?",
+      "options": ["Monolítico modular", "Híbrido", "Microkernel puro", "Por capas"],
+      "correct": 0,
+      "explanation": "El temario indica que los sistemas operativos actuales combinan características de diferentes enfoques: Mac OS y Windows son híbridos, y Debian es monolítico modular."
+    },
+    {
+      "question": "¿Cuál es la memoria RAM mínima y recomendada que el temario indica para instalar las versiones actuales de Windows?",
+      "options": ["4 GB mínimo, 8 GB recomendado", "2 GB mínimo, 4 GB recomendado", "8 GB mínimo, 16 GB recomendado", "1 GB mínimo, 2 GB recomendado"],
+      "correct": 0,
+      "explanation": "El temario indica como requisito mínimo de Windows (versiones actuales) 4 GB de RAM, con 8 GB recomendados."
+    },
+    {
+      "question": "¿Qué herramienta, incluida en Windows ADK, permite crear el archivo de respuestas autounattend.xml?",
+      "options": ["GParted", "Windows System Image Manager (Windows SIM)", "Synaptic", "Rufus"],
+      "correct": 1,
+      "explanation": "El temario explica que Windows SIM, incluido en el Windows Assessment and Deployment Kit (Windows ADK), permite crear el archivo de respuestas autounattend.xml para instalaciones desatendidas de Windows."
+    },
+    {
+      "question": "Según el temario, ¿cuántas particiones permite crear como máximo el estándar GPT?",
+      "options": ["4", "128", "8", "64"],
+      "correct": 1,
+      "explanation": "El temario indica que GPT añade la posibilidad de crear hasta 128 particiones, con una capacidad total de 8 ZB, frente a las cuatro particiones primarias que permite MBR."
+    },
+    {
+      "question": "¿Qué herramienta gráfica cita el temario para gestionar paquetes en Debian, además de la línea de comandos con apt?",
+      "options": ["Programas y características", "Aplicaciones y características", "Synaptic", "Windows Update"],
+      "correct": 2,
+      "explanation": "El temario indica que en Debian puede utilizarse la línea de comandos con apt o, si se prefiere un entorno gráfico, la herramienta Synaptic."
+    },
+    {
+      "question": "¿Qué base de datos utiliza el Windows Boot Manager para almacenar la configuración de arranque y las entradas de los sistemas operativos disponibles?",
+      "options": ["preseed", "autounattend.xml", "GRUB", "BCD (Boot Configuration Data)"],
+      "correct": 3,
+      "explanation": "El temario explica que el Windows Boot Manager utiliza una base de datos denominada BCD (Boot Configuration Data) para almacenar la configuración de arranque y las entradas de los sistemas operativos disponibles."
+    }
+  ],
+  "_sources": {
+    "s1": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf pp. 4-6",
+    "s2": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf pp. 7-8",
+    "s3": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 9",
+    "s4": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 9",
+    "s5": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 9",
+    "s6": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 10",
+    "s7": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 10",
+    "s8": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 10",
+    "s9": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 11",
+    "s10": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 11",
+    "s11": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf pp. 11-12",
+    "s12": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 12",
+    "s13": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 13",
+    "s14": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 13",
+    "s15": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 13",
+    "s16": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 13",
+    "s17": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 14",
+    "s18": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf pp. 14-17",
+    "s19": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf pp. 18-24",
+    "s20": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 25",
+    "s21": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 25",
+    "s22": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 26",
+    "s23": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 27",
+    "s24": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf pp. 27-29",
+    "s25": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 29",
+    "s26": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 30",
+    "s27": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 31",
+    "s28": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 32",
+    "s29": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 32",
+    "s30": "U2 Instalación de sistemas operativos y máquinas virtuales.pdf p. 33"
+  }
+}

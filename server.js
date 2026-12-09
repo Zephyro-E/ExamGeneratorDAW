@@ -173,7 +173,8 @@ function getSubjectFiles(subject) {
       return na - nb;
     });
   const hasPs = files.some(f => f.toLowerCase() === 'ps.txt');
-  return { units, hasPs };
+  const hasSimulacro = files.some(f => f.toLowerCase() === 'simulacro.txt');
+  return { units, hasPs, hasSimulacro };
 }
 
 function getSummaryUnits(subject) {
@@ -219,10 +220,10 @@ app.get('/api/subjects', (req, res) => {
   try {
     const subjects = getSubjects()
       .map(name => {
-        const { units, hasPs } = getSubjectFiles(name);
-        return { name, units, hasPs, summaryUnits: getSummaryUnits(name) };
+        const { units, hasPs, hasSimulacro } = getSubjectFiles(name);
+        return { name, units, hasPs, hasSimulacro, summaryUnits: getSummaryUnits(name) };
       })
-      .filter(s => s.units.length > 0 || s.hasPs || s.summaryUnits.length > 0);
+      .filter(s => s.units.length > 0 || s.hasPs || s.hasSimulacro || s.summaryUnits.length > 0);
     res.json(subjects);
   } catch (e) {
     res.status(500).json({ error: 'Error interno' });
@@ -232,7 +233,7 @@ app.get('/api/subjects', (req, res) => {
 app.get('/api/questions/:subject/:file', (req, res) => {
   try {
     const { subject, file } = req.params;
-    if (!/^[a-z0-9]+$/.test(subject) || !/^(u\d+|ps)\.txt$/.test(file)) {
+    if (!/^[a-z0-9]+$/.test(subject) || !/^(u\d+|ps|simulacro)\.txt$/.test(file)) {
       return res.status(400).json({ error: 'Invalid path' });
     }
     const questions = loadQuestions(subject, file);

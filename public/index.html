@@ -581,6 +581,12 @@
       <div class="section-title" style="font-size:1.1rem;margin-bottom:16px">Selecciona una unidad</div>
       <div class="unit-grid" id="unit-grid"></div>
     </div>
+    <div id="simulacro-section" style="display:none">
+      <div class="section-title" style="font-size:1.1rem;margin-bottom:16px">Simulacro — banco de 40 preguntas</div>
+      <div class="result-actions" id="simulacro-actions" style="justify-content:flex-start"></div>
+      <div class="section-subtitle" style="margin:24px 0 10px">Tu rendimiento por pregunta</div>
+      <div id="simulacro-stats-list"></div>
+    </div>
   </div>
 </div>
 
@@ -669,7 +675,7 @@
 const state = {
   subjects: [],
   currentSubject: null,
-  currentMode: null,      // 'unit' | 'mixed' | 'final'
+  currentMode: null,      // 'unit' | 'mixed' | 'final' | 'simulacro'
   currentUnit: null,      // filename e.g. 'u3.txt' or 'ps.txt'
   penaltyMode: false,     // false = sin penalización (unit sin ps), true = con penalización
   questions: [],
@@ -682,6 +688,7 @@ const state = {
 const SCORE_CORRECT = 0.25;
 const SCORE_WRONG = -(0.25 / 3);
 const HISTORY_KEY = 'daw_exam_history';
+const SIMULACRO_STATS_KEY = 'daw_simulacro_stats';
 
 // ═══════════════════════════════════════════════════════════════════
 // Utilities
@@ -893,6 +900,9 @@ function loadModeScreen(subj) {
   $('mode-title').textContent = subjectName(subj.name);
   $('unit-section').style.display = 'none';
   $('unit-grid').innerHTML = '';
+  $('simulacro-section').style.display = 'none';
+  $('simulacro-actions').innerHTML = '';
+  $('simulacro-stats-list').innerHTML = '';
 
   const modeGrid = $('mode-grid');
   modeGrid.innerHTML = '';
@@ -938,6 +948,22 @@ function loadModeScreen(subj) {
     m3.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); m3.click(); } });
   }
   modeGrid.appendChild(m3);
+
+  const m4 = document.createElement('div');
+  m4.className = `mode-card${subj.hasSimulacro ? '' : ' disabled'}`;
+  m4.setAttribute('role', 'button');
+  m4.setAttribute('tabindex', subj.hasSimulacro ? '0' : '-1');
+  m4.setAttribute('aria-disabled', subj.hasSimulacro ? 'false' : 'true');
+  m4.innerHTML = `
+    <div class="mode-icon">🧠</div>
+    <div class="mode-title">Simulacro</div>
+    <div class="mode-desc">Banco de 40 preguntas (25 caerán en el examen), con seguimiento de aciertos por pregunta.${subj.hasSimulacro ? '' : ' <em>(Requiere simulacro.txt)</em>'}</div>
+  `;
+  if (subj.hasSimulacro) {
+    m4.addEventListener('click', () => showSimulacroSelector(subj));
+    m4.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); m4.click(); } });
+  }
+  modeGrid.appendChild(m4);
 }
 
 function showUnitSelector(subj) {
@@ -990,6 +1016,128 @@ function showUnitSelector(subj) {
     p.textContent = e.message;
     grid.appendChild(p);
   });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// Simulacro — banco de 40 preguntas con seguimiento por pregunta
+// ═══════════════════════════════════════════════════════════════════
+function getSimulacroStats() {
+  try { return JSON.parse(localStorage.getItem(SIMULACRO_STATS_KEY) || '{}'); }
+  catch { return {}; }
+}
+function saveSimulacroStats(stats) {
+  localStorage.setItem(SIMULACRO_STATS_KEY, JSON.stringify(stats));
+}
+function questionKey(text) {
+  return String(text).toLowerCase().replace(/\s+/g, ' ').trim();
+}
+function recordSimulacroAnswer(subjectName, question, result) {
+  const stats = getSimulacroStats();
+  const subjStats = stats[subjectName] ??= {};
+  const key = questionKey(question);
+  const s = subjStats[key] ??= { seen: 0, correct: 0, wrong: 0, blank: 0 };
+  s.seen++;
+  s[result]++;
+  s.lastResult = result;
+  s.lastDate = new Date().toISOString();
+  saveSimulacroStats(stats);
+}
+function getFailedSimulacroQuestions(subj, questions) {
+  const subjStats = getSimulacroStats()[subj.name] || {};
+  return questions.filter(q => {
+    const s = subjStats[questionKey(q.question)];
+    return s && s.wrong > 0;
+  });
+}
+
+function showSimulacroSelector(subj) {
+  $('unit-section').style.display = 'none';
+  $('simulacro-section').style.display = 'block';
+  const actionsEl = $('simulacro-actions');
+  const statsListEl = $('simulacro-stats-list');
+  actionsEl.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
+  statsListEl.innerHTML = '';
+
+  fetchUnitQuestions(subj.name, 'simulacro.txt').then(questions => {
+    const failed = getFailedSimulacroQuestions(subj, questions);
+    actionsEl.innerHTML = '';
+
+    const btnAll = document.createElement('button');
+    btnAll.className = 'btn btn-primary';
+    btnAll.textContent = `Empezar simulacro completo (${questions.length})`;
+    btnAll.addEventListener('click', () => startSimulacroExam(subj, questions));
+    actionsEl.appendChild(btnAll);
+
+    const btnFailed = document.createElement('button');
+    btnFailed.className = 'btn btn-secondary';
+    btnFailed.textContent = `Repasar solo falladas (${failed.length})`;
+    btnFailed.disabled = failed.length === 0;
+    btnFailed.addEventListener('click', () => startSimulacroExam(subj, failed));
+    actionsEl.appendChild(btnFailed);
+
+    renderSimulacroStatsList(subj, questions);
+  }).catch(e => {
+    actionsEl.innerHTML = `<p style="color:var(--red)">${esc(e.message)}</p>`;
+  });
+}
+
+function renderSimulacroStatsList(subj, questions) {
+  const listEl = $('simulacro-stats-list');
+  listEl.innerHTML = '';
+  const subjStats = getSimulacroStats()[subj.name] || {};
+
+  const rows = questions.map(q => ({ q, s: subjStats[questionKey(q.question)] }));
+  const attempted = rows.filter(r => r.s && r.s.seen > 0);
+  const notAttempted = rows.filter(r => !r.s || !r.s.seen);
+  attempted.sort((a, b) => (a.s.correct / a.s.seen) - (b.s.correct / b.s.seen));
+
+  if (attempted.length === 0) {
+    const p = document.createElement('p');
+    p.style.cssText = 'color:var(--text-muted);font-size:0.88rem';
+    p.textContent = 'Todavía no has practicado ninguna pregunta de este simulacro.';
+    listEl.appendChild(p);
+  }
+
+  const makeRow = (r) => {
+    const div = document.createElement('div');
+    div.className = 'history-entry';
+    if (r.s && r.s.seen > 0) {
+      const pct = Math.round((r.s.correct / r.s.seen) * 100);
+      div.innerHTML = `
+        <div class="history-entry-left">
+          <div class="history-entry-meta">${esc(r.q.question)}</div>
+          <div class="history-entry-breakdown">
+            <span class="c">${r.s.correct}✓</span>
+            <span class="w">${r.s.wrong}✗</span>
+            <span class="b">${r.s.blank || 0}—</span>
+            <span class="t">de ${r.s.seen} intento${r.s.seen !== 1 ? 's' : ''}</span>
+          </div>
+        </div>
+        <div class="history-entry-nota ${notaClass(pct / 10)}">${pct}%</div>`;
+    } else {
+      div.innerHTML = `
+        <div class="history-entry-left">
+          <div class="history-entry-meta">${esc(r.q.question)}</div>
+          <div class="history-entry-breakdown"><span class="t">Sin practicar todavía</span></div>
+        </div>
+        <div class="history-entry-nota" style="color:var(--text-muted)">—</div>`;
+    }
+    return div;
+  };
+
+  attempted.forEach(r => listEl.appendChild(makeRow(r)));
+  notAttempted.forEach(r => listEl.appendChild(makeRow(r)));
+}
+
+function startSimulacroExam(subj, questions) {
+  state.currentMode = 'simulacro';
+  state.currentUnit = 'simulacro.txt';
+  setBreadcrumb(
+    { label: 'Inicio', onClick: loadLanding },
+    { label: subjectName(subj.name), onClick: () => loadModeScreen(subj) },
+    { label: 'Simulacro' }
+  );
+  beginExam(shuffle(questions));
 }
 
 // ═══════════════════════════════════════════════════════════════════
@@ -1110,6 +1258,9 @@ function chooseAnswer(displayIdx) {
   const isCorrect = displayIdx === correctDisplay;
 
   state.answers.push({ chosen: displayIdx, correct: correctDisplay });
+  if (state.currentMode === 'simulacro' && state.currentSubject) {
+    recordSimulacroAnswer(state.currentSubject.name, q.question, isCorrect ? 'correct' : 'wrong');
+  }
 
   document.querySelectorAll('.option-btn').forEach((btn, i) => {
     btn.disabled = true;
@@ -1130,6 +1281,9 @@ function blankAnswer() {
   const correctDisplay = q._shuffledCorrect;
 
   state.answers.push({ chosen: null, correct: correctDisplay });
+  if (state.currentMode === 'simulacro' && state.currentSubject) {
+    recordSimulacroAnswer(state.currentSubject.name, q.question, 'blank');
+  }
 
   document.querySelectorAll('.option-btn').forEach((btn, i) => {
     btn.disabled = true;
@@ -1263,7 +1417,7 @@ function getHistory() {
 
 function saveToHistory(nota, correct, wrong, blank) {
   const history = getHistory();
-  const modeLabels = { unit: 'Por unidad', mixed: 'Examen conjunto', final: 'Simulacro final' };
+  const modeLabels = { unit: 'Por unidad', mixed: 'Examen conjunto', final: 'Simulacro final', simulacro: 'Simulacro' };
   let unitLabel = null;
   if (state.currentMode === 'unit' && state.currentUnit) {
     unitLabel = state.currentUnit.toLowerCase() === 'ps.txt'

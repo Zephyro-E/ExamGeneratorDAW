@@ -1,0 +1,840 @@
+Pregunta 1
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cómo podemos representar y definir los datos en un sistema de información sin tener en cuenta las necesidades tecnológicas?
+Pregunta 1Respuesta
+
+A.
+Con un diagrama entidad/relación
+
+B.
+Con el diccionario de datos.
+
+C.
+Con Pseudocódigo
+
+D.
+Con un diagrama de cardinalidad.
+Retroalimentación
+La respuesta correcta es: Con un diagrama entidad/relación
+Pregunta 2
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿En que bloque se incluyen las sentencias y estructuras de la lógica del procedimiento?
+Pregunta 2Respuesta
+
+A.
+En el bloque DECLARE
+
+B.
+En el bloque BEGIN
+
+C.
+En el bloque EXCEPTION
+
+D.
+Después de END
+Retroalimentación
+La respuesta correcta es: En el bloque BEGIN
+Pregunta 3
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Para qué sirven los índices?
+Pregunta 3Respuesta
+
+A.
+Para saber el número de entidades que hay.
+
+B.
+Representa un índice de objetos de los metadatos.
+
+C.
+Permiten agilizar el acceso a un campo mediante la organizando su información
+
+D.
+Define la clave primaria de una entidad.
+Retroalimentación
+La respuesta correcta es: Permiten agilizar el acceso a un campo mediante la organizando su información
+Pregunta 4
+Sin contestar
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿PL/SQL es compatible con todos los SGBD?
+Pregunta 4Respuesta
+
+A.
+Sí, hay un estándar de aplicación.
+
+B.
+Sí, contiene estructuras que entienden todos los SGBD.
+
+C.
+Sí.
+
+D.
+No, PL/SQL sirve para Oracle y PL/pgSQL para PostgreSQL
+Retroalimentación
+La respuesta correcta es: No, PL/SQL sirve para Oracle y PL/pgSQL para PostgreSQL
+Pregunta 5
+Sin contestar
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué cláusula se usa únicamente en la herencia de los subtipos?:
+Pregunta 5Respuesta
+
+A.
+NOT FINAL.
+
+B.
+UNDER
+
+C.
+SELF
+
+D.
+NOT LIKE
+Retroalimentación
+La respuesta correcta es: UNDER
+Pregunta 6
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué condición tiene que cumplir en la segunda forma normal (2FN)?:
+Pregunta 6Respuesta
+
+A.
+Puede tener valores atómicos.
+
+B.
+Debe estar en la primera forma normal.
+
+C.
+Sus campos no dependen de la clave primaria.
+
+D.
+Debe estar en la tercera forma normal.
+Retroalimentación
+La respuesta correcta es: Debe estar en la primera forma normal.
+Pregunta 7
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué es un sistema gestor de base de datos?
+Pregunta 7Respuesta
+
+A.
+Un tipo de base de datos
+
+B.
+Un software con herramientas de administración y gestión de base de datos
+
+C.
+Un software para programar una base de datos
+
+D.
+Un software de diseño de base de datos.
+Retroalimentación
+La respuesta correcta es: Un software con herramientas de administración y gestión de base de datos
+Pregunta 8
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué instrucción necesitamos para ver la estructura de una tabla?
+Pregunta 8Respuesta
+
+A.
+DESC
+
+B.
+ESTRUCT
+
+C.
+SHOW TABLES
+
+D.
+SHOW DATABASES
+Retroalimentación
+La respuesta correcta es: DESC
+Pregunta 9
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué instrucción nos permite modificar una tabla?
+Pregunta 9Respuesta
+
+A.
+INSERT
+
+B.
+UPDATE
+
+C.
+DROP TABLE
+
+D.
+ALTER TABLE
+Retroalimentación
+La respuesta correcta es: ALTER TABLE
+Pregunta 10
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Bucle preparado con un numero de repeticiones predeterminadas
+Pregunta 10Respuesta
+
+A.
+Bucle básico LOOP.
+
+B.
+Bucle con WHILE.
+
+C.
+Bucle FOR.
+
+D.
+Bucle ELSE.
+Retroalimentación
+La respuesta correcta es: Bucle FOR.
+Pregunta 11
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+CREATE DATABASE nombre_bd; permite crear una base de datos empleando el lenguaje
+Pregunta 11Respuesta
+
+A.
+DDL.
+
+B.
+DML.
+
+C.
+DCL.
+
+D.
+Todas las anteriores son incorrectas.
+Retroalimentación
+La respuesta correcta es: DDL.
+Pregunta 12
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Cuando hablamos de integridad referencial...
+Pregunta 12Respuesta
+
+A.
+No podemos borrar un registro que está relacionado con otra mediante su clave foránea.
+
+B.
+Cualquier cambio en un registro que está relacionado se trasmite en cascada.
+
+C.
+Establecer valores nulos en claves foráneas
+
+D.
+Todas son correctas
+Retroalimentación
+La respuesta correcta es: Todas son correctas
+Pregunta 13
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Cuando se almacena una dirección o puntero en vez del valor de la información, estamos hablando de:
+Pregunta 13Respuesta
+
+A.
+Datos físicos
+
+B.
+Referencias
+
+C.
+Herencia
+
+D.
+Datos extrapolados
+Retroalimentación
+La respuesta correcta es: Referencias
+Pregunta 14
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Cuando tenemos una transferencia de datos entre distintos SGBD
+Pregunta 14Respuesta
+
+A.
+No hay que preocuparse todos los SGDB tienen las mismas características
+
+B.
+Un tipo de datos se usa igual independientemente del SGBD
+
+C.
+Solo se puede hacer entre el mismo tipo de base de datos
+
+D.
+Es una tarea importante, cada SGDB tiene diferentes características y hay que adaptarlas según el cambio.
+Retroalimentación
+La respuesta correcta es: Es una tarea importante, cada SGDB tiene diferentes características y hay que adaptarlas según el cambio.
+Pregunta 15
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+El lenguaje más empleado en bases de datos es
+Pregunta 15Respuesta
+
+A.
+SUL.
+
+B.
+SDL.
+
+C.
+SFL.
+
+D.
+SQL.
+Retroalimentación
+La respuesta correcta es: SQL.
+Pregunta 16
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Es el lenguaje que usaremos para administrar la seguridad de los datos mediante permisos y usuarios.
+Pregunta 16Respuesta
+
+A.
+DDL.
+
+B.
+DML.
+
+C.
+DCL.
+
+D.
+Todas las anteriores son incorrectas.
+Retroalimentación
+La respuesta correcta es: DCL.
+Pregunta 17
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Es un tipo de copia de seguridad
+Pregunta 17Respuesta
+
+A.
+Incompletas
+
+B.
+Decrementales
+
+C.
+Incrementales
+
+D.
+Existenciales.
+Retroalimentación
+La respuesta correcta es: Incrementales
+Pregunta 18
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Es un tipo de modelo de base de datos
+Pregunta 18Respuesta
+
+A.
+Modelo relacional
+
+B.
+Modelo en red
+
+C.
+Modelo orientado a objetos
+
+D.
+Todas son correctas
+Retroalimentación
+La respuesta correcta es: Todas son correctas
+Pregunta 19
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Es un tipo de organización de los soportes de almacenamiento
+Pregunta 19Respuesta
+
+A.
+Secuencial
+
+B.
+Aleatorio
+
+C.
+Multiplexado
+
+D.
+Concatenado
+Retroalimentación
+La respuesta correcta es: Secuencial
+Pregunta 20
+Sin contestar
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Es un tipo de relación
+Pregunta 20Respuesta
+
+A.
+Comunicativas
+
+B.
+Reflexivas
+
+C.
+Concatenarías
+
+D.
+Expresivas
+Retroalimentación
+La respuesta correcta es: Reflexivas
+Pregunta 21
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Es una consecuencia de las bases de datos objeto-relacionales:
+Pregunta 21Respuesta
+
+A.
+Que no tengamos campos atómicos.
+
+B.
+Que las tablas no sean elementos bidimensionales.
+
+C.
+A y B son correctas.
+
+D.
+Todas son incorrectas
+Retroalimentación
+La respuesta correcta es: A y B son correctas.
+Pregunta 22
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Es una función de agregación o resumen
+Pregunta 22Respuesta
+
+A.
+RESTA()
+
+B.
+MOD()
+
+C.
+TOTAL()
+
+D.
+COUNT()
+Retroalimentación
+La respuesta correcta es: COUNT()
+Pregunta 23
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Estructura de control que emplea las sentencias IF y CASE
+Pregunta 23Respuesta
+
+A.
+Selección.
+
+B.
+Iteración.
+
+C.
+Segmentación.
+
+D.
+Todas las anteriores son incorrectas.
+Retroalimentación
+La respuesta correcta es: Selección.
+Pregunta 24
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Existen dos tipos de clave, la primaria y
+Pregunta 24Respuesta
+
+A.
+La secundaria.
+
+B.
+La exclusiva.
+
+C.
+La jerarquizada.
+
+D.
+La candidata.
+Retroalimentación
+La respuesta correcta es: La candidata.
+Pregunta 25
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+La clave primaria
+Pregunta 25Respuesta
+
+A.
+Puede ser única.
+
+B.
+Puede estar formada por un único campo o ser compuesta.
+
+C.
+Se deriva de la clave secundaria.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: Puede estar formada por un único campo o ser compuesta.
+Pregunta 26
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+La POO sirve para:
+Pregunta 26Respuesta
+
+A.
+Que otros paradigmas se basen en esta.
+
+B.
+Desarrollar solo software privativo
+
+C.
+Fallos de software.
+
+D.
+Todas son incorrectas.
+Retroalimentación
+La respuesta correcta es: Que otros paradigmas se basen en esta.
+Pregunta 27
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+La sentencia UPDATE nos permite
+Pregunta 27Respuesta
+
+A.
+La consulta de registros sobre varias tablas.
+
+B.
+La Eliminación de registros.
+
+C.
+La modificación de registros.
+
+D.
+Ninguna de las anteriores es correcta.
+Retroalimentación
+La respuesta correcta es: La modificación de registros.
+Pregunta 28
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Lenguaje que se centra en la consulta de información
+Pregunta 28Respuesta
+
+A.
+DDL.
+
+B.
+DML.
+
+C.
+DCL.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: DML.
+Pregunta 29
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Lo que en un modelo entidad/ relación es una entidad, en un modelo físico es llamado
+Pregunta 29Respuesta
+
+A.
+Registro.
+
+B.
+Entidad.
+
+C.
+Tabla.
+
+D.
+Tipo.
+Retroalimentación
+La respuesta correcta es: Tabla.
+Pregunta 30
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Los fallos lógicos:
+Pregunta 30Respuesta
+
+A.
+Son los que se producen por fallos de software.
+
+B.
+Un virus es un fallo lógico.
+
+C.
+A Y B son correctas.
+
+D.
+Son los que se producen por fallos de hardware.
+Retroalimentación
+La respuesta correcta es: A Y B son correctas.
+Pregunta 31
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Los ficheros
+Pregunta 31Respuesta
+
+A.
+Tienen su propio sistema de escritura.
+
+B.
+Contienen texto plano.
+
+C.
+Contienen código binario.
+
+D.
+Puede contener tanto texto plano como binario.
+Retroalimentación
+La respuesta correcta es: Puede contener tanto texto plano como binario.
+Pregunta 32
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+M:N es un concepto de
+Pregunta 32Respuesta
+
+A.
+Las claves.
+
+B.
+La cardinalidad.
+
+C.
+La modalidad.
+
+D.
+Multidimensional.
+Retroalimentación
+La respuesta correcta es: La cardinalidad.
+Pregunta 33
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+MySQL es
+Pregunta 33Respuesta
+
+A.
+Un sublenguaje de SQL.
+
+B.
+Un tipo de base de datos.
+
+C.
+Un SGBD.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: Un SGBD.
+Pregunta 34
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Para buscar un patrón de una cadena de caracteres usaremos...
+Pregunta 34Respuesta
+
+A.
+Se incluirá todos los casos posibles y se unirán con el operador lógico AND
+
+B.
+BETWEEN
+
+C.
+LIKE
+
+D.
+No se puede buscar patrones de cadenas de caracteres
+Retroalimentación
+La respuesta correcta es: LIKE
+Pregunta 35
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Para solucionar un fallo físico:
+Pregunta 35Respuesta
+
+A.
+Podemos tirar todo y comprar nuevos equipos.
+
+B.
+La gestión de los backups es una buena opción.
+
+C.
+No es necesario recuperar un fallo físico.
+
+D.
+Todas las anteriores son correctas.
+Retroalimentación
+La respuesta correcta es: La gestión de los backups es una buena opción.
+Pregunta 36
+Sin contestar
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+PL/SQL no puede soportar
+Pregunta 36Respuesta
+
+A.
+DDL.
+
+B.
+DML.
+
+C.
+Los dos anteriores.
+
+D.
+Todas las anteriores son incorrectas.
+Retroalimentación
+La respuesta correcta es: DDL.
+Pregunta 37
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Que debemos tener en cuenta en la gestión de fallos lógicos en una base de datos
+Pregunta 37Respuesta
+
+A.
+Controlar los accesos a los servicios y recursos de las bases de datos, como al servidor propio.
+
+B.
+Autenticación en el SGBD
+
+C.
+Gestión de perfiles y usuarios.
+
+D.
+Todas son correctas
+Retroalimentación
+La respuesta correcta es: Todas son correctas
+Pregunta 38
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Si queremos seleccionar unos datos y que no estén repetidos ...
+Pregunta 38Respuesta
+
+A.
+Tenemos que preocuparnos se insertar los datos que no estén repetidos
+
+B.
+Hay que incluir DISTINCT
+
+C.
+En las bases de datos relacionales esto no puede suceder
+
+D.
+Se utilizará el operador <>
+Retroalimentación
+La respuesta correcta es: Hay que incluir DISTINCT
+Pregunta 39
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Un tipo que puede almacenar una colección es considerado como:
+Pregunta 39Respuesta
+
+A.
+Array
+
+B.
+Tablas
+
+C.
+Columnas
+
+D.
+Filas
+Retroalimentación
+La respuesta correcta es: Array
+Pregunta 40
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+UNIQUE es
+Pregunta 40Respuesta
+
+A.
+Una restricción en SQL se utiliza para garantizar que no se inserten valores duplicados en una columna.
+
+B.
+Una restricción en SQL se utiliza para garantizar los valores tipo NULL.
+
+C.
+Una restricción en SQL se utiliza para garantizar que no se inserten valores con un formato diferente al destinado.
+
+D.
+Ninguna de las anteriores.
+Retroalimentación
+La respuesta correcta es: Una restricción en SQL se utiliza para garantizar que no se inserten valores duplicados en una columna.

@@ -1,0 +1,840 @@
+Pregunta 1
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Ejecutando el comando “javac -version”:
+Pregunta 1Respuesta
+
+A.
+Comprobamos que está instalado el JDK (Java Development Kit)
+
+B.
+Comprobamos que está instalado el JVM (Java Virtual Machine)
+
+C.
+Comprobamos que está instalado NetBeans
+
+D.
+Iniciamos el proceso de depuración de errores
+Retroalimentación
+La respuesta correcta es: Comprobamos que está instalado el JDK (Java Development Kit)
+Pregunta 2
+Sin contestar
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Dentro de los modos de colaboración con los SCV (Sistemas de Control de Versiones) está:
+Pregunta 2Respuesta
+
+A.
+Flujo de trabajo centralizado.
+
+B.
+Flujo de trabajo con gestor de integración.
+
+C.
+Flujo de trabajo con dictador y tenientes.
+
+D.
+Todas son correctas.
+Retroalimentación
+La respuesta correcta es: Todas son correctas.
+Pregunta 3
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Durante la elaboración de diagramas de comportamiento de casos de uso, la relación de extensión es una situación donde dos casos de uso comparten funcionalidad y, además:
+Pregunta 3Respuesta
+
+A.
+Uno de ellos añade un matiz extra.
+
+B.
+Son idénticos, no hay ningún matiz que los diferencie.
+
+C.
+Uno de ellos requiere del otro para su realización.
+
+D.
+Ambos casos de uso deben ejecutarse siempre juntos
+Retroalimentación
+La respuesta correcta es: Uno de ellos añade un matiz extra.
+Pregunta 4
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+La concurrencia ocurre en:
+Pregunta 4Respuesta
+
+A.
+Los diagramas de uso.
+
+B.
+Los diagramas de colaboración.
+
+C.
+Los diagramas de actividades.
+
+D.
+Los diagramas de secuencia.
+Retroalimentación
+La respuesta correcta es: Los diagramas de actividades.
+Pregunta 5
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+El compilador de Java también se denomina:
+Pregunta 5Respuesta
+
+A.
+Javac.
+
+B.
+JRE.
+
+C.
+JVM.
+
+D.
+JDK.
+Retroalimentación
+La respuesta correcta es: Javac.
+Pregunta 6
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+El diagrama de casos de uso permite:
+Pregunta 6Respuesta
+
+A.
+Secuenciación temporal del programa con las interacciones entre objetos.
+
+B.
+Clasifica las clases y especifica las relaciones entre ellas.
+
+C.
+Representar varias aplicaciones de un sistema y los elementos que lo llevan a cabo.
+
+D.
+A y B don correctas.
+Retroalimentación
+La respuesta correcta es: Representar varias aplicaciones de un sistema y los elementos que lo llevan a cabo.
+Pregunta 7
+Sin contestar
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+El nivel de visibilidad designado con "-" es:
+Pregunta 7Respuesta
+
+A.
+El público.
+
+B.
+El protegido.
+
+C.
+El reflexivo.
+
+D.
+El privado.
+Retroalimentación
+La respuesta correcta es: El privado.
+Pregunta 8
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+El proceso de reestructuración interna del código, generalmente para optimizar el comportamiento del código sin modificarlo se llama:
+Pregunta 8Respuesta
+
+A.
+Refactorización.
+
+B.
+Recodificación.
+
+C.
+Reordenación.
+
+D.
+Regeneración.
+Retroalimentación
+La respuesta correcta es: Refactorización.
+Pregunta 9
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+El software estándar o enlatado:
+Pregunta 9Respuesta
+
+A.
+Es un software que se compra ya desarrollado.
+
+B.
+Se adapta automáticamente a cualquier sistema operativo sin configuración
+
+C.
+Incluye soporte personalizado para cada usuario
+
+D.
+Se desarrolla exclusivamente a medida para un único cliente
+Retroalimentación
+La respuesta correcta es: Es un software que se compra ya desarrollado.
+Pregunta 10
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Los diagramas se dividen en las dos categorías de:
+Pregunta 10Respuesta
+
+A.
+OO o POO.
+
+B.
+Estandarizados o anómalos.
+
+C.
+Clase y estado
+
+D.
+Estructura y comportamiento.
+Retroalimentación
+La respuesta correcta es: Estructura y comportamiento.
+Pregunta 11
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+En el lenguaje UML los atributos de una clase se representan en:
+Pregunta 11Respuesta
+
+A.
+La segunda celda
+
+B.
+La primera celda
+
+C.
+La tercera celda.
+
+D.
+En un diagrama de secuencia
+Retroalimentación
+La respuesta correcta es: La segunda celda
+Pregunta 12
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+En los diagramas de secuencia, dentro de la elaboración de diagramas de comportamiento, el envío de mensajes puede ser:
+Pregunta 12Respuesta
+
+A.
+Ilógico
+
+B.
+Sincrónico.
+
+C.
+Inexistente
+
+D.
+Aleatorio
+Retroalimentación
+La respuesta correcta es: Sincrónico.
+Pregunta 13
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Entre las medidas para evaluar los principales criterios de calidad están:
+Pregunta 13Respuesta
+
+A.
+Modularidad.
+
+B.
+Velocidad de compilación
+
+C.
+Cantidad de comentarios en el código
+
+D.
+Errores
+Retroalimentación
+La respuesta correcta es: Modularidad.
+Pregunta 14
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Entre sus herramientas, un IDE puede contar con:
+Pregunta 14Respuesta
+
+A.
+Analizador de complejidad cognitiva del código
+
+B.
+Motor de inferencia semántica
+
+C.
+Generador de arquitecturas de microservicios
+
+D.
+Compilador
+Retroalimentación
+La respuesta correcta es: Compilador
+Pregunta 15
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Es muy recomendable que las pruebas:
+Pregunta 15Respuesta
+
+A.
+Las realice personal del equipo de programación.
+
+B.
+No cubran aspectos como las características del software a probar o los módulos o partes del software a probar.
+
+C.
+Las realice personal externo al equipo de programación.
+
+D.
+Las pruebas no necesitan documentación ni registro de resultados
+Retroalimentación
+La respuesta correcta es: Las realice personal externo al equipo de programación.
+Pregunta 16
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Es un elemento de los diagramas de uso:
+Pregunta 16Respuesta
+
+A.
+Actor.
+
+B.
+Variable
+
+C.
+Función matemática
+
+D.
+Proceso batch
+Retroalimentación
+La respuesta correcta es: Actor.
+Pregunta 17
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+El primer paso sobre cómo funciona un compilador es:
+Pregunta 17Respuesta
+
+A.
+Se traduce el lenguaje ensamblador o el código abierto.
+
+B.
+Se enlaza el linker con el código abierto.
+
+C.
+Se realiza un preprocesado del código fuente
+
+D.
+Se compilan lo archivos del código fuente.
+Retroalimentación
+La respuesta correcta es: Se realiza un preprocesado del código fuente
+Pregunta 18
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+La fase en la que se definen los procesos específicos que van a seguir cada una de las fases de ejecución de la aplicación es:
+Pregunta 18Respuesta
+
+A.
+Fase de diseño.
+
+B.
+Fase de análisis.
+
+C.
+Fase inicial.
+
+D.
+Explotación.
+Retroalimentación
+La respuesta correcta es: Fase de diseño.
+Pregunta 19
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+La refactorización es:
+Pregunta 19Respuesta
+
+A.
+Un medio para cambiar el funcionamiento del programa.
+
+B.
+El proceso de reestructuración interna de un código sin cambiar el programa.
+
+C.
+Cambiar la velocidad del programa.
+
+D.
+Todas son correctas.
+Retroalimentación
+La respuesta correcta es: El proceso de reestructuración interna de un código sin cambiar el programa.
+Pregunta 20
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+La relación de agregación se marca con:
+Pregunta 20Respuesta
+
+A.
+Un triángulo vacío.
+
+B.
+Un rombo vacío.
+
+C.
+Un rombo negro.
+
+D.
+Un círculo vacío.
+Retroalimentación
+La respuesta correcta es: Un rombo vacío.
+Pregunta 21
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Entre los primeros entornos de desarrollo, encontramos:
+Pregunta 21Respuesta
+
+A.
+NetBeans.
+
+B.
+Eclipse,
+
+C.
+Delphi.
+
+D.
+Xcode.
+Retroalimentación
+La respuesta correcta es: Delphi.
+Pregunta 22
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Las primeras pruebas que se realizan durante las primeras fases del desarrollo del software son:
+Pregunta 22Respuesta
+
+A.
+Pruebas de integración.
+
+B.
+Pruebas de aceptación.
+
+C.
+Pruebas unitarias.
+
+D.
+Pruebas de validación.
+Retroalimentación
+La respuesta correcta es: Pruebas unitarias.
+Pregunta 23
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Las pruebas que se deben realizar para comprobar que el software ofrece todo lo necesario y funciona son:
+Pregunta 23Respuesta
+
+A.
+Diseñadas o mantenidas.
+
+B.
+Explotadas o analizadas.
+
+C.
+Codificadas o implementadas.
+
+D.
+Funcionales o estructurales.
+Retroalimentación
+La respuesta correcta es: Funcionales o estructurales.
+Pregunta 24
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Las pruebas que se realizan tras modificar algo en la aplicación para comprobar que los cambios no han afectado al software son:
+Pregunta 24Respuesta
+
+A.
+Pruebas integración
+
+B.
+Pruebas de regresión
+
+C.
+Pruebas unitarias
+
+D.
+Pruebas lineales
+Retroalimentación
+La respuesta correcta es: Pruebas de regresión
+Pregunta 25
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Las pruebas se realizan con el fin de:
+Pregunta 25Respuesta
+
+A.
+Convencer de que el software cumple con los objetivos.
+
+B.
+Comprobar que no hay errores en el software.
+
+C.
+Asegurar que el software está operativo.
+
+D.
+Todas son correctas.
+Retroalimentación
+La respuesta correcta es: Todas son correctas.
+Pregunta 26
+Sin contestar
+Se puntúa como 0 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+El nivel de visibilidad designado con “#” es:
+Pregunta 26Respuesta
+
+A.
+El público.
+
+B.
+El protegido.
+
+C.
+El reflexivo
+
+D.
+El privado.
+Retroalimentación
+La respuesta correcta es: El protegido.
+Pregunta 27
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Los case permiten:
+Pregunta 27Respuesta
+
+A.
+La reutilización del software.
+
+B.
+La portabilidad del software.
+
+C.
+La estandarización de la documentación.
+
+D.
+Todas las anteriores son correctas.
+Retroalimentación
+La respuesta correcta es: Todas las anteriores son correctas.
+Pregunta 28
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+El boolean o booleano:
+Pregunta 28Respuesta
+
+A.
+Es un tipo de asociación.
+
+B.
+Es uno de los tipos de atributos.
+
+C.
+Es un tipo de instancia.
+
+D.
+Es un tipo de valor.
+Retroalimentación
+La respuesta correcta es: Es un tipo de valor.
+Pregunta 29
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Los lenguajes de programación que se clasifican dependiendo de cómo se ejecutan son:
+Pregunta 29Respuesta
+
+A.
+Lenguajes compilados, interpretados y virtuales.
+
+B.
+Lenguajes de máquina y de medio nivel.
+
+C.
+Lenguajes de alto nivel y de ensamblador.
+
+D.
+Ninguna es correcta.
+Retroalimentación
+La respuesta correcta es: Lenguajes compilados, interpretados y virtuales.
+Pregunta 30
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Los métodos:
+Pregunta 30Respuesta
+
+A.
+Son las acciones que podrá desempeñar cada instancia.
+
+B.
+No forma parte de los UML.
+
+C.
+Se muestran siempre con un valor int.
+
+D.
+La primera y tercera son correctas.
+Retroalimentación
+La respuesta correcta es: Son las acciones que podrá desempeñar cada instancia.
+Pregunta 31
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Los patrones de diseño son:
+Pregunta 31Respuesta
+
+A.
+Programas CASE.
+
+B.
+Elementos de corrección.
+
+C.
+Programas de ordenación de código.
+
+D.
+Soluciones prefabricadas para problemas comunes.
+Retroalimentación
+La respuesta correcta es: Soluciones prefabricadas para problemas comunes.
+Pregunta 32
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Los POO son:
+Pregunta 32Respuesta
+
+A.
+Programas de Orientación Orgánica.
+
+B.
+Programas Orientados a Objetos.
+
+C.
+Programas de Objetos Orientados.
+
+D.
+Programas con Objetos Ocultos.
+Retroalimentación
+La respuesta correcta es: Programas Orientados a Objetos.
+Pregunta 33
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Los SCV pueden ser:
+Pregunta 33Respuesta
+
+A.
+Centralizados o compartimentados.
+
+B.
+Compartimentados o individuales.
+
+C.
+Cíclicos o centralizados.
+
+D.
+Centralizados o distribuidos.
+Retroalimentación
+La respuesta correcta es: Centralizados o distribuidos.
+Pregunta 34
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Los tipos de diagramas que pueden desarrollarse por UML se dividen en:
+Pregunta 34Respuesta
+
+A.
+No existen grandes categorías.
+
+B.
+Dos grandes categorías: estructura y comportamiento.
+
+C.
+Dos grandes categorías: interactividad y comunicación.
+
+D.
+Tres grandes categorías: estandarización, consolidación y comportamiento.
+Retroalimentación
+La respuesta correcta es: Dos grandes categorías: estructura y comportamiento.
+Pregunta 35
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Los tipos de documentación fundamentales en la creación de software en función de su naturaleza son:
+Pregunta 35Respuesta
+
+A.
+Documentos técnicos y funcionales.
+
+B.
+Documentos técnicos y orgánicos.
+
+C.
+Documentos funcionales y descriptivos.
+
+D.
+Documentos creacionales y estructurales.
+Retroalimentación
+La respuesta correcta es: Documentos técnicos y funcionales.
+Pregunta 36
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Los tipos de lenguajes de programación son:
+Pregunta 36Respuesta
+
+A.
+Lenguaje de diseño y lenguaje de contabilidad.
+
+B.
+Lenguaje estándar y lenguaje mecanizado.
+
+C.
+Lenguaje máquina, lenguaje de medio nivel o ensamblador y lenguaje de alto nivel.
+
+D.
+Lenguaje interpretado y lenguaje literal.
+Retroalimentación
+La respuesta correcta es: Lenguaje máquina, lenguaje de medio nivel o ensamblador y lenguaje de alto nivel.
+Pregunta 37
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+NetBeans es un IDE:
+Pregunta 37Respuesta
+
+A.
+No es modular, es decir, no se pueden instalar módulos adicionales.
+
+B.
+Solo puede usarse en sistemas operativos Windows.
+
+C.
+En el que podemos desarrollar en java y otros lenguajes como C/C++, HTML, PHP y Python.
+
+D.
+Solo permite programar en Java
+Retroalimentación
+La respuesta correcta es: En el que podemos desarrollar en java y otros lenguajes como C/C++, HTML, PHP y Python.
+Pregunta 38
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Un punto de interrupción al depurar un programa consiste en:
+Pregunta 38Respuesta
+
+A.
+Un lugar en el programa donde se detendrá la ejecución y se espera a que el depurador proceda
+
+B.
+Un lugar en el programa donde se actualiza la ejecución y se espera a que el depurador proceda
+
+C.
+Un lugar en el programa donde se modifica la ejecución y se espera a que el depurador proceda
+
+D.
+Un lugar en el programa donde se eliminará la ejecución y se espera a que el depurador proceda
+Retroalimentación
+La respuesta correcta es: Un lugar en el programa donde se detendrá la ejecución y se espera a que el depurador proceda
+Pregunta 39
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Una de las características del lenguaje de modelado UML es:
+Pregunta 39Respuesta
+
+A.
+Documentación sencilla.
+
+B.
+Exclusivo para diagramas de flujo
+
+C.
+No estandarizado
+
+D.
+Solo sirve para programación procedural
+Retroalimentación
+La respuesta correcta es: Solo sirve para programación procedural
+Pregunta 40
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Las pruebas de caja negra analizan:
+Pregunta 40Respuesta
+
+A.
+La arquitectura del sistema.
+
+B.
+Los errores que comete el sistema.
+
+C.
+El funcionamiento interno del sistema.
+
+D.
+Las funciones que realiza el sistema.
+Retroalimentación
+La respuesta correcta es: Las funciones que realiza el sistema.

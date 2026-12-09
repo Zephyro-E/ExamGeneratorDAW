@@ -1,0 +1,837 @@
+Pregunta 1
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cómo se llama la consola de Windows que permite administrar usuarios?:
+Pregunta 1Respuesta
+
+A.
+Lusmerger.msc
+
+B.
+Lusrmgr.mcs
+
+C.
+Lusrmgr.msc
+
+D.
+No se pueden administrar usuarios en Windows mediante consolas
+Retroalimentación
+La respuesta correcta es: Lusrmgr.msc
+Pregunta 2
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál de las siguientes es una herramienta ofimática?
+Pregunta 2Respuesta
+
+A.
+Antivirus
+
+B.
+Procesador de texto
+
+C.
+Sistema operativo
+
+D.
+Driver
+Retroalimentación
+La respuesta correcta es: Procesador de texto
+Pregunta 3
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál de las siguientes opciones describe mejor el protocolo IMAP?
+Pregunta 3Respuesta
+
+A.
+Descarga los correos y los elimina del servidor
+
+B.
+Permite gestionar los correos directamente en el servidor
+
+C.
+Solo sirve para enviar correos electrónicos
+
+D.
+Es un protocolo exclusivo de redes locales
+Retroalimentación
+La respuesta correcta es: Permite gestionar los correos directamente en el servidor
+Pregunta 4
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál de las siguientes opciones describe mejor las herramientas de Internet?
+Pregunta 4Respuesta
+
+A.
+Programas para gestionar el hardware del sistema
+
+B.
+Aplicaciones que permiten comunicarse y compartir información en red
+
+C.
+Software para crear sistemas operativos
+
+D.
+Aplicaciones exclusivas para programación
+Retroalimentación
+La respuesta correcta es: Aplicaciones que permiten comunicarse y compartir información en red
+Pregunta 5
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Cuál es la principal característica de un enlace simbólico?
+Pregunta 5Respuesta
+
+A.
+Apunta al mismo inodo que el original
+
+B.
+Es un archivo ejecutable
+
+C.
+Contiene la ruta hacia otro archivo
+
+D.
+Solo funciona en Windows
+Retroalimentación
+La respuesta correcta es: Contiene la ruta hacia otro archivo
+Pregunta 6
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿En el sistema de permisos de Linux, qué valor numérico corresponde al permiso de lectura?
+Pregunta 6Respuesta
+
+A.
+1
+
+B.
+2
+
+C.
+4
+
+D.
+7
+Retroalimentación
+La respuesta correcta es: 4
+Pregunta 7
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿En qué fichero de Linux se almacenan las contraseñas encriptadas de los usuarios?:
+Pregunta 7Respuesta
+
+A.
+/etc/passwd
+
+B.
+/etc/shadow
+
+C.
+/etc/password
+
+D.
+/etc/users
+Retroalimentación
+La respuesta correcta es: /etc/shadow
+Pregunta 8
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué algoritmo de planificación asigna a cada proceso un tiempo máximo de ejecución (quantum)?
+Pregunta 8Respuesta
+
+A.
+FIFO
+
+B.
+SJF
+
+C.
+Round Robin
+
+D.
+Prioridades
+Retroalimentación
+La respuesta correcta es: Round Robin
+Pregunta 9
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué comando de Linux permite modificar los permisos de un archivo o directorio?
+Pregunta 9Respuesta
+
+A.
+chown
+
+B.
+chmod
+
+C.
+chgrp
+
+D.
+ls
+Retroalimentación
+La respuesta correcta es: chmod
+Pregunta 10
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué comando de Linux permite visualizar los permisos de archivos en formato detallado?
+Pregunta 10Respuesta
+
+A.
+ls
+
+B.
+ls -l
+
+C.
+chmod
+
+D.
+who
+Retroalimentación
+La respuesta correcta es: ls -l
+Pregunta 11
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué copia de seguridad guarda los cambios desde la última copia completa sin borrar el atributo de modificación?
+Pregunta 11Respuesta
+
+A.
+Completa
+
+B.
+Incremental
+
+C.
+Diferencial
+
+D.
+Clonación
+Retroalimentación
+La respuesta correcta es: Diferencial
+Pregunta 12
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué dispositivo conecta diferentes redes entre sí?
+Pregunta 12Respuesta
+
+A.
+Router
+
+B.
+Hub
+
+C.
+NIC
+Retroalimentación
+La respuesta correcta es: Router
+Pregunta 13
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué elemento identifica de forma única a un usuario dentro del SAT?
+Pregunta 13Respuesta
+
+A.
+ACL
+
+B.
+SID
+
+C.
+ACE
+
+D.
+SACL
+Retroalimentación
+La respuesta correcta es: SID
+Pregunta 14
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué es un archivo?
+Pregunta 14Respuesta
+
+A.
+Una parte física del disco
+
+B.
+Una unidad lógica de información almacenada
+
+C.
+Un tipo de sistema operativo
+
+D.
+Un programa ejecutable
+Retroalimentación
+La respuesta correcta es: Una unidad lógica de información almacenada
+Pregunta 15
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué es un protocolo de red?
+Pregunta 15Respuesta
+
+A.
+Un dispositivo de conexión
+
+B.
+Un tipo de cable
+
+C.
+Un conjunto de normas de comunicación
+
+D.
+Una dirección IP
+Retroalimentación
+La respuesta correcta es: Un conjunto de normas de comunicación
+Pregunta 16
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué estándar de seguridad Wi-Fi es el más actual?
+Pregunta 16Respuesta
+
+A.
+WEP
+
+B.
+WPA
+
+C.
+WPA2
+
+D.
+WPA3
+Retroalimentación
+La respuesta correcta es: WPA3
+Pregunta 17
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué método de acceso al medio utiliza Ethernet para evitar colisiones?
+Pregunta 17Respuesta
+
+A.
+CSMA/CA
+
+B.
+Token Passing
+
+C.
+CSMA/CD
+
+D.
+TDMA
+Retroalimentación
+La respuesta correcta es: CSMA/CD
+Pregunta 18
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué ocurre cuando se combinan permisos de red y NTFS?
+Pregunta 18Respuesta
+
+A.
+Se aplica el más permisivo
+
+B.
+Se ignoran los permisos NTFS
+
+C.
+Se aplica el más restrictivo
+
+D.
+Se suman sin restricciones
+Retroalimentación
+La respuesta correcta es: Se aplica el más restrictivo
+Pregunta 19
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué protocolo se usa principalmente en Windows para compartir archivos en red?
+Pregunta 19Respuesta
+
+A.
+HTTP
+
+B.
+FTP
+
+C.
+SMB
+
+D.
+SSH
+Retroalimentación
+La respuesta correcta es: SMB
+Pregunta 20
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Qué tecnología permite la conexión inalámbrica en redes locales?
+Pregunta 20Respuesta
+
+A.
+Ethernet
+
+B.
+Wi-Fi
+
+C.
+Fibra óptica
+
+D.
+Coaxial
+Retroalimentación
+La respuesta correcta es: Wi-Fi
+Pregunta 21
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Se puede instalar Debian de manera gráfica?:
+Pregunta 21Respuesta
+
+A.
+No
+
+B.
+Depende de si se instala en VirtualBox o en VMware
+
+C.
+Depende de que versión se instale
+
+D.
+Sí
+Retroalimentación
+La respuesta correcta es: Sí
+Pregunta 22
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+¿Se pueden restaurar copias de seguridad incrementales y diferenciales al mismo tiempo?:
+Pregunta 22Respuesta
+
+A.
+Sí y debe de hacerse
+
+B.
+No se debe
+
+C.
+No
+
+D.
+No se pueden restaurar este tipo de copias bajo ningún concepto
+Retroalimentación
+La respuesta correcta es: No se debe
+Pregunta 23
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+El comando cat hola > alumnos.txt añade contenido a un fichero y además:
+Pregunta 23Respuesta
+
+A.
+Lo borra
+
+B.
+Lo ejecuta
+
+C.
+Reescribe el contenido si ya tiene algo
+
+D.
+Lo añade a continuación si ya existe contenido en el fichero
+Retroalimentación
+La respuesta correcta es: Reescribe el contenido si ya tiene algo
+Pregunta 24
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Es importante que un antivirus:
+Pregunta 24Respuesta
+
+A.
+Consuma mucha CPU
+
+B.
+No se actualice
+
+C.
+Consuma poca memoria
+
+D.
+Ocupe mucho espacio en disco
+Retroalimentación
+La respuesta correcta es: Consuma poca memoria
+Pregunta 25
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+exFat suele usarse en dispositivos:
+Pregunta 25Respuesta
+
+A.
+Extraíbles
+
+B.
+Fijos
+
+C.
+De Microsoft únicamente
+
+D.
+De linux únicamente
+Retroalimentación
+La respuesta correcta es: Extraíbles
+Pregunta 26
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+FTP hace referencia a:
+Pregunta 26Respuesta
+
+A.
+File Transfer Protocol
+
+B.
+Found Transfer Protocol
+
+C.
+File Transport Protocol
+
+D.
+File Transfer Premium
+Retroalimentación
+La respuesta correcta es: File Transfer Protocol
+Pregunta 27
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Indica cuál de los siguientes es un dispositivo de interconexión de red:
+Pregunta 27Respuesta
+
+A.
+RJ-45
+
+B.
+Ordenador
+
+C.
+Switch
+
+D.
+BIOS
+Retroalimentación
+La respuesta correcta es: Switch
+Pregunta 28
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Indica qué tipo de software es VMware Workstation:
+Pregunta 28Respuesta
+
+A.
+Software libre
+
+B.
+Software propietario
+
+C.
+Software totalmente gratuito
+
+D.
+Software incremental
+Retroalimentación
+La respuesta correcta es: Software propietario
+Pregunta 29
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Las redes P2P hacen referencia a:
+Pregunta 29Respuesta
+
+A.
+Pair top pair
+
+B.
+Peer to peer
+
+C.
+Point to point
+
+D.
+Poe to poe
+Retroalimentación
+La respuesta correcta es: Peer to peer
+Pregunta 30
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Las tarjetas de red pueden ser:
+Pregunta 30Respuesta
+
+A.
+Solo de Windows
+
+B.
+Solo de Linux
+
+C.
+Cableadas únicamente
+
+D.
+Cableadas e inalámbricas
+Retroalimentación
+La respuesta correcta es: Cableadas e inalámbricas
+Pregunta 31
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Para crear un directorio alumnos en Linux en la ruta actual usamos el comando:
+Pregunta 31Respuesta
+
+A.
+mkdir -r alumnos
+
+B.
+mkdir alumnos
+
+C.
+rmdir alumnos
+
+D.
+rmdir -r alumnos
+Retroalimentación
+La respuesta correcta es: mkdir alumnos
+Pregunta 32
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Para el funcionamiento de un sistema operativo, son de gran importancia:
+Pregunta 32Respuesta
+
+A.
+Las instalaciones desatendidas.
+
+B.
+Los gestores de arranque.
+
+C.
+Los almacenamientos secundarios.
+
+D.
+Las interfaces de usuario.
+Retroalimentación
+La respuesta correcta es: Los gestores de arranque.
+Pregunta 33
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Puede que sea importante realizar esta acción antes de instalar un sistema operativo:
+Pregunta 33Respuesta
+
+A.
+Copia de seguridad
+
+B.
+Instalación nativa
+
+C.
+Instalación por red
+
+D.
+Instalación dual
+Retroalimentación
+La respuesta correcta es: Copia de seguridad
+Pregunta 34
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Si una BIOS enciende una luz LED para indicar un problema, es una señal:
+Pregunta 34Respuesta
+
+A.
+Sonora
+
+B.
+Visual
+
+C.
+Depende del color de la luz
+
+D.
+Una BIOS no puede emitir señales mediante LEDs
+Retroalimentación
+La respuesta correcta es: Visual
+Pregunta 35
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Un algoritmo de clave pública es:
+Pregunta 35Respuesta
+
+A.
+RSA
+
+B.
+AES
+
+C.
+SHA-256
+
+D.
+MD5
+Retroalimentación
+La respuesta correcta es: RSA
+Pregunta 36
+Incorrecta
+Se puntúa -0,33 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Un algoritmo simétrico es:
+Pregunta 36Respuesta
+
+A.
+RCA2
+
+B.
+ASES
+
+C.
+ICMP
+
+D.
+AES
+Retroalimentación
+La respuesta correcta es: AES
+Pregunta 37
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Un ejemplo de buen nombre para una máquina virtual es:
+Pregunta 37Respuesta
+
+A.
+VRSTFVM
+
+B.
+VirtualBox
+
+C.
+Windows 10 - Cliente
+
+D.
+Linux
+Retroalimentación
+La respuesta correcta es: Windows 10 - Cliente
+Pregunta 38
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Un sistema multitarea:
+Pregunta 38Respuesta
+
+A.
+Trabaja con un solo proceso al mismo tiempo
+
+B.
+Trabaja con un solo proceso por usuario al mismo tiempo
+
+C.
+Trabaja con varios procesos al mismo tiempo
+
+D.
+No gestiona más de dos procesos al mismo tiempo
+Retroalimentación
+La respuesta correcta es: Trabaja con varios procesos al mismo tiempo
+Pregunta 39
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Una NIC también se puede llamar:
+Pregunta 39Respuesta
+
+A.
+Adaptador de video
+
+B.
+Adaptador de internet
+
+C.
+Tarjeta de sonido
+
+D.
+Adaptador de pantalla
+Retroalimentación
+La respuesta correcta es: Adaptador de internet
+Pregunta 40
+Correcta
+Se puntúa 1,00 sobre 1,00
+Marcar pregunta
+Enunciado de la pregunta
+Versión de Microsoft Windows para dispositivos móviles:
+Pregunta 40Respuesta
+
+A.
+Server
+
+B.
+Enterprise
+
+C.
+IoT
+
+D.
+Mobile
+Retroalimentación
+La respuesta correcta es: Mobile
